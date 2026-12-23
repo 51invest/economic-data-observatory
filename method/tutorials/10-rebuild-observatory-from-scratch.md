@@ -20,7 +20,7 @@ updated: 2026-12-22
 
 第五步，本地构建。运行 `npm run sync:content` 把内容仓同步到核心暂存区，再运行 `npm run build:charts` 生成图表站。检查产物中指标页、方法页、搜索索引和数据 JSON 是否齐全，链接是否可访问。
 
-第六步，发布前检查。核对指标数量、每图序列非空、单位与图例一致、来源与许可完整、双语文本无缺失，并运行链接审计与浏览器回归。把抓取日期、检查结果和已知限制写进交接文档。至此，一张可复算、可追溯、可维护的数据观象台才算完成。
+第六步，发布前检查。核对指标数量、每图序列非空、单位与图例一致、来源与许可完整、双语文本无缺失，并运行链接审计与浏览器回归。把抓取日期、检查结果和已知限制写进公开的来源与复核说明。至此，一张可复算、可追溯、可维护的数据观象台才算完成。
 
 ## English
 
@@ -34,4 +34,4 @@ Step four: clean and snapshot. Implement shared functions for parsing, dropping 
 
 Step five: build locally. Run `npm run sync:content` to stage the content repository, then `npm run build:charts` to generate the site. Verify indicator pages, the method page, search index and data JSON exist, and that links resolve.
 
-Step six: pre-publication checks. Confirm indicator counts, non-empty series, unit/legend consistency, complete sources and licences, and bilingual copy. Run link audits and browser regression, then record fetch date, results and limitations in the handoff document. A reproducible, traceable observatory is then complete.
+Step six: pre-publication checks. Confirm indicator counts, non-empty series, unit/legend consistency, complete sources and licences, and bilingual copy. Run link audits and browser regression, then record fetch date, results and limitations in the public source and review notes. A reproducible, traceable observatory is then complete.
