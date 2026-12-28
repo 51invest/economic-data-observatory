@@ -48,8 +48,8 @@
 
 ```powershell
 $env:PATH = 'C:\Program Files\nodejs;' + $env:PATH
-cd C:\Users\chenhua\Desktop\51invest\content-economic-data-observatory
+cd C:\Users\chenhua\Desktop\51invest\content/economic-data-observatory
 node scripts/fetch-wave-b.mjs
 ```
 
-脚本会重新抓取上述公开数据并覆盖 `data/raw/2026-12-22/` 与 `data/snapshots/2026-12-22/indicators.json`；`site-core` 通过 `npm run sync:content` 读取快照后重新构建图表站。数据源接口可能变动；失败时保留上一版快照并标注 stale。
+脚本会重新抓取上述公开数据并覆盖 `data/raw/2026-12-22/` 与 `data/snapshots/2026-12-22/indicators.json`；`core` 通过 `npm run sync:content` 读取快照后重新构建图表站。数据源接口可能变动；失败时保留上一版快照并标注 stale。

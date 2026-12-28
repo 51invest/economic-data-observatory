@@ -15,4 +15,4 @@
 11. [宏观指标联动：利率、通胀、就业与信用](tutorials/11-macro-indicator-linkages.md)
 12. [常见误读与反例：基数效应、修订、季调与读图陷阱](tutorials/12-common-misreadings-counterexamples.md)
 
-构建时运行 `node scripts/build-chart-methods.mjs`（已并入 `npm run build:charts`），会把教程编译为 `site-core/src/modules/charts/methodTutorials.generated.ts`，供方法页直接渲染。不要手改生成文件。
+构建时运行 `node scripts/build-chart-methods.mjs`（已并入 `npm run build:charts`），会把教程编译为 `core/src/modules/charts/methodTutorials.generated.ts`，供方法页直接渲染。不要手改生成文件。

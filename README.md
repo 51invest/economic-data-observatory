@@ -1,9 +1,9 @@
 # 51invest · 数据观象台（图表分站）内容源
 
-> 对应 GitHub 仓库：`51invest/economic-data-observatory`。本地目录与 `site-core` 同级。
+> 对应 GitHub 仓库：`51invest/economic-data-observatory`。本地目录为工作区 `content/economic-data-observatory/`（2026-12-28 起；核心/UI 仓在 `core/`）。
 > 许可证：CC BY 4.0（可免费商用，必须署名来源 51Invest 并注明修改）；第三方图片与数据遵循各仓台账登记的原始许可。本仓已公开。
 
-本仓承载图表分站 `charts.51invest.com` 的内容源。当前已完成 **29 个真实指标**（Wave A 8 + Wave B 6 + FRED 宏观/利率/信用扩展 10 + Wave C/D 公开源补充 5），由统一快照驱动 `site-core` 图表站（**91 HTML**，29 个指标详情 × 中英 + 12 张核验图表 × 中英 + **12 篇双语方法/复刻教程** + 总览/方法/来源/搜索/404）。
+本仓承载图表分站 `charts.51invest.com` 的内容源。当前已完成 **29 个真实指标**（Wave A 8 + Wave B 6 + FRED 宏观/利率/信用扩展 10 + Wave C/D 公开源补充 5），由统一快照驱动 `core` 图表站（**91 HTML**，29 个指标详情 × 中英 + 12 张核验图表 × 中英 + **12 篇双语方法/复刻教程** + 总览/方法/来源/搜索/404）。
 
 - 29 指标快照：`data/snapshots/2026-12-22/indicators.json`（`sample-indicators.json` 保留为 M0 8 指标原型快照）
 - 原始文件：`data/raw/2026-12-22/`（FRED CSV、腾讯日 K、Alternative.me、World Bank Pink Sheet XLSX）
