@@ -1,0 +1,1222 @@
+{
+  "schema": "curiosities/v1",
+  "generatedAt": "2026-12-29T12:02:35.088Z",
+  "count": 45,
+  "curiosities": [
+    {
+      "slug": "work-minutes-eggs--us-cpi-yoy",
+      "titleZh": "鸡蛋工时 vs 通胀",
+      "titleEn": "Egg work-minutes vs inflation",
+      "indicatorA": "work-minutes-eggs",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "买一打鸡蛋需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Minutes of work to buy a dozen eggs (US) and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": -0.36,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "work-minutes-coffee--us-cpi-yoy",
+      "titleZh": "咖啡工时 vs 通胀",
+      "titleEn": "Coffee work-minutes vs inflation",
+      "indicatorA": "work-minutes-coffee",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "买一磅咖啡需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Minutes of work to buy a pound of coffee (US) and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": -0.26,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "work-minutes-milk--us-cpi-yoy",
+      "titleZh": "牛奶工时 vs 通胀",
+      "titleEn": "Milk work-minutes vs inflation",
+      "indicatorA": "work-minutes-milk",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "买一加仑牛奶需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Minutes of work to buy a gallon of milk (US) and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": 0.43,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "work-minutes-gasoline--crude-oil",
+      "titleZh": "汽油工时 vs 原油",
+      "titleEn": "Gasoline work-minutes vs crude oil",
+      "indicatorA": "work-minutes-gasoline",
+      "indicatorB": "crude-oil",
+      "questionZh": "买一加仑汽油需要工作多少分钟（美国） 与 WTI 与布伦特原油现货价 有关系吗？",
+      "questionEn": "Minutes of work to buy a gallon of gasoline (US) and WTI & Brent Crude Spot Prices: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.91,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "eia",
+      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（EIA），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "work-minutes-gasoline--us-cpi-yoy",
+      "titleZh": "汽油工时 vs 通胀",
+      "titleEn": "Gasoline work-minutes vs inflation",
+      "indicatorA": "work-minutes-gasoline",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "买一加仑汽油需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Minutes of work to buy a gallon of gasoline (US) and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": 0.65,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "work-minutes-bread--us-cpi-yoy",
+      "titleZh": "面包工时 vs 通胀",
+      "titleEn": "Bread work-minutes vs inflation",
+      "indicatorA": "work-minutes-bread",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "买一磅面包需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Minutes of work to buy a pound of bread (US) and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": 0.18,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-eggs--wage-ahe",
+      "titleZh": "鸡蛋价格 vs 平均时薪",
+      "titleEn": "Egg prices vs average hourly earnings",
+      "indicatorA": "price-eggs",
+      "indicatorB": "wage-ahe",
+      "questionZh": "鸡蛋零售价（一打） 与 美国平均时薪（总私人部门） 有关系吗？",
+      "questionEn": "Eggs, grade A, large (per dozen) and Average hourly earnings, total private (US): do they move together?",
+      "period": "2006–2026",
+      "commonYears": 21,
+      "correlation": 0.69,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；U.S. government work / public domain；FRED 引用条款（署名来源）",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); U.S. government work / public domain; FRED citation terms (attribution)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-coffee--wage-ahe",
+      "titleZh": "咖啡价格 vs 平均时薪",
+      "titleEn": "Coffee prices vs average hourly earnings",
+      "indicatorA": "price-coffee",
+      "indicatorB": "wage-ahe",
+      "questionZh": "咖啡零售价（一磅） 与 美国平均时薪（总私人部门） 有关系吗？",
+      "questionEn": "Coffee, ground roast (per pound) and Average hourly earnings, total private (US): do they move together?",
+      "period": "2006–2026",
+      "commonYears": 20,
+      "correlation": 0.81,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；U.S. government work / public domain；FRED 引用条款（署名来源）",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); U.S. government work / public domain; FRED citation terms (attribution)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-milk--wage-ahe",
+      "titleZh": "牛奶价格 vs 平均时薪",
+      "titleEn": "Milk prices vs average hourly earnings",
+      "indicatorA": "price-milk",
+      "indicatorB": "wage-ahe",
+      "questionZh": "牛奶零售价（一加仑） 与 美国平均时薪（总私人部门） 有关系吗？",
+      "questionEn": "Milk, whole (per gallon) and Average hourly earnings, total private (US): do they move together?",
+      "period": "2006–2026",
+      "commonYears": 21,
+      "correlation": 0.65,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；U.S. government work / public domain；FRED 引用条款（署名来源）",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); U.S. government work / public domain; FRED citation terms (attribution)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-gasoline--wage-ahe",
+      "titleZh": "汽油价格 vs 平均时薪",
+      "titleEn": "Gasoline prices vs average hourly earnings",
+      "indicatorA": "price-gasoline",
+      "indicatorB": "wage-ahe",
+      "questionZh": "汽油零售价（一加仑） 与 美国平均时薪（总私人部门） 有关系吗？",
+      "questionEn": "Gasoline, regular (per gallon) and Average hourly earnings, total private (US): do they move together?",
+      "period": "2006–2026",
+      "commonYears": 21,
+      "correlation": 0.43,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；U.S. government work / public domain；FRED 引用条款（署名来源）",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); U.S. government work / public domain; FRED citation terms (attribution)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-gasoline--crude-oil",
+      "titleZh": "汽油零售价 vs 原油价格",
+      "titleEn": "Retail gasoline vs crude oil",
+      "indicatorA": "price-gasoline",
+      "indicatorB": "crude-oil",
+      "questionZh": "汽油零售价（一加仑） 与 WTI 与布伦特原油现货价 有关系吗？",
+      "questionEn": "Gasoline, regular (per gallon) and WTI & Brent Crude Spot Prices: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.93,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "eia",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（EIA），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-bread--wage-ahe",
+      "titleZh": "面包价格 vs 平均时薪",
+      "titleEn": "Bread prices vs average hourly earnings",
+      "indicatorA": "price-bread",
+      "indicatorB": "wage-ahe",
+      "questionZh": "面包零售价（一磅） 与 美国平均时薪（总私人部门） 有关系吗？",
+      "questionEn": "Bread, white (per pound) and Average hourly earnings, total private (US): do they move together?",
+      "period": "2006–2026",
+      "commonYears": 21,
+      "correlation": 0.88,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；U.S. government work / public domain；FRED 引用条款（署名来源）",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); U.S. government work / public domain; FRED citation terms (attribution)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "price-bananas--wage-ahe",
+      "titleZh": "香蕉价格 vs 平均时薪",
+      "titleEn": "Banana prices vs average hourly earnings",
+      "indicatorA": "price-bananas",
+      "indicatorB": "wage-ahe",
+      "questionZh": "香蕉零售价（一磅） 与 美国平均时薪（总私人部门） 有关系吗？",
+      "questionEn": "Bananas (per pound) and Average hourly earnings, total private (US): do they move together?",
+      "period": "2006–2026",
+      "commonYears": 21,
+      "correlation": 0.67,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；U.S. government work / public domain；FRED 引用条款（署名来源）",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); U.S. government work / public domain; FRED citation terms (attribution)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "wage-ahe--us-cpi-yoy",
+      "titleZh": "平均时薪 vs 通胀",
+      "titleEn": "Average hourly earnings vs inflation",
+      "indicatorA": "wage-ahe",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "美国平均时薪（总私人部门） 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Average hourly earnings, total private (US) and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": -0.13,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "U.S. government work / public domain；FRED 引用条款（署名来源）；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "U.S. government work / public domain; FRED citation terms (attribution); Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-cpi-yoy--fed-funds",
+      "titleZh": "通胀 vs 联邦基金利率",
+      "titleEn": "Inflation vs federal funds rate",
+      "indicatorA": "us-cpi-yoy",
+      "indicatorB": "fed-funds",
+      "questionZh": "美国 CPI 同比 与 联邦基金有效利率 有关系吗？",
+      "questionEn": "US CPI Inflation (YoY) and Effective Federal Funds Rate: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": -0.42,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "fed",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。；按 FRED 引用条款署名；原始序列为美联储 H.15 公开数据，非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.; Cited under FRED terms; original series is Federal Reserve H.15 public data; non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-cpi-yoy--us-10y",
+      "titleZh": "通胀 vs 10 年期国债收益率",
+      "titleEn": "Inflation vs 10-year Treasury yield",
+      "indicatorA": "us-cpi-yoy",
+      "indicatorB": "us-10y",
+      "questionZh": "美国 CPI 同比 与 美国 10 年期国债收益率 有关系吗？",
+      "questionEn": "US CPI Inflation (YoY) and US 10-Year Treasury Yield: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": -0.44,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "treasury",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。；按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.; Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-cpi-yoy--t10y2y",
+      "titleZh": "通胀 vs 10Y–2Y 利差",
+      "titleEn": "Inflation vs 10Y–2Y spread",
+      "indicatorA": "us-cpi-yoy",
+      "indicatorB": "t10y2y",
+      "questionZh": "美国 CPI 同比 与 美债 10 年–2 年利差 有关系吗？",
+      "questionEn": "US CPI Inflation (YoY) and US 10Y–2Y Treasury Spread: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": -0.32,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "treasury",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。；按 FRED 引用条款署名；原始收益率序列为美国财政部公开数据，仅作非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.; Cited under FRED terms; underlying yields are US Treasury public data; non-commercial display only.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-unemployment--us-cpi-yoy",
+      "titleZh": "失业率 vs 通胀",
+      "titleEn": "Unemployment vs inflation",
+      "indicatorA": "us-unemployment",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "美国失业率 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "US Unemployment Rate and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": -0.09,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "bls",
+      "sourceB": "bls",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（BLS），非商业展示。；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "vix--us-unemployment",
+      "titleZh": "VIX 恐慌指数 vs 失业率",
+      "titleEn": "VIX vs unemployment",
+      "indicatorA": "vix",
+      "indicatorB": "us-unemployment",
+      "questionZh": "VIX 恐慌指数 与 美国失业率 有关系吗？",
+      "questionEn": "CBOE Volatility Index (VIX) and US Unemployment Rate: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": -0.37,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "cboe",
+      "sourceB": "bls",
+      "licenseZh": "按 FRED 引用条款署名，原始序列归 CBOE，仅作非商业展示。；按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（BLS），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series belongs to CBOE; non-commercial display only.; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "vix--hy-spread",
+      "titleZh": "VIX vs 高收益债利差",
+      "titleEn": "VIX vs high-yield spread",
+      "indicatorA": "vix",
+      "indicatorB": "hy-spread",
+      "questionZh": "VIX 恐慌指数 与 美国高收益债利差 有关系吗？",
+      "questionEn": "CBOE Volatility Index (VIX) and US High-Yield Credit Spread: do they move together?",
+      "period": "2023–2026",
+      "commonYears": 4,
+      "correlation": null,
+      "conclusionZh": "共同年度观察不足，仅作并列展示，不能判断规律。",
+      "conclusionEn": "Too few common years for a meaningful comparison; display only.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "cboe",
+      "sourceB": "ice-bofa",
+      "licenseZh": "按 FRED 引用条款署名，原始序列归 CBOE，仅作非商业展示。；按 FRED 引用条款署名；原始序列归 ICE BofA，非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series belongs to CBOE; non-commercial display only.; Cited under FRED terms; original series belongs to ICE BofA; non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "nasdaq-composite--fed-funds",
+      "titleZh": "纳斯达克 vs 联邦基金利率",
+      "titleEn": "Nasdaq vs federal funds rate",
+      "indicatorA": "nasdaq-composite",
+      "indicatorB": "fed-funds",
+      "questionZh": "纳斯达克综合指数 与 联邦基金有效利率 有关系吗？",
+      "questionEn": "Nasdaq Composite Index and Effective Federal Funds Rate: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.32,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "nasdaq",
+      "sourceB": "fed",
+      "licenseZh": "按 FRED 引用条款署名；原始指数归纳斯达克 OMX，非商业展示。；按 FRED 引用条款署名；原始序列为美联储 H.15 公开数据，非商业展示。",
+      "licenseEn": "Cited under FRED terms; original index belongs to Nasdaq OMX; non-commercial display.; Cited under FRED terms; original series is Federal Reserve H.15 public data; non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "nasdaq-composite--vix",
+      "titleZh": "纳斯达克 vs VIX",
+      "titleEn": "Nasdaq vs VIX",
+      "indicatorA": "nasdaq-composite",
+      "indicatorB": "vix",
+      "questionZh": "纳斯达克综合指数 与 VIX 恐慌指数 有关系吗？",
+      "questionEn": "Nasdaq Composite Index and CBOE Volatility Index (VIX): do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": -0.21,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "nasdaq",
+      "sourceB": "cboe",
+      "licenseZh": "按 FRED 引用条款署名；原始指数归纳斯达克 OMX，非商业展示。；按 FRED 引用条款署名，原始序列归 CBOE，仅作非商业展示。",
+      "licenseEn": "Cited under FRED terms; original index belongs to Nasdaq OMX; non-commercial display.; Cited under FRED terms; original series belongs to CBOE; non-commercial display only.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "copper-oil--us-10y",
+      "titleZh": "铜油比 vs 10 年期收益率",
+      "titleEn": "Copper/oil ratio vs 10-year yield",
+      "indicatorA": "copper-oil",
+      "indicatorB": "us-10y",
+      "questionZh": "铜油比 与 美国 10 年期国债收益率 有关系吗？",
+      "questionEn": "Copper-to-Oil Ratio and US 10-Year Treasury Yield: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.23,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "imf",
+      "sourceB": "treasury",
+      "licenseZh": "按 FRED 引用条款署名；原始价格归 IMF Primary Commodity Prices；本站派生列按同口径展示。；按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original prices from IMF Primary Commodity Prices; derived column shown under the same terms.; Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "gold-silver--us-cpi-yoy",
+      "titleZh": "金银比 vs 通胀",
+      "titleEn": "Gold/silver ratio vs inflation",
+      "indicatorA": "gold-silver",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "金银比 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "Gold-to-Silver Ratio and US CPI Inflation (YoY): do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": -0.31,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-pink",
+      "sourceB": "bls",
+      "licenseZh": "World Bank Pink Sheet，CC BY 4.0；署名引用。；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "World Bank Pink Sheet, CC BY 4.0; cited with attribution.; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "usdcny--us-10y",
+      "titleZh": "美元兑人民币 vs 10 年期收益率",
+      "titleEn": "USD/CNY vs 10-year yield",
+      "indicatorA": "usdcny",
+      "indicatorB": "us-10y",
+      "questionZh": "美元兑人民币 与 美国 10 年期国债收益率 有关系吗？",
+      "questionEn": "USD/CNY Exchange Rate and US 10-Year Treasury Yield: do they move together?",
+      "period": "2023–2026",
+      "commonYears": 4,
+      "correlation": null,
+      "conclusionZh": "共同年度观察不足，仅作并列展示，不能判断规律。",
+      "conclusionEn": "Too few common years for a meaningful comparison; display only.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "fed",
+      "sourceB": "treasury",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美联储 H.10 统计，仅作非商业展示。；按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is Federal Reserve H.10 statistics; non-commercial display only.; Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "usdjpy--us-10y",
+      "titleZh": "美元兑日元 vs 10 年期收益率",
+      "titleEn": "USD/JPY vs 10-year yield",
+      "indicatorA": "usdjpy",
+      "indicatorB": "us-10y",
+      "questionZh": "美元兑日元 与 美国 10 年期国债收益率 有关系吗？",
+      "questionEn": "USD/JPY Exchange Rate and US 10-Year Treasury Yield: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.99,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "fed",
+      "sourceB": "treasury",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美联储 H.10 统计，非商业展示。；按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is Federal Reserve H.10 statistics; non-commercial display.; Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-sentiment--us-unemployment",
+      "titleZh": "消费者信心 vs 失业率",
+      "titleEn": "Consumer sentiment vs unemployment",
+      "indicatorA": "us-sentiment",
+      "indicatorB": "us-unemployment",
+      "questionZh": "密歇根大学消费者信心指数 与 美国失业率 有关系吗？",
+      "questionEn": "University of Michigan Consumer Sentiment and US Unemployment Rate: do they move together?",
+      "period": "2016–2026",
+      "commonYears": 11,
+      "correlation": 0.16,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "umich",
+      "sourceB": "bls",
+      "licenseZh": "按 FRED 引用条款署名；原始序列归密歇根大学，非商业展示。；按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（BLS），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series belongs to the University of Michigan; non-commercial display.; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-gasoline--crude-oil",
+      "titleZh": "美国汽油零售价 vs 原油",
+      "titleEn": "US retail gasoline vs crude oil",
+      "indicatorA": "us-gasoline",
+      "indicatorB": "crude-oil",
+      "questionZh": "美国汽油零售价 与 WTI 与布伦特原油现货价 有关系吗？",
+      "questionEn": "US Regular Gasoline Retail Price and WTI & Brent Crude Spot Prices: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.97,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "eia",
+      "sourceB": "eia",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（EIA），非商业展示。；按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（EIA），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.; Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "us-gasoline--us-cpi-yoy",
+      "titleZh": "美国汽油零售价 vs 通胀",
+      "titleEn": "US retail gasoline vs inflation",
+      "indicatorA": "us-gasoline",
+      "indicatorB": "us-cpi-yoy",
+      "questionZh": "美国汽油零售价 与 美国 CPI 同比 有关系吗？",
+      "questionEn": "US Regular Gasoline Retail Price and US CPI Inflation (YoY): do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.72,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "eia",
+      "sourceB": "bls",
+      "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（EIA），非商业展示。；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "co2-mauna-loa-monthly--nasa-temperature-anomaly",
+      "titleZh": "Mauna Loa CO₂ vs 全球温度距平",
+      "titleEn": "Mauna Loa CO₂ vs global temperature anomaly",
+      "indicatorA": "co2-mauna-loa-monthly",
+      "indicatorB": "nasa-temperature-anomaly",
+      "questionZh": "大气 CO₂ 月均浓度（Mauna Loa） 与 全球地表温度距平（NASA GISTEMP） 有关系吗？",
+      "questionEn": "Atmospheric CO₂ monthly mean (Mauna Loa) and Global surface temperature anomaly (NASA GISTEMP): do they move together?",
+      "period": "1958–2025",
+      "commonYears": 68,
+      "correlation": 0.97,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "noaa",
+      "sourceB": "nasa",
+      "licenseZh": "NOAA GML 数据公开使用（美国政府作品，公有领域；须署名 NOAA GML）；NASA 美国政府作品（公有领域；须署名 NASA GISS）",
+      "licenseEn": "NOAA GML data openly available (US government work, public domain; attribution NOAA GML); NASA US government work (public domain; attribution NASA GISS)",
+      "status": "exploratory"
+    },
+    {
+      "slug": "owid-co2-per-capita--owid-gdp-per-capita",
+      "titleZh": "人均 CO₂ vs 人均 GDP",
+      "titleEn": "CO₂ per capita vs GDP per capita",
+      "indicatorA": "owid-co2-per-capita",
+      "indicatorB": "owid-gdp-per-capita",
+      "questionZh": "人均 CO₂ 排放（OWID 长历史） 与 人均 GDP（OWID 长历史） 有关系吗？",
+      "questionEn": "CO₂ emissions per capita (OWID long-run) and GDP per capita (OWID long-run): do they move together?",
+      "period": "1990–2025",
+      "commonYears": 36,
+      "correlation": null,
+      "conclusionZh": "共同年度观察不足，仅作并列展示，不能判断规律。",
+      "conclusionEn": "Too few common years for a meaningful comparison; display only.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "owid",
+      "sourceB": "owid",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "owid-life-expectancy--owid-gdp-per-capita",
+      "titleZh": "预期寿命 vs 人均 GDP",
+      "titleEn": "Life expectancy vs GDP per capita",
+      "indicatorA": "owid-life-expectancy",
+      "indicatorB": "owid-gdp-per-capita",
+      "questionZh": "预期寿命（OWID 长历史） 与 人均 GDP（OWID 长历史） 有关系吗？",
+      "questionEn": "Life expectancy (OWID long-run) and GDP per capita (OWID long-run): do they move together?",
+      "period": "1990–2023",
+      "commonYears": 34,
+      "correlation": null,
+      "conclusionZh": "共同年度观察不足，仅作并列展示，不能判断规律。",
+      "conclusionEn": "Too few common years for a meaningful comparison; display only.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "owid",
+      "sourceB": "owid",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "owid-urban-share--owid-life-expectancy",
+      "titleZh": "城镇化率 vs 预期寿命",
+      "titleEn": "Urban share vs life expectancy",
+      "indicatorA": "owid-urban-share",
+      "indicatorB": "owid-life-expectancy",
+      "questionZh": "城镇化率（OWID 长历史） 与 预期寿命（OWID 长历史） 有关系吗？",
+      "questionEn": "Urban population share (OWID) and Life expectancy (OWID long-run): do they move together?",
+      "period": "1950–2023",
+      "commonYears": 74,
+      "correlation": 0.98,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "owid",
+      "sourceB": "owid",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "owid-literacy-rate--owid-gdp-per-capita",
+      "titleZh": "识字率 vs 人均 GDP",
+      "titleEn": "Literacy rate vs GDP per capita",
+      "indicatorA": "owid-literacy-rate",
+      "indicatorB": "owid-gdp-per-capita",
+      "questionZh": "识字率（OWID 长历史） 与 人均 GDP（OWID 长历史） 有关系吗？",
+      "questionEn": "Literacy rate (OWID long-run) and GDP per capita (OWID long-run): do they move together?",
+      "period": "1990–2024",
+      "commonYears": 35,
+      "correlation": null,
+      "conclusionZh": "共同年度观察不足，仅作并列展示，不能判断规律。",
+      "conclusionEn": "Too few common years for a meaningful comparison; display only.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "owid",
+      "sourceB": "owid",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "owid-internet-users--owid-gdp-per-capita",
+      "titleZh": "互联网用户 vs 人均 GDP",
+      "titleEn": "Internet users vs GDP per capita",
+      "indicatorA": "owid-internet-users",
+      "indicatorB": "owid-gdp-per-capita",
+      "questionZh": "互联网用户数（OWID） 与 人均 GDP（OWID 长历史） 有关系吗？",
+      "questionEn": "Number of internet users (OWID) and GDP per capita (OWID long-run): do they move together?",
+      "period": "2005–2025",
+      "commonYears": 21,
+      "correlation": null,
+      "conclusionZh": "共同年度观察不足，仅作并列展示，不能判断规律。",
+      "conclusionEn": "Too few common years for a meaningful comparison; display only.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "owid",
+      "sourceB": "owid",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "electricity-access--life-expectancy",
+      "titleZh": "通电率 vs 预期寿命",
+      "titleEn": "Electricity access vs life expectancy",
+      "indicatorA": "electricity-access",
+      "indicatorB": "life-expectancy",
+      "questionZh": "通电率：世界与主要经济体 与 预期寿命：世界与主要经济体 有关系吗？",
+      "questionEn": "Access to electricity: world and major economies and Life expectancy: world and major economies: do they move together?",
+      "period": "1998–2024",
+      "commonYears": 27,
+      "correlation": 0.96,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "renewable-energy--co2-per-capita",
+      "titleZh": "可再生能源消费 vs 人均 CO₂",
+      "titleEn": "Renewable energy vs CO₂ per capita",
+      "indicatorA": "renewable-energy",
+      "indicatorB": "co2-per-capita",
+      "questionZh": "可再生能源消费占比：世界与主要经济体 与 人均二氧化碳排放：世界与主要经济体 有关系吗？",
+      "questionEn": "Renewable energy share: world and major economies and CO₂ emissions per capita: world and major economies: do they move together?",
+      "period": "1990–2020",
+      "commonYears": 31,
+      "correlation": 0.02,
+      "conclusionZh": "同期相关较弱；并列展示更接近反例提醒，不能据此下结论。",
+      "conclusionEn": "Weak contemporaneous correlation; a useful reminder against loose storytelling.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "forest-area--co2-per-capita",
+      "titleZh": "森林覆盖率 vs 人均 CO₂",
+      "titleEn": "Forest cover vs CO₂ per capita",
+      "indicatorA": "forest-area",
+      "indicatorB": "co2-per-capita",
+      "questionZh": "森林覆盖率：世界与主要经济体 与 人均二氧化碳排放：世界与主要经济体 有关系吗？",
+      "questionEn": "Forest area: world and major economies and CO₂ emissions per capita: world and major economies: do they move together?",
+      "period": "1992–2023",
+      "commonYears": 32,
+      "correlation": -0.88,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "population-total--gdp-per-capita",
+      "titleZh": "人口规模 vs 人均 GDP",
+      "titleEn": "Population vs GDP per capita",
+      "indicatorA": "population-total",
+      "indicatorB": "gdp-per-capita",
+      "questionZh": "人口规模：中国、印度、美国与欧盟 与 人均 GDP（现价美元） 有关系吗？",
+      "questionEn": "Population size: China, India, US and EU and GDP per capita (current US$): do they move together?",
+      "period": "1960–2025",
+      "commonYears": 66,
+      "correlation": 0.92,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "internet-users--life-expectancy",
+      "titleZh": "互联网使用率 vs 预期寿命",
+      "titleEn": "Internet use vs life expectancy",
+      "indicatorA": "internet-users",
+      "indicatorB": "life-expectancy",
+      "questionZh": "互联网使用率：世界与主要经济体 与 预期寿命：世界与主要经济体 有关系吗？",
+      "questionEn": "Internet users: world and major economies and Life expectancy: world and major economies: do they move together?",
+      "period": "2005–2024",
+      "commonYears": 20,
+      "correlation": 0.89,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "food-production--population-total",
+      "titleZh": "粮食生产 vs 人口",
+      "titleEn": "Food production vs population",
+      "indicatorA": "food-production",
+      "indicatorB": "population-total",
+      "questionZh": "粮食生产指数 与 人口规模：中国、印度、美国与欧盟 有关系吗？",
+      "questionEn": "Food production index and Population size: China, India, US and EU: do they move together?",
+      "period": "1961–2024",
+      "commonYears": 64,
+      "correlation": 0.94,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "energy-use-per-capita--life-expectancy",
+      "titleZh": "人均能耗 vs 预期寿命",
+      "titleEn": "Energy use vs life expectancy",
+      "indicatorA": "energy-use-per-capita",
+      "indicatorB": "life-expectancy",
+      "questionZh": "人均能源使用量 与 预期寿命：世界与主要经济体 有关系吗？",
+      "questionEn": "Energy use per capita and Life expectancy: world and major economies: do they move together?",
+      "period": "1990–2024",
+      "commonYears": 35,
+      "correlation": 0.94,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "co2-per-capita--life-expectancy",
+      "titleZh": "人均 CO₂ vs 预期寿命",
+      "titleEn": "CO₂ per capita vs life expectancy",
+      "indicatorA": "co2-per-capita",
+      "indicatorB": "life-expectancy",
+      "questionZh": "人均二氧化碳排放：世界与主要经济体 与 预期寿命：世界与主要经济体 有关系吗？",
+      "questionEn": "CO₂ emissions per capita: world and major economies and Life expectancy: world and major economies: do they move together?",
+      "period": "1970–2024",
+      "commonYears": 55,
+      "correlation": 0.64,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "worldbank-wdi",
+      "sourceB": "worldbank-wdi",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。；World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).; World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "status": "exploratory"
+    },
+    {
+      "slug": "ecb-eurusd--us-10y",
+      "titleZh": "欧元兑美元 vs 10 年期收益率",
+      "titleEn": "EUR/USD vs 10-year Treasury yield",
+      "indicatorA": "ecb-eurusd",
+      "indicatorB": "us-10y",
+      "questionZh": "欧元兑美元汇率（ECB 参考汇率） 与 美国 10 年期国债收益率 有关系吗？",
+      "questionEn": "Euro to US dollar reference rate (ECB) and US 10-Year Treasury Yield: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": -0.34,
+      "conclusionZh": "存在中等同期相关；需分段与事件检验，不能据此预测。",
+      "conclusionEn": "Moderate contemporaneous correlation; test sub-periods and events; not a forecast.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "ecb",
+      "sourceB": "treasury",
+      "licenseZh": "ECB 免费复用政策，署名 European Central Bank。；按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
+      "licenseEn": "ECB free reuse policy with attribution.; Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "status": "exploratory"
+    },
+    {
+      "slug": "nyfed-sofr--us-10y",
+      "titleZh": "SOFR vs 10 年期收益率",
+      "titleEn": "SOFR vs 10-year Treasury yield",
+      "indicatorA": "nyfed-sofr",
+      "indicatorB": "us-10y",
+      "questionZh": "美国有担保隔夜融资利率（SOFR） 与 美国 10 年期国债收益率 有关系吗？",
+      "questionEn": "Secured Overnight Financing Rate (SOFR) and US 10-Year Treasury Yield: do they move together?",
+      "period": "2021–2026",
+      "commonYears": 6,
+      "correlation": 0.9,
+      "conclusionZh": "同期相关较强；需结合趋势、样本与混杂因素，相关不等于因果。",
+      "conclusionEn": "Strong contemporaneous correlation; check trends, sample and confounders; correlation is not causation.",
+      "methodZh": "年度均值对齐后计算 Pearson 相关（探索性、非因果）；同时展示各自走势与来源。",
+      "methodEn": "Pearson correlation on annual averages (exploratory, non-causal); show both series and sources.",
+      "limitsZh": [
+        "共同趋势、领先滞后、机制混杂与多重比较都可能放大相关性；不是投资建议。"
+      ],
+      "limitsEn": [
+        "Common trends, lead-lag, confounders and multiple testing can inflate correlation; not investment advice."
+      ],
+      "sourceA": "nyfed",
+      "sourceB": "treasury",
+      "licenseZh": "纽约联储公开市场参考利率，署名 NY Fed。；按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
+      "licenseEn": "Federal Reserve Bank of New York reference rate with attribution.; Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "status": "exploratory"
+    }
+  ]
+}
