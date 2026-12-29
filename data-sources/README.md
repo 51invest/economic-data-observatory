@@ -1,6 +1,6 @@
-# 数据来源与许可台账（60 个指标）
+# 数据来源与许可台账（80 个指标）
 
-> 本表对应两期快照：`data/snapshots/2026-12-22/indicators.json`（29 项经济金融指标）与 `data/snapshots/2026-12-29/indicators.json`（31 项世界银行 WDI 专题指标：人口与社会、环境与能源、日常生活、健康、教育与农业；全部 CC BY 4.0）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（12 篇）。机器可读版本见 [`registry.json`](registry.json)：60 条记录，覆盖全部 60 项指标的中英文许可字段与展示边界。
+> 本表对应两期快照：`data/snapshots/2026-12-22/indicators.json`（29 项经济金融指标）与 `data/snapshots/2026-12-29/indicators.json`（51 项世界银行 WDI 专题指标：人口与社会、环境与能源、日常生活、健康、教育与农业、经济与产业；全部 CC BY 4.0）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（12 篇）。机器可读版本见 [`registry.json`](registry.json)：80 条记录，覆盖全部 80 项指标的中英文许可字段与展示边界。
 
 | 指标 ID | 中文名 | 频率 | 来源 | 许可 / 展示边界 |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@
 | `nasdaq-composite` | 纳斯达克综合指数 | 日度 | FRED `NASDAQCOM`（原始：纳斯达克 OMX） | FRED 引用条款，非商业展示 |
 
 
-### 2026-12-29 新增：世界银行 WDI 专题指标（31 项：人口/社会、环境/能源、日常生活、健康、教育、农业）
+### 2026-12-29 新增：世界银行 WDI 专题指标（51 项：人口/社会、环境/能源、日常生活、健康、教育、农业、经济与产业）
 
 | 指标 ID | 中文名 | 频率 | 来源 | 许可 / 展示边界 |
 | --- | --- | --- | --- | --- |
@@ -70,10 +70,30 @@
 | `air-pollution-pm25` | PM2.5 年均暴露浓度 | 年度 | World Bank WDI `EN.ATM.PM25.MC.M3`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
 | `energy-use-per-capita` | 人均能源使用量 | 年度 | World Bank WDI `EG.USE.PCAP.KG.OE`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
 | `mobile-subscriptions` | 每百人移动电话订阅数 | 年度 | World Bank WDI `IT.CEL.SETS.P2`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `working-age-share` | 劳动年龄人口占比（15—64 岁） | 年度 | World Bank WDI `SP.POP.1564.TO.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `youth-dependency` | 少年儿童抚养比 | 年度 | World Bank WDI `SP.POP.DPND.YG`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `total-dependency` | 总抚养比 | 年度 | World Bank WDI `SP.POP.DPND`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `population-density` | 人口密度 | 年度 | World Bank WDI `EN.POP.DNST`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `urban-population` | 城镇人口 | 年度 | World Bank WDI `SP.URB.TOTL`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `rural-population` | 农村人口 | 年度 | World Bank WDI `SP.RUR.TOTL`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `labor-force-participation` | 劳动年龄人口劳动参与率 | 年度 | World Bank WDI `SL.TLF.CACT.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `female-labor-participation` | 女性劳动参与率 | 年度 | World Bank WDI `SL.TLF.CACT.FE.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `gdp-per-capita` | 人均 GDP（现价美元） | 年度 | World Bank WDI `NY.GDP.PCAP.CD`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `gdp-growth` | GDP 年增长率（不变价） | 年度 | World Bank WDI `NY.GDP.MKTP.KD.ZG`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `inflation-cpi` | 消费价格通胀率（CPI） | 年度 | World Bank WDI `FP.CPI.TOTL.ZG`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `government-debt-gdp` | 中央政府债务占 GDP 比例 | 年度 | World Bank WDI `GC.DOD.TOTL.GD.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `tax-revenue-gdp` | 税收收入占 GDP 比例 | 年度 | World Bank WDI `GC.TAX.TOTL.GD.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `military-expenditure-gdp` | 军费支出占 GDP 比例 | 年度 | World Bank WDI `MS.MIL.XPND.GD.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `patent-applications` | 专利申请量（居民） | 年度 | World Bank WDI `IP.PAT.RESD`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `high-tech-exports` | 高技术产品出口占制成品出口比例 | 年度 | World Bank WDI `TX.VAL.TECH.MF.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `trade-openness` | 贸易开放度（进出口占 GDP） | 年度 | World Bank WDI `NE.TRD.GNFS.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `manufacturing-value-added` | 制造业增加值占 GDP 比例 | 年度 | World Bank WDI `NV.IND.MANF.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `agricultural-land` | 农业用地占比 | 年度 | World Bank WDI `AG.LND.AGRI.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
+| `physicians-per-1000` | 每千人口医生数 | 年度 | World Bank WDI `SH.MED.PHYS.ZS`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
 
 ## 备注
 
 - FRED 引用条款要求署名来源并注明数据来自 FRED；本站在每个指标页的“口径与来源”与“来源与许可”页面展示来源链接与许可说明。
 - 腾讯公开接口与 Alternative.me 仅作网页展示与派生指标呈现，不提供原始批量数据下载；若许可条款变化，保留替换为官方源或下架的权利。
-- 原计划 Wave C（中文另类数据 10 项）与 Wave D（A 股情绪 5 项）涉及商业门户抓取与许可边界，2026-12-22 轮未纳入，改在 FRED 公开可复算源补至 29；2026-12-29 轮新增 31 项世界银行 WDI 专题指标（人口/环境/日常生活 11 项 + 社会/健康/教育/农业 20 项，CC BY 4.0），使总数达到 60 项，并逐项标注原始指标代码与许可边界，不以合成数据充数。
+- 原计划 Wave C（中文另类数据 10 项）与 Wave D（A 股情绪 5 项）涉及商业门户抓取与许可边界，2026-12-22 轮未纳入，改在 FRED 公开可复算源补至 29；2026-12-29 轮新增 51 项世界银行 WDI 专题指标（人口/环境/日常生活 11 项 + 社会/健康/教育/农业 20 项 + 经济与产业/结构 20 项，CC BY 4.0），使总数达到 80 项，并逐项标注原始指标代码与许可边界，不以合成数据充数。
 - 每个指标的完整口径、窗口、变换与边界见 `method/wave-b-data-notes-2026-12-22.md`、`method/tutorials/` 及快照 JSON 中的 `read` / `limits` / `method` 字段。
