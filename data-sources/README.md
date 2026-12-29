@@ -1,6 +1,6 @@
-# 数据来源与许可台账（100 个指标）
+# 数据来源与许可台账（120 个指标）
 
-> 本表对应两期快照：`data/snapshots/2026-12-22/indicators.json`（29 项经济金融指标）与 `data/snapshots/2026-12-29/indicators.json`（71 项世界银行 WDI 专题指标：人口与社会、环境与能源、日常生活、健康、教育与农业、经济与产业、对外部门；全部 CC BY 4.0）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（12 篇）。机器可读版本见 [`registry.json`](registry.json)：100 条记录，覆盖全部 100 项指标的中英文许可字段与展示边界。
+> 本表对应两期快照：`data/snapshots/2026-12-22/indicators.json`（29 项经济金融指标）与 `data/snapshots/2026-12-29/indicators.json`（91 项世界银行 WDI 专题指标：人口与社会、环境与能源、日常生活、健康、教育与农业、经济与产业、对外部门；全部 CC BY 4.0）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（12 篇）。机器可读版本见 [`registry.json`](registry.json)：120 条记录，覆盖全部 120 项指标的中英文许可字段与展示边界。
 
 | 指标 ID | 中文名 | 频率 | 来源 | 许可 / 展示边界 |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@
 | `nasdaq-composite` | 纳斯达克综合指数 | 日度 | FRED `NASDAQCOM`（原始：纳斯达克 OMX） | FRED 引用条款，非商业展示 |
 
 
-### 2026-12-29 新增：世界银行 WDI 专题指标（71 项：人口/社会、环境/能源、日常生活、健康、教育、农业、经济与产业、对外部门）
+### 2026-12-29 新增：世界银行 WDI 专题指标（91 项：人口/社会、环境/能源、日常生活、健康、教育、农业、经济与产业、对外部门）
 
 | 指标 ID | 中文名 | 频率 | 来源 | 许可 / 展示边界 |
 | --- | --- | --- | --- | --- |
@@ -111,9 +111,30 @@
 | `air-transport` | 航空旅客运量 | 年度 | World Bank WDI `IS.AIR.PSGR`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
 | `tourism-arrivals` | 国际旅游入境人次 | 年度 | World Bank WDI `ST.INT.ARVL`（原始：World Bank） | World Bank Open Data，CC BY 4.0：署名 World Bank，可展示与再分发并注明修改 |
 
+| `gross-capital-formation` | 资本形成总额占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 NE.GDI.TOTL.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `agriculture-value-added` | 农业增加值占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 NV.AGR.TOTL.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `industry-value-added` | 工业增加值占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 NV.IND.TOTL.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `services-value-added` | 服务业增加值占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 NV.SRV.TOTL.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `gross-savings-gdp` | 国内总储蓄占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 NY.GNS.ICTR.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `current-account-gdp` | 经常账户余额占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 BN.CAB.XOKA.GD.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `lending-interest-rate` | 贷款利率 | 年度 | 世界银行 WDI（WDI，指标 FR.INR.LEND，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `domestic-credit-private` | 国内私人部门信贷占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 FS.AST.PRVT.GD.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `market-cap-gdp` | 上市公司总市值占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 CM.MKT.LCAP.GD.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `stocks-turnover` | 股票交易换手率 | 年度 | 世界银行 WDI（WDI，指标 CM.MKT.TRNR，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `natural-resources-rents` | 自然资源租金占 GDP 比例 | 年度 | 世界银行 WDI（WDI，指标 NY.GDP.TOTL.RT.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `electricity-consumption-per-capita` | 人均用电量 | 年度 | 世界银行 WDI（WDI，指标 EG.USE.ELEC.KH.PC，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `energy-imports` | 能源净进口占能源使用比例 | 年度 | 世界银行 WDI（WDI，指标 EG.IMP.CONS.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `co2-emissions-total` | 温室气体排放总量（AR5） | 年度 | 世界银行 WDI（WDI，指标 EN.GHG.ALL.MT.CE.AR5，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `irrigated-land` | 灌溉农地占农业用地比例 | 年度 | 世界银行 WDI（WDI，指标 AG.LND.IRIG.AG.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `unemployment-rate` | 失业率（ILO 估计） | 年度 | 世界银行 WDI（WDI，指标 SL.UEM.TOTL.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `youth-unemployment` | 青年失业率（15—24 岁） | 年度 | 世界银行 WDI（WDI，指标 SL.UEM.1524.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `vulnerable-employment` | 脆弱就业比例 | 年度 | 世界银行 WDI（WDI，指标 SL.EMP.VULN.ZS，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `urban-population-growth` | 城镇人口年增长率 | 年度 | 世界银行 WDI（WDI，指标 SP.URB.GROW，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+| `road-traffic-deaths` | 道路交通死亡率 | 年度 | 世界银行 WDI（WDI，指标 SH.STA.TRAF.P5，API 取数 2026-12-29） | World Bank Open Data，CC BY 4.0（署名 World Bank |
+
 ## 备注
 
 - FRED 引用条款要求署名来源并注明数据来自 FRED；本站在每个指标页的“口径与来源”与“来源与许可”页面展示来源链接与许可说明。
 - 腾讯公开接口与 Alternative.me 仅作网页展示与派生指标呈现，不提供原始批量数据下载；若许可条款变化，保留替换为官方源或下架的权利。
-- 原计划 Wave C（中文另类数据 10 项）与 Wave D（A 股情绪 5 项）涉及商业门户抓取与许可边界，2026-12-22 轮未纳入，改在 FRED 公开可复算源补至 29；2026-12-29 轮新增 51 项世界银行 WDI 专题指标（人口/环境/日常生活 11 项 + 社会/健康/教育/农业 20 项 + 经济与产业/结构 20 项 + 对外部门/教育/健康/环境/土地 20 项，CC BY 4.0），使总数达到 100 项，并逐项标注原始指标代码与许可边界，不以合成数据充数。
+- 原计划 Wave C（中文另类数据 10 项）与 Wave D（A 股情绪 5 项）涉及商业门户抓取与许可边界，2026-12-22 轮未纳入，改在 FRED 公开可复算源补至 29；2026-12-29 轮新增 51 项世界银行 WDI 专题指标（人口/环境/日常生活 11 项 + 社会/健康/教育/农业 20 项 + 经济与产业/结构 20 项 + 对外部门/教育/健康/环境/土地 20 项，CC BY 4.0），使总数达到 100 项；2026-12-29 第五批再新增 20 项 WDI 结构/金融/能源/社会指标（资本形成、三次产业增加值、总储蓄、经常账户、贷款利率、私人信贷、股票市值/换手、资源租金、人均用电、能源进口、温室气体、灌溉、失业/青年失业、脆弱就业、城镇人口增长、道路死亡），总数达到 120 项，并逐项标注原始指标代码与许可边界，不以合成数据充数。
 - 每个指标的完整口径、窗口、变换与边界见 `method/wave-b-data-notes-2026-12-22.md`、`method/tutorials/` 及快照 JSON 中的 `read` / `limits` / `method` 字段。
