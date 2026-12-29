@@ -1,12 +1,22 @@
 {
   "version": "2026-12-29",
-  "scope": "29 个已发布指标；机器可读来源与许可登记，与 data-sources/README.md 和 data/snapshots/2026-12-22/indicators.json 同步。",
+  "scope": "40 个已发布指标（2026-12-22 快照 29 项经济金融指标 + 2026-12-29 快照 11 项世界银行人口/环境/日常生活主题指标）；机器可读来源与许可登记，与 data-sources/README.md 同步。",
   "licenseNote": "本仓为非商业免费发布；许可以原始发布机构与聚合平台条款为准，本登记不构成法律意见；许可最终确认由权利人完成。",
-  "snapshot": "data/snapshots/2026-12-22/indicators.json",
+  "snapshots": [
+    {
+      "date": "2026-12-22",
+      "file": "data/snapshots/2026-12-22/indicators.json"
+    },
+    {
+      "date": "2026-12-29",
+      "file": "data/snapshots/2026-12-29/indicators.json"
+    }
+  ],
   "sourceReadme": "data-sources/README.md",
   "indicators": [
     {
       "id": "sse-composite",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "上证指数与成交量",
       "titleEn": "Shanghai Composite & volume",
@@ -23,6 +33,7 @@
     },
     {
       "id": "fear-greed",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "加密恐惧与贪婪指数",
       "titleEn": "Crypto Fear & Greed Index",
@@ -39,6 +50,7 @@
     },
     {
       "id": "vix",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "VIX 恐慌指数",
       "titleEn": "CBOE Volatility Index (VIX)",
@@ -55,6 +67,7 @@
     },
     {
       "id": "initial-claims",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国初请失业金人数",
       "titleEn": "US Initial Jobless Claims",
@@ -71,6 +84,7 @@
     },
     {
       "id": "mortgage30",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国 30 年按揭利率",
       "titleEn": "US 30-Year Mortgage Rate",
@@ -87,6 +101,7 @@
     },
     {
       "id": "copper-oil",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "铜油比",
       "titleEn": "Copper-to-Oil Ratio",
@@ -103,6 +118,7 @@
     },
     {
       "id": "t10y2y",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美债 10 年–2 年利差",
       "titleEn": "US 10Y–2Y Treasury Spread",
@@ -119,6 +135,7 @@
     },
     {
       "id": "usdcny",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美元兑人民币",
       "titleEn": "USD/CNY Exchange Rate",
@@ -135,6 +152,7 @@
     },
     {
       "id": "gold-silver",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "金银比",
       "titleEn": "Gold-to-Silver Ratio",
@@ -151,6 +169,7 @@
     },
     {
       "id": "us-gasoline",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国汽油零售价",
       "titleEn": "US Regular Gasoline Retail Price",
@@ -167,6 +186,7 @@
     },
     {
       "id": "us-unemployment",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国失业率",
       "titleEn": "US Unemployment Rate",
@@ -183,6 +203,7 @@
     },
     {
       "id": "hang-seng",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "恒生指数与 MA20",
       "titleEn": "Hang Seng Index & MA20",
@@ -199,6 +220,7 @@
     },
     {
       "id": "usd-broad",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美元广义指数",
       "titleEn": "Broad US Dollar Index",
@@ -215,6 +237,7 @@
     },
     {
       "id": "crude-oil",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "WTI 与布伦特原油现货价",
       "titleEn": "WTI & Brent Crude Spot Prices",
@@ -231,6 +254,7 @@
     },
     {
       "id": "us-10y",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美国 10 年期国债收益率",
       "titleEn": "US 10-Year Treasury Yield",
@@ -247,6 +271,7 @@
     },
     {
       "id": "us-2y",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美国 2 年期国债收益率",
       "titleEn": "US 2-Year Treasury Yield",
@@ -263,6 +288,7 @@
     },
     {
       "id": "fed-funds",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "联邦基金有效利率",
       "titleEn": "Effective Federal Funds Rate",
@@ -279,6 +305,7 @@
     },
     {
       "id": "us-cpi-yoy",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国 CPI 同比",
       "titleEn": "US CPI Inflation (YoY)",
@@ -295,6 +322,7 @@
     },
     {
       "id": "us-core-cpi-yoy",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国核心 CPI 同比",
       "titleEn": "US Core CPI Inflation (YoY)",
@@ -311,6 +339,7 @@
     },
     {
       "id": "us-industrial-yoy",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国工业产出同比",
       "titleEn": "US Industrial Production (YoY)",
@@ -327,6 +356,7 @@
     },
     {
       "id": "us-payrolls",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国非农新增就业",
       "titleEn": "US Nonfarm Payroll Change",
@@ -343,6 +373,7 @@
     },
     {
       "id": "us-sentiment",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "密歇根大学消费者信心指数",
       "titleEn": "University of Michigan Consumer Sentiment",
@@ -359,6 +390,7 @@
     },
     {
       "id": "hy-spread",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "美国高收益债利差",
       "titleEn": "US High-Yield Credit Spread",
@@ -375,6 +407,7 @@
     },
     {
       "id": "usdjpy",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美元兑日元",
       "titleEn": "USD/JPY Exchange Rate",
@@ -391,6 +424,7 @@
     },
     {
       "id": "us-30y",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "美国 30 年期国债收益率",
       "titleEn": "US 30-Year Treasury Yield",
@@ -407,6 +441,7 @@
     },
     {
       "id": "term-spread-10y3m",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "美国 10 年—3 个月期限利差",
       "titleEn": "US 10Y–3M Treasury Spread",
@@ -423,6 +458,7 @@
     },
     {
       "id": "us-breakeven-5y",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "real",
       "titleZh": "美国 5 年盈亏平衡通胀率",
       "titleEn": "US 5-Year Breakeven Inflation Rate",
@@ -439,6 +475,7 @@
     },
     {
       "id": "us-natural-gas",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "global",
       "titleZh": "美国 Henry Hub 天然气现货价",
       "titleEn": "US Henry Hub Natural Gas Spot Price",
@@ -455,6 +492,7 @@
     },
     {
       "id": "nasdaq-composite",
+      "snapshot": "data/snapshots/2026-12-22/indicators.json",
       "group": "market",
       "titleZh": "纳斯达克综合指数",
       "titleEn": "Nasdaq Composite Index",
@@ -468,6 +506,193 @@
       "licenseEn": "Cited under FRED terms; original index belongs to Nasdaq OMX; non-commercial display.",
       "displayBoundaryZh": "按 FRED 引用条款署名，非商业展示",
       "displayBoundaryEn": "Cited under FRED terms; non-commercial display"
+    },
+    {
+      "id": "population-total",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "society",
+      "titleZh": "人口规模：中国、印度、美国与欧盟",
+      "titleEn": "Population size: China, India, US and EU",
+      "frequency": "annual",
+      "unitZh": "人",
+      "unitEn": "people",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 SP.POP.TOTL，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series SP.POP.TOTL, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "population-growth",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "society",
+      "titleZh": "人口增速：世界与主要经济体",
+      "titleEn": "Population growth: world and major economies",
+      "frequency": "annual",
+      "unitZh": "%",
+      "unitEn": "% per year",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 SP.POP.GROW，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series SP.POP.GROW, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.GROW",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "life-expectancy",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "society",
+      "titleZh": "预期寿命：世界与主要经济体",
+      "titleEn": "Life expectancy: world and major economies",
+      "frequency": "annual",
+      "unitZh": "岁",
+      "unitEn": "years",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 SP.DYN.LE00.IN，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series SP.DYN.LE00.IN, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "urbanization",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "society",
+      "titleZh": "城镇化率：世界与主要经济体",
+      "titleEn": "Urbanisation: world and major economies",
+      "frequency": "annual",
+      "unitZh": "% 城镇人口",
+      "unitEn": "% urban population",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 SP.URB.TOTL.IN.ZS，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series SP.URB.TOTL.IN.ZS, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "fertility-rate",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "society",
+      "titleZh": "总和生育率：世界与主要经济体",
+      "titleEn": "Fertility rate: world and major economies",
+      "frequency": "annual",
+      "unitZh": "每名妇女生育数",
+      "unitEn": "births per woman",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 SP.DYN.TFRT.IN，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series SP.DYN.TFRT.IN, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "co2-per-capita",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "environment",
+      "titleZh": "人均二氧化碳排放：世界与主要经济体",
+      "titleEn": "CO₂ emissions per capita: world and major economies",
+      "frequency": "annual",
+      "unitZh": "吨 CO₂e/人",
+      "unitEn": "t CO₂e per capita",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 EN.GHG.CO2.PC.CE.AR5，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series EN.GHG.CO2.PC.CE.AR5, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "forest-area",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "environment",
+      "titleZh": "森林覆盖率：世界与主要经济体",
+      "titleEn": "Forest area: world and major economies",
+      "frequency": "annual",
+      "unitZh": "% 国土面积",
+      "unitEn": "% of land area",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 AG.LND.FRST.ZS，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series AG.LND.FRST.ZS, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "renewable-energy",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "environment",
+      "titleZh": "可再生能源消费占比：世界与主要经济体",
+      "titleEn": "Renewable energy share: world and major economies",
+      "frequency": "annual",
+      "unitZh": "% 最终能源消费",
+      "unitEn": "% of final energy use",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 EG.FEC.RNEW.ZS，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series EG.FEC.RNEW.ZS, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "electricity-access",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "daily",
+      "titleZh": "通电率：世界与主要经济体",
+      "titleEn": "Access to electricity: world and major economies",
+      "frequency": "annual",
+      "unitZh": "% 人口",
+      "unitEn": "% of population",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 EG.ELC.ACCS.ZS，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series EG.ELC.ACCS.ZS, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "internet-users",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "daily",
+      "titleZh": "互联网使用率：世界与主要经济体",
+      "titleEn": "Internet users: world and major economies",
+      "frequency": "annual",
+      "unitZh": "% 人口",
+      "unitEn": "% of population",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 IT.NET.USER.ZS，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series IT.NET.USER.ZS, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
+    },
+    {
+      "id": "clean-water",
+      "snapshot": "data/snapshots/2026-12-29/indicators.json",
+      "group": "daily",
+      "titleZh": "基本饮用水服务覆盖率：世界与主要经济体",
+      "titleEn": "Basic drinking water access: world and major economies",
+      "frequency": "annual",
+      "unitZh": "% 人口",
+      "unitEn": "% of population",
+      "sourceZh": "World Bank World Development Indicators（WDI，指标 SH.H2O.BASW.ZS，API 取数 2026-12-29）",
+      "sourceEn": "World Bank World Development Indicators (WDI, series SH.H2O.BASW.ZS, API retrieved 2026-12-29)",
+      "sourceUrl": "https://data.worldbank.org/indicator/SH.H2O.BASW.ZS",
+      "licenseZh": "World Bank Open Data，CC BY 4.0（署名 World Bank；可展示与再分发，须注明是否修改）。",
+      "licenseEn": "World Bank Open Data, CC BY 4.0 (attribution to World Bank; display and redistribution permitted with modification notice).",
+      "displayBoundaryZh": "World Bank Open Data，CC BY 4.0：可展示与再分发，须署名 World Bank 并注明是否修改",
+      "displayBoundaryEn": "World Bank Open Data, CC BY 4.0: display and redistribution permitted with attribution and modification notice"
     }
   ]
 }
