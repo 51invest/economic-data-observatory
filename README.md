@@ -3,19 +3,16 @@
 > 对应 GitHub 仓库：`51invest/economic-data-observatory`。本地目录为工作区 `content/economic-data-observatory/`（2026-12-28 起；核心/UI 仓在 `core/`）。
 > 许可证：CC BY 4.0（可免费商用，必须署名来源 51Invest 并注明修改）；第三方图片与数据遵循各仓台账登记的原始许可。本仓已公开。
 
-本仓承载图表分站 `charts.51invest.com` 的内容源。当前已完成 **304 个真实指标**：2026-12-22 快照 29 项经济金融指标（Wave A 8 + Wave B 6 + FRED 宏观/利率/信用扩展 10 + Wave C/D 公开源补充 5）+ 2026-12-29 快照 71 项世界银行 WDI 专题指标（人口与社会、环境与能源、日常生活、健康、教育与农业；World Bank Open Data，CC BY 4.0）。
+本仓承载图表分站 `charts.51invest.com` 的内容源。当前已完成 **808 个真实指标 / 40 个已清权来源**（R68 全域数据接入）：2026-12-22 快照 29 项经济金融指标 + 2026-12-29 快照 779 项（含 WDI 250 项、240 个 WDI 指标的同比/首年=100 派生指标 476 项、多来源新增 53 项：BEA、Census、OECD、S&P DJI、NAR、NBER、Chicago Fed、Cleveland Fed、Eurostat、FEMA、OpenAlex、arXiv、ONS、BIS、Bank of Canada、UN Comtrade、GitHub、FRED 等）。逐指标来源、许可、条款日期与方法/限制均写入 `data-sources/registry.json`，`audit:sources` PASS。
 
-- 指标快照：`data/snapshots/2026-12-22/indicators.json`（29 项经济金融指标；`sample-indicators.json` 保留为 M0 8 指标原型快照）+ `data/snapshots/2026-12-29/indicators.json`（71 项世界银行专题指标：人口/社会、环境/能源、日常、健康、教育、农业、经济与产业、对外部门；与 2026-12-22 快照按 id 合并读取）
-- 原始文件：`data/raw/2026-12-22/`（FRED CSV、腾讯日 K、Alternative.me、World Bank Pink Sheet XLSX）与 `data/raw/2026-12-29/`（71 个 World Bank WDI API JSON）
-- 方法/复刻教程（**12 篇双语**）：`method/tutorials/01`—`12`（新增 11《宏观指标联动：利率、通胀、就业与信用》与 12《常见误读与反例：基数效应、修订、季调与读图陷阱》；索引见 `method/tutorials/README.md`）；数据说明：`method/wave-b-data-notes-2026-12-22.md`；来源与许可台账：`data-sources/README.md` 与机器可读 `data-sources/registry.json`（100 条，100/100 许可字段完整）
-- 抓取脚本：`scripts/prototype/fetch-sample-data.mjs`（Wave A 8 指标）、`scripts/fetch-wave-b.mjs`（Wave B 6 指标）、`scripts/fetch-wave-fred-extra.mjs`（FRED 扩展 10 指标）、`scripts/fetch-wave-cd-fred.mjs`（公开源补充 5 指标：us-30y、term-spread-10y3m、us-breakeven-5y、us-natural-gas、nasdaq-composite）；`scripts/fetch-wave-themes-wb.mjs`（第一批 11 项人口/环境/日常指标）、`scripts/fetch-wave-society-education.mjs`（第二批 20 项社会/健康/教育/农业指标）与 `scripts/fetch-wave-economy-industry.mjs`（第三批 20 项人口结构/劳动力/经济/贸易/产业/土地/医疗人力指标）与 `scripts/fetch-wave-economy-society-2.mjs`（第四批 20 项对外部门/教育/健康/环境/土地指标）、`scripts/build-chart-methods.mjs` 生成方法教程模块
-- Wave C/D 原列“中文另类数据 10 + A 股情绪 5”因商业门户抓取与许可边界未纳入；本轮在 FRED 公开可复算源补至 29 上限，并在台账中如实说明，不以合成数据补数
-- 规划：`docs/00-master-plan-2026-12-22.md`
-- 关联部署仓：`51invest/charts`
+- 指标快照：`data/snapshots/2026-12-22/indicators.json`（29 项；`sample-indicators.json` 保留为 M0 原型）+ `data/snapshots/2026-12-29/indicators.json`（779 项；与旧快照按 id 合并读取）
+- 原始文件：`data/raw/2026-12-22/` 与 `data/raw/2026-12-29/`（FRED CSV、WDI/多源 API JSON、BIS/ONS/OpenAlex/arXiv/GitHub/FEMA/Comtrade/BOC 等抓取中间件）
+- 抓取脚本：`scripts/prototype/fetch-sample-data.mjs`、`scripts/fetch-wave-*.mjs`、`scripts/fetch-wave-universal.mjs`、`scripts/fetch-wave-universal2.mjs`、`scripts/fetch-wave-universal3.mjs`、`scripts/build-derived-indicators.mjs`、`scripts/build-source-ledger.mjs`、`scripts/build-curiosities.mjs`（生成 154 组奇趣对照与 154 篇结构化研究笔记）、`scripts/build-chart-methods.mjs`
+- 数据说明：`method/wave-b-data-notes-2026-12-22.md`；来源与许可台账：`data-sources/README.md` 与机器可读 `data-sources/registry.json`（808 条，808/808 完整）
+- 奇趣对照：`data/curiosities.json`（154 组）与研究笔记：`data/research-notes.json`（154 篇）；方法/复刻教程 12 篇双语
+- 规划：`docs/00-master-plan-2026-12-22.md`；关联部署仓：`51invest/charts`
 
-当前共 **304 个指标**（29 项经济金融 + 250 项世界银行 WDI 指标，均为真实公开数据），方法/复刻教程 **12 篇**（8—12 篇区间上限）已完成；不新增合成指标，不把许可不明的商业门户数据纳入本仓。
-
-公开仓只放许可允许再分发的快照/原始数据；不把许可不明的商业门户原始数据放入公开仓。
+公开仓只放许可允许再分发的快照/原始数据；不把许可不明的商业门户原始数据或未 cleared 的 NC-SA 指标放入公开仓（WHO GHO 曾评估，因 CC BY-NC-SA 未进入构建，已从快照移除）。
 
 ## 许可证
 
