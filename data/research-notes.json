@@ -1,936 +1,10 @@
 {
   "schema": "research-notes/v1",
-  "generatedAt": "2026-12-29T14:51:00.150Z",
-  "count": 154,
+  "generatedAt": "2026-12-29T15:25:40.214Z",
+  "count": 148,
   "methodNoteZh": "所有研究笔记基于真实公开指标年度均值，给出同期 Pearson、5 年滚动相关、±3 年领先滞后与 2008/2020 事件年描述；探索性、非因果、不构成投资建议。",
   "methodNoteEn": "All notes use annual means of real public indicators with Pearson, 5-year rolling correlation, ±3-year lead/lag and 2008/2020 event-year description; exploratory, non-causal, not investment advice.",
   "notes": [
-    {
-      "slug": "work-minutes-eggs--us-cpi-yoy",
-      "titleZh": "鸡蛋工时 vs 通胀",
-      "titleEn": "Egg work-minutes vs inflation",
-      "indicatorA": "work-minutes-eggs",
-      "indicatorB": "us-cpi-yoy",
-      "sourceA": "bls",
-      "sourceB": "bls",
-      "period": "2016–2026",
-      "commonYears": 11,
-      "grade": "lead-signal",
-      "gradeZh": "有领先迹象（探索性）",
-      "gradeEn": "Lead signal (exploratory)",
-      "questionZh": "买一打鸡蛋需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
-      "questionEn": "Minutes of work to buy a dozen eggs (US) and US CPI Inflation (YoY): do they move together?",
-      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
-      "hypothesisZh": "可证伪假设：买一打鸡蛋需要工作多少分钟（美国） 与 美国 CPI 同比 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Minutes of work to buy a dozen eggs (US) and US CPI Inflation (YoY) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=work-minutes-eggs（分钟，monthly）；指标 B=us-cpi-yoy（%，monthly）；分别按年取算术平均后对齐年份；共同年份 11（2016–2026）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=work-minutes-eggs (minutes, monthly); B=us-cpi-yoy (%, monthly); annual arithmetic means aligned by year; 11 common years (2016–2026); missing years dropped, no interpolation.",
-      "descriptive": {
-        "sameDirectionPct": 50,
-        "comparableChanges": 10,
-        "noteZh": "描述层只列同向变化比例与区间，不作预测。",
-        "noteEn": "Descriptive layer reports same-direction share and range only; no forecast."
-      },
-      "correlation": {
-        "pearson": -0.36,
-        "n": 11
-      },
-      "rolling": {
-        "windowYears": 5,
-        "windows": [
-          {
-            "period": "2016–2020",
-            "r": 0.59
-          },
-          {
-            "period": "2017–2021",
-            "r": 0.22
-          },
-          {
-            "period": "2018–2022",
-            "r": 0.86
-          },
-          {
-            "period": "2019–2023",
-            "r": 0.79
-          },
-          {
-            "period": "2020–2024",
-            "r": 0.48
-          },
-          {
-            "period": "2021–2025",
-            "r": -0.69
-          },
-          {
-            "period": "2022–2026",
-            "r": -0.66
-          }
-        ],
-        "min": -0.69,
-        "max": 0.86,
-        "latest": {
-          "period": "2022–2026",
-          "r": -0.66
-        }
-      },
-      "leadLag": {
-        "conventionZh": "lag k 表示把 B 平移 k 年与 A 对齐；k>0 为 B 晚于 A（若显著则可探索 A 领先 B）；k<0 为 B 早于 A。",
-        "conventionEn": "lag k shifts B by k years relative to A; k>0 means B later than A (potential A leads B); k<0 means B earlier.",
-        "values": [
-          {
-            "lag": -3,
-            "r": 0.66,
-            "pairs": 8
-          },
-          {
-            "lag": -2,
-            "r": 0.5,
-            "pairs": 9
-          },
-          {
-            "lag": -1,
-            "r": 0.41,
-            "pairs": 10
-          },
-          {
-            "lag": 0,
-            "r": -0.36,
-            "pairs": 11
-          },
-          {
-            "lag": 1,
-            "r": -0.27,
-            "pairs": 10
-          },
-          {
-            "lag": 2,
-            "r": -0.5,
-            "pairs": 9
-          },
-          {
-            "lag": 3,
-            "r": -0.69,
-            "pairs": 8
-          }
-        ],
-        "best": {
-          "lag": 3,
-          "r": -0.69,
-          "pairs": 8
-        },
-        "multipleTestingNoteZh": "最多 6 个非零滞后的探索性比较，存在多重检验与数据挖掘风险。",
-        "multipleTestingNoteEn": "Up to six non-zero lags explored; multiple-testing and data-mining risk."
-      },
-      "eventStudy": {
-        "eventYears": [
-          2008,
-          2020
-        ],
-        "aEvent": {
-          "meanPct": 2.5,
-          "n": 1
-        },
-        "aNonEvent": {
-          "meanPct": 3.45,
-          "n": 9
-        },
-        "bEvent": {
-          "meanPct": -30.76,
-          "n": 1
-        },
-        "bNonEvent": {
-          "meanPct": 14.29,
-          "n": 9
-        },
-        "noteZh": "事件组为 2008 与 2020 年；仅比较相邻年份百分比变化的简单均值，不控制其他冲击。",
-        "noteEn": "Event group = 2008 and 2020; simple mean of adjacent-year % changes, no controls."
-      },
-      "conclusionZh": "同期 r=-0.36；滞后 3 年相关 r=-0.69 更突出。仅为探索性领先迹象，需分段、事件与样本外检验，不能作因果或交易依据。",
-      "conclusionEn": "Contemporaneous r=-0.36; lag 3y correlation r=-0.69 is stronger. Exploratory lead signal only; requires sub-period, event and out-of-sample checks; not causal or trading advice.",
-      "counterexamplesZh": [
-        "共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。",
-        "年度平均会丢失年内拐点；样本长度不足时相关不稳定。",
-        "未做因果识别，不构成投资建议。"
-      ],
-      "counterexamplesEn": [
-        "Common trends, structural breaks, definition revisions and outliers can create or hide correlation.",
-        "Annual averaging hides intra-year turning points; short samples are unstable.",
-        "No causal identification; not investment advice."
-      ],
-      "reproducible": {
-        "script": "content/economic-data-observatory/scripts/build-curiosities.mjs",
-        "snapshotDate": "2026-12-29",
-        "formula": "Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020",
-        "downloads": "data/curiosities.json#work-minutes-eggs--us-cpi-yoy"
-      }
-    },
-    {
-      "slug": "work-minutes-coffee--us-cpi-yoy",
-      "titleZh": "咖啡工时 vs 通胀",
-      "titleEn": "Coffee work-minutes vs inflation",
-      "indicatorA": "work-minutes-coffee",
-      "indicatorB": "us-cpi-yoy",
-      "sourceA": "bls",
-      "sourceB": "bls",
-      "period": "2016–2026",
-      "commonYears": 11,
-      "grade": "descriptive",
-      "gradeZh": "仅描述",
-      "gradeEn": "Descriptive only",
-      "questionZh": "买一磅咖啡需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
-      "questionEn": "Minutes of work to buy a pound of coffee (US) and US CPI Inflation (YoY): do they move together?",
-      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
-      "hypothesisZh": "可证伪假设：买一磅咖啡需要工作多少分钟（美国） 与 美国 CPI 同比 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Minutes of work to buy a pound of coffee (US) and US CPI Inflation (YoY) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=work-minutes-coffee（分钟，monthly）；指标 B=us-cpi-yoy（%，monthly）；分别按年取算术平均后对齐年份；共同年份 11（2016–2026）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=work-minutes-coffee (minutes, monthly); B=us-cpi-yoy (%, monthly); annual arithmetic means aligned by year; 11 common years (2016–2026); missing years dropped, no interpolation.",
-      "descriptive": {
-        "sameDirectionPct": 56,
-        "comparableChanges": 9,
-        "noteZh": "描述层只列同向变化比例与区间，不作预测。",
-        "noteEn": "Descriptive layer reports same-direction share and range only; no forecast."
-      },
-      "correlation": {
-        "pearson": -0.26,
-        "n": 11
-      },
-      "rolling": {
-        "windowYears": 5,
-        "windows": [
-          {
-            "period": "2016–2020",
-            "r": 0.45
-          },
-          {
-            "period": "2017–2021",
-            "r": 0.05
-          },
-          {
-            "period": "2018–2022",
-            "r": 0.88
-          },
-          {
-            "period": "2019–2023",
-            "r": 0.75
-          },
-          {
-            "period": "2020–2024",
-            "r": 0.51
-          },
-          {
-            "period": "2021–2025",
-            "r": -0.79
-          },
-          {
-            "period": "2022–2026",
-            "r": -0.45
-          }
-        ],
-        "min": -0.79,
-        "max": 0.88,
-        "latest": {
-          "period": "2022–2026",
-          "r": -0.45
-        }
-      },
-      "leadLag": {
-        "conventionZh": "lag k 表示把 B 平移 k 年与 A 对齐；k>0 为 B 晚于 A（若显著则可探索 A 领先 B）；k<0 为 B 早于 A。",
-        "conventionEn": "lag k shifts B by k years relative to A; k>0 means B later than A (potential A leads B); k<0 means B earlier.",
-        "values": [
-          {
-            "lag": -3,
-            "r": 0.63,
-            "pairs": 8
-          },
-          {
-            "lag": -2,
-            "r": 0.24,
-            "pairs": 9
-          },
-          {
-            "lag": -1,
-            "r": -0.45,
-            "pairs": 10
-          },
-          {
-            "lag": 0,
-            "r": -0.26,
-            "pairs": 11
-          },
-          {
-            "lag": 1,
-            "r": -0.15,
-            "pairs": 10
-          },
-          {
-            "lag": 2,
-            "r": -0.62,
-            "pairs": 9
-          },
-          {
-            "lag": 3,
-            "r": -0.73,
-            "pairs": 8
-          }
-        ],
-        "best": {
-          "lag": 3,
-          "r": -0.73,
-          "pairs": 8
-        },
-        "multipleTestingNoteZh": "最多 6 个非零滞后的探索性比较，存在多重检验与数据挖掘风险。",
-        "multipleTestingNoteEn": "Up to six non-zero lags explored; multiple-testing and data-mining risk."
-      },
-      "eventStudy": {
-        "eventYears": [
-          2008,
-          2020
-        ],
-        "aEvent": {
-          "meanPct": 2.94,
-          "n": 1
-        },
-        "aNonEvent": {
-          "meanPct": 4.5,
-          "n": 9
-        },
-        "bEvent": {
-          "meanPct": -30.76,
-          "n": 1
-        },
-        "bNonEvent": {
-          "meanPct": 14.29,
-          "n": 9
-        },
-        "noteZh": "事件组为 2008 与 2020 年；仅比较相邻年份百分比变化的简单均值，不控制其他冲击。",
-        "noteEn": "Event group = 2008 and 2020; simple mean of adjacent-year % changes, no controls."
-      },
-      "conclusionZh": "同期 r=-0.26（n=11），共同观察不足或相关偏弱，结论降级为“仅描述”，作为反例与边界提醒。",
-      "conclusionEn": "Contemporaneous r=-0.26 (n=11); limited overlap or weak correlation, downgraded to 'descriptive' as a reminder of limits.",
-      "counterexamplesZh": [
-        "共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。",
-        "年度平均会丢失年内拐点；样本长度不足时相关不稳定。",
-        "未做因果识别，不构成投资建议。"
-      ],
-      "counterexamplesEn": [
-        "Common trends, structural breaks, definition revisions and outliers can create or hide correlation.",
-        "Annual averaging hides intra-year turning points; short samples are unstable.",
-        "No causal identification; not investment advice."
-      ],
-      "reproducible": {
-        "script": "content/economic-data-observatory/scripts/build-curiosities.mjs",
-        "snapshotDate": "2026-12-29",
-        "formula": "Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020",
-        "downloads": "data/curiosities.json#work-minutes-coffee--us-cpi-yoy"
-      }
-    },
-    {
-      "slug": "work-minutes-milk--us-cpi-yoy",
-      "titleZh": "牛奶工时 vs 通胀",
-      "titleEn": "Milk work-minutes vs inflation",
-      "indicatorA": "work-minutes-milk",
-      "indicatorB": "us-cpi-yoy",
-      "sourceA": "bls",
-      "sourceB": "bls",
-      "period": "2016–2026",
-      "commonYears": 11,
-      "grade": "lead-signal",
-      "gradeZh": "有领先迹象（探索性）",
-      "gradeEn": "Lead signal (exploratory)",
-      "questionZh": "买一加仑牛奶需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
-      "questionEn": "Minutes of work to buy a gallon of milk (US) and US CPI Inflation (YoY): do they move together?",
-      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
-      "hypothesisZh": "可证伪假设：买一加仑牛奶需要工作多少分钟（美国） 与 美国 CPI 同比 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Minutes of work to buy a gallon of milk (US) and US CPI Inflation (YoY) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=work-minutes-milk（分钟，monthly）；指标 B=us-cpi-yoy（%，monthly）；分别按年取算术平均后对齐年份；共同年份 11（2016–2026）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=work-minutes-milk (minutes, monthly); B=us-cpi-yoy (%, monthly); annual arithmetic means aligned by year; 11 common years (2016–2026); missing years dropped, no interpolation.",
-      "descriptive": {
-        "sameDirectionPct": 50,
-        "comparableChanges": 10,
-        "noteZh": "描述层只列同向变化比例与区间，不作预测。",
-        "noteEn": "Descriptive layer reports same-direction share and range only; no forecast."
-      },
-      "correlation": {
-        "pearson": 0.43,
-        "n": 11
-      },
-      "rolling": {
-        "windowYears": 5,
-        "windows": [
-          {
-            "period": "2016–2020",
-            "r": -0.08
-          },
-          {
-            "period": "2017–2021",
-            "r": 0.19
-          },
-          {
-            "period": "2018–2022",
-            "r": 0.9
-          },
-          {
-            "period": "2019–2023",
-            "r": 0.92
-          },
-          {
-            "period": "2020–2024",
-            "r": 0.93
-          },
-          {
-            "period": "2021–2025",
-            "r": 0.79
-          },
-          {
-            "period": "2022–2026",
-            "r": 0.7
-          }
-        ],
-        "min": -0.08,
-        "max": 0.93,
-        "latest": {
-          "period": "2022–2026",
-          "r": 0.7
-        }
-      },
-      "leadLag": {
-        "conventionZh": "lag k 表示把 B 平移 k 年与 A 对齐；k>0 为 B 晚于 A（若显著则可探索 A 领先 B）；k<0 为 B 早于 A。",
-        "conventionEn": "lag k shifts B by k years relative to A; k>0 means B later than A (potential A leads B); k<0 means B earlier.",
-        "values": [
-          {
-            "lag": -3,
-            "r": -0.4,
-            "pairs": 8
-          },
-          {
-            "lag": -2,
-            "r": -0.07,
-            "pairs": 9
-          },
-          {
-            "lag": -1,
-            "r": 0.4,
-            "pairs": 10
-          },
-          {
-            "lag": 0,
-            "r": 0.43,
-            "pairs": 11
-          },
-          {
-            "lag": 1,
-            "r": 0.19,
-            "pairs": 10
-          },
-          {
-            "lag": 2,
-            "r": -0.25,
-            "pairs": 9
-          },
-          {
-            "lag": 3,
-            "r": -0.82,
-            "pairs": 8
-          }
-        ],
-        "best": {
-          "lag": 3,
-          "r": -0.82,
-          "pairs": 8
-        },
-        "multipleTestingNoteZh": "最多 6 个非零滞后的探索性比较，存在多重检验与数据挖掘风险。",
-        "multipleTestingNoteEn": "Up to six non-zero lags explored; multiple-testing and data-mining risk."
-      },
-      "eventStudy": {
-        "eventYears": [
-          2008,
-          2020
-        ],
-        "aEvent": {
-          "meanPct": 4.36,
-          "n": 1
-        },
-        "aNonEvent": {
-          "meanPct": -1.59,
-          "n": 9
-        },
-        "bEvent": {
-          "meanPct": -30.76,
-          "n": 1
-        },
-        "bNonEvent": {
-          "meanPct": 14.29,
-          "n": 9
-        },
-        "noteZh": "事件组为 2008 与 2020 年；仅比较相邻年份百分比变化的简单均值，不控制其他冲击。",
-        "noteEn": "Event group = 2008 and 2020; simple mean of adjacent-year % changes, no controls."
-      },
-      "conclusionZh": "同期 r=0.43；滞后 3 年相关 r=-0.82 更突出。仅为探索性领先迹象，需分段、事件与样本外检验，不能作因果或交易依据。",
-      "conclusionEn": "Contemporaneous r=0.43; lag 3y correlation r=-0.82 is stronger. Exploratory lead signal only; requires sub-period, event and out-of-sample checks; not causal or trading advice.",
-      "counterexamplesZh": [
-        "共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。",
-        "年度平均会丢失年内拐点；样本长度不足时相关不稳定。",
-        "未做因果识别，不构成投资建议。"
-      ],
-      "counterexamplesEn": [
-        "Common trends, structural breaks, definition revisions and outliers can create or hide correlation.",
-        "Annual averaging hides intra-year turning points; short samples are unstable.",
-        "No causal identification; not investment advice."
-      ],
-      "reproducible": {
-        "script": "content/economic-data-observatory/scripts/build-curiosities.mjs",
-        "snapshotDate": "2026-12-29",
-        "formula": "Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020",
-        "downloads": "data/curiosities.json#work-minutes-milk--us-cpi-yoy"
-      }
-    },
-    {
-      "slug": "work-minutes-gasoline--crude-oil",
-      "titleZh": "汽油工时 vs 原油",
-      "titleEn": "Gasoline work-minutes vs crude oil",
-      "indicatorA": "work-minutes-gasoline",
-      "indicatorB": "crude-oil",
-      "sourceA": "bls",
-      "sourceB": "eia",
-      "period": "2021–2026",
-      "commonYears": 6,
-      "grade": "descriptive",
-      "gradeZh": "仅描述",
-      "gradeEn": "Descriptive only",
-      "questionZh": "买一加仑汽油需要工作多少分钟（美国） 与 WTI 与布伦特原油现货价 有关系吗？",
-      "questionEn": "Minutes of work to buy a gallon of gasoline (US) and WTI & Brent Crude Spot Prices: do they move together?",
-      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦政府公开数据（EIA），非商业展示。",
-      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.",
-      "hypothesisZh": "可证伪假设：买一加仑汽油需要工作多少分钟（美国） 与 WTI 与布伦特原油现货价 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Minutes of work to buy a gallon of gasoline (US) and WTI & Brent Crude Spot Prices share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=work-minutes-gasoline（分钟，monthly）；指标 B=crude-oil（美元/桶，daily）；分别按年取算术平均后对齐年份；共同年份 6（2021–2026）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=work-minutes-gasoline (minutes, monthly); B=crude-oil (USD/barrel, daily); annual arithmetic means aligned by year; 6 common years (2021–2026); missing years dropped, no interpolation.",
-      "descriptive": {
-        "sameDirectionPct": 100,
-        "comparableChanges": 5,
-        "noteZh": "描述层只列同向变化比例与区间，不作预测。",
-        "noteEn": "Descriptive layer reports same-direction share and range only; no forecast."
-      },
-      "correlation": {
-        "pearson": 0.91,
-        "n": 6
-      },
-      "rolling": {
-        "windowYears": 5,
-        "windows": [
-          {
-            "period": "2021–2025",
-            "r": 0.97
-          },
-          {
-            "period": "2022–2026",
-            "r": 0.92
-          }
-        ],
-        "min": 0.92,
-        "max": 0.97,
-        "latest": {
-          "period": "2022–2026",
-          "r": 0.92
-        }
-      },
-      "leadLag": {
-        "conventionZh": "lag k 表示把 B 平移 k 年与 A 对齐；k>0 为 B 晚于 A（若显著则可探索 A 领先 B）；k<0 为 B 早于 A。",
-        "conventionEn": "lag k shifts B by k years relative to A; k>0 means B later than A (potential A leads B); k<0 means B earlier.",
-        "values": [
-          {
-            "lag": -1,
-            "r": -0.13,
-            "pairs": 5
-          },
-          {
-            "lag": 0,
-            "r": 0.91,
-            "pairs": 6
-          },
-          {
-            "lag": 1,
-            "r": -0.27,
-            "pairs": 5
-          }
-        ],
-        "best": {
-          "lag": 1,
-          "r": -0.27,
-          "pairs": 5
-        },
-        "multipleTestingNoteZh": "最多 6 个非零滞后的探索性比较，存在多重检验与数据挖掘风险。",
-        "multipleTestingNoteEn": "Up to six non-zero lags explored; multiple-testing and data-mining risk."
-      },
-      "eventStudy": {
-        "eventYears": [
-          2008,
-          2020
-        ],
-        "aEvent": {
-          "meanPct": null,
-          "n": 0
-        },
-        "aNonEvent": {
-          "meanPct": 2.71,
-          "n": 5
-        },
-        "bEvent": {
-          "meanPct": null,
-          "n": 0
-        },
-        "bNonEvent": {
-          "meanPct": 7.06,
-          "n": 5
-        },
-        "noteZh": "事件组为 2008 与 2020 年；仅比较相邻年份百分比变化的简单均值，不控制其他冲击。",
-        "noteEn": "Event group = 2008 and 2020; simple mean of adjacent-year % changes, no controls."
-      },
-      "conclusionZh": "同期 r=0.91（n=6），共同观察不足或相关偏弱，结论降级为“仅描述”，作为反例与边界提醒。",
-      "conclusionEn": "Contemporaneous r=0.91 (n=6); limited overlap or weak correlation, downgraded to 'descriptive' as a reminder of limits.",
-      "counterexamplesZh": [
-        "共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。",
-        "年度平均会丢失年内拐点；样本长度不足时相关不稳定。",
-        "未做因果识别，不构成投资建议。"
-      ],
-      "counterexamplesEn": [
-        "Common trends, structural breaks, definition revisions and outliers can create or hide correlation.",
-        "Annual averaging hides intra-year turning points; short samples are unstable.",
-        "No causal identification; not investment advice."
-      ],
-      "reproducible": {
-        "script": "content/economic-data-observatory/scripts/build-curiosities.mjs",
-        "snapshotDate": "2026-12-29",
-        "formula": "Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020",
-        "downloads": "data/curiosities.json#work-minutes-gasoline--crude-oil"
-      }
-    },
-    {
-      "slug": "work-minutes-gasoline--us-cpi-yoy",
-      "titleZh": "汽油工时 vs 通胀",
-      "titleEn": "Gasoline work-minutes vs inflation",
-      "indicatorA": "work-minutes-gasoline",
-      "indicatorB": "us-cpi-yoy",
-      "sourceA": "bls",
-      "sourceB": "bls",
-      "period": "2016–2026",
-      "commonYears": 11,
-      "grade": "contemporaneous",
-      "gradeZh": "同期相关",
-      "gradeEn": "Contemporaneous correlation",
-      "questionZh": "买一加仑汽油需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
-      "questionEn": "Minutes of work to buy a gallon of gasoline (US) and US CPI Inflation (YoY): do they move together?",
-      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
-      "hypothesisZh": "可证伪假设：买一加仑汽油需要工作多少分钟（美国） 与 美国 CPI 同比 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Minutes of work to buy a gallon of gasoline (US) and US CPI Inflation (YoY) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=work-minutes-gasoline（分钟，monthly）；指标 B=us-cpi-yoy（%，monthly）；分别按年取算术平均后对齐年份；共同年份 11（2016–2026）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=work-minutes-gasoline (minutes, monthly); B=us-cpi-yoy (%, monthly); annual arithmetic means aligned by year; 11 common years (2016–2026); missing years dropped, no interpolation.",
-      "descriptive": {
-        "sameDirectionPct": 100,
-        "comparableChanges": 10,
-        "noteZh": "描述层只列同向变化比例与区间，不作预测。",
-        "noteEn": "Descriptive layer reports same-direction share and range only; no forecast."
-      },
-      "correlation": {
-        "pearson": 0.65,
-        "n": 11
-      },
-      "rolling": {
-        "windowYears": 5,
-        "windows": [
-          {
-            "period": "2016–2020",
-            "r": 0.9
-          },
-          {
-            "period": "2017–2021",
-            "r": 0.66
-          },
-          {
-            "period": "2018–2022",
-            "r": 0.9
-          },
-          {
-            "period": "2019–2023",
-            "r": 0.93
-          },
-          {
-            "period": "2020–2024",
-            "r": 0.94
-          },
-          {
-            "period": "2021–2025",
-            "r": 0.82
-          },
-          {
-            "period": "2022–2026",
-            "r": 0.9
-          }
-        ],
-        "min": 0.66,
-        "max": 0.94,
-        "latest": {
-          "period": "2022–2026",
-          "r": 0.9
-        }
-      },
-      "leadLag": {
-        "conventionZh": "lag k 表示把 B 平移 k 年与 A 对齐；k>0 为 B 晚于 A（若显著则可探索 A 领先 B）；k<0 为 B 早于 A。",
-        "conventionEn": "lag k shifts B by k years relative to A; k>0 means B later than A (potential A leads B); k<0 means B earlier.",
-        "values": [
-          {
-            "lag": -3,
-            "r": -0.27,
-            "pairs": 8
-          },
-          {
-            "lag": -2,
-            "r": -0.14,
-            "pairs": 9
-          },
-          {
-            "lag": -1,
-            "r": 0.15,
-            "pairs": 10
-          },
-          {
-            "lag": 0,
-            "r": 0.65,
-            "pairs": 11
-          },
-          {
-            "lag": 1,
-            "r": 0.01,
-            "pairs": 10
-          },
-          {
-            "lag": 2,
-            "r": -0.47,
-            "pairs": 9
-          },
-          {
-            "lag": 3,
-            "r": -0.6,
-            "pairs": 8
-          }
-        ],
-        "best": {
-          "lag": 3,
-          "r": -0.6,
-          "pairs": 8
-        },
-        "multipleTestingNoteZh": "最多 6 个非零滞后的探索性比较，存在多重检验与数据挖掘风险。",
-        "multipleTestingNoteEn": "Up to six non-zero lags explored; multiple-testing and data-mining risk."
-      },
-      "eventStudy": {
-        "eventYears": [
-          2008,
-          2020
-        ],
-        "aEvent": {
-          "meanPct": -21.09,
-          "n": 1
-        },
-        "aNonEvent": {
-          "meanPct": 6.76,
-          "n": 9
-        },
-        "bEvent": {
-          "meanPct": -30.76,
-          "n": 1
-        },
-        "bNonEvent": {
-          "meanPct": 14.29,
-          "n": 9
-        },
-        "noteZh": "事件组为 2008 与 2020 年；仅比较相邻年份百分比变化的简单均值，不控制其他冲击。",
-        "noteEn": "Event group = 2008 and 2020; simple mean of adjacent-year % changes, no controls."
-      },
-      "conclusionZh": "同期 r=0.65（n=11），按规则列为“同期相关”；需滚动窗口、领先滞后和事件检验，不能据此预测。",
-      "conclusionEn": "Contemporaneous r=0.65 (n=11), graded 'contemporaneous correlation'; check rolling windows, lead-lag and events; not a forecast.",
-      "counterexamplesZh": [
-        "共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。",
-        "年度平均会丢失年内拐点；样本长度不足时相关不稳定。",
-        "未做因果识别，不构成投资建议。"
-      ],
-      "counterexamplesEn": [
-        "Common trends, structural breaks, definition revisions and outliers can create or hide correlation.",
-        "Annual averaging hides intra-year turning points; short samples are unstable.",
-        "No causal identification; not investment advice."
-      ],
-      "reproducible": {
-        "script": "content/economic-data-observatory/scripts/build-curiosities.mjs",
-        "snapshotDate": "2026-12-29",
-        "formula": "Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020",
-        "downloads": "data/curiosities.json#work-minutes-gasoline--us-cpi-yoy"
-      }
-    },
-    {
-      "slug": "work-minutes-bread--us-cpi-yoy",
-      "titleZh": "面包工时 vs 通胀",
-      "titleEn": "Bread work-minutes vs inflation",
-      "indicatorA": "work-minutes-bread",
-      "indicatorB": "us-cpi-yoy",
-      "sourceA": "bls",
-      "sourceB": "bls",
-      "period": "2016–2026",
-      "commonYears": 11,
-      "grade": "descriptive",
-      "gradeZh": "仅描述",
-      "gradeEn": "Descriptive only",
-      "questionZh": "买一磅面包需要工作多少分钟（美国） 与 美国 CPI 同比 有关系吗？",
-      "questionEn": "Minutes of work to buy a pound of bread (US) and US CPI Inflation (YoY): do they move together?",
-      "licenseZh": "U.S. government work / public domain；本站派生计算；按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "U.S. government work / public domain; derived calculation by 51invest; Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
-      "hypothesisZh": "可证伪假设：买一磅面包需要工作多少分钟（美国） 与 美国 CPI 同比 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Minutes of work to buy a pound of bread (US) and US CPI Inflation (YoY) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=work-minutes-bread（分钟，monthly）；指标 B=us-cpi-yoy（%，monthly）；分别按年取算术平均后对齐年份；共同年份 11（2016–2026）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=work-minutes-bread (minutes, monthly); B=us-cpi-yoy (%, monthly); annual arithmetic means aligned by year; 11 common years (2016–2026); missing years dropped, no interpolation.",
-      "descriptive": {
-        "sameDirectionPct": 50,
-        "comparableChanges": 10,
-        "noteZh": "描述层只列同向变化比例与区间，不作预测。",
-        "noteEn": "Descriptive layer reports same-direction share and range only; no forecast."
-      },
-      "correlation": {
-        "pearson": 0.18,
-        "n": 11
-      },
-      "rolling": {
-        "windowYears": 5,
-        "windows": [
-          {
-            "period": "2016–2020",
-            "r": -0.11
-          },
-          {
-            "period": "2017–2021",
-            "r": 0.32
-          },
-          {
-            "period": "2018–2022",
-            "r": 0.86
-          },
-          {
-            "period": "2019–2023",
-            "r": 0.47
-          },
-          {
-            "period": "2020–2024",
-            "r": 0.11
-          },
-          {
-            "period": "2021–2025",
-            "r": 0.21
-          },
-          {
-            "period": "2022–2026",
-            "r": 0.25
-          }
-        ],
-        "min": -0.11,
-        "max": 0.86,
-        "latest": {
-          "period": "2022–2026",
-          "r": 0.25
-        }
-      },
-      "leadLag": {
-        "conventionZh": "lag k 表示把 B 平移 k 年与 A 对齐；k>0 为 B 晚于 A（若显著则可探索 A 领先 B）；k<0 为 B 早于 A。",
-        "conventionEn": "lag k shifts B by k years relative to A; k>0 means B later than A (potential A leads B); k<0 means B earlier.",
-        "values": [
-          {
-            "lag": -3,
-            "r": -0.01,
-            "pairs": 8
-          },
-          {
-            "lag": -2,
-            "r": 0.69,
-            "pairs": 9
-          },
-          {
-            "lag": -1,
-            "r": 0.63,
-            "pairs": 10
-          },
-          {
-            "lag": 0,
-            "r": 0.18,
-            "pairs": 11
-          },
-          {
-            "lag": 1,
-            "r": -0.35,
-            "pairs": 10
-          },
-          {
-            "lag": 2,
-            "r": -0.61,
-            "pairs": 9
-          },
-          {
-            "lag": 3,
-            "r": -0.44,
-            "pairs": 8
-          }
-        ],
-        "best": {
-          "lag": -2,
-          "r": 0.69,
-          "pairs": 9
-        },
-        "multipleTestingNoteZh": "最多 6 个非零滞后的探索性比较，存在多重检验与数据挖掘风险。",
-        "multipleTestingNoteEn": "Up to six non-zero lags explored; multiple-testing and data-mining risk."
-      },
-      "eventStudy": {
-        "eventYears": [
-          2008,
-          2020
-        ],
-        "aEvent": {
-          "meanPct": 6.29,
-          "n": 1
-        },
-        "aNonEvent": {
-          "meanPct": -1.46,
-          "n": 9
-        },
-        "bEvent": {
-          "meanPct": -30.76,
-          "n": 1
-        },
-        "bNonEvent": {
-          "meanPct": 14.29,
-          "n": 9
-        },
-        "noteZh": "事件组为 2008 与 2020 年；仅比较相邻年份百分比变化的简单均值，不控制其他冲击。",
-        "noteEn": "Event group = 2008 and 2020; simple mean of adjacent-year % changes, no controls."
-      },
-      "conclusionZh": "同期 r=0.18（n=11），共同观察不足或相关偏弱，结论降级为“仅描述”，作为反例与边界提醒。",
-      "conclusionEn": "Contemporaneous r=0.18 (n=11); limited overlap or weak correlation, downgraded to 'descriptive' as a reminder of limits.",
-      "counterexamplesZh": [
-        "共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。",
-        "年度平均会丢失年内拐点；样本长度不足时相关不稳定。",
-        "未做因果识别，不构成投资建议。"
-      ],
-      "counterexamplesEn": [
-        "Common trends, structural breaks, definition revisions and outliers can create or hide correlation.",
-        "Annual averaging hides intra-year turning points; short samples are unstable.",
-        "No causal identification; not investment advice."
-      ],
-      "reproducible": {
-        "script": "content/economic-data-observatory/scripts/build-curiosities.mjs",
-        "snapshotDate": "2026-12-29",
-        "formula": "Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020",
-        "downloads": "data/curiosities.json#work-minutes-bread--us-cpi-yoy"
-      }
-    },
     {
       "slug": "price-eggs--wage-ahe",
       "titleZh": "鸡蛋价格 vs 平均时薪",
@@ -4797,14 +3871,14 @@
       "grade": "descriptive",
       "gradeZh": "仅描述",
       "gradeEn": "Descriptive only",
-      "questionZh": "预期寿命（OWID 长历史） 与 人均 GDP（OWID 长历史） 有关系吗？",
-      "questionEn": "Life expectancy (OWID long-run) and GDP per capita (OWID long-run): do they move together?",
-      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
-      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
-      "hypothesisZh": "可证伪假设：预期寿命（OWID 长历史） 与 人均 GDP（OWID 长历史） 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Life expectancy (OWID long-run) and GDP per capita (OWID long-run) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=owid-life-expectancy（岁，annual）；指标 B=owid-gdp-per-capita（国际元，annual）；分别按年取算术平均后对齐年份；共同年份 34（1990–2023）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=owid-life-expectancy (years, annual); B=owid-gdp-per-capita (international $, annual); annual arithmetic means aligned by year; 34 common years (1990–2023); missing years dropped, no interpolation.",
+      "questionZh": "预期寿命（OWID） 与 人均 GDP（OWID 长历史） 有关系吗？",
+      "questionEn": "Life expectancy (OWID) and GDP per capita (OWID long-run): do they move together?",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（署名 OWID 与原始提供方）；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution OWID and original providers); Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "hypothesisZh": "可证伪假设：预期寿命（OWID） 与 人均 GDP（OWID 长历史） 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
+      "hypothesisEn": "Falsifiable hypothesis: if Life expectancy (OWID) and GDP per capita (OWID long-run) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
+      "alignmentZh": "指标 A=owid-life-expectancy（原始单位，annual）；指标 B=owid-gdp-per-capita（国际元，annual）；分别按年取算术平均后对齐年份；共同年份 34（1990–2023）；缺失年份剔除，不插值。",
+      "alignmentEn": "A=owid-life-expectancy (original unit, annual); B=owid-gdp-per-capita (international $, annual); annual arithmetic means aligned by year; 34 common years (1990–2023); missing years dropped, no interpolation.",
       "descriptive": {
         "sameDirectionPct": null,
         "comparableChanges": 0,
@@ -4836,7 +3910,7 @@
           2020
         ],
         "aEvent": {
-          "meanPct": -0.26,
+          "meanPct": -0.28,
           "n": 2
         },
         "aNonEvent": {
@@ -4886,14 +3960,14 @@
       "grade": "contemporaneous",
       "gradeZh": "同期相关",
       "gradeEn": "Contemporaneous correlation",
-      "questionZh": "城镇化率（OWID 长历史） 与 预期寿命（OWID 长历史） 有关系吗？",
-      "questionEn": "Urban population share (OWID) and Life expectancy (OWID long-run): do they move together?",
-      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
-      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
-      "hypothesisZh": "可证伪假设：城镇化率（OWID 长历史） 与 预期寿命（OWID 长历史） 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Urban population share (OWID) and Life expectancy (OWID long-run) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=owid-urban-share（%，annual）；指标 B=owid-life-expectancy（岁，annual）；分别按年取算术平均后对齐年份；共同年份 74（1950–2023）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=owid-urban-share (%, annual); B=owid-life-expectancy (years, annual); annual arithmetic means aligned by year; 74 common years (1950–2023); missing years dropped, no interpolation.",
+      "questionZh": "城镇化率（OWID 长历史） 与 预期寿命（OWID） 有关系吗？",
+      "questionEn": "Urban population share (OWID) and Life expectancy (OWID): do they move together?",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（署名 OWID 与原始提供方）",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution OWID and original providers)",
+      "hypothesisZh": "可证伪假设：城镇化率（OWID 长历史） 与 预期寿命（OWID） 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
+      "hypothesisEn": "Falsifiable hypothesis: if Urban population share (OWID) and Life expectancy (OWID) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
+      "alignmentZh": "指标 A=owid-urban-share（%，annual）；指标 B=owid-life-expectancy（原始单位，annual）；分别按年取算术平均后对齐年份；共同年份 74（1950–2023）；缺失年份剔除，不插值。",
+      "alignmentEn": "A=owid-urban-share (%, annual); B=owid-life-expectancy (original unit, annual); annual arithmetic means aligned by year; 74 common years (1950–2023); missing years dropped, no interpolation.",
       "descriptive": {
         "sameDirectionPct": 89,
         "comparableChanges": 73,
@@ -4917,11 +3991,11 @@
           },
           {
             "period": "1952–1956",
-            "r": 0.99
+            "r": 1
           },
           {
             "period": "1953–1957",
-            "r": 0.99
+            "r": 0.98
           },
           {
             "period": "1954–1958",
@@ -4929,23 +4003,23 @@
           },
           {
             "period": "1955–1959",
-            "r": -0.15
+            "r": -0.16
           },
           {
             "period": "1956–1960",
-            "r": -0.81
+            "r": -0.82
           },
           {
             "period": "1957–1961",
-            "r": -0.67
+            "r": -0.66
           },
           {
             "period": "1958–1962",
-            "r": -0.14
+            "r": -0.13
           },
           {
             "period": "1959–1963",
-            "r": 0.45
+            "r": 0.46
           },
           {
             "period": "1960–1964",
@@ -4953,11 +4027,11 @@
           },
           {
             "period": "1961–1965",
-            "r": 0.49
+            "r": 0.48
           },
           {
             "period": "1962–1966",
-            "r": 0.92
+            "r": 0.93
           },
           {
             "period": "1963–1967",
@@ -4973,11 +4047,11 @@
           },
           {
             "period": "1966–1970",
-            "r": 0.99
+            "r": 0.98
           },
           {
             "period": "1967–1971",
-            "r": 0.87
+            "r": 0.88
           },
           {
             "period": "1968–1972",
@@ -4989,15 +4063,15 @@
           },
           {
             "period": "1970–1974",
-            "r": 0.93
-          },
-          {
-            "period": "1971–1975",
             "r": 0.94
           },
           {
+            "period": "1971–1975",
+            "r": 0.93
+          },
+          {
             "period": "1972–1976",
-            "r": 0.99
+            "r": 1
           },
           {
             "period": "1973–1977",
@@ -5009,11 +4083,11 @@
           },
           {
             "period": "1975–1979",
-            "r": 0.99
+            "r": 1
           },
           {
             "period": "1976–1980",
-            "r": 0.99
+            "r": 1
           },
           {
             "period": "1977–1981",
@@ -5029,7 +4103,7 @@
           },
           {
             "period": "1980–1984",
-            "r": 0.99
+            "r": 0.98
           },
           {
             "period": "1981–1985",
@@ -5037,7 +4111,7 @@
           },
           {
             "period": "1982–1986",
-            "r": 0.99
+            "r": 0.98
           },
           {
             "period": "1983–1987",
@@ -5065,7 +4139,7 @@
           },
           {
             "period": "1989–1993",
-            "r": 0.97
+            "r": 0.98
           },
           {
             "period": "1990–1994",
@@ -5073,7 +4147,7 @@
           },
           {
             "period": "1991–1995",
-            "r": 0.84
+            "r": 0.86
           },
           {
             "period": "1992–1996",
@@ -5105,7 +4179,7 @@
           },
           {
             "period": "1999–2003",
-            "r": 0.99
+            "r": 1
           },
           {
             "period": "2000–2004",
@@ -5149,7 +4223,7 @@
           },
           {
             "period": "2010–2014",
-            "r": 0.99
+            "r": 1
           },
           {
             "period": "2011–2015",
@@ -5173,26 +4247,26 @@
           },
           {
             "period": "2016–2020",
-            "r": 0.32
+            "r": 0.38
           },
           {
             "period": "2017–2021",
-            "r": -0.67
+            "r": -0.66
           },
           {
             "period": "2018–2022",
-            "r": -0.36
+            "r": -0.34
           },
           {
             "period": "2019–2023",
-            "r": 0.26
+            "r": 0.25
           }
         ],
-        "min": -0.81,
+        "min": -0.82,
         "max": 1,
         "latest": {
           "period": "2019–2023",
-          "r": 0.26
+          "r": 0.25
         }
       },
       "leadLag": {
@@ -5211,7 +4285,7 @@
           },
           {
             "lag": -1,
-            "r": 0.97,
+            "r": 0.98,
             "pairs": 73
           },
           {
@@ -5257,7 +4331,7 @@
           "n": 71
         },
         "bEvent": {
-          "meanPct": -0.26,
+          "meanPct": -0.28,
           "n": 2
         },
         "bNonEvent": {
@@ -5299,14 +4373,14 @@
       "grade": "descriptive",
       "gradeZh": "仅描述",
       "gradeEn": "Descriptive only",
-      "questionZh": "识字率（OWID 长历史） 与 人均 GDP（OWID 长历史） 有关系吗？",
-      "questionEn": "Literacy rate (OWID long-run) and GDP per capita (OWID long-run): do they move together?",
-      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
-      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.; Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
-      "hypothesisZh": "可证伪假设：识字率（OWID 长历史） 与 人均 GDP（OWID 长历史） 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
-      "hypothesisEn": "Falsifiable hypothesis: if Literacy rate (OWID long-run) and GDP per capita (OWID long-run) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
-      "alignmentZh": "指标 A=owid-literacy-rate（%，annual）；指标 B=owid-gdp-per-capita（国际元，annual）；分别按年取算术平均后对齐年份；共同年份 35（1990–2024）；缺失年份剔除，不插值。",
-      "alignmentEn": "A=owid-literacy-rate (%, annual); B=owid-gdp-per-capita (international $, annual); annual arithmetic means aligned by year; 35 common years (1990–2024); missing years dropped, no interpolation.",
+      "questionZh": "识字率（OWID） 与 人均 GDP（OWID 长历史） 有关系吗？",
+      "questionEn": "Literacy rate (OWID) and GDP per capita (OWID long-run): do they move together?",
+      "licenseZh": "Our World in Data 整理数据，CC BY 4.0（署名 OWID 与原始提供方）；Our World in Data 整理数据，CC BY 4.0（须署名 Our World in Data 及原始数据提供方）；原始来源以数据集页面为准。",
+      "licenseEn": "Our World in Data compilation, CC BY 4.0 (attribution OWID and original providers); Our World in Data compilation, CC BY 4.0 (attribution to Our World in Data and original providers); see dataset page for original source.",
+      "hypothesisZh": "可证伪假设：识字率（OWID） 与 人均 GDP（OWID 长历史） 若共享宏观周期、成本或需求机制，则同期或 1–3 年领先/滞后相关应系统性偏离 0；若只是共同趋势或巧合，则分段与反例检验不稳定。",
+      "hypothesisEn": "Falsifiable hypothesis: if Literacy rate (OWID) and GDP per capita (OWID long-run) share a macro cycle, cost or demand mechanism, contemporaneous or 1–3 year lead/lag correlation should systematically depart from zero; common trends or coincidence should not survive sub-period checks.",
+      "alignmentZh": "指标 A=owid-literacy-rate（原始单位，annual）；指标 B=owid-gdp-per-capita（国际元，annual）；分别按年取算术平均后对齐年份；共同年份 35（1990–2024）；缺失年份剔除，不插值。",
+      "alignmentEn": "A=owid-literacy-rate (original unit, annual); B=owid-gdp-per-capita (international $, annual); annual arithmetic means aligned by year; 35 common years (1990–2024); missing years dropped, no interpolation.",
       "descriptive": {
         "sameDirectionPct": null,
         "comparableChanges": 0,
@@ -5338,7 +4412,7 @@
           2020
         ],
         "aEvent": {
-          "meanPct": 0.36,
+          "meanPct": 0.33,
           "n": 2
         },
         "aNonEvent": {
