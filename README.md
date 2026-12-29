@@ -7,7 +7,7 @@
 
 - 29 指标快照：`data/snapshots/2026-12-22/indicators.json`（`sample-indicators.json` 保留为 M0 8 指标原型快照）
 - 原始文件：`data/raw/2026-12-22/`（FRED CSV、腾讯日 K、Alternative.me、World Bank Pink Sheet XLSX）
-- 方法/复刻教程（**12 篇双语**）：`method/tutorials/01`—`12`（新增 11《宏观指标联动：利率、通胀、就业与信用》与 12《常见误读与反例：基数效应、修订、季调与读图陷阱》；索引见 `method/tutorials/README.md`）；数据说明：`method/wave-b-data-notes-2026-12-22.md`；来源与许可台账：`data-sources/README.md`
+- 方法/复刻教程（**12 篇双语**）：`method/tutorials/01`—`12`（新增 11《宏观指标联动：利率、通胀、就业与信用》与 12《常见误读与反例：基数效应、修订、季调与读图陷阱》；索引见 `method/tutorials/README.md`）；数据说明：`method/wave-b-data-notes-2026-12-22.md`；来源与许可台账：`data-sources/README.md` 与机器可读 `data-sources/registry.json`（29 条，29/29 许可字段完整）
 - 抓取脚本：`scripts/prototype/fetch-sample-data.mjs`（Wave A 8 指标）、`scripts/fetch-wave-b.mjs`（Wave B 6 指标）、`scripts/fetch-wave-fred-extra.mjs`（FRED 扩展 10 指标）、`scripts/fetch-wave-cd-fred.mjs`（公开源补充 5 指标：us-30y、term-spread-10y3m、us-breakeven-5y、us-natural-gas、nasdaq-composite）；`scripts/build-chart-methods.mjs` 生成方法教程模块
 - Wave C/D 原列“中文另类数据 10 + A 股情绪 5”因商业门户抓取与许可边界未纳入；本轮在 FRED 公开可复算源补至 29 上限，并在台账中如实说明，不以合成数据补数
 - 规划：`docs/00-master-plan-2026-12-22.md`
