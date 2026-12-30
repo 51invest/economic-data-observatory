@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-30",
   "note": "候选数据源池：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
-    "cleared": 9,
+    "cleared": 10,
     "review-needed": 15,
     "link-only": 11,
     "rejected": 3
@@ -367,7 +367,7 @@
     },
     {
       "id": "ggdc-pwt",
-      "name": "GGDC — Penn World Table 10.0 (Maddison Project still to review)",
+      "name": "GGDC — Penn World Table 10.0",
       "url": "https://www.rug.nl/ggdc/productivity/pwt/",
       "category": "economic-history",
       "discoveredFrom": [
@@ -378,7 +378,7 @@
       "status": "cleared",
       "priority": "P2",
       "integrated": true,
-      "notes": "PWT 10.0 年均工时 avh（20 国，1950–2019）已接入 snapshot 2026-12-30；Maddison 历史 GDP 另行预检。",
+      "notes": "PWT 10.0 年均工时 avh（20 国，1950–2019）已接入 snapshot 2026-12-30；Maddison Project Database 2023 已另行接入。",
       "sourceId": "ggdc",
       "licenseName": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -597,6 +597,26 @@
       "priority": "P2",
       "integrated": false,
       "notes": "不接入数据；仅作接口文档参考。"
+    },
+    {
+      "id": "maddison-2023",
+      "name": "Maddison Project Database 2023 (GGDC / University of Groningen)",
+      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023",
+      "category": "economic-history",
+      "discoveredFrom": [
+        "R70 GitHub research",
+        "DBnomics GGDC provider"
+      ],
+      "licenseVerdict": "CC BY 4.0 (Maddison 2023 release page links CC BY 4.0)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Bolt & Van Zanden (2024), Maddison Project Database 2023, GGDC (CC BY 4.0)",
+      "termsCheckedAt": "2026-12-30",
+      "status": "cleared",
+      "priority": "P2",
+      "integrated": true,
+      "sourceId": "maddison",
+      "notes": "GDP per capita（2011 年国际元，18 个经济体，1820–2022）已接入 snapshot 2026-12-30；原始 xlsx 与提取子集留档。"
     }
   ]
 }

@@ -789,6 +789,111 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   });
 }
 
+// ---------- 25 两百年的收入赛跑 ----------
+{
+  const series = seriesOf('maddison-gdp-per-capita');
+  const hiKeys = ['usa', 'gbr', 'chn', 'ind', 'jpn', 'nga'];
+  const hiColors = { usa: '#3a86ff', gbr: '#8338ec', chn: '#e63946', ind: '#fb8500', jpn: '#ff006e', nga: '#2a9d8f' };
+  const W = 620, H = 400, L = 58, R = 102, T = 44, B = 40, pw = W - L - R, ph = H - T - B;
+  const allPts = series.flatMap((s) => (s.points || []).map((p) => Number(p[1])).filter(Number.isFinite));
+  const y = (v) => logScale(v, 500, 70000, T + ph, T);
+  const x = (yr) => L + ((Number(yr) - 1820) / 202) * pw;
+  let lines = text(14, 20, '人均 GDP 两百年：1820–2022（2011 年国际元，对数纵轴）', 13, 'currentColor', 'start', 700);
+  for (const tv of [500, 1000, 2000, 5000, 10000, 20000, 50000]) lines += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, tv >= 1000 ? `${tv / 1000}k` : tv, 9.5, 'currentColor', 'end', 400, 0.6);
+  for (const yr of [1820, 1850, 1900, 1950, 2000, 2022]) lines += line(x(yr), T, x(yr), T + ph, 'currentColor', 1, 0.06) + text(x(yr), T + ph + 18, yr, 9.5, 'currentColor', 'middle', 400, 0.55);
+  const drawS = (s) => { const pts = (s.points || []).map((p) => [String(p[0]), Number(p[1])]).filter(([, v]) => Number.isFinite(v)); if (pts.length < 2) return ''; const hi = hiKeys.includes(s.key); const col = hi ? hiColors[s.key] : 'currentColor'; return `<polyline fill="none" stroke="${col}" stroke-width="${hi ? 2.3 : 1}" opacity="${hi ? 0.95 : 0.16}" points="${pts.map(([yr, v]) => `${x(yr).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`; };
+  for (const s of series) if (!hiKeys.includes(s.key)) lines += drawS(s);
+  for (const k of hiKeys) { const s = series.find((z) => z.key === k); if (s) lines += drawS(s); }
+  const hiWithLast = hiKeys.map((k) => { const s = series.find((z) => z.key === k); const l = s?.points?.at(-1); return { k, s, l }; }).filter((z) => z.l).sort((a, b) => Number(b.l[1]) - Number(a.l[1]));
+  hiWithLast.forEach((z, i) => { const yy = T + 4 + i * 13; lines += line(W - 78, yy - 6, W - 68, yy - 6, hiColors[z.k], 2.5, 1) + text(W - 12, yy, `${z.s.nameZh} ${f1(z.l[1])}`, 9.5, hiColors[z.k], 'end', 650); });
+  lines += text(L, H - 8, '18 个经济体；高亮 6 国，其余淡色；早年数据为历史基准年估计', 9.5, 'currentColor', 'start', 400, 0.5);
+  const mult = series.map((s) => { const pts = (s.points || []).filter((p) => Number.isFinite(Number(p[1]))); if (pts.length < 2) return null; const a = Number(pts[0][1]), b = Number(pts.at(-1)[1]); return { s, first: pts[0], last: pts.at(-1), mult: b / a }; }).filter(Boolean).sort((a, b) => b.mult - a.mult);
+  const W2 = 600, H2 = 54 + mult.length * 23 + 20, L2 = 108, R2 = 86, pw2 = W2 - L2 - R2; const maxM = Math.ceil(mult[0].mult);
+  let bars = text(14, 20, '1820 → 2022 人均 GDP 增长倍数（2011 年国际元）', 13, 'currentColor', 'start', 700);
+  mult.forEach((d, i) => { const yy = 42 + i * 23; const col = PALETTE[i % PALETTE.length]; bars += text(L2 - 8, yy + 12, d.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + rect(L2, yy, Math.max(2, (d.mult / maxM) * pw2), 15, col, 0.82, 3) + text(W2 - 10, yy + 12, `${d.mult.toFixed(1)}×`, 10, col, 'end', 650); });
+  bars += text(14, H2 - 8, '倍数=2022 年值÷最早值（部分国家始于 1860/1885 或 1821）；不剔除通胀，因为已是固定 2011 国际元', 9.5, 'currentColor', 'start', 400, 0.5);
+  const topMult = mult[0], lowMult = mult.at(-1);
+  const variants = [
+    { key: 'two-century-lines', labelZh: '两百年长期路径（对数轴）', labelEn: 'Two-century paths (log scale)', svg: svg(W, H, lines, '人均 GDP 两百年'), indicatorIds: ['maddison-gdp-per-capita'], captionZh: `高亮 6 国：美国 2674→58487、中国 882→19238、印度 937→7766、日本 1317→38269（2011 国际元）`, captionEn: `Six highlighted economies: US 2674→58487, China 882→19238, India 937→7766, Japan 1317→38269 (2011 int’l $)` },
+    { key: 'growth-multiples', labelZh: '两百年增长倍数排行', labelEn: 'Growth multiples ranking', svg: svg(W2, H2, bars, '两百年增长倍数'), indicatorIds: ['maddison-gdp-per-capita'], captionZh: `倍数最高 ${topMult.s.nameZh} ${topMult.mult.toFixed(1)}×，最低 ${lowMult.s.nameZh} ${lowMult.mult.toFixed(1)}×`, captionEn: `Largest multiple ${topMult.s.nameEn} ${topMult.mult.toFixed(1)}×; smallest ${lowMult.s.nameEn} ${lowMult.mult.toFixed(1)}×` }
+  ];
+  addRoom({
+    slug: 'two-century-income', titleZh: '两百年的收入赛跑', titleEn: 'Two-Century Income Race', subtitleZh: '1820 年谁最富？2022 年谁追了上来、谁掉队了？', subtitleEn: 'Who was rich in 1820—and who caught up or fell behind by 2022?',
+    howZh: '折线图：每线一个经济体，纵轴对数刻度（等距=等比例），高亮 6 国；排行图：2022 年人均 GDP ÷ 最早年份值，显示两百年增长倍数。', howEn: 'Lines: each an economy, log y-axis (equal spacing = equal ratios), 6 highlighted; bars: 2022 value ÷ earliest value.',
+    methodZh: 'Maddison Project Database 2023 工作簿 GDPpc 表原始值（2011 年国际元）；18 国，1820–2022；不对缺失年份插值；增长倍数按最早/最晚有效点计算。', methodEn: 'Maddison Project Database 2023 GDPpc sheet raw values (2011 int’l $); 18 economies, 1820–2022; no interpolation; multiple uses earliest/latest valid points.',
+    limitsZh: ['历史 GDP 为估算，早年误差大；国家边界、价格与基准年口径不同；部分国家早期年份不连续，连线只是视觉连接；增长倍数对起点年份敏感（印度 1821、俄罗斯 1860、尼日利亚 1885）。'], limitsEn: ['Historical GDP is estimated with large early errors; borders, prices and benchmark years differ; early years are sparse and lines connect visually; multiples are sensitive to start year (India 1821, Russia 1860, Nigeria 1885).'],
+    tags: ['history', 'income', 'maddison'], indicatorIds: ['maddison-gdp-per-capita'], variants
+  });
+}
+
+// ---------- 26 幸福与收入 ----------
+{
+  const hap = seriesOf('owid-happiness');
+  const latestOf = (s) => { const pts = (s?.points || []).filter((p) => Number.isFinite(Number(p[1]))); return pts.length ? [Number(pts.at(-1)[1]), String(pts.at(-1)[0])] : null; };
+  // scatter latest happiness vs Maddison 2022 GDP pc
+  const madd = seriesOf('maddison-gdp-per-capita');
+  const pts = [];
+  for (const s of hap) { if (s.key === 'world') continue; const l = latestOf(s); const ms = madd.find((m) => m.key === s.key); const ml = ms?.points?.at(-1); if (!l || !ml) continue; pts.push({ key: s.key, zh: s.nameZh, en: s.nameEn, hap: l[0], hapY: l[1], gdp: Number(ml[1]), gdpY: String(ml[0]) }); }
+  const W = 600, H = 390, L = 54, R = 24, T = 44, B = 42, pw = W - L - R, ph = H - T - B;
+  const gmin = 3000, gmax = 70000; const x = (v) => L + ((Math.log10(v) - Math.log10(gmin)) / (Math.log10(gmax) - Math.log10(gmin))) * pw;
+  const ymin = 3.2, ymax = 7.4; const y = (v) => T + ph - ((v - ymin) / (ymax - ymin)) * ph;
+  let scatter = text(14, 20, '生活满意度 vs 人均 GDP：钱能买到多少幸福？（最新值）', 13, 'currentColor', 'start', 700);
+  for (const g of [3000, 5000, 10000, 20000, 40000, 70000]) scatter += line(x(g), T, x(g), T + ph, 'currentColor', 1, 0.08) + text(x(g), T + ph + 16, g >= 1000 ? `${g / 1000}k` : g, 9, 'currentColor', 'middle', 400, 0.55);
+  for (const hv of [4, 5, 6, 7]) scatter += line(L, y(hv), L + pw, y(hv), 'currentColor', 1, 0.08) + text(L - 7, y(hv) + 4, hv.toFixed(1), 9, 'currentColor', 'end', 400, 0.55);
+  scatter += text(L + pw / 2, H - 10, '人均 GDP（2011 年国际元，对数轴；2022）', 10, 'currentColor', 'middle', 600, 0.7) + `<text x="12" y="${T + ph / 2}" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" font-weight="600" transform="rotate(-90 12 ${T + ph / 2})">生活满意度（0–10）</text>`;
+  pts.forEach((p, i) => { const col = PALETTE[i % PALETTE.length]; scatter += `<circle cx="${x(p.gdp).toFixed(1)}" cy="${y(p.hap).toFixed(1)}" r="5.8" fill="${col}" stroke="#fff" stroke-width="1"><title>${esc(p.zh)}：满意度 ${p.hap}（${p.hapY}），人均 GDP ${f1(p.gdp)}（${p.gdpY}）</title></circle>` + text(x(p.gdp) + 8, y(p.hap) - 6, `${p.zh} ${p.hap}`, 9.5, col, 'start', 650); });
+  scatter += text(14, T + 12, '横轴越右越富，纵轴越高越满意；年份不完全一致', 9.5, 'currentColor', 'start', 450, 0.55);
+  // dumbbell happiness first vs latest
+  const rows = hap.map((s) => { const p0 = s.points?.[0], p1 = s.points?.at(-1); return { s, a: Number(p0[1]), ay: String(p0[0]), b: Number(p1[1]), by: String(p1[0]), diff: Number(p1[1]) - Number(p0[1]) }; }).filter((r) => Number.isFinite(r.a) && Number.isFinite(r.b)).sort((a, b) => b.b - a.b);
+  const W2 = 580, H2 = 54 + rows.length * 27 + 24, L2 = 110, R2 = 100, pw2 = W2 - L2 - R2;
+  const hmin = Math.min(3, ...rows.map((r) => Math.min(r.a, r.b))) - 0.3, hmax = Math.max(...rows.map((r) => Math.max(r.a, r.b)), 8) + 0.3;
+  const hx = (v) => L2 + ((v - hmin) / (hmax - hmin)) * pw2;
+  let dumb = text(14, 20, '生活满意度：最早可得年份 → 最新年份（0–10）', 13, 'currentColor', 'start', 700);
+  rows.forEach((r, i) => { const yy = 44 + i * 27; const col = PALETTE[i % PALETTE.length]; dumb += text(L2 - 8, yy + 10, r.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + line(hx(r.a), yy + 5, hx(r.b), yy + 5, col, 2, 0.55) + `<circle cx="${hx(r.a).toFixed(1)}" cy="${yy + 5}" r="3.4" fill="currentColor" opacity="0.35"><title>${esc(r.s.nameZh)} ${r.ay}: ${r.a}</title></circle><circle cx="${hx(r.b).toFixed(1)}" cy="${yy + 5}" r="4.2" fill="${col}"><title>${esc(r.s.nameZh)} ${r.by}: ${r.b}</title></circle>` + text(W2 - 10, yy + 10, `${r.b.toFixed(2)}（${r.diff >= 0 ? '+' : ''}${r.diff.toFixed(2)}）`, 9.5, col, 'end', 650); });
+  dumb += text(14, H2 - 10, '灰点=各国最早年份（多为 2011–2013）；彩点=最新（多为 2024–2025）；括号内为变化', 9.5, 'currentColor', 'start', 400, 0.5);
+  const best = rows[0], worst = [...rows].sort((a, b) => a.diff - b.diff)[0], up = [...rows].sort((a, b) => b.diff - a.diff)[0];
+  const variants = [
+    { key: 'happiness-vs-income', labelZh: '生活满意度 vs 人均 GDP', labelEn: 'Life satisfaction vs GDP', svg: svg(W, H, scatter, '生活满意度与人均 GDP'), indicatorIds: ['owid-happiness', 'maddison-gdp-per-capita'], captionZh: `${pts.length} 个经济体：横轴 2022 人均 GDP（对数），纵轴最新生活满意度（${pts[0]?.hapY || '2025'} 等）`, captionEn: `${pts.length} economies: x 2022 GDP per capita (log), y latest life satisfaction (2024–2025)` },
+    { key: 'happiness-change', labelZh: '生活满意度变化（最早→最新）', labelEn: 'Happiness change', svg: svg(W2, H2, dumb, '生活满意度变化'), indicatorIds: ['owid-happiness'], captionZh: `最新最高 ${best.s.nameZh} ${best.b.toFixed(2)}；升幅最大 ${up.s.nameZh} +${up.diff.toFixed(2)}，降幅最大 ${worst.s.nameZh} ${worst.diff.toFixed(2)}`, captionEn: `Latest highest ${best.s.nameEn} ${best.b.toFixed(2)}; largest rise ${up.s.nameEn} +${up.diff.toFixed(2)}, largest fall ${worst.s.nameEn} ${worst.diff.toFixed(2)}` }
+  ];
+  addRoom({
+    slug: 'happiness-gap', titleZh: '幸福与收入', titleEn: 'Happiness Gap', subtitleZh: '收入翻了几倍，生活满意度涨了多少？谁更幸福、谁反而下滑？', subtitleEn: 'Income grew many times—did life satisfaction follow?',
+    howZh: '散点图：横轴 2022 年人均 GDP（对数），纵轴最新生活满意度（0–10）；哑铃图：每个地点最早与最新生活满意度，括号内为变化。', howEn: 'Scatter: x 2022 GDP per capita (log), y latest life satisfaction (0–10); dumbbell: earliest vs latest satisfaction with change.',
+    methodZh: 'OWID Cantril 阶梯（0–10）取 9 个地点各自最早/最新有效年份；人均 GDP 取 Maddison 2022 年值；不插值；散点年份不完全对齐。', methodEn: 'OWID Cantril ladder (0–10): earliest/latest valid year per location; GDP per capita from Maddison 2022; no interpolation; scatter years differ.',
+    limitsZh: ['生活满意度是主观调查且年份不连续，不等于福利；收入与幸福的跨国相关不能当作因果；不同国家和年份样本差异大。'], limitsEn: ['Subjective survey with gaps; not a full welfare measure; cross-country correlation is not causal; samples/years differ.'],
+    tags: ['happiness', 'wellbeing', 'income'], indicatorIds: ['owid-happiness', 'maddison-gdp-per-capita'], variants
+  });
+}
+
+// ---------- 27 体重与议会 ----------
+{
+  const dumbbellRoom = (id, keys, title, firstPref = '1990', zhTitle, enTitle, unit, dec, note) => {
+    const all = seriesOf(id); const rows = keys.map((k) => { const s = all.find((z) => z.key === k); if (!s) return null; const pts = (s.points || []).filter((p) => Number.isFinite(Number(p[1]))); if (!pts.length) return null; const first = pts[0]; const target = pts.find((p) => String(p[0]) === firstPref) || pts[Math.max(0, Math.min(pts.length - 1, Math.floor(pts.length * 0.45)))]; const last = pts.at(-1); return { s, a: Number(target[1]), ay: String(target[0]), b: Number(last[1]), by: String(last[0]), diff: Number(last[1]) - Number(target[1]) }; }).filter(Boolean).sort((a, b) => b.b - a.b);
+    const W = 580, H = 54 + rows.length * 27 + 24, L = 112, R = 104, pw = W - L - R;
+    const vals = rows.flatMap((r) => [r.a, r.b]); const mn = Math.max(0, Math.min(...vals) - 4), mx = Math.max(...vals) + 4;
+    const x = (v) => L + ((v - mn) / (mx - mn || 1)) * pw;
+    let body = text(14, 20, zhTitle, 13, 'currentColor', 'start', 700);
+    rows.forEach((r, i) => { const yy = 44 + i * 27; const col = PALETTE[i % PALETTE.length]; body += text(L - 8, yy + 10, r.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + line(x(r.a), yy + 5, x(r.b), yy + 5, col, 2, 0.55) + `<circle cx="${x(r.a).toFixed(1)}" cy="${yy + 5}" r="3.4" fill="currentColor" opacity="0.35"><title>${esc(r.s.nameZh)} ${r.ay}: ${r.a}${unit}</title></circle><circle cx="${x(r.b).toFixed(1)}" cy="${yy + 5}" r="4.2" fill="${col}"><title>${esc(r.s.nameZh)} ${r.by}: ${r.b}${unit}</title></circle>` + text(W - 10, yy + 10, `${r.b.toFixed(dec)}${unit}（${r.diff >= 0 ? '+' : ''}${r.diff.toFixed(dec)}）`, 9.5, col, 'end', 650); });
+    body += text(14, H - 10, note, 9.5, 'currentColor', 'start', 400, 0.5);
+    const top = rows[0], rise = [...rows].sort((a, b) => b.diff - a.diff)[0];
+    return { svg: svg(W, H, body, zhTitle), captionZh: `${zhTitle}：最新最高 ${top.s.nameZh} ${top.b.toFixed(dec)}${unit}；升幅最大 ${rise.s.nameZh} +${rise.diff.toFixed(dec)} 个百分点`, captionEn: `${enTitle}: latest highest ${top.s.nameEn} ${top.b.toFixed(dec)}${unit}; largest rise ${rise.s.nameEn} +${rise.diff.toFixed(dec)} pp` };
+  };
+  const keys = ['world', 'chn', 'ind', 'usa', 'bra', 'jpn', 'deu', 'nga', 'gbr'];
+  const ow = dumbbellRoom('owid-overweight-adults', keys, '成年人超重比例：1990 → 最新（%，年龄标准化）', '1990', '成年人超重比例：1990 → 最新（%）', 'Adult overweight share: 1990 → latest', '%', 1, '灰点=1990（或最接近年份）；彩点=最新（多为 2024）；括号内为百分点变化');
+  const wp = dumbbellRoom('owid-women-in-parliament', keys, '女性议员比例：1990 → 最新（%，议会席位）', '1990', '女性议员比例：1990 → 最新（%）', 'Women in parliament: 1990 → latest', '%', 1, '灰点=1990（或最接近年份）；彩点=最新（多为 2025）；括号内为百分点变化');
+  const variants = [
+    { key: 'overweight', labelZh: '超重比例：1990 → 2024', labelEn: 'Overweight: 1990 → 2024', svg: ow.svg, indicatorIds: ['owid-overweight-adults'], captionZh: ow.captionZh, captionEn: ow.captionEn },
+    { key: 'women-in-parliament', labelZh: '女性议员比例：1990 → 2025', labelEn: 'Women in parliament: 1990 → 2025', svg: wp.svg, indicatorIds: ['owid-women-in-parliament'], captionZh: wp.captionZh, captionEn: wp.captionEn }
+  ];
+  addRoom({
+    slug: 'body-politics', titleZh: '体重与议会', titleEn: 'Body & Politics', subtitleZh: '三十多年里，全球腰围和议会里的女性比例各走了多远？', subtitleEn: 'Over three decades, how did waistlines and women’s parliamentary seats move?',
+    howZh: '两张哑铃图：灰点=1990（或最接近年份），彩点=最新年份；横轴为百分比；括号内为相对 1990 的百分点变化。', howEn: 'Two dumbbells: grey = 1990 (or nearest), coloured = latest; x is percent; parentheses show percentage-point change since 1990.',
+    methodZh: 'OWID 成年人超重比例（BMI≥25，年龄标准化，两性合并）与 V-Dem 女性议员比例（最佳估计）；9 个地点；不插值。', methodEn: 'OWID age-standardised adult overweight (BMI≥25, both sexes) and V-Dem best estimate of women’s parliamentary seat share; 9 locations; no interpolation.',
+    limitsZh: ['超重比例依赖 BMI 且为模型/调查拼接；女性议员比例是席位占比而非实际权力；1990 年部分国家缺失，以最近年份替代并在点提示标出；两者仅并置对照，不做因果解读。'], limitsEn: ['Overweight relies on BMI and mixed models/surveys; seat share is not real power; 1990 missing for some places replaced by nearest year (tooltip shows year); juxtaposition only, not causal.'],
+    tags: ['body', 'politics', 'dumbbell'], indicatorIds: ['owid-overweight-adults', 'owid-women-in-parliament'], variants
+  });
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };
