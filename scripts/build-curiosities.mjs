@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-sources', 'registry.json'), 'utf8'));
-const snaps = ['2026-12-22', '2026-12-29'].map((d) => path.join(ROOT, 'data', 'snapshots', d, 'indicators.json')).filter((p) => fs.existsSync(p));
+const snaps = ['2026-12-22', '2026-12-29', '2026-12-30'].map((d) => path.join(ROOT, 'data', 'snapshots', d, 'indicators.json')).filter((p) => fs.existsSync(p));
 const inds = new Map();
 for (const f of snaps) for (const x of JSON.parse(fs.readFileSync(f, 'utf8')).indicators || []) inds.set(x.id, x);
 const regMap = new Map(reg.indicators.map((x) => [x.id, x]));
@@ -276,7 +276,7 @@ for (const [aId, bId, zh, en] of pairs) {
     conclusionEn: grade === 'lead-signal' ? `Contemporaneous r=${r}; lag ${best.lag}y correlation r=${best.r} is stronger. Exploratory lead signal only; requires sub-period, event and out-of-sample checks; not causal or trading advice.` : grade === 'contemporaneous' ? `Contemporaneous r=${r} (n=${years.length}), graded 'contemporaneous correlation'; check rolling windows, lead-lag and events; not a forecast.` : `Contemporaneous r=${r ?? '—'} (n=${years.length}); limited overlap or weak correlation, downgraded to 'descriptive' as a reminder of limits.`,
     counterexamplesZh: ['共同趋势、结构变迁、口径修订与异常年份可制造或掩盖相关。', '年度平均会丢失年内拐点；样本长度不足时相关不稳定。', '未做因果识别，不构成投资建议。'],
     counterexamplesEn: ['Common trends, structural breaks, definition revisions and outliers can create or hide correlation.', 'Annual averaging hides intra-year turning points; short samples are unstable.', 'No causal identification; not investment advice.'],
-    reproducible: { script: 'content/economic-data-observatory/scripts/build-curiosities.mjs', snapshotDate: '2026-12-29', formula: 'Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020', downloads: `data/curiosities.json#${slug}` }
+    reproducible: { script: 'content/economic-data-observatory/scripts/build-curiosities.mjs', snapshotDate: '2026-12-30', formula: 'Pearson r on annual means; rolling window = 5 years; lead/lag k = -3..3 years; event years = 2008, 2020', downloads: `data/curiosities.json#${slug}` }
   };
   const item = {
     slug, titleZh: zh, titleEn: en, indicatorA: aId, indicatorB: bId,

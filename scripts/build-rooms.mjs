@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATES = ['2026-12-22', '2026-12-29'];
+const DATES = ['2026-12-22', '2026-12-29', '2026-12-30'];
 const inds = new Map();
 for (const d of DATES) {
   const f = path.join(ROOT, 'data', 'snapshots', d, 'indicators.json');
