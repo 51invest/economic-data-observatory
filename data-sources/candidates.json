@@ -2,14 +2,22 @@
   "schema": "51invest-source-candidates@1",
   "updatedAt": "2026-12-30",
   "note": "候选数据源池：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
-  "statuses": ["cleared", "review-needed", "link-only", "rejected"],
+  "statuses": {
+    "cleared": 9,
+    "review-needed": 15,
+    "link-only": 11,
+    "rejected": 3
+  },
   "candidates": [
     {
       "id": "indeed-wage-tracker",
       "name": "Indeed Hiring Lab — Indeed Wage Tracker",
       "url": "https://github.com/hiring-lab/indeed-wage-tracker",
       "category": "labor-and-wages",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data", "R70 GitHub research"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data",
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "CC BY 4.0 (repository LICENSE verified; attribution required)",
       "licenseName": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -26,7 +34,10 @@
       "name": "TSA Checkpoint Travel Numbers",
       "url": "https://www.tsa.gov/travel/passenger-volumes",
       "category": "travel-and-mobility",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data", "R70 GitHub research"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data",
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "U.S. Government Work (public domain)",
       "licenseName": "U.S. Government Work (public domain)",
       "licenseUrl": "https://www.tsa.gov/travel/passenger-volumes",
@@ -43,7 +54,10 @@
       "name": "Opportunity Insights Economic Tracker",
       "url": "https://tracktherecovery.org/",
       "category": "high-frequency-alternative",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data", "R70 GitHub research"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data",
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "Free to use with data-provider attribution and citation of paper + tracktherecovery.org",
       "licenseName": "Opportunity Insights free-use terms",
       "licenseUrl": "https://tracktherecovery.org/",
@@ -60,7 +74,9 @@
       "name": "Open-Meteo Historical Weather API",
       "url": "https://open-meteo.com/en/docs/historical-weather-api",
       "category": "climate-and-weather",
-      "discoveredFrom": ["existing cleared source"],
+      "discoveredFrom": [
+        "existing cleared source"
+      ],
       "licenseVerdict": "CC BY 4.0 (Open-Meteo + ERA5/Copernicus attribution)",
       "licenseName": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -77,7 +93,9 @@
       "name": "U.S. Treasury Fiscal Data — Debt to the Penny",
       "url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/",
       "category": "public-finance",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "U.S. Government Work (public domain)",
       "licenseName": "U.S. Government Work (public domain)",
       "licenseUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/",
@@ -94,7 +112,10 @@
       "name": "IMF PortWatch (port and shipping activity)",
       "url": "https://portwatch.imf.org/pages/data-and-methodology",
       "category": "trade-and-shipping",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data", "R70 GitHub research"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data",
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "IMF terms/attribution — verify before ingestion",
       "status": "review-needed",
       "priority": "P0",
@@ -106,7 +127,9 @@
       "name": "Wikimedia Pageviews API",
       "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/",
       "category": "attention-and-culture",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "CC0 / API terms; endpoint blocked in current test",
       "status": "review-needed",
       "priority": "P1",
@@ -118,7 +141,9 @@
       "name": "ERCOT Grid Load History",
       "url": "https://ercot.com/gridinfo/load/load_hist/index.html",
       "category": "energy-and-electricity",
-      "discoveredFrom": ["toddrjones/datasets"],
+      "discoveredFrom": [
+        "toddrjones/datasets"
+      ],
       "licenseVerdict": "Grid operator public data — verify redistribution terms",
       "status": "review-needed",
       "priority": "P1",
@@ -130,7 +155,10 @@
       "name": "ENTSO-E Transparency Platform (load/generation)",
       "url": "https://transparency.entsoe.eu/",
       "category": "energy-and-electricity",
-      "discoveredFrom": ["DBnomics providers", "R70 GitHub research"],
+      "discoveredFrom": [
+        "DBnomics providers",
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "ENTSO-E terms + API token required — verify",
       "status": "review-needed",
       "priority": "P1",
@@ -142,7 +170,9 @@
       "name": "PRISM Climate Group daily/monthly data",
       "url": "https://prism.oregonstate.edu/",
       "category": "climate-and-weather",
-      "discoveredFrom": ["toddrjones/datasets"],
+      "discoveredFrom": [
+        "toddrjones/datasets"
+      ],
       "licenseVerdict": "Public data — verify terms/attribution",
       "status": "review-needed",
       "priority": "P1",
@@ -154,7 +184,10 @@
       "name": "GDELT Project (global news events and tone)",
       "url": "https://www.gdeltproject.org/",
       "category": "attention-and-news",
-      "discoveredFrom": ["happyendpointhq/awesome-alternative-data", "toddrjones/datasets"],
+      "discoveredFrom": [
+        "happyendpointhq/awesome-alternative-data",
+        "toddrjones/datasets"
+      ],
       "licenseVerdict": "Verify GDELT terms before redistribution",
       "status": "review-needed",
       "priority": "P1",
@@ -163,34 +196,51 @@
     },
     {
       "id": "ilostat",
-      "name": "ILOSTAT (labour statistics)",
+      "name": "ILOSTAT (International Labour Organization)",
       "url": "https://ilostat.ilo.org/",
       "category": "labor-and-wages",
-      "discoveredFrom": ["R70 GitHub research"],
-      "licenseVerdict": "ILO terms — verify (often CC BY 4.0)",
-      "status": "review-needed",
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
+      "licenseVerdict": "CC BY 4.0 (ILOSTAT data and metadata since 2023-05-03)",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "工时、就业、非正规就业、劳动参与；通过 DBnomics ILO provider 可试抓。"
+      "integrated": true,
+      "notes": "失业率（16 国年度）+ 非正规就业率（13 国年度）已接入 snapshot 2026-12-30；通过 DBnomics ILO provider 获取（镜像索引 2023-12）。",
+      "sourceId": "ilo",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "International Labour Organization, ILOSTAT (CC BY 4.0; via DBnomics)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "un-wpp",
-      "name": "UN World Population Prospects",
+      "name": "UN World Population Prospects 2024",
       "url": "https://population.un.org/wpp/",
       "category": "population",
-      "discoveredFrom": ["toddrjones/datasets"],
-      "licenseVerdict": "UN terms — verify redistribution",
-      "status": "review-needed",
+      "discoveredFrom": [
+        "toddrjones/datasets"
+      ],
+      "licenseVerdict": "CC BY 3.0 IGO (UN WPP 2024; attribution UN DESA Population Division)",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "1950–2100 人口预测；用于人口结构主题。"
+      "integrated": true,
+      "notes": "总人口与年龄中位数（10 个地点，1950–2100，中位情景）已接入 snapshot 2026-12-30；数据来自 WPP2024 官方 CSV.gz。",
+      "sourceId": "unwpp",
+      "licenseName": "CC BY 3.0 IGO",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "attribution": "United Nations, DESA, Population Division (2024), World Population Prospects 2024 (CC BY 3.0 IGO)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "faostat",
       "name": "FAOSTAT",
       "url": "https://www.fao.org/faostat/",
       "category": "food-and-agriculture",
-      "discoveredFrom": ["DBnomics providers", "R70 GitHub research"],
+      "discoveredFrom": [
+        "DBnomics providers",
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "FAO terms may be CC BY-NC-SA — verify; do not ingest if NC-SA",
       "status": "review-needed",
       "priority": "P2",
@@ -202,7 +252,9 @@
       "name": "UNESCO Institute for Statistics",
       "url": "https://uis.unesco.org/",
       "category": "education",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "UIS terms — verify",
       "status": "review-needed",
       "priority": "P2",
@@ -214,7 +266,9 @@
       "name": "HM Land Registry Price Paid Data (UK)",
       "url": "https://landregistry.data.gov.uk/app/ppd/",
       "category": "housing",
-      "discoveredFrom": ["happyendpointhq/awesome-alternative-data"],
+      "discoveredFrom": [
+        "happyendpointhq/awesome-alternative-data"
+      ],
       "licenseVerdict": "Open Government Licence v3.0 — verify attribution",
       "status": "review-needed",
       "priority": "P2",
@@ -226,7 +280,9 @@
       "name": "Dubai Pulse — DLD transactions",
       "url": "https://www.dubaipulse.gov.ae/data/dld-transactions/dld_transactions-open",
       "category": "housing",
-      "discoveredFrom": ["happyendpointhq/awesome-alternative-data"],
+      "discoveredFrom": [
+        "happyendpointhq/awesome-alternative-data"
+      ],
       "licenseVerdict": "Dubai Pulse terms — verify",
       "status": "review-needed",
       "priority": "P2",
@@ -238,7 +294,9 @@
       "name": "WRI Global Power Plant Database",
       "url": "https://github.com/wri/global-power-plant-database",
       "category": "energy-and-electricity",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "WRI data licence — verify",
       "status": "review-needed",
       "priority": "P1",
@@ -250,7 +308,10 @@
       "name": "Open Food Facts",
       "url": "https://world.openfoodfacts.org/data",
       "category": "food-and-consumption",
-      "discoveredFrom": ["happyendpointhq/awesome-alternative-data", "awesomedata/awesome-public-datasets"],
+      "discoveredFrom": [
+        "happyendpointhq/awesome-alternative-data",
+        "awesomedata/awesome-public-datasets"
+      ],
       "licenseVerdict": "Likely ODbL (share-alike) — verify before use",
       "status": "review-needed",
       "priority": "P2",
@@ -262,7 +323,9 @@
       "name": "OpenStreetMap / Overpass API",
       "url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
       "category": "geography",
-      "discoveredFrom": ["happyendpointhq/awesome-alternative-data"],
+      "discoveredFrom": [
+        "happyendpointhq/awesome-alternative-data"
+      ],
       "licenseVerdict": "ODbL — attribution + share-alike",
       "status": "review-needed",
       "priority": "P2",
@@ -274,7 +337,9 @@
       "name": "Census Business Formation Statistics",
       "url": "https://www.census.gov/econ/bfs/data.html",
       "category": "business-and-entrepreneurship",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "U.S. Government Work (public domain); API returned 403 in current test",
       "status": "review-needed",
       "priority": "P1",
@@ -283,34 +348,51 @@
     },
     {
       "id": "ameco",
-      "name": "AMECO (European Commission annual macro-economic database)",
+      "name": "AMECO — European Commission Annual Macro-Economic Database",
       "url": "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en",
       "category": "macroeconomic",
-      "discoveredFrom": ["DBnomics providers"],
-      "licenseVerdict": "European Commission terms — verify",
-      "status": "review-needed",
-      "priority": "P2",
-      "integrated": false,
-      "notes": "欧盟年度宏观、投资、劳动、债务；DBnomics 有 AMECO provider。"
+      "discoveredFrom": [
+        "DBnomics providers"
+      ],
+      "licenseVerdict": "European Commission reuse policy — CC BY 4.0 (© European Union)",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "notes": "家庭毛储蓄率 ASGH（19 个经济体年度，1960–2025）已接入 snapshot 2026-12-30；2026–2028 预测未纳入。",
+      "sourceId": "ameco",
+      "licenseName": "CC BY 4.0 (European Commission reuse policy)",
+      "licenseUrl": "https://commission.europa.eu/legal-notice_en",
+      "attribution": "European Commission, AMECO Database (CC BY 4.0; via DBnomics)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
-      "id": "ggdc-maddison",
-      "name": "GGDC / Maddison Project Database",
-      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/",
+      "id": "ggdc-pwt",
+      "name": "GGDC — Penn World Table 10.0 (Maddison Project still to review)",
+      "url": "https://www.rug.nl/ggdc/productivity/pwt/",
       "category": "economic-history",
-      "discoveredFrom": ["DBnomics providers", "awesomedata/awesome-public-datasets"],
-      "licenseVerdict": "GGDC terms — verify",
-      "status": "review-needed",
+      "discoveredFrom": [
+        "DBnomics providers",
+        "awesomedata/awesome-public-datasets"
+      ],
+      "licenseVerdict": "CC BY 4.0 (PWT license page verified)",
+      "status": "cleared",
       "priority": "P2",
-      "integrated": false,
-      "notes": "长期历史人均 GDP/人口；历史长周期可视化。"
+      "integrated": true,
+      "notes": "PWT 10.0 年均工时 avh（20 国，1950–2019）已接入 snapshot 2026-12-30；Maddison 历史 GDP 另行预检。",
+      "sourceId": "ggdc",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Groningen Growth and Development Centre, Penn World Table 10.0 (CC BY 4.0; via DBnomics)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "central-bank-exchange-rates",
       "name": "AllRates Today — Central Bank Exchange Rates",
       "url": "https://github.com/AllRates-Today/central-bank-exchange-rates",
       "category": "exchange-rates",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "Repository NOASSERTION; per-bank terms need verification",
       "status": "review-needed",
       "priority": "P2",
@@ -322,7 +404,9 @@
       "name": "Global Macro Database (GMD)",
       "url": "https://www.globalmacrodata.com/data",
       "category": "macroeconomic",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "GMD Research Use Terms 1.1 — non-commercial research only; no re-host / no product; not compatible with our CC BY re-distribution",
       "status": "link-only",
       "priority": "P2",
@@ -334,7 +418,9 @@
       "name": "Fincept Terminal broker / exchange connectors",
       "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
       "category": "market-data",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "Code AGPL-3.0; data owned by exchange/broker — personal use only, public display needs licence",
       "status": "link-only",
       "priority": "P2",
@@ -346,7 +432,9 @@
       "name": "OpenBB exchange/industry providers (CBOE/NASDAQ/FINRA/TMX)",
       "url": "https://github.com/openbq-org/OpenBB",
       "category": "market-data",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "Provider data terms vary; exchange/industry redistribution restricted",
       "status": "link-only",
       "priority": "P2",
@@ -358,7 +446,10 @@
       "name": "OpenTable State of the Industry",
       "url": "https://www.opentable.com/c/state-of-industry/",
       "category": "consumer-spending",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data", "DBnomics providers"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data",
+        "DBnomics providers"
+      ],
       "licenseVerdict": "Commercial/proprietary data page — no open redistribution",
       "status": "link-only",
       "priority": "P2",
@@ -370,7 +461,9 @@
       "name": "Zillow Research Data",
       "url": "https://www.zillow.com/research/data/",
       "category": "housing",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Proprietary terms — verify/do not redistribute without permission",
       "status": "link-only",
       "priority": "P2",
@@ -382,7 +475,9 @@
       "name": "ADP National Employment Report",
       "url": "https://adpemploymentreport.com/",
       "category": "labor-and-wages",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Proprietary index — no open redistribution",
       "status": "link-only",
       "priority": "P2",
@@ -394,7 +489,9 @@
       "name": "Manheim Used Vehicle Value Index",
       "url": "https://site.manheim.com/en/services/consulting/used-vehicle-value-index.html",
       "category": "prices-and-inflation",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Proprietary index — link only",
       "status": "link-only",
       "priority": "P2",
@@ -406,7 +503,9 @@
       "name": "Cass Freight Index",
       "url": "https://www.cassinfo.com/freight-audit-payment/cass-transportation-index",
       "category": "trade-and-logistics",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Proprietary index — link only",
       "status": "link-only",
       "priority": "P2",
@@ -418,7 +517,9 @@
       "name": "Baltic Exchange / Harpex shipping indices",
       "url": "https://www.balticexchange.com/en/data-services/",
       "category": "trade-and-shipping",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Commercial subscription indices — link only",
       "status": "link-only",
       "priority": "P2",
@@ -430,7 +531,9 @@
       "name": "Truflation US Inflation Index",
       "url": "https://truflation.com/marketplace/us-inflation-rate",
       "category": "prices-and-inflation",
-      "discoveredFrom": ["JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Proprietary/commercial data — link only",
       "status": "link-only",
       "priority": "P2",
@@ -442,7 +545,10 @@
       "name": "Polygon / Yahoo Finance / Alpha Vantage market APIs",
       "url": "https://polygon.io/",
       "category": "market-data",
-      "discoveredFrom": ["Fincept Terminal", "OpenBB"],
+      "discoveredFrom": [
+        "Fincept Terminal",
+        "OpenBB"
+      ],
       "licenseVerdict": "Commercial API terms / API keys; market data redistribution restricted",
       "status": "link-only",
       "priority": "P2",
@@ -454,7 +560,10 @@
       "name": "SEC company filings / company fundamentals datasets",
       "url": "https://www.sec.gov/data-research/sec-markets-data",
       "category": "company-data",
-      "discoveredFrom": ["OpenBB providers", "JovaniPink/awesome-economic-data"],
+      "discoveredFrom": [
+        "OpenBB providers",
+        "JovaniPink/awesome-economic-data"
+      ],
       "licenseVerdict": "Public filings, but company-level data is outside 51Invest product boundary",
       "status": "rejected",
       "priority": "P2",
@@ -466,7 +575,9 @@
       "name": "WHO Global Health Observatory",
       "url": "https://www.who.int/data/gho",
       "category": "health",
-      "discoveredFrom": ["prior R68/R69 evaluation"],
+      "discoveredFrom": [
+        "prior R68/R69 evaluation"
+      ],
       "licenseVerdict": "CC BY-NC-SA — non-commercial/share-alike incompatible with our open redistribution",
       "status": "rejected",
       "priority": "P2",
@@ -478,7 +589,9 @@
       "name": "AKShare scraped market/company interfaces",
       "url": "https://github.com/akfamily/akshare",
       "category": "market-data",
-      "discoveredFrom": ["R70 GitHub research"],
+      "discoveredFrom": [
+        "R70 GitHub research"
+      ],
       "licenseVerdict": "Code MIT; underlying scraped data licences unclear / company-market focus",
       "status": "rejected",
       "priority": "P2",

@@ -1,6 +1,6 @@
-# 数据来源与许可台账（1,521 个指标 / 77 个已清权来源）
+# 数据来源与许可台账（1,527 个指标 / 81 个已清权来源）
 
-> 本表对应三期快照：`data/snapshots/2026-12-22/indicators.json`（29 项）、`data/snapshots/2026-12-29/indicators.json`（1,483 项）与 `data/snapshots/2026-12-30/indicators.json`（9 项 Wave D1；合计 1,521 项原始公开指标：WDI 1,113 项、OWID 24 项、BLS/FRED 约 100 项、Eurostat 33 项、World Bank 其他数据集 30 个来源约 190 项、IMF 16、BIS 5、BoE/BoC/ONS/Comtrade/GitHub/OpenAlex/arXiv/FEMA/NASA POWER/Philadelphia Fed/St. Louis Fed 等；**无派生或合成指标**）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（20 篇）。机器可读版本见 [`registry.json`](registry.json)：1,521 条记录，覆盖全部 1,521 项指标的中英文许可字段与展示边界；`audit:sources` PASS（77 个 cleared 来源，1,521/1,521 完整）。
+> 本表对应三期快照：`data/snapshots/2026-12-22/indicators.json`（29 项）、`data/snapshots/2026-12-29/indicators.json`（1,483 项）与 `data/snapshots/2026-12-30/indicators.json`（15 项：Wave D1 9 项 + Wave D2 6 项；合计 1,527 项原始公开指标：WDI 1,113 项、OWID 24 项、BLS/FRED 约 100 项、Eurostat 33 项、World Bank 其他数据集 30 个来源约 190 项、IMF 16、BIS 5、BoE/BoC/ONS/Comtrade/GitHub/OpenAlex/arXiv/FEMA/NASA POWER/Philadelphia Fed/St. Louis Fed 等；**无派生或合成指标**）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（20 篇）。机器可读版本见 [`registry.json`](registry.json)：1,527 条记录，覆盖全部 1,527 项指标的中英文许可字段与展示边界；`audit:sources` PASS（81 个 cleared 来源，1,527/1,527 完整）。
 
 | 指标 ID | 中文名 | 频率 | 来源 | 许可 / 展示边界 |
 | --- | --- | --- | --- | --- |
@@ -138,5 +138,6 @@
 - 腾讯公开接口与 Alternative.me 仅作网页展示与派生指标呈现，不提供原始批量数据下载；若许可条款变化，保留替换为官方源或下架的权利。
 - 原计划 Wave C（中文另类数据 10 项）与 Wave D（A 股情绪 5 项）涉及商业门户抓取与许可边界，2026-12-22 轮未纳入，改在 FRED 公开可复算源补至 29；2026-12-29 轮新增 51 项世界银行 WDI 专题指标（人口/环境/日常生活 11 项 + 社会/健康/教育/农业 20 项 + 经济与产业/结构 20 项 + 对外部门/教育/健康/环境/土地 20 项，CC BY 4.0），使总数达到 100 项；2026-12-29 第五批再新增 20 项 WDI 结构/金融/能源/社会指标（资本形成、三次产业增加值、总储蓄、经常账户、贷款利率、私人信贷、股票市值/换手、资源租金、人均用电、能源进口、温室气体、灌溉、失业/青年失业、脆弱就业、城镇人口增长、道路死亡），总数达到 120 项，并逐项标注原始指标代码与许可边界，不以合成数据充数。
 - 每个指标的完整口径、窗口、变换与边界见 `method/wave-b-data-notes-2026-12-22.md`、`method/tutorials/` 及快照 JSON 中的 `read` / `limits` / `method` 字段。
+
 
 

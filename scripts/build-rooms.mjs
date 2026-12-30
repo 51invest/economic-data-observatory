@@ -628,6 +628,167 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   });
 }
 
+// ---------- 21 工时与储蓄的世纪 ----------
+{
+  const pwt = seriesOf('pwt-annual-hours-worked');
+  const rows = pwt.map((s) => {
+    const pts = (s.points || []).filter((p) => Number.isFinite(Number(p[1])));
+    const first = pts[0], last = pts.at(-1);
+    return { s, first: { y: String(first[0]), v: Number(first[1]) }, last: { y: String(last[0]), v: Number(last[1]) }, drop: Number(first[1]) - Number(last[1]) };
+  }).sort((a, b) => b.last.v - a.last.v);
+  const W = 600, H = 54 + rows.length * 21 + 26, L = 118, R = 108, pw = W - L - R;
+  const vals = rows.flatMap((r) => [r.first.v, r.last.v]); const mn = Math.min(...vals) - 80, mx = Math.max(...vals) + 80;
+  const x = (v) => L + ((v - mn) / (mx - mn || 1)) * pw;
+  let dumbbell = text(14, 20, '年均工作时长：最早年份 → 2019（每名就业者，小时/年）', 13, 'currentColor', 'start', 700);
+  rows.forEach((r, i) => {
+    const y = 46 + i * 21; const col = PALETTE[i % PALETTE.length];
+    dumbbell += text(L - 8, y + 10, r.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82);
+    dumbbell += line(x(r.first.v), y + 5, x(r.last.v), y + 5, col, 2, 0.55);
+    dumbbell += `<circle cx="${x(r.first.v).toFixed(1)}" cy="${y + 5}" r="3.4" fill="currentColor" opacity="0.35"><title>${esc(r.s.nameZh)} ${r.first.y}: ${r.first.v} 小时</title></circle>`;
+    dumbbell += `<circle cx="${x(r.last.v).toFixed(1)}" cy="${y + 5}" r="4" fill="${col}"><title>${esc(r.s.nameZh)} ${r.last.y}: ${r.last.v} 小时</title></circle>`;
+    dumbbell += text(W - 10, y + 10, `${r.last.v}（${r.drop >= 0 ? '−' : '+'}${Math.abs(r.drop).toFixed(0)}）`, 9.5, col, 'end', 650);
+  });
+  dumbbell += text(14, H - 10, '灰点=最早可得年份（1950 或之后）；彩点=2019；括号内为工时变化', 9.5, 'currentColor', 'start', 400, 0.5);
+  const maxRow = rows[0], biggestDrop = [...rows].sort((a, b) => b.drop - a.drop)[0];
+  const W2 = 580, H2 = 54 + rows.length * 22 + 20;
+  let bars = text(14, 20, '2019 年年均工作时长排行（小时/年）', 13, 'currentColor', 'start', 700);
+  const bmin = 1200, bmax = 2300; const bx = (v) => 132 + ((v - bmin) / (bmax - bmin)) * (W2 - 132 - 74);
+  rows.forEach((r, i) => {
+    const y = 42 + i * 22; const col = PALETTE[i % PALETTE.length];
+    bars += text(124, y + 12, r.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + rect(132, y + 2, Math.max(2, bx(r.last.v) - 132), 12, col, 0.82, 3) + text(W2 - 12, y + 12, `${r.last.v}`, 10, col, 'end', 650);
+  });
+  bars += text(14, H2 - 8, 'Penn World Table 10.0（至 2019 年）；样本为 20 个主要经济体', 9.5, 'currentColor', 'start', 400, 0.5);
+  const variants = [
+    { key: 'long-run', labelZh: '最早年份 → 2019 变化', labelEn: 'Earliest year → 2019', svg: svg(W, H, dumbbell, '年均工作时长长期变化'), indicatorIds: ['pwt-annual-hours-worked'], captionZh: `20 国工时变化：降幅最大 ${biggestDrop.s.nameZh}（−${biggestDrop.drop.toFixed(0)} 小时）；2019 最长 ${maxRow.s.nameZh} ${maxRow.last.v} 小时`, captionEn: `Hours change across 20 economies: largest drop ${biggestDrop.s.nameEn} (−${biggestDrop.drop.toFixed(0)} h); highest in 2019 ${maxRow.s.nameEn} ${maxRow.last.v} h` },
+    { key: 'ranking-2019', labelZh: '2019 年工时排行', labelEn: '2019 ranking', svg: svg(W2, H2, bars, '2019 年均工作时长排行'), indicatorIds: ['pwt-annual-hours-worked'], captionZh: `2019 最高 ${rows[0].s.nameZh} ${rows[0].last.v} 小时/年，最低 ${rows.at(-1).s.nameZh} ${rows.at(-1).last.v} 小时/年`, captionEn: `2019 highest ${rows[0].s.nameEn} ${rows[0].last.v} h/yr; lowest ${rows.at(-1).s.nameEn} ${rows.at(-1).last.v} h/yr` }
+  ];
+  addRoom({
+    slug: 'working-century', titleZh: '工时与储蓄的世纪', titleEn: 'A Century of Work', subtitleZh: '从 1950 年代到 2019 年，哪些国家真的“少上了班”？', subtitleEn: 'Who actually worked fewer hours from the 1950s to 2019?',
+    howZh: '哑铃图：每行一个国家，灰点=最早可得年份工时，彩点=2019 年工时，连线长度=变化幅度；右侧数字为 2019 工时与变化值。', howEn: 'Dumbbell: each row a country; grey dot earliest available year, coloured dot 2019; line length = change; right labels show 2019 hours and change.',
+    methodZh: 'Penn World Table 10.0 变量 avh 原始年度值；每国取最早与 2019 年有效观察值；不插值。', methodEn: 'Penn World Table 10.0 avh raw annual values; earliest and 2019 valid observations per country; no interpolation.',
+    limitsZh: ['PWT 10.0 止于 2019 年；工时估计包含调查/模型拼接；部分国家最早年份晚于 1950；就业定义差异会影响水平比较。'], limitsEn: ['PWT 10.0 ends in 2019; hours estimates combine surveys/models; earliest years vary; employment definitions affect levels.'],
+    tags: ['work', 'hours', 'history'], indicatorIds: ['pwt-annual-hours-worked'], variants
+  });
+}
+
+// ---------- 22 储蓄过山车 ----------
+{
+  const saving = seriesOf('ameco-household-saving-rate');
+  const pickKeys = ['ea20', 'deu', 'fra', 'ita', 'esp', 'grc', 'jpn', 'usa'];
+  const defs = pickKeys.map((k) => saving.find((s) => s.key === k)).filter(Boolean);
+  const W = 620, H = 370, L = 52, R = 20, T = 44, B = 36, pw = W - L - R, ph = H - T - B;
+  const allPts = defs.flatMap((s) => (s.points || []).map((p) => Number(p[1])).filter(Number.isFinite));
+  const mn = Math.min(...allPts, -5), mx = Math.max(...allPts, 25); const pad = 1;
+  const years = [...new Set(defs.flatMap((s) => (s.points || []).map((p) => String(p[0]))))].filter((y) => /^\d{4}$/.test(y)).sort();
+  const x = (yr) => L + ((Number(yr) - Number(years[0])) / Math.max(1, Number(years.at(-1)) - Number(years[0]))) * pw;
+  const y = (v) => T + ph - ((v - (mn - pad)) / ((mx + pad) - (mn - pad))) * ph;
+  let lines = text(14, 20, '家庭毛储蓄率：谁在存钱、谁在借钱消费（% 可支配收入）', 13, 'currentColor', 'start', 700);
+  for (const tv of nice(mn - pad, mx + pad, 4)) lines += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, `${tv.toFixed(0)}`, 9.5, 'currentColor', 'end', 400, 0.6);
+  lines += line(L, y(0), L + pw, y(0), 'currentColor', 1.3, 0.45, '4 3');
+  defs.forEach((s, i) => {
+    const pts = (s.points || []).map((p) => [String(p[0]), Number(p[1])]).filter(([, v]) => Number.isFinite(v));
+    if (pts.length < 2) return; const col = PALETTE[i % PALETTE.length];
+    lines += `<polyline fill="none" stroke="${col}" stroke-width="2" opacity="0.9" points="${pts.map(([yr, v]) => `${x(yr).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+    const last = pts.at(-1); lines += `<circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}" r="3.2" fill="${col}"/>` + text(W - 16, T + 2 + i * 13, `${s.nameZh} ${last[1].toFixed(1)}%`, 9.5, col, 'end', 650);
+  });
+  lines += text(L, H - 14, years[0], 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 14, years.at(-1), 9.5, 'currentColor', 'end', 400, 0.55) + text(L + pw, H - 26, '横轴年份；虚线=0%', 9, 'currentColor', 'end', 400, 0.5);
+  // ranking bars
+  const latestAll = saving.map((s) => { const pts = (s.points || []).filter((p) => Number.isFinite(Number(p[1]))); return { s, l: pts.at(-1) }; }).filter((x) => x.l).map((x) => ({ ...x, v: Number(x.l[1]), yr: String(x.l[0]) })).sort((a, b) => b.v - a.v);
+  const W2 = 580, H2 = 54 + latestAll.length * 23 + 20, L2 = 128, R2 = 76, pw2 = W2 - L2 - R2;
+  const vmin = Math.min(-8, ...latestAll.map((d) => d.v)), vmax = Math.max(...latestAll.map((d) => d.v)); const bx = (v) => L2 + ((v - vmin) / (vmax - vmin || 1)) * pw2; const zero = bx(0);
+  let bars = text(14, 20, '家庭储蓄率最新值排行（%，截至 2025）', 13, 'currentColor', 'start', 700);
+  latestAll.forEach((d, i) => { const yy = 44 + i * 23; const col = d.v < 0 ? '#e63946' : PALETTE[i % PALETTE.length]; const x1 = Math.min(zero, bx(d.v)), x2 = Math.max(zero, bx(d.v)); bars += text(L2 - 8, yy + 12, d.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + line(L2, yy + 8, L2 + pw2, yy + 8, 'currentColor', 1, 0.08) + rect(x1, yy, Math.max(2, x2 - x1), 15, col, 0.82, 3) + text(W2 - 10, yy + 12, `${d.v.toFixed(1)}%`, 10, col, 'end', 650); });
+  bars += line(zero, 40, zero, H2 - 20, 'currentColor', 1, 0.35) + text(14, H2 - 8, 'AMECO ASGH；2025 及以前；负值=净借入/动用储蓄', 9.5, 'currentColor', 'start', 400, 0.5);
+  const top = latestAll[0], bottom = latestAll.at(-1), negs = latestAll.filter((d) => d.v < 0).map((d) => d.s.nameZh);
+  const variants = [
+    { key: 'lines', labelZh: '8 个经济体储蓄率轨迹', labelEn: 'Saving-rate paths', svg: svg(W, H, lines, '家庭储蓄率长期轨迹'), indicatorIds: ['ameco-household-saving-rate'], captionZh: `8 个经济体 1960–2025 家庭储蓄率轨迹；希腊曾为负值，美国/日本长期低于欧元区`, captionEn: `Household saving rates 1960–2025 for 8 economies; Greece turned negative; US/Japan below euro area` },
+    { key: 'ranking', labelZh: '最新家庭储蓄率排行', labelEn: 'Latest ranking', svg: svg(W2, H2, bars, '家庭储蓄率排行'), indicatorIds: ['ameco-household-saving-rate'], captionZh: `最高 ${top.s.nameZh} ${top.v.toFixed(1)}%（${top.yr}），最低 ${bottom.s.nameZh} ${bottom.v.toFixed(1)}%；负值：${negs.join('、') || '无'}`, captionEn: `Highest ${top.s.nameEn} ${top.v.toFixed(1)}% (${top.yr}); lowest ${bottom.s.nameEn} ${bottom.v.toFixed(1)}%; negative: ${negs.join(', ') || 'none'}` }
+  ];
+  addRoom({
+    slug: 'thrift-rollercoaster', titleZh: '储蓄过山车', titleEn: 'Thrift Rollercoaster', subtitleZh: '家庭储蓄率几十年里如何大起大落？谁在高储蓄、谁在负储蓄？', subtitleEn: 'How household saving rates swung over decades—and who saves or borrows?',
+    howZh: '折线图每条线=一个经济体家庭毛储蓄占可支配收入比例（%）；横轴年份，虚线=0%；排行图按 2025 年最新值从高到低排列，红色=负值。', howEn: 'Line = gross household saving as % of disposable income; dashed = 0%; ranking sorted by latest 2025 value, red = negative.',
+    methodZh: 'AMECO ASGH 年度原始值，仅取 2025 及以前（不含 AMECO 2026–2028 预测），不插值；最新年份因国家不同可能为 2024。', methodEn: 'AMECO ASGH annual raw values through 2025 (excluding 2026–2028 projections); no interpolation; latest year may be 2024 for some.',
+    limitsZh: ['各国国民账户口径（自住租金、折旧、养老金权益）不同；2025 年为估计/修订值；储蓄率高低不等于福利高低。'], limitsEn: ['National accounts treatments (imputed rent, depreciation, pension entitlements) differ; 2025 values may be estimates/revisions; high saving is not welfare.'],
+    tags: ['saving', 'household', 'europe'], indicatorIds: ['ameco-household-saving-rate'], variants
+  });
+}
+
+// ---------- 23 2100 人潮 ----------
+{
+  const pop = seriesOf('unwpp-population-total'), age = seriesOf('unwpp-median-age');
+  const drawWpp = (series, title, unit, colorIdx = 0) => {
+    const W = 620, H = 380, L = 58, R = 96, T = 44, B = 38, pw = W - L - R, ph = H - T - B;
+    const allVals = series.flatMap((s) => (s.points || []).map((p) => Number(p[1])).filter(Number.isFinite));
+    const mn = Math.min(...allVals), mx = Math.max(...allVals); const y = (v) => T + ph - ((v - mn * 0.96) / (mx * 1.03 - mn * 0.96 || 1)) * ph;
+    const x = (yr) => L + ((Number(yr) - 1950) / 150) * pw;
+    let body = text(14, 20, title, 13, 'currentColor', 'start', 700);
+    for (const tv of nice(mn * 0.96, mx * 1.03, 4)) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    body += line(x(2023), T, x(2023), T + ph, 'currentColor', 1.2, 0.45, '4 3') + text(x(2023) + 4, T + 10, '2023 估计→预测', 9, 'currentColor', 'start', 600, 0.55);
+    series.forEach((s, i) => {
+      const pts = (s.points || []).map((p) => [String(p[0]), Number(p[1])]).filter(([, v]) => Number.isFinite(v));
+      const col = s.key === 'world' ? '#e63946' : PALETTE[(i + colorIdx) % PALETTE.length];
+      const hist = pts.filter(([yr]) => Number(yr) <= 2023), proj = pts.filter(([yr]) => Number(yr) >= 2023);
+      if (hist.length > 1) body += `<polyline fill="none" stroke="${col}" stroke-width="${s.key === 'world' ? 2.8 : 1.8}" opacity="${s.key === 'world' ? 1 : 0.82}" points="${hist.map(([yr, v]) => `${x(yr).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+      if (proj.length > 1) body += `<polyline fill="none" stroke="${col}" stroke-width="${s.key === 'world' ? 2.2 : 1.5}" stroke-dasharray="4 3" opacity="${s.key === 'world' ? 0.95 : 0.75}" points="${proj.map(([yr, v]) => `${x(yr).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+      const last = pts.at(-1); body += `<circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}" r="3" fill="${col}"/><text x="${W - 10}" y="${T + 2 + series.indexOf(s) * 13}" font-size="9.5" fill="${col}" text-anchor="end" font-weight="650">${esc(s.nameZh)} ${f1(last[1])}${unit}</text>`;
+    });
+    body += text(L, H - 12, '1950', 9.5, 'currentColor', 'start', 400, 0.55) + text(x(2023), H - 12, '2023', 9.5, 'currentColor', 'middle', 400, 0.55) + text(L + pw, H - 12, '2100', 9.5, 'currentColor', 'end', 400, 0.55);
+    return { svg: svg(W, H, body, title), W, H };
+  };
+  const popChart = drawWpp(pop, '人口总量：1950–2100（百万人，实线=估计 虚线=中位预测）', 'M', 0);
+  const ageChart = drawWpp(age, '年龄中位数：1950–2100（岁，实线=估计 虚线=中位预测）', '岁', 3);
+  const wPop = pop.find((s) => s.key === 'world'), cPop = pop.find((s) => s.key === 'chn'), iPop = pop.find((s) => s.key === 'ind'), nPop = pop.find((s) => s.key === 'nga');
+  const cAge = age.find((s) => s.key === 'chn'), jAge = age.find((s) => s.key === 'jpn'), nAge = age.find((s) => s.key === 'nga');
+  const lastOf = (s) => s?.points?.at(-1) || [null, null];
+  const variants = [
+    { key: 'population', labelZh: '人口总量：从 1950 到 2100', labelEn: 'Population 1950–2100', svg: popChart.svg, indicatorIds: ['unwpp-population-total'], captionZh: `世界人口 ${lastOf(wPop)[0]} 年预测 ${f1(lastOf(wPop)[1])} 百万；中国 ${f1(lastOf(cPop)[1])}、印度 ${f1(lastOf(iPop)[1])}、尼日利亚 ${f1(lastOf(nPop)[1])} 百万（2100）`, captionEn: `World ${f1(lastOf(wPop)[1])}M by 2100; China ${f1(lastOf(cPop)[1])}M, India ${f1(lastOf(iPop)[1])}M, Nigeria ${f1(lastOf(nPop)[1])}M` },
+    { key: 'median-age', labelZh: '年龄中位数：变老的地球', labelEn: 'Median age 1950–2100', svg: ageChart.svg, indicatorIds: ['unwpp-median-age'], captionZh: `2100 年年龄中位数：中国 ${f1(lastOf(cAge)[1])} 岁、日本 ${f1(lastOf(jAge)[1])} 岁、尼日利亚 ${f1(lastOf(nAge)[1])} 岁`, captionEn: `2100 median age: China ${f1(lastOf(cAge)[1])}, Japan ${f1(lastOf(jAge)[1])}, Nigeria ${f1(lastOf(nAge)[1])} years` }
+  ];
+  addRoom({
+    slug: 'people-2100', titleZh: '2100 人潮', titleEn: 'People 2100', subtitleZh: '把人口曲线拉到 2100 年：世界、中国、印度、尼日利亚与日本会怎样分岔？', subtitleEn: 'Pull population curves to 2100: how do China, India, Nigeria, Japan and the world diverge?',
+    howZh: '每条线=一个地点；实线=1950–2023 联合国估计，虚线=2024–2100 中位情景预测；竖向虚线标出估计与预测的分界。人口单位百万人，年龄中位数单位岁。', howEn: 'Each line a place; solid = 1950–2023 UN estimates, dashed = 2024–2100 medium-variant projections; vertical dashed line marks the boundary. Population in millions; median age in years.',
+    methodZh: 'UN WPP 2024 Demographic Indicators Medium CSV：TPopulation1July（千人÷1000）与 MedianAgePop 原始年度值；10 个地点；无插值。', methodEn: 'UN WPP 2024 Demographic Indicators Medium CSV: TPopulation1July (thousands/1000) and MedianAgePop raw annual values; 10 locations; no interpolation.',
+    limitsZh: ['2024 年后为中位情景预测而非事实；生育、死亡与迁移假设变化会显著改变 2100 结果；国家边界与人口定义以 UN 为准。'], limitsEn: ['Post-2024 values are medium-variant projections, not facts; fertility, mortality and migration assumptions matter; UN definitions apply.'],
+    tags: ['population', 'projection', '2100'], indicatorIds: ['unwpp-population-total', 'unwpp-median-age'], variants
+  });
+}
+
+// ---------- 24 正规与非正规 ----------
+{
+  const inf = seriesOf('ilo-informal-employment-rate'), une = seriesOf('ilo-unemployment-rate');
+  const latestOf = (s) => { const pts = (s.points || []).filter((p) => Number.isFinite(Number(p[1]))); return pts.length ? [Number(pts.at(-1)[1]), String(pts.at(-1)[0])] : null; };
+  const infRows = inf.map((s) => ({ s, l: latestOf(s) })).filter((x) => x.l).sort((a, b) => b.l[0] - a.l[0]);
+  const W = 580, H = 54 + infRows.length * 24 + 20, L = 118, R = 64, pw = W - L - R;
+  const x = (v) => L + (v / 100) * pw;
+  let bars = text(14, 20, '非正规就业比例：占总就业（%，最新年份）', 13, 'currentColor', 'start', 700);
+  infRows.forEach((d, i) => { const yy = 44 + i * 24; const col = d.l[0] >= 60 ? '#e63946' : d.l[0] >= 30 ? '#f4a261' : '#2a9d8f'; bars += text(L - 8, yy + 12, d.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + rect(L, yy, Math.max(2, x(d.l[0]) - L), 15, col, 0.82, 3) + text(W - 10, yy + 12, `${d.l[0].toFixed(1)}%（${d.l[1]}）`, 9.5, col, 'end', 650); });
+  bars += text(14, H - 8, 'ILOSTAT（via DBnomics，年度官方调查；各国最新年份见括号）', 9.5, 'currentColor', 'start', 400, 0.5);
+  // scatter: informal vs unemployment
+  const points = [];
+  for (const s of inf) { const u = une.find((x) => x.key === s.key); const li = latestOf(s), lu = u ? latestOf(u) : null; if (li && lu) points.push({ key: s.key, zh: s.nameZh, en: s.nameEn, inf: li[0], infY: li[1], une: lu[0], uneY: lu[1] }); }
+  const W2 = 600, H2 = 410, L2 = 54, R2 = 24, T2 = 44, B2 = 42, pw2 = W2 - L2 - R2, ph2 = H2 - T2 - B2;
+  const xmin = 0, xmax = Math.ceil(Math.max(...points.map((p) => p.une)) / 5) * 5 + 2, ymax = 100;
+  const sx = (v) => L2 + ((v - xmin) / (xmax - xmin || 1)) * pw2, sy = (v) => T2 + ph2 - (v / ymax) * ph2;
+  let scatter = text(14, 20, '非正规就业 vs 失业率：两张劳动市场温度计（%）', 13, 'currentColor', 'start', 700);
+  for (let t = 0; t <= xmax; t += 5) scatter += line(sx(t), T2, sx(t), T2 + ph2, 'currentColor', 1, 0.08) + text(sx(t), T2 + ph2 + 16, `${t}%`, 9, 'currentColor', 'middle', 400, 0.55);
+  for (let t = 0; t <= 80; t += 20) scatter += line(L2, sy(t), L2 + pw2, sy(t), 'currentColor', 1, 0.08) + text(L2 - 7, sy(t) + 4, `${t}%`, 9, 'currentColor', 'end', 400, 0.55);
+  scatter += text(L2 + pw2 / 2, H2 - 10, '失业率（%，ILO 15+）', 10, 'currentColor', 'middle', 600, 0.7) + `<text x="12" y="${T2 + ph2 / 2}" font-size="10" fill="currentColor" opacity="0.7" text-anchor="middle" font-weight="600" transform="rotate(-90 12 ${T2 + ph2 / 2})">非正规就业比例（%）</text>`;
+  points.forEach((p, i) => { const col = PALETTE[i % PALETTE.length]; scatter += `<circle cx="${sx(p.une).toFixed(1)}" cy="${sy(p.inf).toFixed(1)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1"><title>${esc(p.zh)} 失业率 ${p.une}%（${p.uneY}），非正规 ${p.inf}%（${p.infY}）</title></circle>` + text(sx(p.une) + 7, sy(p.inf) - 5, p.zh, 9.5, col, 'start', 650); });
+  scatter += text(14, T2 + 12, '失业率高 ≠ 非正规比例高：南非、印度、巴西在不同角落', 10, 'currentColor', 'start', 500, 0.6);
+  const top = infRows[0], bottom = infRows.at(-1);
+  const variants = [
+    { key: 'informal-ranking', labelZh: '非正规就业排行', labelEn: 'Informal employment ranking', svg: svg(W, H, bars, '非正规就业比例排行'), indicatorIds: ['ilo-informal-employment-rate'], captionZh: `最高 ${top.s.nameZh} ${top.l[0].toFixed(1)}%（${top.l[1]}），最低 ${bottom.s.nameZh} ${bottom.l[0].toFixed(1)}%（${bottom.l[1]}）`, captionEn: `Highest ${top.s.nameEn} ${top.l[0].toFixed(1)}% (${top.l[1]}); lowest ${bottom.s.nameEn} ${bottom.l[0].toFixed(1)}% (${bottom.l[1]})` },
+    { key: 'informal-vs-unemployment', labelZh: '非正规就业 vs 失业率', labelEn: 'Informality vs unemployment', svg: svg(W2, H2, scatter, '非正规就业 vs 失业率'), indicatorIds: ['ilo-informal-employment-rate', 'ilo-unemployment-rate'], captionZh: `${points.length} 个经济体：横轴失业率、纵轴非正规就业比例；各国最新年份不同`, captionEn: `${points.length} economies: x unemployment, y informal share; latest years differ` }
+  ];
+  addRoom({
+    slug: 'formal-or-not', titleZh: '正规与非正规', titleEn: 'Formal or Not', subtitleZh: '同样在工作，多少人没有合同、社保与正规保障？失业率高就代表非正规就业低吗？', subtitleEn: 'Who works without contracts or social protection—and does high unemployment mean less informality?',
+    howZh: '横条=各国最新年度非正规就业占总就业比例（%，红色≥60%、橙色30–60%、绿色<30%）；散点图横轴=失业率，纵轴=非正规就业比例，每点一个国家。', howEn: 'Bars = latest informal share of total employment (red >=60%, orange 30–60%, green <30%); scatter: x unemployment, y informal share.',
+    methodZh: 'ILOSTAT 年度官方调查原始值（via DBnomics，数据索引 2023-12）；每国取覆盖最长且≥5 年系列的最新观察值；散点各国横纵坐标年份可能不同。', methodEn: 'ILOSTAT annual national survey raw values via DBnomics (indexed 2023-12); latest observation of longest >=5-year series per country; scatter years may differ.',
+    limitsZh: ['非正规就业与失业的统计年份、调查口径不同；散点仅为描述性对照，不能解读为因果；缺少多国 2024 后数据。'], limitsEn: ['Survey years and definitions differ; scatter is descriptive, not causal; post-2023 coverage is limited.'],
+    tags: ['labor', 'informality', 'scatter'], indicatorIds: ['ilo-informal-employment-rate', 'ilo-unemployment-rate'], variants
+  });
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };
