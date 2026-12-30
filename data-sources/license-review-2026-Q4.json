@@ -10,12 +10,12 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 88,
-    "indicators": 1544,
+    "sources": 89,
+    "indicators": 1552,
     "reviewStatus": {
       "verified-standard": 63,
       "watch": 21,
-      "restricted-display": 4
+      "restricted-display": 5
     }
   },
   "flaggedForFollowUp": [
@@ -392,6 +392,21 @@
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 2,
+      "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "imf-datamapper",
+      "publisher": "International Monetary Fund (IMF) — DataMapper / World Economic Outlook (WEO)",
+      "datasetName": "IMF DataMapper API v1 — WEO key macro indicators (GDP growth, GDP per capita, PPP GDP, inflation, unemployment, government debt, fiscal balance, current account)",
+      "licenseName": "IMF Data Terms (free reuse with attribution; commercial reuse requires IMF permission)",
+      "licenseUrl": "https://www.imf.org/en/about/copyright-and-terms",
+      "attribution": "IMF, World Economic Outlook (WEO) Database / DataMapper, https://www.imf.org/external/datamapper/ (IMF Data Terms)",
+      "commercialUse": "no (non-commercial reuse; contact copyright@imf.org for commercial)",
+      "redistribution": "yes (non-commercial with IMF attribution and citation)",
+      "modification": "yes (state transformations; do not distort)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 8,
       "reviewStatus": "restricted-display"
     }
   ],
@@ -1715,6 +1730,21 @@
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 3,
       "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "imf-datamapper",
+      "publisher": "International Monetary Fund (IMF) — DataMapper / World Economic Outlook (WEO)",
+      "datasetName": "IMF DataMapper API v1 — WEO key macro indicators (GDP growth, GDP per capita, PPP GDP, inflation, unemployment, government debt, fiscal balance, current account)",
+      "licenseName": "IMF Data Terms (free reuse with attribution; commercial reuse requires IMF permission)",
+      "licenseUrl": "https://www.imf.org/en/about/copyright-and-terms",
+      "attribution": "IMF, World Economic Outlook (WEO) Database / DataMapper, https://www.imf.org/external/datamapper/ (IMF Data Terms)",
+      "commercialUse": "no (non-commercial reuse; contact copyright@imf.org for commercial)",
+      "redistribution": "yes (non-commercial with IMF attribution and citation)",
+      "modification": "yes (state transformations; do not distort)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 8,
+      "reviewStatus": "restricted-display"
     }
   ]
 }

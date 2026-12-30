@@ -1,11 +1,11 @@
 {
   "schema": "51invest-source-candidates@1",
   "updatedAt": "2026-12-30",
-  "note": "候选数据源池（2026-12-30 R77 更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
+  "note": "候选数据源池（2026-12-30 R78 全网来源审计更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
-    "cleared": 16,
-    "review-needed": 4,
-    "link-only": 12,
+    "cleared": 17,
+    "review-needed": 15,
+    "link-only": 13,
     "rejected": 7
   },
   "candidates": [
@@ -669,6 +669,214 @@
       "integrated": true,
       "sourceId": "maddison",
       "notes": "GDP per capita（2011 年国际元，18 个经济体，1820–2022）已接入 snapshot 2026-12-30；原始 xlsx 与提取子集留档。"
+    },
+    {
+      "id": "imf-datamapper",
+      "name": "IMF DataMapper / World Economic Outlook (WEO)",
+      "url": "https://www.imf.org/external/datamapper/",
+      "category": "macro",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "Awesome Economic Data 复核"
+      ],
+      "licenseVerdict": "IMF Data Terms — free reuse with attribution (non-commercial); commercial redistribution needs IMF permission",
+      "licenseName": "IMF Data Terms",
+      "licenseUrl": "https://www.imf.org/en/about/copyright-and-terms",
+      "attribution": "IMF, World Economic Outlook (WEO) Database / DataMapper",
+      "termsCheckedAt": "2026-12-30",
+      "status": "cleared",
+      "priority": "P0",
+      "integrated": true,
+      "sourceId": "imf-datamapper",
+      "notes": "2026-12-30 已接入：官方 DataMapper API v1 可读；新增 8 指标（实际 GDP 增长率、人均 GDP、PPP GDP、通胀、失业率、政府总债务、财政净借贷、经常账户余额），16 个经济体 + 世界，1980–2025 历史值（不含预测）；新增 135 系列 / 5,761 点。"
+    },
+    {
+      "id": "oecd-sdmx",
+      "name": "OECD SDMX API (public dataflows)",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.STES",
+      "category": "macro",
+      "discoveredFrom": [
+        "R78 全网来源审计"
+      ],
+      "licenseVerdict": "OECD terms allow free reuse with attribution; SDMX endpoint reachable (dataflow XML 200) — indicator selection and data mapping pending",
+      "licenseName": "OECD terms and conditions (free reuse with attribution)",
+      "licenseUrl": "https://www.oecd.org/en/about/terms-conditions.html",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P1",
+      "integrated": false,
+      "notes": "2026-12-30 实测 OECD SDMX dataflow 端点 200（55,471 bytes XML）；OECD 条款允许免费复用并署名；尚未选定具体数据集与系列键，保持 review-needed。"
+    },
+    {
+      "id": "data-commons",
+      "name": "Google Data Commons API",
+      "url": "https://datacommons.org/",
+      "category": "macro",
+      "discoveredFrom": [
+        "R78 全网来源审计"
+      ],
+      "licenseVerdict": "API endpoint no response via proxy (000); access/terms unverified",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 实测 api.datacommons.org/v1/stat/all 经代理无响应（000）；访问方式与许可待核。"
+    },
+    {
+      "id": "unctadstat",
+      "name": "UNCTADstat Data Centre",
+      "url": "https://unctadstat.unctad.org/datacentre/",
+      "category": "trade",
+      "discoveredFrom": [
+        "R78 全网来源审计"
+      ],
+      "licenseVerdict": "Portal reachable (200); API/下载端点和许可条款待核",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 门户 200；贸易/投资/大宗商品/海运等数据；需进一步核 API 下载方式与 UN 条款。"
+    },
+    {
+      "id": "ember-electricity",
+      "name": "Ember — Yearly Electricity Data",
+      "url": "https://ember-energy.org/data/yearly-electricity-data/",
+      "category": "energy",
+      "discoveredFrom": [
+        "R78 全网来源审计"
+      ],
+      "licenseVerdict": "Data page returned 403 via proxy; access and licence to verify (CC BY 4.0 reported by Ember, not verified here)",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 经代理访问数据页 403；电力结构/排放数据；待直接 CSV/API 与许可核对。"
+    },
+    {
+      "id": "gapminder",
+      "name": "Gapminder Data",
+      "url": "https://www.gapminder.org/data/",
+      "category": "society",
+      "discoveredFrom": [
+        "R78 全网来源审计"
+      ],
+      "licenseVerdict": "Data page reachable (200); compilation overlaps existing World Bank/UN sources; license per dataset needs verification",
+      "termsCheckedAt": "2026-12-30",
+      "status": "link-only",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 页面 200；多为基础统计整理且与现有来源重叠，保留为外链/灵感，不进入构建。"
+    },
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank statistics (via DBnomics)",
+      "url": "https://www.bundesbank.de/en/statistics",
+      "category": "central-bank",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "DBnomics providers"
+      ],
+      "licenseVerdict": "DBnomics BUBA provider reachable; official Bundesbank terms to verify",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P1",
+      "integrated": false,
+      "notes": "2026-12-30 DBnomics BUBA provider 数据集可读、官网 200；德国央行利率/货币/银行统计；许可与系列键待核。"
+    },
+    {
+      "id": "boj",
+      "name": "Bank of Japan statistics (via DBnomics)",
+      "url": "https://www.boj.or.jp/en/statistics/",
+      "category": "central-bank",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "DBnomics providers"
+      ],
+      "licenseVerdict": "DBnomics BOJ provider reachable (BP/CGPI/SPPI); BOJ copyright terms to verify",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P1",
+      "integrated": false,
+      "notes": "2026-12-30 DBnomics BOJ provider 可读、官网 200；国际收支/企业物价/服务价格等；版权条款与系列键待核。"
+    },
+    {
+      "id": "statcan",
+      "name": "Statistics Canada (via DBnomics)",
+      "url": "https://www150.statcan.gc.ca/",
+      "category": "official-statistics",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "DBnomics providers"
+      ],
+      "licenseVerdict": "DBnomics STATCAN provider reachable; official website 403 via proxy; Open Licence terms to verify",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P1",
+      "integrated": false,
+      "notes": "2026-12-30 DBnomics STATCAN 数据集可读；官网经代理 403；加拿大政府财政/人口等；许可与系列键待核。"
+    },
+    {
+      "id": "rba",
+      "name": "Reserve Bank of Australia statistics (via DBnomics)",
+      "url": "https://www.rba.gov.au/statistics/",
+      "category": "central-bank",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "DBnomics providers"
+      ],
+      "licenseVerdict": "DBnomics RBA provider reachable; official site 403 via proxy; terms to verify",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 DBnomics RBA 数据集可读；官网 403；政策利率/货币与金融统计；条款待核。"
+    },
+    {
+      "id": "harvard-atlas-economic-complexity",
+      "name": "Harvard Atlas of Economic Complexity",
+      "url": "https://atlas.hks.harvard.edu/",
+      "category": "trade",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "awesome-public-datasets"
+      ],
+      "licenseVerdict": "Site reachable (200); API/download and licence to verify",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 官网 200；经济复杂度 ECI/PCI 与贸易数据；与 World Bank Economic Fitness 部分互补；API/许可待核。"
+    },
+    {
+      "id": "euklems",
+      "name": "EUKLEMS productivity database",
+      "url": "https://euklems.eu/",
+      "category": "macro",
+      "discoveredFrom": [
+        "R78 全网来源审计",
+        "awesome-public-datasets"
+      ],
+      "licenseVerdict": "Site reachable (200); download and licence to verify",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 官网 200；行业级生产率/资本/劳动数据；许可与下载方式待核。"
+    },
+    {
+      "id": "ucdp",
+      "name": "UCDP Georeferenced Event Dataset API",
+      "url": "https://ucdp.uu.se/",
+      "category": "conflict",
+      "discoveredFrom": [
+        "R78 全网来源审计"
+      ],
+      "licenseVerdict": "API endpoint returned 401; access token/terms to verify (UCDP data commonly CC BY 4.0, not verified here)",
+      "termsCheckedAt": "2026-12-30",
+      "status": "review-needed",
+      "priority": "P2",
+      "integrated": false,
+      "notes": "2026-12-30 实测 ucdpapi.pcr.uu.se/gedevents 返回 401；需要 API 访问方式；冲突数据仅作另类背景，不进入公司数据。"
     }
   ]
 }

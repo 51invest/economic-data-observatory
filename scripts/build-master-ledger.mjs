@@ -90,6 +90,7 @@ const META = {
   'ice-bofa': ['us', 'market', 'money'],
   ilo: ['global', 'intl', 'labor'],
   imf: ['global', 'intl', 'prices'],
+  'imf-datamapper': ['global', 'intl', 'macro'],
   indeed: ['global', 'market', 'labor'],
   maddison: ['global', 'academic', 'macro'],
   nar: ['us', 'market', 'housing'],
@@ -134,6 +135,7 @@ const USE_ZH = {
   github: '仅展示按主题统计的公开仓库计数；不批量抓取代码，遵守 API 速率限制。',
   portwatch: '非商业展示与再分发，完整署名 Kpler / UN Global Platform / IMF PortWatch；商业再分发需 IMF 许可。',
   imf: '经 FRED 获取 IMF 大宗商品价格；非商业展示并署名 IMF/FRED，不批量再分发受限序列。',
+  'imf-datamapper': '用于 IMF WEO 宏观指标页与国别对比；非商业展示并署名 IMF，数据为 1980–2025 历史值（不含预测）。',
   fred: 'FRED 平台序列（TED 利差、穆迪 Aaa/Baa 企业债收益率）；非商业展示并署名 FRED/原始发布方，不批量再分发受限第三方序列。',
   prism: '用于气候指标页与“气候与粮仓”图室；署名 PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30。',
   'hm-land-registry': '用于 UKHPI 指标页与“英国房价脉搏”图室；署名 HM Land Registry 并注明是否修改；非官方统计。',
@@ -147,6 +149,7 @@ const USE_EN = {
   github: 'Repository topic counts only; no bulk code harvesting; respects API rate limits.',
   portwatch: 'Non-commercial display and redistribution with full Kpler / UN Global Platform / IMF PortWatch attribution; commercial reuse requires IMF permission.',
   imf: 'IMF commodity prices via FRED; non-commercial display with IMF/FRED attribution; no bulk redistribution of restricted series.',
+  'imf-datamapper': 'IMF WEO macro indicator pages and cross-country comparisons; non-commercial display with IMF attribution; 1980–2025 historical values only (no projections).',
   fred: 'FRED platform series (TED spread, Moody’s Aaa/Baa yields); non-commercial display with FRED/publisher attribution; no bulk redistribution of restricted third-party series.',
   prism: 'Climate indicator pages and the Climate & Harvest room; attribution: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30.',
   'hm-land-registry': 'UKHPI indicator pages and the UK House Price Pulse room; attribute HM Land Registry and indicate changes; not an official statistic.',
@@ -239,7 +242,7 @@ const candidateCounts = candidates.reduce((m, c) => { m[c.status] = (m[c.status]
 
 const payload = {
   schema: 'master-source-ledger/v1', generatedAt: new Date().toISOString(), asOf: DATE,
-  scope: '公开数据来源总台账：88 个 cleared 来源；候选池 39 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。',
+  scope: `公开数据来源总台账：${totals.sources} 个 cleared 来源；候选池 ${candidates.length} 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。`,
   totals, byType, byRegion, byTheme, reviewCounts, labels: { region: REGION, type: TYPE, theme: THEME, review: REVIEW },
   sources, candidateCounts, candidates,
   licenceReviewFile: 'data-sources/license-review-2026-Q4.json', licenceNextReview: '2027-03-31'
