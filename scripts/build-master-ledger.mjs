@@ -136,7 +136,7 @@ const USE_ZH = {
   portwatch: '非商业展示与再分发，完整署名 Kpler / UN Global Platform / IMF PortWatch；商业再分发需 IMF 许可。',
   imf: '经 FRED 获取 IMF 大宗商品价格；非商业展示并署名 IMF/FRED，不批量再分发受限序列。',
   'imf-datamapper': '用于 IMF WEO 宏观指标页与国别对比；非商业展示并署名 IMF，数据为 1980–2025 历史值（不含预测）。',
-  fred: 'FRED 平台序列（TED 利差、穆迪 Aaa/Baa 企业债收益率）；非商业展示并署名 FRED/原始发布方，不批量再分发受限第三方序列。',
+  fred: 'FRED 平台序列（TED 利差、穆迪 Aaa/Baa 企业债收益率、GDPNow 即时预测、WEI 每周经济指数）；非商业展示并署名 FRED/原始发布方，不批量再分发受限第三方序列。',
   prism: '用于气候指标页与“气候与粮仓”图室；署名 PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30。',
   'hm-land-registry': '用于 UKHPI 指标页与“英国房价脉搏”图室；署名 HM Land Registry 并注明是否修改；非官方统计。',
   faostat: '用于主粮产量指标页与“气候与粮仓”图室；署名 FAO, FAOSTAT（CC BY 4.0）并注明修改。',
@@ -150,7 +150,7 @@ const USE_EN = {
   portwatch: 'Non-commercial display and redistribution with full Kpler / UN Global Platform / IMF PortWatch attribution; commercial reuse requires IMF permission.',
   imf: 'IMF commodity prices via FRED; non-commercial display with IMF/FRED attribution; no bulk redistribution of restricted series.',
   'imf-datamapper': 'IMF WEO macro indicator pages and cross-country comparisons; non-commercial display with IMF attribution; 1980–2025 historical values only (no projections).',
-  fred: 'FRED platform series (TED spread, Moody’s Aaa/Baa yields); non-commercial display with FRED/publisher attribution; no bulk redistribution of restricted third-party series.',
+  fred: 'FRED platform series (TED spread, Moody’s Aaa/Baa yields, GDPNow nowcast, Weekly Economic Index); non-commercial display with FRED/publisher attribution; no bulk redistribution of restricted third-party series.',
   prism: 'Climate indicator pages and the Climate & Harvest room; attribution: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30.',
   'hm-land-registry': 'UKHPI indicator pages and the UK House Price Pulse room; attribute HM Land Registry and indicate changes; not an official statistic.',
   faostat: 'Staple crop production pages and the Climate & Harvest room; attribute FAO, FAOSTAT (CC BY 4.0) and indicate changes.',
@@ -270,13 +270,13 @@ md += `> 本表由 \`content/economic-data-observatory/scripts/build-master-ledg
 md += `## 一、总览\n\n`;
 md += `- **已清权并接入来源：${totals.sources} 个**（cleared + integrated），覆盖 **${fmt(totals.indicators)} 项原始指标 / ${fmt(totals.series)} 条序列 / ${fmt(totals.points)} 个观测点**。\n`;
 md += `- **许可复核（2026-Q4）**：标准 ${reviewCounts['verified-standard'] || 0} 个 / 观察 ${reviewCounts.watch || 0} 个 / 限展示 ${reviewCounts['restricted-display'] || 0} 个；下一次复核 **2027-03-31**。\n`;
-md += `- **候选池 39 条**：cleared ${candidateCounts.cleared || 0} / review-needed ${candidateCounts['review-needed'] || 0} / link-only ${candidateCounts['link-only'] || 0} / rejected ${candidateCounts.rejected || 0}；未接入来源与原因见第四节。\n`;
+md += `- **候选池 ${candidates.length} 条**：cleared ${candidateCounts.cleared || 0} / review-needed ${candidateCounts['review-needed'] || 0} / link-only ${candidateCounts['link-only'] || 0} / rejected ${candidateCounts.rejected || 0}；未接入来源与原因见第四节。\n`;
 md += `- **采集原则**：只接入许可明确允许展示与再分发（或明确标注仅展示边界）的公开来源；优先官方 API / 官方 bulk 文件 / 官方 SPARQL；官方站点受限时仅在已 cleared 的官方数据平台（如 FRED）获取并保留原始发布方署名；不绕过登录、付费、验证码或 403/429 限制；不做公司微观数据。\n\n`;
 
 md += `## 二、分门别类汇总\n\n### 2.1 按来源类型\n\n| 类型 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
 for (const r of byType) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(r.names.slice(0, 8).join('、'))}${r.names.length > 8 ? ' 等' : ''} |\n`;
 md += `\n### 2.2 按国家 / 地区\n\n| 地区 | 来源数 | 指标数 | 序列数 | 观测点 | 说明 / 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
-const regionNote = { global: '世界银行、IMF、BIS、OECD、UN、ILO、FAO、OWID、Maddison、GHG/气候、开放平台等', us: '美国联邦统计与央行、FRED 第三方美国序列、PRISM、美国高校与市场数据', uk: 'Bank of England、ONS、HM Land Registry', eu: 'ECB、Eurostat、EC AMECO', canada: 'Bank of Canada', china: '腾讯财经公开日 K（原始：上交所/港交所）' };
+const regionNote = { global: '世界银行、IMF、BIS、OECD、UN、ILO、FAO、OWID、Maddison、GHG/气候、开放平台等', us: '美国联邦统计与央行、FRED 第三方美国序列、亚特兰大联储 GDPNow、达拉斯联储 WEI、PRISM、美国高校与市场数据', uk: 'Bank of England、ONS、HM Land Registry', eu: 'ECB、Eurostat、EC AMECO', canada: 'Bank of Canada', china: '腾讯财经公开日 K（原始：上交所/港交所）' };
 for (const r of byRegion) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(regionNote[r.key] || '')} |\n`;
 md += `\n### 2.3 按主题 / 行业\n\n| 主题 / 行业 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
 for (const r of byTheme) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(r.names.slice(0, 6).join('、'))}${r.names.length > 6 ? ' 等' : ''} |\n`;
@@ -289,8 +289,8 @@ sources.forEach((s, i) => {
   md += `| ${i + 1} | \`${s.sourceId}\` | [${esc(s.publisher)}](${s.sourceUrl})<br>${esc(s.datasetName)} | ${s.regionZh} | ${s.typeZh} | ${s.themeZh} | ${s.indicatorCount} / ${fmt(s.seriesCount)} / ${fmt(s.pointsCount)} | ${esc(s.coverage)}（${s.frequencyZh}） | ${licText} | ${esc(s.useZh)} | ${s.licenseReviewZh} |\n`;
 });
 
-md += `\n## 四、候选池与未接入来源（39 条）\n\n`;
-md += `| 状态 | 数量 | 含义 |\n| --- | ---: | --- |\n| cleared | ${candidateCounts.cleared || 0} | 已清权并接入（见第三节 88 源中的 16 条；其余为早期快照来源池统计口径） |\n| review-needed | ${candidateCounts['review-needed'] || 0} | 访问受限或授权未核清，暂不接入 |\n| link-only | ${candidateCounts['link-only'] || 0} | 仅作外链/灵感或未来素材，不进入构建 |\n| rejected | ${candidateCounts.rejected || 0} | 许可不兼容或按既定范围不接入 |\n\n`;
+md += `\n## 四、候选池与未接入来源（${candidates.length} 条）\n\n`;
+md += `| 状态 | 数量 | 含义 |\n| --- | ---: | --- |\n| cleared | ${candidateCounts.cleared || 0} | 已清权并接入（见第三节 ${totals.sources} 源中的 ${candidateCounts.cleared || 0} 条） |\n| review-needed | ${candidateCounts['review-needed'] || 0} | 访问受限或授权未核清，暂不接入 |\n| link-only | ${candidateCounts['link-only'] || 0} | 仅作外链/灵感或未来素材，不进入构建 |\n| rejected | ${candidateCounts.rejected || 0} | 许可不兼容或按既定范围不接入 |\n\n`;
 md += `| 状态 | 来源 ID | 名称（链接） | 许可判定 | 说明 / 原因 |\n| --- | --- | --- | --- | --- |\n`;
 const statusOrder = ['review-needed', 'link-only', 'rejected', 'cleared'];
 candidates.sort((a, b) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status) || a.id.localeCompare(b.id));
@@ -309,7 +309,7 @@ md += `| CC0 1.0 | Wikimedia Pageviews、OpenAlex | 自由展示、再分发与�
 md += `| 仅展示 / 评论（受限） | 腾讯财经公开日 K、Alternative.me、GitHub API 元数据 | 仅网页展示与评论 | 不提供原始批量下载、不批量再分发；腾讯与 Alternative.me 为限展示复核项 |\n`;
 md += `| 学术/机构自定义条款 | PRISM、Opportunity Insights、arXiv | 展示与再分发（附署名/引用） | PRISM 署 PRISM Group, OSU, URL, 访问日期；Opportunity Insights 列出数据伙伴并引用论文；arXiv 仅元数据计数 |\n\n`;
 md += `## 六、维护与复现\n\n`;
-md += `- 数据文件：\`content/economic-data-observatory/data-sources/registry.json\`（1,544 项指标 / 88 源）、\`candidates.json\`（39 条）、\`license-review-2026-Q4.json\`（88 源季度复核）、\`master-ledger-${DATE}.json\` 与 \`.csv\`（本表）、\`core/docs/103-data-sources-master-ledger-${DATE}.md\`（本报告）。\n`;
+md += `- 数据文件：\`content/economic-data-observatory/data-sources/registry.json\`（${fmt(totals.indicators)} 项指标 / ${totals.sources} 源）、\`candidates.json\`（${candidates.length} 条）、\`license-review-2026-Q4.json\`（${lic.sources.length} 源季度复核）、\`master-ledger-${DATE}.json\` 与 \`.csv\`（本表）、\`core/docs/103-data-sources-master-ledger-${DATE}.md\`（本报告）。\n`;
 md += `- 重新生成：\`cd content/economic-data-observatory && node scripts/build-master-ledger.mjs\`。\n`;
 md += `- 公开页面（如已构建）：图表站 \`/ledger/\`（中文）与 \`/en/ledger/\`（英文），与 \`/sources/\` 指标级来源页互补；本表按来源汇总，\`/sources/\` 按指标逐项列出。\n`;
 md += `- 许可复核节奏：每季度复核全部 cleared 来源（下一次 2027-03-31）；如许可变化或来源不可用，先更新台账并在页面标记/替换，不以旧快照冒充最新。\n`;

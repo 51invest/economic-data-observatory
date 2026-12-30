@@ -154,7 +154,7 @@ for (const [id, ind] of merged) {
   });
 }
 const usedSources = Object.entries(SOURCES).filter(([id]) => counts[id]).map(([id, s]) => ({
-  sourceId: id, ...s, termsCheckedAt: '2026-12-29', licenseStatus: 'cleared', indicatorCount: counts[id]
+  sourceId: id, ...s, termsCheckedAt: s.termsCheckedAt || '2026-12-29', licenseStatus: 'cleared', indicatorCount: counts[id]
 }));
 const registry = {
   version: 3, scope: '51invest economic-data-observatory indicator source & licence ledger (R63 ledger standard)',

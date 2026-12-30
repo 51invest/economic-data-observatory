@@ -1,13 +1,13 @@
 {
   "schema": "master-source-ledger/v1",
-  "generatedAt": "2026-12-30T07:54:53.638Z",
+  "generatedAt": "2026-12-30T08:38:12.682Z",
   "asOf": "2026-12-30",
   "scope": "公开数据来源总台账：89 个 cleared 来源；候选池 52 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
   "totals": {
     "sources": 89,
-    "indicators": 1552,
-    "series": 5907,
-    "points": 418044
+    "indicators": 1554,
+    "series": 5909,
+    "points": 419096
   },
   "byType": [
     {
@@ -95,9 +95,9 @@
       "zh": "央行与金融监管",
       "en": "Central banks & financial authorities",
       "sources": 10,
-      "indicators": 37,
-      "series": 37,
-      "points": 50312,
+      "indicators": 39,
+      "series": 39,
+      "points": 51364,
       "names": [
         "fed",
         "fred",
@@ -237,9 +237,9 @@
       "zh": "美国",
       "en": "United States",
       "sources": 27,
-      "indicators": 142,
-      "series": 159,
-      "points": 125474,
+      "indicators": 144,
+      "series": 161,
+      "points": 126526,
       "names": [
         "bls",
         "treasury",
@@ -375,9 +375,9 @@
       "zh": "货币、利率与金融市场",
       "en": "Money, rates & financial markets",
       "sources": 17,
-      "indicators": 60,
-      "series": 84,
-      "points": 55862,
+      "indicators": 62,
+      "series": 86,
+      "points": 56914,
       "names": [
         "worldbank-gfd",
         "bis",
@@ -3260,15 +3260,17 @@
       "theme": "money",
       "themeZh": "货币、利率与金融市场",
       "themeEn": "Money, rates & financial markets",
-      "indicatorCount": 4,
-      "seriesCount": 4,
-      "pointsCount": 10860,
-      "coverage": "1983-01–2026-12",
+      "indicatorCount": 6,
+      "seriesCount": 6,
+      "pointsCount": 11912,
+      "coverage": "1983-01–2026-12-19",
       "frequencies": [
-        "monthly"
+        "monthly",
+        "quarterly",
+        "weekly"
       ],
-      "frequencyZh": "月度",
-      "frequencyEn": "monthly",
+      "frequencyZh": "月度 / 季度 / 周度",
+      "frequencyEn": "monthly / quarterly / weekly",
       "sourceUrl": "https://fred.stlouisfed.org/",
       "apiEndpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv",
       "licenseName": "FRED citation terms; original series licenses vary",
@@ -3286,8 +3288,8 @@
       "licenseReview": "watch",
       "licenseReviewZh": "观察",
       "licenseReviewEn": "Watch",
-      "useZh": "FRED 平台序列（TED 利差、穆迪 Aaa/Baa 企业债收益率）；非商业展示并署名 FRED/原始发布方，不批量再分发受限第三方序列。",
-      "useEn": "FRED platform series (TED spread, Moody’s Aaa/Baa yields); non-commercial display with FRED/publisher attribution; no bulk redistribution of restricted third-party series."
+      "useZh": "FRED 平台序列（TED 利差、穆迪 Aaa/Baa 企业债收益率、GDPNow 即时预测、WEI 每周经济指数）；非商业展示并署名 FRED/原始发布方，不批量再分发受限第三方序列。",
+      "useEn": "FRED platform series (TED spread, Moody’s Aaa/Baa yields, GDPNow nowcast, Weekly Economic Index); non-commercial display with FRED/publisher attribution; no bulk redistribution of restricted third-party series."
     },
     {
       "sourceId": "chicagofed",
