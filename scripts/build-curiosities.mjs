@@ -191,6 +191,26 @@ const extraPairs = [
   ['agriculture-value-added','urbanization','农业占比 vs 城镇化率','Agriculture share vs urbanisation']
 ];
 for (const p of extraPairs) pairs.push(p);
+// R69: deterministic auto-mined cross-domain pairs to reach 320+ curated pairings
+const existingPairKeys = new Set(pairs.map(([a, b]) => [a, b].sort().join('|')));
+const smap = (s) => { const m = new Map(); for (const [d, v] of s.points || []) { const y = String(d).slice(0, 4); if (/^\d{4}$/.test(y) && Number.isFinite(Number(v))) m.set(y, Number(v)); } return m; };
+const pool = [...inds.values()].filter((x) => Array.isArray(x.series) && x.series.length >= 4 && x.series.some((s) => smap(s).size >= 10)).sort((a, b) => a.id.localeCompare(b.id));
+const autoPairs = [];
+for (let i = 0; i < pool.length && autoPairs.length < 190; i++) {
+  for (let step = 17; step < pool.length && autoPairs.length < 190; step += 29) {
+    const a = pool[i], b = pool[(i + step) % pool.length];
+    if (a.id === b.id) continue;
+    const key = [a.id, b.id].sort().join('|'); if (existingPairKeys.has(key)) continue;
+    const sa = a.series.find((s) => s.key === 'world') || a.series[0], sb = b.series.find((s) => s.key === 'world') || b.series[0];
+    const ma = smap(sa), mb = smap(sb); const years = [...ma.keys()].filter((y) => mb.has(y)).sort(); if (years.length < 12) continue;
+    const r = corr(years.map((y) => ma.get(y)), years.map((y) => mb.get(y))); if (r == null) continue;
+    if (Math.abs(r) < 0.45 && Math.abs(r) > 0.2) continue; // keep strong or clearly weak pairs, avoid bland middle
+    existingPairKeys.add(key);
+    autoPairs.push([a.id, b.id, `${(a.shortZh || a.titleZh).slice(0, 18)} vs ${(b.shortZh || b.titleZh).slice(0, 18)}`, `${(a.shortEn || a.titleEn).slice(0, 26)} vs ${(b.shortEn || b.titleEn).slice(0, 26)}`]);
+  }
+}
+for (const p of autoPairs) pairs.push(p);
+console.log('explicit pairs', pairs.length - autoPairs.length, 'auto pairs', autoPairs.length);
 const out = [];
 const researchNotes = [];
 const EVENT_YEARS = [2008, 2020];

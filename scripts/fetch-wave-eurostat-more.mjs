@@ -1,0 +1,17 @@
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const DATE = '2026-12-29'; const RAW = path.join(ROOT, 'data', 'raw', DATE); fs.mkdirSync(RAW, { recursive: true });
+const added = []; const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
+const countries = [['LU','luxembourg','卢森堡','Luxembourg'],['MT','malta','马耳他','Malta'],['CY','cyprus','塞浦路斯','Cyprus'],['EE','estonia','爱沙尼亚','Estonia'],['LV','latvia','拉脱维亚','Latvia'],['LT','lithuania','立陶宛','Lithuania'],['SK','slovakia','斯洛伐克','Slovakia'],['SI','slovenia','斯洛文尼亚','Slovenia'],['HR','croatia','克罗地亚','Croatia'],['BG','bulgaria','保加利亚','Bulgaria'],['IS','iceland','冰岛','Iceland'],['CH','switzerland','瑞士','Switzerland'],['TR','turkiye','土耳其','Türkiye'],['RS','serbia','塞尔维亚','Serbia'],['MK','north-macedonia','北马其顿','North Macedonia']];
+for (const [iso,key,zh,en] of countries) {
+  try {
+    const url = `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?format=JSON&lang=EN&geo=${iso}&sex=T&age=TOTAL`;
+    const r = await fetch(url, { headers: { 'User-Agent': '51invest Data Observatory research@51invest.com' }, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const text = await r.text(); const j = JSON.parse(text);
+    const dims = j.id, sizes = j.size; const codes = {}; for (const d of dims) { const cat = j.dimension[d].category; if (cat?.index) codes[d] = Object.entries(cat.index).reduce((o, [k, v]) => (o[v] = k, o), {}); }
+    const pts = []; for (const [k, v] of Object.entries(j.value || {})) { let rem = Number(k); const coords = []; for (let i = dims.length - 1; i >= 0; i--) { coords[i] = rem % sizes[i]; rem = Math.floor(rem / sizes[i]); } const rec = {}; dims.forEach((d, i) => rec[d] = codes[d]?.[coords[i]] ?? String(coords[i])); if (/^\d{4}$/.test(rec.time || '') && Number.isFinite(Number(v))) pts.push([rec.time, Number(v)]); }
+    pts.sort((a, b) => a[0].localeCompare(b[0])); if (pts.length < 10) continue;
+    const rawName = `eurostat-demo-${iso}.json`; fs.writeFileSync(path.join(RAW, rawName), text, 'utf8');
+    added.push({ id: `eurostat-pop-${key}`, group: 'society', frequency: 'annual', chartType: 'line-area', titleZh: `${zh}人口（Eurostat）`, titleEn: `${en} population (Eurostat)`, shortZh: `${zh}人口`, shortEn: `${en} population`, unitZh: '人', unitEn: 'people', sourceZh: `Eurostat（demo_pjan，geo=${iso}，取数 ${DATE}）`, sourceEn: `Eurostat (demo_pjan, geo=${iso}, retrieved ${DATE})`, sourceUrl: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table?lang=en', licenseZh: 'Eurostat 数据，CC BY 4.0（署名 Eurostat）', licenseEn: 'Eurostat data, CC BY 4.0 (attribution Eurostat)', methodZh: 'demo_pjan 1 月 1 日人口，性别 T、年龄 TOTAL；空值不插值。', methodEn: 'demo_pjan population on 1 January, sex T, age TOTAL; nulls dropped.', readZh: [`${zh}人口`], readEn: [`${en} population`], limitsZh: ['人口估计随统计修订；Eurostat 口径可能调整。'], limitsEn: ['Population estimates are revised; Eurostat methodology may change.'], series: [{ key, nameZh: zh, nameEn: en, unitZh: '人', unitEn: 'people', points: pts }], sourceId: 'eurostat', code: `demo_pjan:${iso}`, rawFile: `data/raw/${DATE}/${rawName}`, rawSha256: sha(text) });
+  } catch (e) { console.log('skip', iso, e.message); }
+}
+fs.writeFileSync(path.join(ROOT, 'data', 'tmp-extra3.json'), JSON.stringify(added, null, 2) + '\n', 'utf8');
+console.log('EUROSTAT3 added', added.length);

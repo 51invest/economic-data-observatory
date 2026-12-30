@@ -1,6 +1,6 @@
-# 数据来源与许可台账（823 个指标 / 41 个已清权来源）
+# 数据来源与许可台账（1,512 个指标 / 74 个已清权来源）
 
-> 本表对应两期快照：`data/snapshots/2026-12-22/indicators.json`（29 项经济金融指标）与 `data/snapshots/2026-12-29/indicators.json`（794 项原始公开指标：WDI 720 项、OWID 24 项、BLS 11 项、Eurostat 9 项及 BoE/Fed/Treasury/BEA/Census/OECD/S&P DJI/NAR/NBER/Chicago Fed/Cleveland Fed/FEMA/OpenAlex/arXiv/ONS/BIS/Bank of Canada/UN Comtrade/GitHub/FRED 等；**无派生或合成指标**）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（12 篇）。机器可读版本见 [`registry.json`](registry.json)：823 条记录，覆盖全部 823 项指标的中英文许可字段与展示边界；`audit:sources` PASS（41 个 cleared 来源，823/823 完整）。
+> 本表对应两期快照：`data/snapshots/2026-12-22/indicators.json`（29 项）与 `data/snapshots/2026-12-29/indicators.json`（1,483 项原始公开指标：WDI 1,113 项、OWID 24 项、BLS/FRED 约 100 项、Eurostat 33 项、World Bank 其他数据集 30 个来源约 190 项、IMF 16、BIS 5、BoE/BoC/ONS/Comtrade/GitHub/OpenAlex/arXiv/FEMA/NASA POWER/Philadelphia Fed/St. Louis Fed 等；**无派生或合成指标**）。逐条登记网页展示、下载与再分发边界；本站为非商业免费发布，许可最终确认仍由权利人完成，本表不构成法律意见。原始抓取文件位于 `data/raw/`，方法教程见 `method/tutorials/`（12 篇）。机器可读版本见 [`registry.json`](registry.json)：1,512 条记录，覆盖全部 1,512 项指标的中英文许可字段与展示边界；`audit:sources` PASS（74 个 cleared 来源，1,512/1,512 完整）。
 
 | 指标 ID | 中文名 | 频率 | 来源 | 许可 / 展示边界 |
 | --- | --- | --- | --- | --- |
