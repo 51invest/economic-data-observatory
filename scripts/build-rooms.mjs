@@ -454,6 +454,180 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   });
 }
 
+// ---------- 17 招聘体温计 ----------
+{
+  const latestOf = (s) => { const pts = (s?.points || []).filter((p) => Number.isFinite(Number(p[1]))); return pts.length ? { v: Number(pts.at(-1)[1]), d: String(pts.at(-1)[0]) } : null; };
+  const barChart = (id, rows, zhTitle, enTitle, maxRows = 19) => {
+    const data = rows.map((s) => ({ s, l: latestOf(s) })).filter((x) => x.l).sort((a, b) => b.l.v - a.l.v).slice(0, maxRows);
+    const W = 580, H = 56 + data.length * 25 + 18, L = 138, R = 96, pw = W - L - R;
+    const vals = data.map((x) => x.l.v); const vmin = Math.min(0, ...vals), vmax = Math.max(0, ...vals); const span = vmax - vmin || 1;
+    const x = (v) => L + ((v - vmin) / span) * pw; const zero = x(0);
+    let body = text(14, 20, zhTitle, 13, 'currentColor', 'start', 700) + text(14, 36, enTitle, 10, 'currentColor', 'start', 400, 0.55);
+    data.forEach((xrow, i) => {
+      const y = 50 + i * 25; const col = PALETTE[i % PALETTE.length]; const val = xrow.l.v;
+      body += text(L - 8, y + 12, short(xrow.s.nameZh || xrow.s.nameEn || xrow.s.key, 15), 10.5, 'currentColor', 'end', 500, 0.8);
+      body += line(L, y + 8, L + pw, y + 8, 'currentColor', 1, 0.08);
+      const x1 = Math.min(zero, x(val)), x2 = Math.max(zero, x(val));
+      body += rect(x1, y, Math.max(2, x2 - x1), 15, col, 0.82, 3);
+      body += text(W - 12, y + 12, `${val >= 0 ? '+' : ''}${val.toFixed(2)}%`, 10.5, col, 'end', 700);
+    });
+    body += line(zero, 44, zero, H - 20, 'currentColor', 1, 0.3);
+    body += text(14, H - 8, `最新观察日期见各序列；数据来自 ${get(id).sourceZh?.slice(0, 52) || ''}`, 9.5, 'currentColor', 'start', 400, 0.5);
+    return { svg: svg(W, H, body, zhTitle), top: data[0], bottom: data.at(-1) };
+  };
+  const countryBars = barChart('indeed-wage-growth-country', seriesOf('indeed-wage-growth-country'), 'Indeed 招聘广告工资同比：10 国最新', 'Indeed posted wage growth: latest by country', 10);
+  const sectorBars = barChart('indeed-wage-growth-sector', seriesOf('indeed-wage-growth-sector'), 'Indeed 招聘广告工资同比：美国 19 行业', 'Indeed posted wage growth: US sectors', 19);
+  const variants = [
+    { key: 'countries', labelZh: '10 国招聘工资', labelEn: 'Countries', svg: countryBars.svg, indicatorIds: ['indeed-wage-growth-country'], captionZh: `最高 ${countryBars.top?.s.nameZh} ${countryBars.top?.l.v.toFixed(2)}%（${countryBars.top?.l.d}），最低 ${countryBars.bottom?.s.nameZh} ${countryBars.bottom?.l.v.toFixed(2)}%`, captionEn: `Highest ${countryBars.top?.s.nameEn} ${countryBars.top?.l.v.toFixed(2)}%, lowest ${countryBars.bottom?.s.nameEn} ${countryBars.bottom?.l.v.toFixed(2)}%` },
+    { key: 'sectors', labelZh: '美国 19 行业招聘工资', labelEn: 'US sectors', svg: sectorBars.svg, indicatorIds: ['indeed-wage-growth-sector'], captionZh: `最高 ${sectorBars.top?.s.nameZh} ${sectorBars.top?.l.v.toFixed(2)}%，最低 ${sectorBars.bottom?.s.nameZh} ${sectorBars.bottom?.l.v.toFixed(2)}%`, captionEn: `Highest ${sectorBars.top?.s.nameEn} ${sectorBars.top?.l.v.toFixed(2)}%, lowest ${sectorBars.bottom?.s.nameEn} ${sectorBars.bottom?.l.v.toFixed(2)}%` }
+  ];
+  addRoom({
+    slug: 'hiring-thermometer', titleZh: '招聘体温计', titleEn: 'Hiring Thermometer', subtitleZh: '哪些国家、哪些行业的招聘广告工资涨得最猛？', subtitleEn: 'Which countries and US sectors show the hottest posted-wage growth?',
+    howZh: '横条是 Indeed Hiring Lab 招聘广告工资同比增速最新观察值（%），按增速从高到低排序；颜色区分国家/行业。', howEn: 'Bars show latest Indeed Hiring Lab posted-wage growth YoY (%); sorted high to low; colours distinguish countries/sectors.',
+    methodZh: 'Indeed Wage Tracker 月度序列取最新有效点；原始 yoy 小数×100 转百分比；不插值。', methodEn: 'Latest valid monthly point from Indeed Wage Tracker; raw yoy decimal ×100; no interpolation.',
+    limitsZh: ['招聘广告工资不等于实际工资或全体就业；各国/行业样本量和职位组合不同，跨行业比较需谨慎。'], limitsEn: ['Posted wages are not actual pay or total employment; sample sizes and job mix differ across countries/sectors.'],
+    tags: ['hiring', 'wages', 'bars'], indicatorIds: ['indeed-wage-growth-country', 'indeed-wage-growth-sector'], variants
+  });
+}
+
+// ---------- 18 高频脉搏 ----------
+{
+  const monthAvg = (s) => { const m = new Map(); for (const [d, v] of s?.points || []) { const k = String(d).slice(0, 7); const n = Number(v); if (!/^\d{4}-\d{2}$/.test(k) || !Number.isFinite(n)) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(n); } const out = new Map(); for (const [k, a] of m) out.set(k, a.reduce((x, y) => x + y, 0) / a.length); return out; };
+  const baseOf = (m, year) => { const a = [...m.entries()].filter(([k]) => k.startsWith(year)).map(([, v]) => v); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0; };
+  const variants = [];
+  // variant 1: Oppins trio deviation from 2023 mean
+  {
+    const defs = [['oppins-employment-us', 'all', '就业（Paychex）', 'Employment'], ['oppins-job-postings-us', 'all', '新职位发布（Lightcast）', 'Job postings'], ['oppins-consumer-spending-us', 'all', '刷卡消费（Affinity）', 'Card spending']];
+    const data = defs.map(([id, key, zh, en], i) => { const m = monthAvg(pickSeries(id, key)); const base = baseOf(m, '2023'); return { id, zh, en, m, base, col: PALETTE[i] }; }).filter((d) => d.m.size > 6);
+    const common = [...new Set(data.flatMap((d) => [...d.m.keys()]))].filter((k) => data.every((d) => d.m.has(k)) && k >= '2021-01').sort();
+    const W = 600, H = 350, L = 52, R = 18, T = 42, B = 40, pw = W - L - R, ph = H - T - B;
+    const allVals = []; for (const d of data) for (const k of common) allVals.push(d.m.get(k) - d.base);
+    const mn = Math.min(...allVals), mx = Math.max(...allVals), pad = (mx - mn) * 0.12 || 1;
+    const x = (i) => L + (i / Math.max(1, common.length - 1)) * pw; const y = (v) => T + ph - ((v - (mn - pad)) / ((mx + pad) - (mn - pad))) * ph;
+    let body = text(14, 20, 'Oppins 高频三件套：相对 2023 年均值的偏离（百分点）', 13, 'currentColor', 'start', 700);
+    for (const tv of nice(mn - pad, mx + pad, 4)) { const yy = y(tv); body += line(L, yy, L + pw, yy, 'currentColor', 1, 0.1) + text(L - 7, yy + 4, `${tv >= 0 ? '+' : ''}${f1(tv)}`, 9.5, 'currentColor', 'end', 400, 0.6); }
+    body += line(L, y(0), L + pw, y(0), 'currentColor', 1.3, 0.45, '4 3');
+    data.forEach((d) => { const pts = common.map((k, i) => [x(i), y(d.m.get(k) - d.base), k, d.m.get(k) - d.base]); body += `<polyline fill="none" stroke="${d.col}" stroke-width="2.1" points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>`; const last = pts.at(-1); body += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.5" fill="${d.col}"/><text x="${(last[0] - 6).toFixed(1)}" y="${(last[1] - 8).toFixed(1)}" font-size="10" fill="${d.col}" text-anchor="end" font-weight="700">${esc(d.zh)}</text>`; });
+    body += text(L, H - 22, common[0], 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 22, common.at(-1), 9.5, 'currentColor', 'end', 400, 0.55) + text(L + pw / 2, H - 8, '共同月份（2021-01 起）；三条均为相对 2023 均值变化', 9.5, 'currentColor', 'middle', 400, 0.5);
+    variants.push({ key: 'trio', labelZh: '就业 / 职位 / 消费 三件套', labelEn: 'Employment, postings, spending', svg: svg(W, H, body, 'Oppins 高频三件套'), indicatorIds: defs.map((d) => d[0]), captionZh: `共同月份 ${common[0]}–${common.at(-1)}；三序列相对 2023 年均值偏离`, captionEn: `Common months ${common[0]}–${common.at(-1)}; deviations from 2023 mean` });
+  }
+  // variant 2: Indeed US wage vs Oppins job postings
+  {
+    const wMap = monthAvg(pickSeries('indeed-wage-growth-country', 'usa')); const pMap = monthAvg(pickSeries('oppins-job-postings-us', 'all'));
+    const common = [...new Set([...wMap.keys()])].filter((k) => pMap.has(k) && k >= '2021-01').sort();
+    const wb = baseOf(wMap, '2023'), pb = baseOf(pMap, '2023');
+    const W = 600, H = 330, L = 52, R = 18, T = 44, B = 38, pw = W - L - R, ph = H - T - B;
+    const vals = [...common.map((k) => wMap.get(k) - wb), ...common.map((k) => pMap.get(k) - pb)]; const mn = Math.min(...vals), mx = Math.max(...vals), pad = (mx - mn) * 0.12 || 1;
+    const x = (i) => L + (i / Math.max(1, common.length - 1)) * pw, y = (v) => T + ph - ((v - (mn - pad)) / ((mx + pad) - (mn - pad))) * ph;
+    let body = text(14, 20, '招聘工资 vs 新职位发布：相对 2023 均值的偏离（百分点）', 13, 'currentColor', 'start', 700);
+    for (const tv of nice(mn - pad, mx + pad, 4)) { const yy = y(tv); body += line(L, yy, L + pw, yy, 'currentColor', 1, 0.1) + text(L - 7, yy + 4, `${tv >= 0 ? '+' : ''}${f1(tv)}`, 9.5, 'currentColor', 'end', 400, 0.6); }
+    body += line(L, y(0), L + pw, y(0), 'currentColor', 1.3, 0.45, '4 3');
+    const addLine = (map, base, col, name) => { const pts = common.map((k, i) => [x(i), y(map.get(k) - base)]); body += `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>` + text(W - 12, T - 8 + (name.includes('职位') ? 14 : 0), name, 10.5, col, 'end', 700); };
+    addLine(wMap, wb, PALETTE[0], 'Indeed 美国招聘工资同比'); addLine(pMap, pb, PALETTE[3], 'Oppins 新职位发布');
+    body += text(L, H - 18, common[0], 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 18, common.at(-1), 9.5, 'currentColor', 'end', 400, 0.55);
+    variants.push({ key: 'wage-vs-postings', labelZh: '招聘工资 vs 职位发布', labelEn: 'Wages vs postings', svg: svg(W, H, body, '招聘工资 vs 新职位发布'), indicatorIds: ['indeed-wage-growth-country', 'oppins-job-postings-us'], captionZh: `共同月份 ${common[0]}–${common.at(-1)}；两条序列各自相对 2023 均值`, captionEn: `Common months ${common[0]}–${common.at(-1)}; each series vs its 2023 mean` });
+  }
+  // variant 3: TSA daily 2026
+  {
+    const s = pickSeries('tsa-checkpoint-travelers', 'tsa'); const pts = (s?.points || []).filter((p) => Number.isFinite(Number(p[1]))); const recent = pts.slice(-90);
+    const W = 600, H = 300, L = 52, R = 18, T = 40, B = 36, pw = W - L - R, ph = H - T - B;
+    const vals = recent.map((p) => Number(p[1])); const mn = Math.min(...vals) * 0.96, mx = Math.max(...vals) * 1.02;
+    const x = (i) => L + (i / Math.max(1, recent.length - 1)) * pw, y = (v) => T + ph - ((v - mn) / (mx - mn || 1)) * ph;
+    let body = text(14, 20, 'TSA 每日机场安检旅客人次（最近 90 天）', 13, 'currentColor', 'start', 700);
+    for (const tv of nice(mn, mx, 4)) { const yy = y(tv); body += line(L, yy, L + pw, yy, 'currentColor', 1, 0.1) + text(L - 7, yy + 4, `${(tv / 1e6).toFixed(1)}M`, 9.5, 'currentColor', 'end', 400, 0.6); }
+    const d = recent.map((p, i) => `${i ? 'L' : 'M'} ${x(i).toFixed(1)} ${y(Number(p[1])).toFixed(1)}`).join(' '); body += `<path d="${d}" fill="none" stroke="${PALETTE[1]}" stroke-width="2.1"/><path d="${d} L${x(recent.length - 1).toFixed(1)},${T + ph} L${L},${T + ph} Z" fill="${PALETTE[1]}" opacity="0.14"/>`;
+    const last = recent.at(-1); body += `<circle cx="${x(recent.length - 1).toFixed(1)}" cy="${y(Number(last[1])).toFixed(1)}" r="4" fill="${PALETTE[1]}"/>` + text(L, H - 18, String(recent[0][0]), 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 18, String(last[0]), 9.5, 'currentColor', 'end', 400, 0.55) + text(L + pw, 30, `最新 ${(Number(last[1]) / 1e6).toFixed(2)}M · ${last[0]}`, 10.5, PALETTE[1], 'end', 700);
+    variants.push({ key: 'tsa-recent', labelZh: 'TSA 每日出行（近 90 天）', labelEn: 'TSA daily travel (last 90 days)', svg: svg(W, H, body, 'TSA 每日出行'), indicatorIds: ['tsa-checkpoint-travelers'], captionZh: `最近 90 天：${recent[0][0]} 至 ${last[0]}；最新 ${Number(last[1]).toLocaleString('en-US')} 人次`, captionEn: `Last 90 days: ${recent[0][0]}–${last[0]}; latest ${Number(last[1]).toLocaleString('en-US')} passengers` });
+  }
+  addRoom({
+    slug: 'high-frequency-pulse', titleZh: '高频脉搏', titleEn: 'High-Frequency Pulse', subtitleZh: '就业、职位、刷卡消费与机场出行——同一周里，谁先动、谁后动？', subtitleEn: 'Employment, job postings, card spending and airport travel—what moves first?',
+    howZh: '每张图是一组高频序列的月度均值/最近 90 天；相对 2023 年均值的偏离统一以百分点表示；不同基线已明确标注。', howEn: 'Monthly averages / last 90 days; deviations from 2023 mean in percentage points; baselines stated.',
+    methodZh: '周度序列按日历月求算术平均；月度序列直接使用；2023 年均值作为各自基准；未做季节调整的二次处理。', methodEn: 'Weekly series averaged by calendar month; monthly series used directly; 2023 mean as each series baseline; no extra seasonal adjustment.',
+    limitsZh: ['各来源样本、季调与覆盖不同；偏离 2023 均值只是描述性对齐，不是同一指数；不能据此预测。'], limitsEn: ['Sources differ in sampling, seasonal adjustment and coverage; deviation from 2023 mean is descriptive alignment, not a common index or forecast.'],
+    tags: ['high-frequency', 'labor', 'daily'], indicatorIds: ['oppins-employment-us', 'oppins-job-postings-us', 'oppins-consumer-spending-us', 'indeed-wage-growth-country', 'tsa-checkpoint-travelers'], variants
+  });
+}
+
+// ---------- 19 高温与雨城 ----------
+{
+  const cities = [['shanghai', '上海', 'Shanghai'], ['new-york', '纽约', 'New York'], ['london', '伦敦', 'London'], ['tokyo', '东京', 'Tokyo']];
+  const variants = [];
+  // heat map hot days
+  {
+    const years = Array.from({ length: 45 }, (_, i) => String(1981 + i));
+    const maps = cities.map(([k]) => { const s = pickSeries('openmeteo-city-hot-days', k); const m = new Map((s?.points || []).map((p) => [String(p[0]), Number(p[1])])); return { k, m }; });
+    const vals = maps.flatMap((x) => [...x.m.values()].filter(Number.isFinite)); const mx = Math.max(...vals), mn = 0; const W = 620, H = 60 + cities.length * 60 + 26, L = 86, T = 42, cw = (W - L - 18) / years.length, ch = 46;
+    const lerp = (a, b, t) => Math.round(a + (b - a) * t); const hex = (c1, c2, t) => `rgb(${lerp(c1[0], c2[0], t)},${lerp(c1[1], c2[1], t)},${lerp(c1[2], c2[2], t)})`;
+    const cA = [255, 237, 160], cB = [230, 57, 70];
+    let body = text(14, 20, '城市高温日数（日最高温≥30°C，1981–2025）', 13, 'currentColor', 'start', 700);
+    cities.forEach(([k, zh], ri) => {
+      const oy = T + ri * 60; const { m } = maps.find((x) => x.k === k); body += text(L - 8, oy + ch / 2 + 4, zh, 11, 'currentColor', 'end', 600, 0.82);
+      years.forEach((yr, ci) => { const v = m.get(yr); const vv = Number.isFinite(v) ? v : null; const t = vv == null ? 0 : Math.max(0, Math.min(1, (vv - mn) / (mx - mn || 1))); body += `<rect x="${(L + ci * cw).toFixed(1)}" y="${oy}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${ch}" rx="2" fill="${vv == null ? 'currentColor' : hex(cA, cB, t)}" opacity="${vv == null ? 0.08 : 0.92}"><title>${zh} ${yr}: ${vv == null ? '缺数据' : vv + ' 天'}</title></rect>`; });
+    });
+    for (let yr = 1981; yr <= 2025; yr += 5) { const ci = yr - 1981; body += text(L + ci * cw + cw / 2, H - 14, String(yr), 9, 'currentColor', 'middle', 400, 0.55); }
+    body += text(W - 16, 34, `色阶 0 → ${mx} 天`, 9.5, 'currentColor', 'end', 400, 0.6);
+    variants.push({ key: 'hot-days', labelZh: '高温日数热力图', labelEn: 'Hot days heatmap', svg: svg(W, H, body, '城市高温日数热力图'), indicatorIds: ['openmeteo-city-hot-days'], captionZh: `4 城市 1981–2025 高温日数；最深色为年高温日数最多`, captionEn: `Hot days >=30°C for 4 cities, 1981–2025; darkest = most hot days` });
+  }
+  // precipitation lines
+  {
+    const W = 580, H = 320, L = 50, R = 18, T = 42, B = 36, pw = W - L - R, ph = H - T - B;
+    let body = text(14, 20, '城市年降水量（毫米，1981–2025）', 13, 'currentColor', 'start', 700);
+    const allVals = []; const lines = cities.map(([k, zh, en], i) => { const s = pickSeries('openmeteo-city-precipitation', k); const m = new Map((s?.points || []).map((p) => [String(p[0]), Number(p[1])])); const yrs = [...m.keys()].sort(); for (const y of yrs) if (Number.isFinite(m.get(y))) allVals.push(m.get(y)); return { k, zh, en, m, yrs, col: PALETTE[i] }; });
+    const mn = Math.min(...allVals) * 0.95, mx = Math.max(...allVals) * 1.03;
+    for (const tv of nice(mn, mx, 4)) { const yy = T + ph - ((tv - mn) / (mx - mn || 1)) * ph; body += line(L, yy, L + pw, yy, 'currentColor', 1, 0.1) + text(L - 7, yy + 4, Math.round(tv), 9.5, 'currentColor', 'end', 400, 0.6); }
+    lines.forEach((d) => { const pts = d.yrs.map((y, i) => [L + (i / Math.max(1, d.yrs.length - 1)) * pw, T + ph - ((d.m.get(y) - mn) / (mx - mn || 1)) * ph]); const last = pts.at(-1); body += `<polyline fill="none" stroke="${d.col}" stroke-width="2" points="${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>` + `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" fill="${d.col}"/>` + text(W - 12, T + 4 + lines.indexOf(d) * 14, `${d.zh} ${Math.round(d.m.get(d.yrs.at(-1)))}mm`, 10, d.col, 'end', 650); });
+    body += text(L, H - 14, '1981', 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 14, '2025', 9.5, 'currentColor', 'end', 400, 0.55);
+    variants.push({ key: 'precipitation', labelZh: '年降水量走势', labelEn: 'Annual precipitation', svg: svg(W, H, body, '城市年降水量走势'), indicatorIds: ['openmeteo-city-precipitation'], captionZh: '上海、纽约、伦敦、东京 1981–2025 年降水量（ERA5 网格点）', captionEn: 'Annual precipitation for Shanghai, New York, London, Tokyo (ERA5 grid)' });
+  }
+  addRoom({
+    slug: 'hot-wet-cities', titleZh: '高温与雨城', titleEn: 'Hot & Wet Cities', subtitleZh: '同一颗地球上，四座城市的炎热与降雨如何分道扬镳？', subtitleEn: 'How heat and rainfall diverged across four global cities.',
+    howZh: '热力图：每一格=城市×年份，颜色越深高温日数（≥30°C）越多；折线图：每年总降水量（mm）。', howEn: 'Heatmap: cell = city × year, darker = more days >=30°C; line chart: annual precipitation (mm).',
+    methodZh: 'Open-Meteo Archive API（ERA5）日度数据按日历年汇总；仅保留有效天数≥350 的年份；城市坐标取市中心近似点。', methodEn: 'Open-Meteo Archive API (ERA5) daily data aggregated by calendar year; years with >=350 valid days; city-centre points.',
+    limitsZh: ['再分析网格点而非城市气象站；30°C 阈值人为设定；降水量与高温日数受极端事件和网格误差影响，不代表气候预测。'], limitsEn: ['Reanalysis grid cells, not city stations; 30°C threshold is arbitrary; extremes and grid error matter; not climate forecasts.'],
+    tags: ['climate', 'cities', 'heatmap'], indicatorIds: ['openmeteo-city-hot-days', 'openmeteo-city-precipitation'], variants
+  });
+}
+
+// ---------- 20 债务山 ----------
+{
+  const s = pickSeries('us-federal-debt-outstanding', 'total'); const pub = pickSeries('us-federal-debt-outstanding', 'public'); const intra = pickSeries('us-federal-debt-outstanding', 'intragov');
+  const toYearly = (sr) => { const m = new Map(); for (const [d, v] of sr?.points || []) { const y = String(d).slice(0, 4); const n = Number(v); if (/^\d{4}$/.test(y) && Number.isFinite(n)) m.set(y, n); } return m; };
+  const mt = toYearly(s), mp = toYearly(pub), mi = toYearly(intra);
+  const years = [...mt.keys()].filter((y) => mp.has(y) && mi.has(y) && y >= 1993).sort();
+  const W = 600, H = 350, L = 54, R = 18, T = 42, B = 38, pw = W - L - R, ph = H - T - B;
+  const maxT = Math.max(...years.map((y) => mt.get(y) / 1000));
+  const x = (i) => L + (i / Math.max(1, years.length - 1)) * pw, y = (v) => T + ph - (v / (maxT * 1.05)) * ph;
+  let body = text(14, 20, '美国联邦债务山：公众持有 + 政府内部持有（万亿美元）', 13, 'currentColor', 'start', 700);
+  for (const tv of nice(0, maxT * 1.05, 4)) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+  const stacked = years.map((yr, i) => ({ x: x(i), pub: mp.get(yr) / 1000, intra: mi.get(yr) / 1000, total: mt.get(yr) / 1000 }));
+  const topPts = stacked.map((d) => `${d.x.toFixed(1)},${y(d.total).toFixed(1)}`).join(' ');
+  const midPts = stacked.map((d) => `${d.x.toFixed(1)},${y(d.pub).toFixed(1)}`).join(' ');
+  body += `<polygon fill="${PALETTE[3]}" opacity="0.72" points="${L},${T + ph} ${topPts} ${L + pw},${T + ph}"/>`;
+  body += `<polygon fill="${PALETTE[2]}" opacity="0.85" points="${L},${T + ph} ${midPts} ${L + pw},${T + ph}"/>`;
+  body += `<polyline fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.8" points="${topPts}"/>`;
+  body += rect(16, H - 26, 12, 10, PALETTE[2]) + text(34, H - 17, '公众持有', 10, 'currentColor', 'start', 500, 0.8) + rect(112, H - 26, 12, 10, PALETTE[3]) + text(130, H - 17, '政府内部持有', 10, 'currentColor', 'start', 500, 0.8);
+  body += text(L + pw, T - 10 + 0, `最新 ${years.at(-1)}：${(mt.get(years.at(-1)) / 1000).toFixed(2)} 万亿美元`, 10.5, PALETTE[3], 'end', 700);
+  body += text(L, H - 16, years[0], 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 16, years.at(-1), 9.5, 'currentColor', 'end', 400, 0.55);
+  const pubShare = years.map((yr) => ({ yr, share: mp.get(yr) / mt.get(yr) * 100 })); const lastShare = pubShare.at(-1);
+  let shareBody = text(14, 20, '公众持有占联邦债务比例（%）', 13, 'currentColor', 'start', 700);
+  const smin = Math.min(...pubShare.map((d) => d.share)) - 2, smax = Math.max(...pubShare.map((d) => d.share)) + 2;
+  const sy = (v) => T + ph - ((v - smin) / (smax - smin || 1)) * ph;
+  for (const tv of nice(smin, smax, 4)) shareBody += line(L, sy(tv), L + pw, sy(tv), 'currentColor', 1, 0.1) + text(L - 7, sy(tv) + 4, `${Math.round(tv)}%`, 9.5, 'currentColor', 'end', 400, 0.6);
+  const sPts = pubShare.map((d, i) => [x(i), sy(d.share), d.yr, d.share]); shareBody += `<polyline fill="none" stroke="${PALETTE[0]}" stroke-width="2.2" points="${sPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}"/>` + `<circle cx="${sPts.at(-1)[0].toFixed(1)}" cy="${sPts.at(-1)[1].toFixed(1)}" r="4" fill="${PALETTE[0]}"/>` + text(L + pw, 30, `最新 ${lastShare.yr}：${lastShare.share.toFixed(1)}%`, 10.5, PALETTE[0], 'end', 700);
+  shareBody += text(L, H - 16, years[0], 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, H - 16, years.at(-1), 9.5, 'currentColor', 'end', 400, 0.55);
+  const variants = [
+    { key: 'debt-mountain', labelZh: '债务山（堆叠面积）', labelEn: 'Debt mountain', svg: svg(W, H, body, '美国联邦债务山'), indicatorIds: ['us-federal-debt-outstanding'], captionZh: `联邦未偿债务总额：${years[0]}–${years.at(-1)}；最新 ${(mt.get(years.at(-1)) / 1000).toFixed(2)} 万亿美元`, captionEn: `Total federal debt ${years[0]}–${years.at(-1)}; latest $${(mt.get(years.at(-1)) / 1000).toFixed(2)}T` },
+    { key: 'public-share', labelZh: '公众持有占比', labelEn: 'Public share', svg: svg(W, H, shareBody, '公众持有占比'), indicatorIds: ['us-federal-debt-outstanding'], captionZh: `公众持有占债务总额比例：${years[0]}–${years.at(-1)}；最新 ${lastShare.share.toFixed(1)}%`, captionEn: `Public share of total debt ${years[0]}–${years.at(-1)}; latest ${lastShare.share.toFixed(1)}%` }
+  ];
+  addRoom({
+    slug: 'debt-mountain', titleZh: '债务山', titleEn: 'Debt Mountain', subtitleZh: '联邦债务如何一层层堆起来？公众持有的比例在缩小还是扩大？', subtitleEn: 'How has federal debt stacked up—and is the public share shrinking?',
+    howZh: '堆叠面积：下层=公众持有，上层=政府内部持有，顶部=未偿债务总额；以每年最后一个交易日为年度点，单位万亿美元。', howEn: 'Stacked area: bottom = public debt, top = intragovernmental holdings, top edge = total; yearly last observation in USD trillions.',
+    methodZh: 'U.S. Treasury Fiscal Data Debt to the Penny 日度数据按年取最后一个观察值；原始十亿美元÷1000 转万亿美元；公众持有占比=公众持有/总额。', methodEn: 'U.S. Treasury Fiscal Data Debt to the Penny daily series, last value per year, USD bn / 1000 to trillions; public share = public/total.',
+    limitsZh: ['债务存量受财政收支、债务上限与统计口径影响；不是债务/GDP，也不含未来利息成本预测。'], limitsEn: ['Debt stock depends on fiscal flows, debt limit and accounting; not debt/GDP and no interest-cost forecast.'],
+    tags: ['debt', 'fiscal', 'area'], indicatorIds: ['us-federal-debt-outstanding'], variants
+  });
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };
