@@ -10,12 +10,12 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 89,
-    "indicators": 1554,
+    "sources": 94,
+    "indicators": 1574,
     "reviewStatus": {
-      "verified-standard": 63,
+      "verified-standard": 67,
       "watch": 21,
-      "restricted-display": 5
+      "restricted-display": 6
     }
   },
   "flaggedForFollowUp": [
@@ -407,6 +407,21 @@
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 8,
+      "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "boj",
+      "publisher": "Bank of Japan",
+      "datasetName": "Bank of Japan Time-Series Data Search API (v1): Corporate Goods Price Index (PR01), Services Producer Price Index (PR02), Balance of Payments (BP01)",
+      "licenseName": "Bank of Japan copyright terms (non-commercial reproduction with Bank of Japan credit; no alteration)",
+      "licenseUrl": "https://www.boj.or.jp/en/about/copyright.htm",
+      "attribution": "Source: Bank of Japan (Time-Series Data Search, https://www.stat-search.boj.or.jp/)",
+      "commercialUse": "no (commercial copying/reproduction requires prior permission from the Bank of Japan)",
+      "redistribution": "yes (non-commercial copy/reproduction permitted with explicit Bank of Japan credit; contents must not be altered)",
+      "modification": "no (content may not be altered or erased without prior permission)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 3,
       "reviewStatus": "restricted-display"
     }
   ],
@@ -1745,6 +1760,81 @@
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 8,
       "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "oecd-sdmx",
+      "publisher": "Organisation for Economic Co-operation and Development (OECD)",
+      "datasetName": "OECD SDMX API — Key short-term economic indicators (OECD.SDD.STES / DSD_KEI@DF_KEI v4.0): harmonised unemployment rate, consumer prices YoY, long-term and short-term interest rates, composite leading indicators, real GDP QoQ growth",
+      "licenseName": "OECD Terms and Conditions (Data: reuse for any purpose incl. commercial with OECD citation/attribution)",
+      "licenseUrl": "https://www.oecd-ilibrary.org/en/about/terms-conditions.html",
+      "attribution": "OECD (2026), OECD Key short-term economic indicators (DSD_KEI@DF_KEI), OECD SDMX API, https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0/ (accessed 2026-12-30)",
+      "commercialUse": "yes (free reuse with OECD attribution under OECD Terms)",
+      "redistribution": "yes (with OECD attribution and citation)",
+      "modification": "yes (state changes; no OECD endorsement implied)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 6,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "bundesbank",
+      "publisher": "Deutsche Bundesbank",
+      "datasetName": "Deutsche Bundesbank statistics via DBnomics BUBA (BBIN1 central bank rates, BBDP1 price statistics, BBNZ1 national accounts ESA 2010, BBDL1 labour market)",
+      "licenseName": "ESCB statistics reuse policy (Deutsche Bundesbank): free reuse incl. commercial with source quotation; statistics incl. metadata not modified",
+      "licenseUrl": "https://www.bundesbank.de/resource/blob/621210/4acef2023eb61a0420fee6f2a2cbe064/mL/policy-reuse-escb-statistics-data.pdf",
+      "attribution": "Source: Deutsche Bundesbank statistics (via DBnomics BUBA provider); ESCB statistics reuse policy",
+      "commercialUse": "yes (ESCB statistics free reuse for any use, including commercial, with source quotation)",
+      "redistribution": "yes (quote source; statistics incl. metadata not modified)",
+      "modification": "no (statistics incl. metadata must not be modified)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 4,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "boj",
+      "publisher": "Bank of Japan",
+      "datasetName": "Bank of Japan Time-Series Data Search API (v1): Corporate Goods Price Index (PR01), Services Producer Price Index (PR02), Balance of Payments (BP01)",
+      "licenseName": "Bank of Japan copyright terms (non-commercial reproduction with Bank of Japan credit; no alteration)",
+      "licenseUrl": "https://www.boj.or.jp/en/about/copyright.htm",
+      "attribution": "Source: Bank of Japan (Time-Series Data Search, https://www.stat-search.boj.or.jp/)",
+      "commercialUse": "no (commercial copying/reproduction requires prior permission from the Bank of Japan)",
+      "redistribution": "yes (non-commercial copy/reproduction permitted with explicit Bank of Japan credit; contents must not be altered)",
+      "modification": "no (content may not be altered or erased without prior permission)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 3,
+      "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "statcan",
+      "publisher": "Statistics Canada (via DBnomics STATCAN)",
+      "datasetName": "Statistics Canada tables 10-10-0133-01, 36-10-0467-01, 36-10-0123-01, 12-10-0144-01 via DBnomics STATCAN (federal fiscal, general government gross debt, real GDP expenditure-based, international trade in services)",
+      "licenseName": "Statistics Canada Open Licence",
+      "licenseUrl": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "attribution": "Adapted from Statistics Canada, tables 10-10-0133-01, 36-10-0467-01, 36-10-0123-01, 12-10-0144-01 (via DBnomics STATCAN provider), reference dates 2026-09/2026-Q3/2026-10. This does not constitute an endorsement by Statistics Canada of this product.",
+      "commercialUse": "yes (Statistics Canada Open Licence permits use, reproduction, publishing, distribution and sale, including commercial, with source acknowledgement)",
+      "redistribution": "yes (reproduce accurately, acknowledge Statistics Canada source, do not imply endorsement)",
+      "modification": "yes (value-added/adapted products permitted with adapted source notice; do not misrepresent)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 4,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "rba",
+      "publisher": "Reserve Bank of Australia (via DBnomics RBA)",
+      "datasetName": "Reserve Bank of Australia tables F1.1 (Interest Rates and Yields: Money Market, monthly), G1 (Consumer Price Inflation), H5 (Labour Force) via DBnomics RBA provider",
+      "licenseName": "Reserve Bank of Australia Copyright and Disclaimer Notice (CC BY 4.0 with special terms for the Cash Rate and Financial Data; ABS-sourced data under ABS terms)",
+      "licenseUrl": "https://www.rba.gov.au/copyright/",
+      "attribution": "Source: Reserve Bank of Australia (2026), tables F1.1, G1, H5, via DBnomics RBA; CPI and labour force data sourced from the ABS; RBA does not endorse this product.",
+      "commercialUse": "yes (RBA notice permits personal or commercial use, reproduction, publication and communication with attribution; no implied endorsement or misrepresentation; no undisclosed fees)",
+      "redistribution": "yes (attribute “Source: Reserve Bank of Australia [year]” / “Source: RBA [year]”; ABS-sourced data remains Commonwealth of Australia copyright under ABS terms)",
+      "modification": "yes (CC BY 4.0 adaptation permitted for RBA material; cash rate/financial data may be used without misrepresentation; values unmodified here)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 3,
+      "reviewStatus": "verified-standard"
     }
   ]
 }

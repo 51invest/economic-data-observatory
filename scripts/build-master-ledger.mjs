@@ -28,7 +28,9 @@ const REGION = {
   uk: ['英国', 'United Kingdom'],
   eu: ['欧元区 / 欧盟', 'Euro area / EU'],
   canada: ['加拿大', 'Canada'],
-  china: ['中国 / 香港', 'China / Hong Kong']
+  china: ['中国 / 香港', 'China / Hong Kong'],
+  japan: ['日本', 'Japan'],
+  australia: ['澳大利亚', 'Australia']
 };
 const TYPE = {
   intl: ['国际组织与多边机构', 'International & multilateral organisations'],
@@ -66,6 +68,10 @@ const META = {
   ameco: ['eu', 'gov', 'macro'],
   arxiv: ['global', 'open', 'tech'],
   bankofcanada: ['canada', 'cb', 'money'],
+  boj: ['japan', 'cb', 'macro'],
+  statcan: ['canada', 'gov', 'macro'],
+  rba: ['australia', 'cb', 'macro'],
+  bundesbank: ['eu', 'cb', 'macro'],
   bea: ['us', 'gov', 'macro'],
   bis: ['global', 'intl', 'money'],
   bls: ['us', 'gov', 'prices'],
@@ -101,6 +107,7 @@ const META = {
   noaa: ['global', 'gov', 'energy'],
   nyfed: ['us', 'cb', 'money'],
   oecd: ['global', 'intl', 'macro'],
+  'oecd-sdmx': ['global', 'intl', 'macro'],
   ons: ['uk', 'gov', 'prices'],
   openalex: ['global', 'open', 'tech'],
   openmeteo: ['global', 'open', 'energy'],
@@ -136,6 +143,11 @@ const USE_ZH = {
   portwatch: '非商业展示与再分发，完整署名 Kpler / UN Global Platform / IMF PortWatch；商业再分发需 IMF 许可。',
   imf: '经 FRED 获取 IMF 大宗商品价格；非商业展示并署名 IMF/FRED，不批量再分发受限序列。',
   'imf-datamapper': '用于 IMF WEO 宏观指标页与国别对比；非商业展示并署名 IMF，数据为 1980–2025 历史值（不含预测）。',
+  'oecd-sdmx': '用于 OECD 调和失业率、CPI 同比、长短期利率、综合领先指标 CLI 与 GDP 环比指标页、主题图室与 Terminal 数据画板；按 OECD 条款署名并注明访问日期，不暗示 OECD 背书。',
+  bundesbank: '用于德国政策利率、CPI/HICP 同比、实际 GDP 链式指数与失业率指标页、图室与 Terminal 数据画板；经 DBnomics BUBA 获取并注明“Source: Deutsche Bundesbank statistics”，原值不改。',
+  boj: '用于日本企业物价指数 CGPI、企业服务价格指数 SPPI 与经常项目净额指标页、图室与 Terminal 数据画板；依据 BOJ 版权条款仅非商业展示并署名 Bank of Japan，原值不改。',
+  statcan: '用于加拿大联邦财政收支、一般政府债务、支出法实际 GDP 与服务贸易指标页、图室与 Terminal 数据画板；按 Statistics Canada Open Licence 标注“Adapted from Statistics Canada”。',
+  rba: '用于澳大利亚现金利率、CPI 通胀与劳动力市场（失业率/参与率/就业）指标页、图室与 Terminal 数据画板；按 RBA 版权声明署名“Source: Reserve Bank of Australia”，ABS 来源数据另注 ABS。',
   fred: 'FRED 平台序列（TED 利差、穆迪 Aaa/Baa 企业债收益率、GDPNow 即时预测、WEI 每周经济指数）；非商业展示并署名 FRED/原始发布方，不批量再分发受限第三方序列。',
   prism: '用于气候指标页与“气候与粮仓”图室；署名 PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30。',
   'hm-land-registry': '用于 UKHPI 指标页与“英国房价脉搏”图室；署名 HM Land Registry 并注明是否修改；非官方统计。',
@@ -150,6 +162,11 @@ const USE_EN = {
   portwatch: 'Non-commercial display and redistribution with full Kpler / UN Global Platform / IMF PortWatch attribution; commercial reuse requires IMF permission.',
   imf: 'IMF commodity prices via FRED; non-commercial display with IMF/FRED attribution; no bulk redistribution of restricted series.',
   'imf-datamapper': 'IMF WEO macro indicator pages and cross-country comparisons; non-commercial display with IMF attribution; 1980–2025 historical values only (no projections).',
+  'oecd-sdmx': 'OECD harmonised unemployment, CPI YoY, long/short-term rates, composite leading indicators and GDP QoQ pages, theme rooms and Terminal data studio; OECD citation with access date; no OECD endorsement implied.',
+  bundesbank: 'German policy rates, CPI/HICP YoY, real GDP chain-linked index and unemployment pages, theme rooms and Terminal data studio; via DBnomics BUBA with “Source: Deutsche Bundesbank statistics”, values unmodified.',
+  boj: 'Japan CGPI, SPPI and current account balance pages, theme rooms and Terminal data studio; non-commercial display with Bank of Japan credit under BOJ copyright terms, values unmodified.',
+  statcan: 'Canada federal fiscal, general government debt, real GDP and services trade pages, theme rooms and Terminal data studio; “Adapted from Statistics Canada” notice under the Open Licence.',
+  rba: 'Australia cash rate, CPI inflation and labour market (unemployment/participation/employment) pages, theme rooms and Terminal data studio; RBA attribution, ABS-sourced data noted.',
   fred: 'FRED platform series (TED spread, Moody’s Aaa/Baa yields, GDPNow nowcast, Weekly Economic Index); non-commercial display with FRED/publisher attribution; no bulk redistribution of restricted third-party series.',
   prism: 'Climate indicator pages and the Climate & Harvest room; attribution: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30.',
   'hm-land-registry': 'UKHPI indicator pages and the UK House Price Pulse room; attribute HM Land Registry and indicate changes; not an official statistic.',
@@ -276,7 +293,7 @@ md += `- **采集原则**：只接入许可明确允许展示与再分发（或�
 md += `## 二、分门别类汇总\n\n### 2.1 按来源类型\n\n| 类型 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
 for (const r of byType) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(r.names.slice(0, 8).join('、'))}${r.names.length > 8 ? ' 等' : ''} |\n`;
 md += `\n### 2.2 按国家 / 地区\n\n| 地区 | 来源数 | 指标数 | 序列数 | 观测点 | 说明 / 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
-const regionNote = { global: '世界银行、IMF、BIS、OECD、UN、ILO、FAO、OWID、Maddison、GHG/气候、开放平台等', us: '美国联邦统计与央行、FRED 第三方美国序列、亚特兰大联储 GDPNow、达拉斯联储 WEI、PRISM、美国高校与市场数据', uk: 'Bank of England、ONS、HM Land Registry', eu: 'ECB、Eurostat、EC AMECO', canada: 'Bank of Canada', china: '腾讯财经公开日 K（原始：上交所/港交所）' };
+const regionNote = { global: '世界银行、IMF、BIS、OECD、UN、ILO、FAO、OWID、Maddison、GHG/气候、开放平台等', us: '美国联邦统计与央行、FRED 第三方美国序列、亚特兰大联储 GDPNow、达拉斯联储 WEI、PRISM、美国高校与市场数据', uk: 'Bank of England、ONS、HM Land Registry', eu: 'ECB、Eurostat、EC AMECO、Deutsche Bundesbank', canada: 'Bank of Canada、Statistics Canada（经 DBnomics STATCAN：财政、债务、GDP、服务贸易）', china: '腾讯财经公开日 K（原始：上交所/港交所）', japan: 'Bank of Japan（CGPI、SPPI、国际收支）', australia: 'Reserve Bank of Australia（现金利率、CPI、劳动力）' };
 for (const r of byRegion) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(regionNote[r.key] || '')} |\n`;
 md += `\n### 2.3 按主题 / 行业\n\n| 主题 / 行业 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
 for (const r of byTheme) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(r.names.slice(0, 6).join('、'))}${r.names.length > 6 ? ' 等' : ''} |\n`;

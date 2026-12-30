@@ -698,14 +698,16 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "OECD terms allow free reuse with attribution; SDMX endpoint reachable (dataflow XML 200) — indicator selection and data mapping pending",
-      "licenseName": "OECD terms and conditions (free reuse with attribution)",
-      "licenseUrl": "https://www.oecd.org/en/about/terms-conditions.html",
+      "licenseVerdict": "OECD Terms and Conditions (Data): may be extracted, downloaded, copied, adapted, distributed, shared and embedded for any purpose including commercial use, with OECD citation/attribution incl. access date; no OECD endorsement implied (terms verified 2026-12-30 via indexed official terms; live terms page is Cloudflare-protected to bots)",
+      "licenseName": "OECD Terms and Conditions (Data reuse with OECD citation/attribution)",
+      "licenseUrl": "https://www.oecd-ilibrary.org/en/about/terms-conditions.html",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "2026-12-30 实测 OECD SDMX dataflow 端点 200（55,471 bytes XML）；OECD 条款允许免费复用并署名；尚未选定具体数据集与系列键，保持 review-needed。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R80/Wave B 首个来源）：OECD SDMX KEI 数据流 OECD.SDD.STES / DSD_KEI@DF_KEI v4.0，官方 csvfile 端点 200（多系列 JSON 仅返回部分观测，已改用 CSV）；新增 6 项原始指标 / 66 系列 / 24,746 点：oecd-unemployment-rate、oecd-cpi-yoy、oecd-long-term-rate、oecd-short-term-rate、oecd-leading-indicator、oecd-gdp-growth-qoq（9 大经济体 + OECD/G7/G20/EA20 可得汇总，月度 1990-01 起、季度 1990-Q1 起）。",
+      "sourceId": "oecd-sdmx",
+      "attribution": "OECD (2026), OECD Key short-term economic indicators (DSD_KEI@DF_KEI), OECD SDMX API, https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0/ (accessed 2026-12-30)"
     },
     {
       "id": "data-commons",
@@ -776,12 +778,16 @@
         "R78 全网来源审计",
         "DBnomics providers"
       ],
-      "licenseVerdict": "DBnomics BUBA provider reachable; official Bundesbank terms to verify",
+      "licenseVerdict": "ESCB statistics reuse policy (Deutsche Bundesbank): free reuse for any use incl. commercial with source quotation; statistics incl. metadata must not be modified; third-party data excluded (verified 2026-12-30)",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "2026-12-30 DBnomics BUBA provider 数据集可读、官网 200；德国央行利率/货币/银行统计；许可与系列键待核。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R80/Wave B，经 DBnomics BUBA provider）：4 项原始指标 / 8 系列 / 3,142 点——bundesbank-policy-rates（BBIN1 存款便利/主要再融资/边际贷款利率月末，1999-01–2026-06，3×330 点）、bundesbank-cpi-yoy（BBDP1 德国 CPI 同比 1949-06 起 925 点 + HICP 同比 1997-01 起 354 点）、bundesbank-real-gdp（BBNZ1 实际 GDP 链式指数，1970-Q1–2026-Q1，225 点）、bundesbank-unemployment-rate（BBDL1 登记失业率日历调整 415 点 + 欧盟标准化 233 点）。原值未修改；DBnomics 镜像索引 2026-07-01/02，止于 2026-06（GDP 2026-Q1），滞后已在 limits 说明。",
+      "sourceId": "bundesbank",
+      "licenseName": "ESCB statistics reuse policy (Deutsche Bundesbank)",
+      "licenseUrl": "https://www.bundesbank.de/resource/blob/621210/4acef2023eb61a0420fee6f2a2cbe064/mL/policy-reuse-escb-statistics-data.pdf",
+      "attribution": "Source: Deutsche Bundesbank statistics (via DBnomics BUBA provider); ESCB statistics reuse policy"
     },
     {
       "id": "boj",
@@ -792,12 +798,16 @@
         "R78 全网来源审计",
         "DBnomics providers"
       ],
-      "licenseVerdict": "DBnomics BOJ provider reachable (BP/CGPI/SPPI); BOJ copyright terms to verify",
+      "licenseVerdict": "Bank of Japan copyright terms: non-commercial copying/reproduction permitted with explicit Bank of Japan credit; commercial reproduction requires prior permission; content may not be altered or erased without prior permission (verified on BOJ copyright page 2026-12-30)",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "2026-12-30 DBnomics BOJ provider 可读、官网 200；国际收支/企业物价/服务价格等；版权条款与系列键待核。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R80/Wave B）：DBnomics BOJ 镜像止于 2024-05（索引 2024-06），改用日本银行官方 Time-Series Data Search API v1（getDataCode，无 API key，官方页 200，数据至 2026-11/2026-10）；新增 3 项原始指标 / 6 系列 / 3,328 点——boj-cgpi（PR01 全部商品指数 803 点 + 同比 791 点）、boj-sppi（PR02 全项目指数 503 点 + 同比 491 点）、boj-current-account（BP01 经常项目净额 原值 370 点 + 季调 370 点）；非商业署名边界，列入限展示。",
+      "sourceId": "boj",
+      "licenseName": "Bank of Japan copyright terms (non-commercial reproduction with credit; no alteration)",
+      "licenseUrl": "https://www.boj.or.jp/en/about/copyright.htm",
+      "attribution": "Source: Bank of Japan (Time-Series Data Search, https://www.stat-search.boj.or.jp/)"
     },
     {
       "id": "statcan",
@@ -808,12 +818,16 @@
         "R78 全网来源审计",
         "DBnomics providers"
       ],
-      "licenseVerdict": "DBnomics STATCAN provider reachable; official website 403 via proxy; Open Licence terms to verify",
+      "licenseVerdict": "Statistics Canada Open Licence: free worldwide use, reproduction, publishing, distribution and sale including commercial, with accurate reproduction and source acknowledgement; no endorsement implied; adapted products carry the Statistics Canada adaptation notice (official licence text verified 2026-12-30 via search retrieval; statcan.gc.ca direct curl 403, not bypassed)",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "2026-12-30 DBnomics STATCAN 数据集可读；官网经代理 403；加拿大政府财政/人口等；许可与系列键待核。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R80/Wave B）：官网 403 不绕过，经 DBnomics STATCAN 镜像（索引 2026-12-01~12-12）接入 4 项原始指标 / 14 系列 / 2,994 点——statcan-federal-fiscal（10100133 表 10-10-0133-01 预算余额/收入/支出/项目支出/公共债务利息，5×210 点，2009-04~2026-09）、statcan-gov-debt（36100467 表 36-10-0467-01 总债务/内债/外债，3×147 点，1990-Q1~2026-Q3）、statcan-real-gdp（36100123 表 36-10-0123-01 GDP/家庭消费/固定资本形成，3×263 点，1961-Q1~2026-Q3，2017 链式加元 SAAR）、statcan-services-trade（12100144 表 12-10-0144-01 服务出口/进口/差额，3×238 点，2007-01~2026-10）。镜像仅含 192 个数据集，不含 CPI/LFS/人口（18-10/14-10/17-10 均 404），未编造替代，缺口写入各指标 limits。",
+      "sourceId": "statcan",
+      "licenseName": "Statistics Canada Open Licence",
+      "licenseUrl": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "attribution": "Adapted from Statistics Canada, tables 10-10-0133-01, 36-10-0467-01, 36-10-0123-01, 12-10-0144-01 (via DBnomics STATCAN provider) — Statistics Canada does not endorse this product."
     },
     {
       "id": "rba",
@@ -824,12 +838,16 @@
         "R78 全网来源审计",
         "DBnomics providers"
       ],
-      "licenseVerdict": "DBnomics RBA provider reachable; official site 403 via proxy; terms to verify",
+      "licenseVerdict": "Reserve Bank of Australia Copyright and Disclaimer Notice: RBA material CC BY 4.0; Cash Rate and Financial Data special terms allow personal or commercial use, reproduction and distribution with attribution “Source: Reserve Bank of Australia [year]”/“Source: RBA [year]”, no implied endorsement, no misrepresentation, no undisclosed fees; ABS-sourced CPI and labour data remains Commonwealth copyright under ABS terms (RBA copyright page HTTP 200 verified 2026-12-30)",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P2",
-      "integrated": false,
-      "notes": "2026-12-30 DBnomics RBA 数据集可读；官网 403；政策利率/货币与金融统计；条款待核。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R80/Wave B）：RBA 官网实际可达（copyright 与 statistics/tables 均 200，此前“403”已不成立）；同时经 DBnomics RBA 镜像接入 3 项原始指标 / 10 系列 / 4,568 点——rba-cash-rate（F1.1 月度 现金利率目标 436 点 1990-08~2026-11 + 银行间隔夜现金利率 607 点 1976-05~2026-11）、rba-cpi（G1 季度 CPI 指数 418 点 1922-Q2~2026-Q3、同比 414 点 1923-Q2 起、季调季率 178 点 1982-Q2 起、截尾均值同比 175 点 1983-Q1 起，2025-09=100）、rba-unemployment（H5 月度 失业率/趋势/参与率/就业 各 585 点，1978-02~2026-10）；剔除 DBnomics 尾部 NA 未来占位，不插值不改值。",
+      "sourceId": "rba",
+      "licenseName": "Reserve Bank of Australia Copyright and Disclaimer Notice (CC BY 4.0 + cash-rate/financial-data terms; ABS terms for ABS data)",
+      "licenseUrl": "https://www.rba.gov.au/copyright/",
+      "attribution": "Source: Reserve Bank of Australia (2026), tables F1.1, G1, H5 (via DBnomics RBA); CPI and labour force data sourced from the ABS; RBA does not endorse this product."
     },
     {
       "id": "harvard-atlas-economic-complexity",
