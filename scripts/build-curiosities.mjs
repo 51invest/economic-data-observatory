@@ -188,7 +188,17 @@ const extraPairs = [
   ['poverty-rate','gdp-per-capita','贫困率 vs 人均 GDP','Poverty rate vs GDP per capita'],
   ['services-value-added','gdp-per-capita','服务业占比 vs 人均 GDP','Services share vs GDP per capita'],
   ['industry-value-added','gdp-per-capita','工业占比 vs 人均 GDP','Industry share vs GDP per capita'],
-  ['agriculture-value-added','urbanization','农业占比 vs 城镇化率','Agriculture share vs urbanisation']
+  ['agriculture-value-added','urbanization','农业占比 vs 城镇化率','Agriculture share vs urbanisation'],
+  // R76 / Wave D3: curated pairs for new indicators (first series semantics noted in titles)
+  ['wikimedia-econ-attention-en','us-cpi-yoy','英文维基“通胀”关注度 vs 美国 CPI 同比','English Wikipedia inflation attention vs US CPI YoY'],
+  ['wikimedia-econ-attention-zh','wikimedia-econ-attention-en','中文 vs 英文维基“通胀”关注度','Chinese vs English Wikipedia inflation attention'],
+  ['owid-happiness','gdp-per-capita','世界生活满意度 vs 世界人均 GDP','World life satisfaction vs world GDP per capita'],
+  ['owid-overweight-adults','gdp-per-capita','世界成年人超重比例 vs 世界人均 GDP','World adult overweight share vs world GDP per capita'],
+  ['owid-women-in-parliament','female-labor-participation','世界女性议员比例 vs 女性劳动参与率','World women in parliament vs female labour participation'],
+  ['owid-women-in-parliament','owid-urban-share','世界女性议员比例 vs 世界城镇化率','World women in parliament vs world urban share'],
+  ['portwatch-chokepoint-vessels','us-cpi-yoy','苏伊士运河通航船舶 vs 美国 CPI 同比','Suez vessel transits vs US CPI YoY'],
+  ['portwatch-chokepoint-vessels','portwatch-chokepoint-trade-volume','苏伊士运河通航船舶 vs 估计贸易量','Suez vessel transits vs estimated trade volume'],
+  ['ilo-informal-employment-rate','ilo-unemployment-rate','澳大利亚非正规就业比例 vs 失业率','Australia informal employment vs unemployment']
 ];
 for (const p of extraPairs) pairs.push(p);
 // R69: deterministic auto-mined cross-domain pairs to reach 320+ curated pairings
