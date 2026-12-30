@@ -1,0 +1,1090 @@
+{
+  "provider": "UNCTAD",
+  "retrievedAt": "2026-12-30T10:58:21.533Z",
+  "note": "Faithful concatenation of DBnomics v22 single-series API responses (one per series); values untouched.",
+  "dataset": {
+    "code": "FMCPIA21"
+  },
+  "records": [
+    {
+      "requestUrl": "https://api.db.nomics.world/v22/series/UNCTAD/FMCPIA21/A.index-base-2015.all-groups?observations=1",
+      "response": {
+        "_meta": {
+          "args": {
+            "align_periods": false,
+            "dataset_code": "FMCPIA21",
+            "dimensions": {},
+            "facets": false,
+            "format": "json",
+            "limit": 1000,
+            "metadata": true,
+            "observations": true,
+            "offset": 0,
+            "provider_code": "UNCTAD",
+            "q": "",
+            "series_code": "A.index-base-2015.all-groups"
+          },
+          "version": "22.1.17"
+        },
+        "dataset": {
+          "code": "FMCPIA21",
+          "dimensions_codes_order": [
+            "frequency",
+            "commodity",
+            "measure"
+          ],
+          "dimensions_labels": {
+            "commodity": "Commodity",
+            "frequency": "Frequency",
+            "measure": "Measure"
+          },
+          "dimensions_values_labels": {
+            "commodity": {
+              "agricultural-raw-materials": "Agricultural raw materials",
+              "all-food": "All food",
+              "all-groups": "All groups",
+              "all-groups-excl-fuels": "All groups excl. fuels",
+              "all-groups-excl-precious-metals": "All groups excl. precious metals",
+              "all-groups-excl-precious-metals-and-fuels": "All groups excl. precious metals and fuels",
+              "food": "Food",
+              "fuels": "Fuels",
+              "minerals-ores-and-metals": "Minerals, ores and metals",
+              "minerals-ores-and-non-precious-metals": "Minerals, ores and non-precious metals",
+              "precious-metals": "Precious metals",
+              "selected-groups": "Selected groups",
+              "tropical-beverages": "Tropical beverages",
+              "tropical-beverages-and-food": "Tropical beverages and food",
+              "vegetable-oilseeds-and-oils": "Vegetable oilseeds and oils"
+            },
+            "frequency": {
+              "A": "Annual",
+              "Q": "Quarterly"
+            },
+            "measure": {
+              "index-base-2015": "Index Base 2015"
+            }
+          },
+          "dir_hash": "115884cdddd63ca3fa1cc64fe08304c1a023ed37",
+          "indexed_at": "2022-04-04T17:58:34.213Z",
+          "name": "Free market commodity prices indices, annual (2015=100)",
+          "nb_series": 15,
+          "provider_code": "UNCTAD",
+          "provider_name": "United Nation Conference on Trade and Development",
+          "updated_at": "2020-02-07"
+        },
+        "errors": null,
+        "provider": {
+          "code": "UNCTAD",
+          "indexed_at": "2023-07-01T05:24:50.120Z",
+          "name": "United Nation Conference on Trade and Development",
+          "region": "World",
+          "slug": "unctad",
+          "terms_of_use": "http://unctadstat.unctad.org/EN/Copyright.html",
+          "website": "https://unctad.org/en/Pages/Home.aspx"
+        },
+        "series": {
+          "docs": [
+            {
+              "@frequency": "annual",
+              "dataset_code": "FMCPIA21",
+              "dataset_name": "Free market commodity prices indices, annual (2015=100)",
+              "dimensions": {
+                "commodity": "all-groups",
+                "frequency": "A",
+                "measure": "index-base-2015"
+              },
+              "indexed_at": "2022-04-04T17:58:34.213Z",
+              "period": [
+                "1995",
+                "1996",
+                "1997",
+                "1998",
+                "1999",
+                "2000",
+                "2001",
+                "2002",
+                "2003",
+                "2004",
+                "2005",
+                "2006",
+                "2007",
+                "2008",
+                "2009",
+                "2010",
+                "2011",
+                "2012",
+                "2013",
+                "2014",
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019"
+              ],
+              "period_start_day": [
+                "1995-01-01",
+                "1996-01-01",
+                "1997-01-01",
+                "1998-01-01",
+                "1999-01-01",
+                "2000-01-01",
+                "2001-01-01",
+                "2002-01-01",
+                "2003-01-01",
+                "2004-01-01",
+                "2005-01-01",
+                "2006-01-01",
+                "2007-01-01",
+                "2008-01-01",
+                "2009-01-01",
+                "2010-01-01",
+                "2011-01-01",
+                "2012-01-01",
+                "2013-01-01",
+                "2014-01-01",
+                "2015-01-01",
+                "2016-01-01",
+                "2017-01-01",
+                "2018-01-01",
+                "2019-01-01"
+              ],
+              "provider_code": "UNCTAD",
+              "series_code": "A.index-base-2015.all-groups",
+              "series_name": "Annual – All groups – Index Base 2015",
+              "value": [
+                46.28,
+                50.22,
+                48.14,
+                38.49,
+                41.12,
+                56.21,
+                51.43,
+                50.32,
+                60.46,
+                72.8,
+                98.24,
+                113.25,
+                125.11,
+                166.93,
+                114.16,
+                141.87,
+                182.38,
+                176.88,
+                170.25,
+                156.82,
+                100,
+                90.63,
+                106.36,
+                123.41,
+                114.22
+              ]
+            }
+          ],
+          "limit": 1000,
+          "num_found": 1,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "requestUrl": "https://api.db.nomics.world/v22/series/UNCTAD/FMCPIA21/A.index-base-2015.all-food?observations=1",
+      "response": {
+        "_meta": {
+          "args": {
+            "align_periods": false,
+            "dataset_code": "FMCPIA21",
+            "dimensions": {},
+            "facets": false,
+            "format": "json",
+            "limit": 1000,
+            "metadata": true,
+            "observations": true,
+            "offset": 0,
+            "provider_code": "UNCTAD",
+            "q": "",
+            "series_code": "A.index-base-2015.all-food"
+          },
+          "version": "22.1.17"
+        },
+        "dataset": {
+          "code": "FMCPIA21",
+          "dimensions_codes_order": [
+            "frequency",
+            "commodity",
+            "measure"
+          ],
+          "dimensions_labels": {
+            "commodity": "Commodity",
+            "frequency": "Frequency",
+            "measure": "Measure"
+          },
+          "dimensions_values_labels": {
+            "commodity": {
+              "agricultural-raw-materials": "Agricultural raw materials",
+              "all-food": "All food",
+              "all-groups": "All groups",
+              "all-groups-excl-fuels": "All groups excl. fuels",
+              "all-groups-excl-precious-metals": "All groups excl. precious metals",
+              "all-groups-excl-precious-metals-and-fuels": "All groups excl. precious metals and fuels",
+              "food": "Food",
+              "fuels": "Fuels",
+              "minerals-ores-and-metals": "Minerals, ores and metals",
+              "minerals-ores-and-non-precious-metals": "Minerals, ores and non-precious metals",
+              "precious-metals": "Precious metals",
+              "selected-groups": "Selected groups",
+              "tropical-beverages": "Tropical beverages",
+              "tropical-beverages-and-food": "Tropical beverages and food",
+              "vegetable-oilseeds-and-oils": "Vegetable oilseeds and oils"
+            },
+            "frequency": {
+              "A": "Annual",
+              "Q": "Quarterly"
+            },
+            "measure": {
+              "index-base-2015": "Index Base 2015"
+            }
+          },
+          "dir_hash": "115884cdddd63ca3fa1cc64fe08304c1a023ed37",
+          "indexed_at": "2022-04-04T17:58:34.213Z",
+          "name": "Free market commodity prices indices, annual (2015=100)",
+          "nb_series": 15,
+          "provider_code": "UNCTAD",
+          "provider_name": "United Nation Conference on Trade and Development",
+          "updated_at": "2020-02-07"
+        },
+        "errors": null,
+        "provider": {
+          "code": "UNCTAD",
+          "indexed_at": "2023-07-01T05:24:50.120Z",
+          "name": "United Nation Conference on Trade and Development",
+          "region": "World",
+          "slug": "unctad",
+          "terms_of_use": "http://unctadstat.unctad.org/EN/Copyright.html",
+          "website": "https://unctad.org/en/Pages/Home.aspx"
+        },
+        "series": {
+          "docs": [
+            {
+              "@frequency": "annual",
+              "dataset_code": "FMCPIA21",
+              "dataset_name": "Free market commodity prices indices, annual (2015=100)",
+              "dimensions": {
+                "commodity": "all-food",
+                "frequency": "A",
+                "measure": "index-base-2015"
+              },
+              "indexed_at": "2022-04-04T17:58:34.213Z",
+              "period": [
+                "1995",
+                "1996",
+                "1997",
+                "1998",
+                "1999",
+                "2000",
+                "2001",
+                "2002",
+                "2003",
+                "2004",
+                "2005",
+                "2006",
+                "2007",
+                "2008",
+                "2009",
+                "2010",
+                "2011",
+                "2012",
+                "2013",
+                "2014",
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019"
+              ],
+              "period_start_day": [
+                "1995-01-01",
+                "1996-01-01",
+                "1997-01-01",
+                "1998-01-01",
+                "1999-01-01",
+                "2000-01-01",
+                "2001-01-01",
+                "2002-01-01",
+                "2003-01-01",
+                "2004-01-01",
+                "2005-01-01",
+                "2006-01-01",
+                "2007-01-01",
+                "2008-01-01",
+                "2009-01-01",
+                "2010-01-01",
+                "2011-01-01",
+                "2012-01-01",
+                "2013-01-01",
+                "2014-01-01",
+                "2015-01-01",
+                "2016-01-01",
+                "2017-01-01",
+                "2018-01-01",
+                "2019-01-01"
+              ],
+              "provider_code": "UNCTAD",
+              "series_code": "A.index-base-2015.all-food",
+              "series_name": "Annual – All food – Index Base 2015",
+              "value": [
+                79.55,
+                78.21,
+                80.19,
+                72.57,
+                59.39,
+                58.22,
+                54.46,
+                54.88,
+                59.87,
+                65.18,
+                68.22,
+                75.86,
+                85.73,
+                113.7,
+                101.83,
+                114.04,
+                141.37,
+                132.2,
+                119.5,
+                118.54,
+                100,
+                103.64,
+                102.3,
+                95.64,
+                93.75
+              ]
+            }
+          ],
+          "limit": 1000,
+          "num_found": 1,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "requestUrl": "https://api.db.nomics.world/v22/series/UNCTAD/FMCPIA21/A.index-base-2015.fuels?observations=1",
+      "response": {
+        "_meta": {
+          "args": {
+            "align_periods": false,
+            "dataset_code": "FMCPIA21",
+            "dimensions": {},
+            "facets": false,
+            "format": "json",
+            "limit": 1000,
+            "metadata": true,
+            "observations": true,
+            "offset": 0,
+            "provider_code": "UNCTAD",
+            "q": "",
+            "series_code": "A.index-base-2015.fuels"
+          },
+          "version": "22.1.17"
+        },
+        "dataset": {
+          "code": "FMCPIA21",
+          "dimensions_codes_order": [
+            "frequency",
+            "commodity",
+            "measure"
+          ],
+          "dimensions_labels": {
+            "commodity": "Commodity",
+            "frequency": "Frequency",
+            "measure": "Measure"
+          },
+          "dimensions_values_labels": {
+            "commodity": {
+              "agricultural-raw-materials": "Agricultural raw materials",
+              "all-food": "All food",
+              "all-groups": "All groups",
+              "all-groups-excl-fuels": "All groups excl. fuels",
+              "all-groups-excl-precious-metals": "All groups excl. precious metals",
+              "all-groups-excl-precious-metals-and-fuels": "All groups excl. precious metals and fuels",
+              "food": "Food",
+              "fuels": "Fuels",
+              "minerals-ores-and-metals": "Minerals, ores and metals",
+              "minerals-ores-and-non-precious-metals": "Minerals, ores and non-precious metals",
+              "precious-metals": "Precious metals",
+              "selected-groups": "Selected groups",
+              "tropical-beverages": "Tropical beverages",
+              "tropical-beverages-and-food": "Tropical beverages and food",
+              "vegetable-oilseeds-and-oils": "Vegetable oilseeds and oils"
+            },
+            "frequency": {
+              "A": "Annual",
+              "Q": "Quarterly"
+            },
+            "measure": {
+              "index-base-2015": "Index Base 2015"
+            }
+          },
+          "dir_hash": "115884cdddd63ca3fa1cc64fe08304c1a023ed37",
+          "indexed_at": "2022-04-04T17:58:34.213Z",
+          "name": "Free market commodity prices indices, annual (2015=100)",
+          "nb_series": 15,
+          "provider_code": "UNCTAD",
+          "provider_name": "United Nation Conference on Trade and Development",
+          "updated_at": "2020-02-07"
+        },
+        "errors": null,
+        "provider": {
+          "code": "UNCTAD",
+          "indexed_at": "2023-07-01T05:24:50.120Z",
+          "name": "United Nation Conference on Trade and Development",
+          "region": "World",
+          "slug": "unctad",
+          "terms_of_use": "http://unctadstat.unctad.org/EN/Copyright.html",
+          "website": "https://unctad.org/en/Pages/Home.aspx"
+        },
+        "series": {
+          "docs": [
+            {
+              "@frequency": "annual",
+              "dataset_code": "FMCPIA21",
+              "dataset_name": "Free market commodity prices indices, annual (2015=100)",
+              "dimensions": {
+                "commodity": "fuels",
+                "frequency": "A",
+                "measure": "index-base-2015"
+              },
+              "indexed_at": "2022-04-04T17:58:34.213Z",
+              "period": [
+                "1995",
+                "1996",
+                "1997",
+                "1998",
+                "1999",
+                "2000",
+                "2001",
+                "2002",
+                "2003",
+                "2004",
+                "2005",
+                "2006",
+                "2007",
+                "2008",
+                "2009",
+                "2010",
+                "2011",
+                "2012",
+                "2013",
+                "2014",
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019"
+              ],
+              "period_start_day": [
+                "1995-01-01",
+                "1996-01-01",
+                "1997-01-01",
+                "1998-01-01",
+                "1999-01-01",
+                "2000-01-01",
+                "2001-01-01",
+                "2002-01-01",
+                "2003-01-01",
+                "2004-01-01",
+                "2005-01-01",
+                "2006-01-01",
+                "2007-01-01",
+                "2008-01-01",
+                "2009-01-01",
+                "2010-01-01",
+                "2011-01-01",
+                "2012-01-01",
+                "2013-01-01",
+                "2014-01-01",
+                "2015-01-01",
+                "2016-01-01",
+                "2017-01-01",
+                "2018-01-01",
+                "2019-01-01"
+              ],
+              "provider_code": "UNCTAD",
+              "series_code": "A.index-base-2015.fuels",
+              "series_name": "Annual – Fuels – Index Base 2015",
+              "value": [
+                36.64,
+                44.6,
+                42.07,
+                30.75,
+                38.23,
+                61.81,
+                55.92,
+                53.44,
+                66.76,
+                82.05,
+                118.3,
+                131.08,
+                143.53,
+                197.97,
+                121.57,
+                149.71,
+                197.68,
+                196.67,
+                194.39,
+                179.87,
+                100,
+                82.52,
+                103.88,
+                132.49,
+                115.78
+              ]
+            }
+          ],
+          "limit": 1000,
+          "num_found": 1,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "requestUrl": "https://api.db.nomics.world/v22/series/UNCTAD/FMCPIA21/A.index-base-2015.minerals-ores-and-metals?observations=1",
+      "response": {
+        "_meta": {
+          "args": {
+            "align_periods": false,
+            "dataset_code": "FMCPIA21",
+            "dimensions": {},
+            "facets": false,
+            "format": "json",
+            "limit": 1000,
+            "metadata": true,
+            "observations": true,
+            "offset": 0,
+            "provider_code": "UNCTAD",
+            "q": "",
+            "series_code": "A.index-base-2015.minerals-ores-and-metals"
+          },
+          "version": "22.1.17"
+        },
+        "dataset": {
+          "code": "FMCPIA21",
+          "dimensions_codes_order": [
+            "frequency",
+            "commodity",
+            "measure"
+          ],
+          "dimensions_labels": {
+            "commodity": "Commodity",
+            "frequency": "Frequency",
+            "measure": "Measure"
+          },
+          "dimensions_values_labels": {
+            "commodity": {
+              "agricultural-raw-materials": "Agricultural raw materials",
+              "all-food": "All food",
+              "all-groups": "All groups",
+              "all-groups-excl-fuels": "All groups excl. fuels",
+              "all-groups-excl-precious-metals": "All groups excl. precious metals",
+              "all-groups-excl-precious-metals-and-fuels": "All groups excl. precious metals and fuels",
+              "food": "Food",
+              "fuels": "Fuels",
+              "minerals-ores-and-metals": "Minerals, ores and metals",
+              "minerals-ores-and-non-precious-metals": "Minerals, ores and non-precious metals",
+              "precious-metals": "Precious metals",
+              "selected-groups": "Selected groups",
+              "tropical-beverages": "Tropical beverages",
+              "tropical-beverages-and-food": "Tropical beverages and food",
+              "vegetable-oilseeds-and-oils": "Vegetable oilseeds and oils"
+            },
+            "frequency": {
+              "A": "Annual",
+              "Q": "Quarterly"
+            },
+            "measure": {
+              "index-base-2015": "Index Base 2015"
+            }
+          },
+          "dir_hash": "115884cdddd63ca3fa1cc64fe08304c1a023ed37",
+          "indexed_at": "2022-04-04T17:58:34.213Z",
+          "name": "Free market commodity prices indices, annual (2015=100)",
+          "nb_series": 15,
+          "provider_code": "UNCTAD",
+          "provider_name": "United Nation Conference on Trade and Development",
+          "updated_at": "2020-02-07"
+        },
+        "errors": null,
+        "provider": {
+          "code": "UNCTAD",
+          "indexed_at": "2023-07-01T05:24:50.120Z",
+          "name": "United Nation Conference on Trade and Development",
+          "region": "World",
+          "slug": "unctad",
+          "terms_of_use": "http://unctadstat.unctad.org/EN/Copyright.html",
+          "website": "https://unctad.org/en/Pages/Home.aspx"
+        },
+        "series": {
+          "docs": [
+            {
+              "@frequency": "annual",
+              "dataset_code": "FMCPIA21",
+              "dataset_name": "Free market commodity prices indices, annual (2015=100)",
+              "dimensions": {
+                "commodity": "minerals-ores-and-metals",
+                "frequency": "A",
+                "measure": "index-base-2015"
+              },
+              "indexed_at": "2022-04-04T17:58:34.213Z",
+              "period": [
+                "1995",
+                "1996",
+                "1997",
+                "1998",
+                "1999",
+                "2000",
+                "2001",
+                "2002",
+                "2003",
+                "2004",
+                "2005",
+                "2006",
+                "2007",
+                "2008",
+                "2009",
+                "2010",
+                "2011",
+                "2012",
+                "2013",
+                "2014",
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019"
+              ],
+              "period_start_day": [
+                "1995-01-01",
+                "1996-01-01",
+                "1997-01-01",
+                "1998-01-01",
+                "1999-01-01",
+                "2000-01-01",
+                "2001-01-01",
+                "2002-01-01",
+                "2003-01-01",
+                "2004-01-01",
+                "2005-01-01",
+                "2006-01-01",
+                "2007-01-01",
+                "2008-01-01",
+                "2009-01-01",
+                "2010-01-01",
+                "2011-01-01",
+                "2012-01-01",
+                "2013-01-01",
+                "2014-01-01",
+                "2015-01-01",
+                "2016-01-01",
+                "2017-01-01",
+                "2018-01-01",
+                "2019-01-01"
+              ],
+              "provider_code": "UNCTAD",
+              "series_code": "A.index-base-2015.minerals-ores-and-metals",
+              "series_name": "Annual – Minerals, ores and metals – Index Base 2015",
+              "value": [
+                44.39,
+                42.1,
+                39.59,
+                34.7,
+                33.64,
+                36.4,
+                34.35,
+                35.46,
+                40.04,
+                49.19,
+                60.58,
+                86.31,
+                97.78,
+                117.04,
+                102,
+                136.28,
+                164.26,
+                152.88,
+                138.41,
+                120.72,
+                100,
+                104.6,
+                116.37,
+                117.83,
+                125.12
+              ]
+            }
+          ],
+          "limit": 1000,
+          "num_found": 1,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "requestUrl": "https://api.db.nomics.world/v22/series/UNCTAD/FMCPIA21/A.index-base-2015.precious-metals?observations=1",
+      "response": {
+        "_meta": {
+          "args": {
+            "align_periods": false,
+            "dataset_code": "FMCPIA21",
+            "dimensions": {},
+            "facets": false,
+            "format": "json",
+            "limit": 1000,
+            "metadata": true,
+            "observations": true,
+            "offset": 0,
+            "provider_code": "UNCTAD",
+            "q": "",
+            "series_code": "A.index-base-2015.precious-metals"
+          },
+          "version": "22.1.17"
+        },
+        "dataset": {
+          "code": "FMCPIA21",
+          "dimensions_codes_order": [
+            "frequency",
+            "commodity",
+            "measure"
+          ],
+          "dimensions_labels": {
+            "commodity": "Commodity",
+            "frequency": "Frequency",
+            "measure": "Measure"
+          },
+          "dimensions_values_labels": {
+            "commodity": {
+              "agricultural-raw-materials": "Agricultural raw materials",
+              "all-food": "All food",
+              "all-groups": "All groups",
+              "all-groups-excl-fuels": "All groups excl. fuels",
+              "all-groups-excl-precious-metals": "All groups excl. precious metals",
+              "all-groups-excl-precious-metals-and-fuels": "All groups excl. precious metals and fuels",
+              "food": "Food",
+              "fuels": "Fuels",
+              "minerals-ores-and-metals": "Minerals, ores and metals",
+              "minerals-ores-and-non-precious-metals": "Minerals, ores and non-precious metals",
+              "precious-metals": "Precious metals",
+              "selected-groups": "Selected groups",
+              "tropical-beverages": "Tropical beverages",
+              "tropical-beverages-and-food": "Tropical beverages and food",
+              "vegetable-oilseeds-and-oils": "Vegetable oilseeds and oils"
+            },
+            "frequency": {
+              "A": "Annual",
+              "Q": "Quarterly"
+            },
+            "measure": {
+              "index-base-2015": "Index Base 2015"
+            }
+          },
+          "dir_hash": "115884cdddd63ca3fa1cc64fe08304c1a023ed37",
+          "indexed_at": "2022-04-04T17:58:34.213Z",
+          "name": "Free market commodity prices indices, annual (2015=100)",
+          "nb_series": 15,
+          "provider_code": "UNCTAD",
+          "provider_name": "United Nation Conference on Trade and Development",
+          "updated_at": "2020-02-07"
+        },
+        "errors": null,
+        "provider": {
+          "code": "UNCTAD",
+          "indexed_at": "2023-07-01T05:24:50.120Z",
+          "name": "United Nation Conference on Trade and Development",
+          "region": "World",
+          "slug": "unctad",
+          "terms_of_use": "http://unctadstat.unctad.org/EN/Copyright.html",
+          "website": "https://unctad.org/en/Pages/Home.aspx"
+        },
+        "series": {
+          "docs": [
+            {
+              "@frequency": "annual",
+              "dataset_code": "FMCPIA21",
+              "dataset_name": "Free market commodity prices indices, annual (2015=100)",
+              "dimensions": {
+                "commodity": "precious-metals",
+                "frequency": "A",
+                "measure": "index-base-2015"
+              },
+              "indexed_at": "2022-04-04T17:58:34.213Z",
+              "period": [
+                "1995",
+                "1996",
+                "1997",
+                "1998",
+                "1999",
+                "2000",
+                "2001",
+                "2002",
+                "2003",
+                "2004",
+                "2005",
+                "2006",
+                "2007",
+                "2008",
+                "2009",
+                "2010",
+                "2011",
+                "2012",
+                "2013",
+                "2014",
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019"
+              ],
+              "period_start_day": [
+                "1995-01-01",
+                "1996-01-01",
+                "1997-01-01",
+                "1998-01-01",
+                "1999-01-01",
+                "2000-01-01",
+                "2001-01-01",
+                "2002-01-01",
+                "2003-01-01",
+                "2004-01-01",
+                "2005-01-01",
+                "2006-01-01",
+                "2007-01-01",
+                "2008-01-01",
+                "2009-01-01",
+                "2010-01-01",
+                "2011-01-01",
+                "2012-01-01",
+                "2013-01-01",
+                "2014-01-01",
+                "2015-01-01",
+                "2016-01-01",
+                "2017-01-01",
+                "2018-01-01",
+                "2019-01-01"
+              ],
+              "provider_code": "UNCTAD",
+              "series_code": "A.index-base-2015.precious-metals",
+              "series_name": "Annual – Precious metals – Index Base 2015",
+              "value": [
+                33.41,
+                33.57,
+                29.12,
+                26.53,
+                25.25,
+                25.83,
+                24.86,
+                27.98,
+                32.8,
+                37.76,
+                41,
+                56.17,
+                64.74,
+                79.91,
+                85.92,
+                109.56,
+                143.25,
+                148.19,
+                124.78,
+                111.04,
+                100,
+                107.12,
+                107.58,
+                107.55,
+                117.07
+              ]
+            }
+          ],
+          "limit": 1000,
+          "num_found": 1,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "requestUrl": "https://api.db.nomics.world/v22/series/UNCTAD/FMCPIA21/A.index-base-2015.agricultural-raw-materials?observations=1",
+      "response": {
+        "_meta": {
+          "args": {
+            "align_periods": false,
+            "dataset_code": "FMCPIA21",
+            "dimensions": {},
+            "facets": false,
+            "format": "json",
+            "limit": 1000,
+            "metadata": true,
+            "observations": true,
+            "offset": 0,
+            "provider_code": "UNCTAD",
+            "q": "",
+            "series_code": "A.index-base-2015.agricultural-raw-materials"
+          },
+          "version": "22.1.17"
+        },
+        "dataset": {
+          "code": "FMCPIA21",
+          "dimensions_codes_order": [
+            "frequency",
+            "commodity",
+            "measure"
+          ],
+          "dimensions_labels": {
+            "commodity": "Commodity",
+            "frequency": "Frequency",
+            "measure": "Measure"
+          },
+          "dimensions_values_labels": {
+            "commodity": {
+              "agricultural-raw-materials": "Agricultural raw materials",
+              "all-food": "All food",
+              "all-groups": "All groups",
+              "all-groups-excl-fuels": "All groups excl. fuels",
+              "all-groups-excl-precious-metals": "All groups excl. precious metals",
+              "all-groups-excl-precious-metals-and-fuels": "All groups excl. precious metals and fuels",
+              "food": "Food",
+              "fuels": "Fuels",
+              "minerals-ores-and-metals": "Minerals, ores and metals",
+              "minerals-ores-and-non-precious-metals": "Minerals, ores and non-precious metals",
+              "precious-metals": "Precious metals",
+              "selected-groups": "Selected groups",
+              "tropical-beverages": "Tropical beverages",
+              "tropical-beverages-and-food": "Tropical beverages and food",
+              "vegetable-oilseeds-and-oils": "Vegetable oilseeds and oils"
+            },
+            "frequency": {
+              "A": "Annual",
+              "Q": "Quarterly"
+            },
+            "measure": {
+              "index-base-2015": "Index Base 2015"
+            }
+          },
+          "dir_hash": "115884cdddd63ca3fa1cc64fe08304c1a023ed37",
+          "indexed_at": "2022-04-04T17:58:34.213Z",
+          "name": "Free market commodity prices indices, annual (2015=100)",
+          "nb_series": 15,
+          "provider_code": "UNCTAD",
+          "provider_name": "United Nation Conference on Trade and Development",
+          "updated_at": "2020-02-07"
+        },
+        "errors": null,
+        "provider": {
+          "code": "UNCTAD",
+          "indexed_at": "2023-07-01T05:24:50.120Z",
+          "name": "United Nation Conference on Trade and Development",
+          "region": "World",
+          "slug": "unctad",
+          "terms_of_use": "http://unctadstat.unctad.org/EN/Copyright.html",
+          "website": "https://unctad.org/en/Pages/Home.aspx"
+        },
+        "series": {
+          "docs": [
+            {
+              "@frequency": "annual",
+              "dataset_code": "FMCPIA21",
+              "dataset_name": "Free market commodity prices indices, annual (2015=100)",
+              "dimensions": {
+                "commodity": "agricultural-raw-materials",
+                "frequency": "A",
+                "measure": "index-base-2015"
+              },
+              "indexed_at": "2022-04-04T17:58:34.213Z",
+              "period": [
+                "1995",
+                "1996",
+                "1997",
+                "1998",
+                "1999",
+                "2000",
+                "2001",
+                "2002",
+                "2003",
+                "2004",
+                "2005",
+                "2006",
+                "2007",
+                "2008",
+                "2009",
+                "2010",
+                "2011",
+                "2012",
+                "2013",
+                "2014",
+                "2015",
+                "2016",
+                "2017",
+                "2018",
+                "2019"
+              ],
+              "period_start_day": [
+                "1995-01-01",
+                "1996-01-01",
+                "1997-01-01",
+                "1998-01-01",
+                "1999-01-01",
+                "2000-01-01",
+                "2001-01-01",
+                "2002-01-01",
+                "2003-01-01",
+                "2004-01-01",
+                "2005-01-01",
+                "2006-01-01",
+                "2007-01-01",
+                "2008-01-01",
+                "2009-01-01",
+                "2010-01-01",
+                "2011-01-01",
+                "2012-01-01",
+                "2013-01-01",
+                "2014-01-01",
+                "2015-01-01",
+                "2016-01-01",
+                "2017-01-01",
+                "2018-01-01",
+                "2019-01-01"
+              ],
+              "provider_code": "UNCTAD",
+              "series_code": "A.index-base-2015.agricultural-raw-materials",
+              "series_name": "Annual – Agricultural raw materials – Index Base 2015",
+              "value": [
+                99.16,
+                90.66,
+                83.87,
+                67.66,
+                66.78,
+                69.01,
+                63.39,
+                67,
+                74.43,
+                80.93,
+                86.27,
+                103.48,
+                114.75,
+                124.35,
+                104,
+                142.45,
+                177.42,
+                143.41,
+                130.83,
+                115.33,
+                100,
+                99.65,
+                104.94,
+                103.11,
+                99.07
+              ]
+            }
+          ],
+          "limit": 1000,
+          "num_found": 1,
+          "offset": 0
+        }
+      }
+    }
+  ]
+}

@@ -154,11 +154,11 @@
       "discoveredFrom": [
         "toddrjones/datasets"
       ],
-      "licenseVerdict": "Grid operator public data — verify redistribution terms",
+      "licenseVerdict": "Re-checked 2026-12-30: https://ercot.com/gridinfo/load/load_hist/index.html HTTP 403 (863 bytes) and dashboard API https://www.ercot.com/api/1/services/read/dashboards/todays-outlook.json HTTP 403 (862 bytes); no public scripted access without registration/API key; not bypassed; terms/API access to verify",
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：页面仍 403；保持 review-needed，未绕过。",
+      "notes": "2026-12-30 复测（R81/Wave C）：官网与看板 API 均 403，维持 review-needed；不绕过访问控制，未接入。",
       "termsCheckedAt": "2026-12-30"
     },
     {
@@ -170,11 +170,11 @@
         "DBnomics providers",
         "R70 GitHub research"
       ],
-      "licenseVerdict": "ENTSO-E Transparency Platform General Terms: reuse requires attribution; actual total load is NOT on the published List of Data Available for Free Re-use (prior TSO agreement may be required). DBnomics mirror exists but legal basis unverified.",
+      "licenseVerdict": "Re-checked 2026-12-30: https://transparency.entsoe.eu/ HTTP 200; official API requires a security token/registration; DBnomics ENTSOE provider reachable with 2 datasets (AGPT 330 series, ATL 36 series) but mirror is stale (DE.D index 2025-10-23, data ends 2025-10-22); ENTSO-E reuse/licence terms not yet cleared for redistribution",
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复核：DBnomics ENTSOE/ATL 有 36 国日度实际总负荷（2015-01-01–2025-10-22，索引 2025-10），但 ENTSO-E 免费复用清单只覆盖目前负荷预测等条目，实际总负荷未见列入，需 TSO 事先同意；官方 API 需 token。未绕过，不接入，保留 review-needed 待明确授权。",
+      "notes": "2026-12-30 复测（R81/Wave C）：门户 200；官方 API 需 token；DBnomics ENTSOE/ATL 可用但镜像止于 2025-10-22（索引 2025-10-23），且许可/注册条款未清；维持 review-needed，未接入、未绕过。",
       "licenseName": "ENTSO-E Transparency Platform General Terms and Conditions (actual total load not on free-reuse list)",
       "licenseUrl": "https://transparencyplatform.zendesk.com/hc/en-us/article_attachments/40921875159313",
       "termsCheckedAt": "2026-12-30"
@@ -207,11 +207,11 @@
         "happyendpointhq/awesome-alternative-data",
         "toddrjones/datasets"
       ],
-      "licenseVerdict": "Verify GDELT terms before redistribution",
+      "licenseVerdict": "Re-checked 2026-12-30: GDELT DOC 2.0 API https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=artlist&maxrecords=1&format=json returned HTTP 000 (no response within 30s; blocked/timeout); no bypass; terms of use still to review",
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：首页 200，DOC API 仍 429（query=inflation, maxrecords=2）；保持 review-needed，未绕过。",
+      "notes": "2026-12-30 复测（R81/Wave C）：API 000 超时无响应，维持 review-needed；未接入。",
       "termsCheckedAt": "2026-12-30"
     },
     {
@@ -316,11 +316,11 @@
       "discoveredFrom": [
         "happyendpointhq/awesome-alternative-data"
       ],
-      "licenseVerdict": "Dubai Pulse terms — verify",
+      "licenseVerdict": "Re-checked 2026-12-30: https://www.dubaipulse.gov.ae/data/dld-transactions/dld_transactions-open returned HTTP 000 (no response within 30s); no bypass; licence still to review",
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：仍无响应（HTTP 000）；保持 review-needed。",
+      "notes": "2026-12-30 复测（R81/Wave C）：Dubai Pulse 页面 000 无响应，维持 review-needed；未接入。",
       "termsCheckedAt": "2026-12-30"
     },
     {
@@ -717,12 +717,12 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "API endpoint no response via proxy (000); access/terms unverified",
+      "licenseVerdict": "Re-checked 2026-12-30: https://datacommons.org/ HTTP 200; https://api.datacommons.org/v1/bulk/lookup?nodes=geoId/06&property=name HTTP 401 without API key; API key requirement and terms/licence (data aggregated from multiple sources) not cleared; not bypassed",
       "termsCheckedAt": "2026-12-30",
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 实测 api.datacommons.org/v1/stat/all 经代理无响应（000）；访问方式与许可待核。"
+      "notes": "2026-12-30 复测（R81/Wave C）：站点 200，API 无 key 401，且为多来源聚合数据、许可需逐源核；维持 review-needed，未接入。"
     },
     {
       "id": "unctadstat",
@@ -732,12 +732,16 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "Portal reachable (200); API/下载端点和许可条款待核",
+      "licenseVerdict": "UNCTAD Data Hub FAQ: all materials copyrighted under Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO); data and metadata may be copied, duplicated and further distributed with attribution to “United Nations Trade and Development Data Hub (UNCTADstat)” (FAQ HTTP 200 verified 2026-12-30)",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P2",
-      "integrated": false,
-      "notes": "2026-12-30 门户 200；贸易/投资/大宗商品/海运等数据；需进一步核 API 下载方式与 UN 条款。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R81/Wave C）：官方 Data Centre 200，新 datamart API 需前端 path 参数、未用未文档化端点；经 DBnomics UNCTAD 镜像（索引 2022-04-04）接入 3 项原始指标 / 28 系列 / 430 点——unctad-liner-shipping-index（LSCIA 12 经济体 2004–2018，各 15 点）、unctad-commodity-price-indices（FMCPIA21 6 组 1995–2019，各 25 点，2015=100）、unctad-container-throughput（CPTA 10 经济体 2010–2019，各 10 点，TEU）。数据版本较旧已写入标题与 limits，不作为 2026 当年值；后续若 UNCTAD 公布脚本化 API/批量端点再刷新。",
+      "sourceId": "unctadstat",
+      "licenseName": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "attribution": "Source: United Nations Trade and Development Data Hub (UNCTADstat), via DBnomics UNCTAD mirror"
     },
     {
       "id": "ember-electricity",
@@ -747,12 +751,16 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "Data page returned 403 via proxy; access and licence to verify (CC BY 4.0 reported by Ember, not verified here)",
+      "licenseVerdict": "Ember data licence CC BY 4.0: any personal or commercial use/reproduction/adaptation with Ember attribution, no additional legal/technological restrictions (Ember Data API docs and Electricity Data Explorer verified 2026-12-30); 16.1 MB yearly CSV reachable 200 at files.ember-energy.org after old object-storage URL returned a moved notice",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P2",
-      "integrated": false,
-      "notes": "2026-12-30 经代理访问数据页 403；电力结构/排放数据；待直接 CSV/API 与许可核对。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入（R81/Wave C）：ember-energy.org 数据页直连 403，但官方 CSV 镜像 files.ember-energy.org 200（last-modified 2026-12-01，16.1 MB，数据 1985–2025）；旧对象存储域名文件仅返回 320 字节迁移提示，已按提示改用新地址。接入 3 项原始指标 / 41 系列 / 1,066 点——ember-electricity-mix（世界/中国/美国/欧盟 × 6 电源发电占比，24 系列 624 点）、ember-electricity-generation（4 区域 × 总发电/清洁/化石，12 系列 312 点，TWh）、ember-emissions-intensity（5 区域，5 系列 130 点，gCO2e/kWh）；2000–2025 年。",
+      "sourceId": "ember-electricity",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Yearly electricity data, Ember (2026), https://ember-energy.org/data/yearly-electricity-data/"
     },
     {
       "id": "gapminder",
@@ -858,12 +866,12 @@
         "R78 全网来源审计",
         "awesome-public-datasets"
       ],
-      "licenseVerdict": "Site reachable (200); API/download and licence to verify",
+      "licenseVerdict": "Reachable (200 at atlas.hks.harvard.edu/data-downloads); page says freely available public resource and encourages reuse/adaptation with citation, but no explicit open licence (e.g. CC BY) on the portal; API metadata/data endpoints 404; downloads through interactive data-downloads app / Dataverse with per-file citation requirements; no redistribution without clear licence conclusion",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "link-only",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 官网 200；经济复杂度 ECI/PCI 与贸易数据；与 World Bank Economic Fitness 部分互补；API/许可待核。"
+      "notes": "2026-12-30 复测（R81/Wave C）：atlas.hks.harvard.edu 与 /data-downloads 200；/api/metadata 与 /api/data 404；数据下载通过网页应用/Dataverse（每文件注明引用要求），未见明确开放许可标签；本轮不绕过、不复制数据，改 link-only 并保留官网/下载页外链。"
     },
     {
       "id": "euklems",
@@ -874,12 +882,12 @@
         "R78 全网来源审计",
         "awesome-public-datasets"
       ],
-      "licenseVerdict": "Site reachable (200); download and licence to verify",
+      "licenseVerdict": "Site and download page reachable (200); CSV/XLSX files served via public Dropbox links (national/labour/capital/growth accounts and variable list); no explicit licence statement found in the download page text; not integrated/redistributed without a clear licence conclusion",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "link-only",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 官网 200；行业级生产率/资本/劳动数据；许可与下载方式待核。"
+      "notes": "2026-12-30 复测（R81/Wave C）：euklems.eu 与 euklems-intanprod-llee.luiss.it/download/ 均 200；下载页列出 national/labour/capital/growth accounts CSV 与各国 xlsx 的 Dropbox 公开链接；页面未见明确许可条款（CC BY 等），不满足“先许可后抓取”，改 link-only 并保留外链，待官方许可说明后再评估。"
     },
     {
       "id": "ucdp",
@@ -889,12 +897,12 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "API endpoint returned 401; access token/terms to verify (UCDP data commonly CC BY 4.0, not verified here)",
+      "licenseVerdict": "Re-checked 2026-12-30: UCDP GED API https://ucdpapi.pcr.uu.se/api/gedevents/24.1?pagesize=1 returned HTTP 401 (65 bytes) without token/approval; also scope is armed-conflict event data outside core economic/life/environment focus",
       "termsCheckedAt": "2026-12-30",
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 实测 ucdpapi.pcr.uu.se/gedevents 返回 401；需要 API 访问方式；冲突数据仅作另类背景，不进入公司数据。"
+      "notes": "2026-12-30 复测（R81/Wave C）：API 无 token 401；且主题属武装冲突事件，超出宏观/生活/环境核心范围；维持 review-needed（低优先/不集成）。"
     }
   ]
 }

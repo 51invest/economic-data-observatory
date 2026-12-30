@@ -1039,6 +1039,128 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   });
 }
 
+// ---------- 32-36 IMF WEO theme rooms (R82 / Wave D3) ----------
+{
+  const C16 = [
+    ['usa', '美国', 'United States'], ['chn', '中国', 'China'], ['jpn', '日本', 'Japan'], ['deu', '德国', 'Germany'],
+    ['ind', '印度', 'India'], ['gbr', '英国', 'United Kingdom'], ['fra', '法国', 'France'], ['ita', '意大利', 'Italy'],
+    ['bra', '巴西', 'Brazil'], ['can', '加拿大', 'Canada'], ['kor', '韩国', 'Korea'], ['aus', '澳大利亚', 'Australia'],
+    ['esp', '西班牙', 'Spain'], ['mex', '墨西哥', 'Mexico'], ['idn', '印度尼西亚', 'Indonesia'], ['nld', '荷兰', 'Netherlands']
+  ];
+  const mean = (a) => a.reduce((s, v) => s + v, 0) / Math.max(1, a.length);
+  const avgByCountry = (id, fromYear, toYear) => {
+    const out = new Map();
+    for (const [k] of C16) {
+      const m = annualMap(pickSeries(id, k));
+      const vals = [...m.entries()].filter(([y]) => Number(y) >= fromYear && Number(y) <= toYear).map(([, v]) => v);
+      if (vals.length >= 5) out.set(k, { avg: mean(vals), n: vals.length });
+    }
+    return out;
+  };
+  const lineVariant = (id, keys, titleZh, titleEn, { fromYear = 1980, toYear = 2025 } = {}) => {
+    const series = keys.map((k) => { const s = pickSeries(id, k); if (!s) return null; const m = annualMap(s); return { k, nameZh: s.nameZh || k, nameEn: s.nameEn || k, pts: [...m.entries()].filter(([y]) => Number(y) >= fromYear && Number(y) <= toYear).sort((a, b) => a[0].localeCompare(b[0])) }; }).filter((x) => x && x.pts.length >= 3);
+    if (!series.length) return null;
+    const allVals = series.flatMap((s) => s.pts.map((p) => p[1])); const min = Math.min(...allVals), max = Math.max(...allVals); const ticks = nice(min, max, 5);
+    const W = 560, H = 310, L = 54, R = 106, T = 38, B = 34, pw = W - L - R, ph = H - T - B;
+    const x = (yr) => L + ((Number(yr) - fromYear) / Math.max(1, toYear - fromYear)) * pw; const y = (v) => T + ph - ((v - ticks[0]) / Math.max(1e-9, ticks.at(-1) - ticks[0])) * ph;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    for (const tv of ticks) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    if (ticks[0] < 0 && ticks.at(-1) > 0) body += line(L, y(0), L + pw, y(0), 'currentColor', 1.2, 0.35, '4 3');
+    for (const yr of [fromYear, Math.round((fromYear + toYear) / 2), toYear]) body += line(x(yr), T, x(yr), T + ph, 'currentColor', 1, 0.06) + text(x(yr), T + ph + 18, String(yr), 9.5, 'currentColor', 'middle', 400, 0.55);
+    series.forEach((s, i) => { const col = ENTITY_COLORS[s.k] || PALETTE[i % PALETTE.length]; body += `<polyline fill="none" stroke="${col}" stroke-width="2.1" opacity="0.9" points="${s.pts.map(([yr, v]) => `${x(yr).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`; const last = s.pts.at(-1); body += text(L + pw + 7, T + 6 + i * 17, `${s.nameZh} ${f1(last[1])}`, 9.5, col, 'start', 650); });
+    body += text(14, H - 10, 'IMF WEO 历史值（1980–2025），不做预测或插值；单位与口径见指标页', 8.8, 'currentColor', 'start', 400, 0.5);
+    return { svg: svg(W, H, body, titleZh), latest: series.map((s) => `${s.nameZh} ${f1(s.pts.at(-1)[1])}`).join('，'), latestEn: series.map((s) => `${s.nameEn} ${f1(s.pts.at(-1)[1])}`).join(', ') };
+  };
+  const scatterVariant = (xId, yId, xZh, xEn, yZh, yEn, titleZh, titleEn, fromYear, toYear, { logX = false, yearsAvgLabel = '' } = {}) => {
+    const xa = avgByCountry(xId, fromYear, toYear), ya = avgByCountry(yId, fromYear, toYear);
+    const pts = C16.filter(([k]) => xa.has(k) && ya.has(k)).map(([k, zh, en], i) => ({ k, zh, en, x: xa.get(k).avg, y: ya.get(k).avg, n: Math.min(xa.get(k).n, ya.get(k).n), col: ENTITY_COLORS[k] || PALETTE[i % PALETTE.length] }));
+    if (pts.length < 5) return null;
+    const r = corr(pts.map((p) => p.x), pts.map((p) => p.y));
+    const tx = logX ? pts.map((p) => Math.log10(Math.max(p.x, 1))) : pts.map((p) => p.x); const ty = pts.map((p) => p.y);
+    const xMin = Math.min(...tx), xMax = Math.max(...tx), yMin = Math.min(...ty), yMax = Math.max(...ty);
+    const xt = nice(xMin, xMax, 5), yt = nice(yMin, yMax, 5);
+    const W = 560, H = 390, L = 60, R = 26, T = 42, B = 50, pw = W - L - R, ph = H - T - B;
+    const xOf = (v) => L + ((logX ? Math.log10(Math.max(v, 1)) : v) - xt[0]) / Math.max(1e-9, xt.at(-1) - xt[0]) * pw;
+    const yOf = (v) => T + ph - (v - yt[0]) / Math.max(1e-9, yt.at(-1) - yt[0]) * ph;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700) + text(14, 35, `${yearsAvgLabel} 横轴：${xZh} · 纵轴：${yZh} · r = ${r == null ? '—' : r}（描述性）`, 9.5, 'currentColor', 'start', 400, 0.62);
+    for (const tv of yt) body += line(L, yOf(tv), L + pw, yOf(tv), 'currentColor', 1, 0.1) + text(L - 7, yOf(tv) + 4, logX ? f1(tv) : f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    for (const tv of xt) body += line(xOf(logX ? Math.pow(10, tv) : tv), T, xOf(logX ? Math.pow(10, tv) : tv), T + ph, 'currentColor', 1, 0.08) + text(xOf(logX ? Math.pow(10, tv) : tv), T + ph + 18, logX ? f1(Math.pow(10, tv)) : f1(tv), 9.5, 'currentColor', 'middle', 400, 0.6);
+    if (yt[0] < 0 && yt.at(-1) > 0) body += line(L, yOf(0), L + pw, yOf(0), 'currentColor', 1.1, 0.35, '4 3');
+    if (!logX && xt[0] < 0 && xt.at(-1) > 0) body += line(xOf(0), T, xOf(0), T + ph, 'currentColor', 1.1, 0.35, '4 3');
+    pts.forEach((p) => { const cx = xOf(p.x), cy = yOf(p.y); body += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.4" fill="${p.col}" opacity="0.92" stroke="#fff" stroke-width="1.2"><title>${esc(p.zh)}（${p.k.toUpperCase()}）: ${xZh} ${f1(p.x)} / ${yZh} ${f1(p.y)} · ${p.n} 年</title></circle>` + text(cx + 8, cy + 3.5, p.k.toUpperCase(), 9, 'currentColor', 'start', 650, 0.85); });
+    body += text(14, H - 12, 'IMF WEO 历史值均值；r 为探索性同期相关，不代表因果；样本为 16 个经济体', 8.8, 'currentColor', 'start', 400, 0.5);
+    const top = [...pts].sort((a, b) => b.y - a.y).slice(0, 2).map((p) => `${p.zh} ${f1(p.y)}`).join('、');
+    const low = [...pts].sort((a, b) => a.y - b.y).slice(0, 2).map((p) => `${p.zh} ${f1(p.y)}`).join('、');
+    return { svg: svg(W, H, body, titleZh), r, captionZh: `16 个经济体 ${yearsAvgLabel}均值：r=${r == null ? '—' : r}（描述性，非因果）；${yZh}最高 ${top}，最低 ${low}`, captionEn: `16 economies, ${yearsAvgLabel} averages: r=${r == null ? '—' : r} (descriptive, non-causal); highest ${yZh}: ${pts.slice().sort((a, b) => b.y - a.y).slice(0, 2).map((p) => `${p.en} ${f1(p.y)}`).join(', ')}` };
+  };
+  const addWeoRoom = (room) => addRoom({ schema: 'room/v1', ...room });
+
+  // 32 debt & growth mirror
+  {
+    const variants = [];
+    const sc = scatterVariant('imf-weo-government-debt', 'imf-weo-real-gdp-growth', '政府债务 %GDP', 'government debt %GDP', '实际 GDP 增速 %', 'real GDP growth %', '债务与增长双面镜：高债务伴随高增长还是低增长？', 'Debt and growth: do high-debt economies grow faster or slower?', 2001, 2025, { yearsAvgLabel: '2001–2025 均值' });
+    if (sc) variants.push({ key: 'debt-growth-scatter', labelZh: '债务 × 增长（16 经济体均值）', labelEn: 'Debt × growth (16-economy averages)', svg: sc.svg, indicatorIds: ['imf-weo-government-debt', 'imf-weo-real-gdp-growth'], captionZh: sc.captionZh, captionEn: sc.captionEn });
+    const debtLines = lineVariant('imf-weo-government-debt', ['jpn', 'usa', 'deu', 'chn'], '政府债务 %GDP：日本、美国、德国、中国（2001–2025）', 'Government debt %GDP: Japan, US, Germany, China (2001–2025)', { fromYear: 2001, toYear: 2025 });
+    if (debtLines) variants.push({ key: 'debt-lines', labelZh: '四国债务走势', labelEn: 'Debt paths for four economies', svg: debtLines.svg, indicatorIds: ['imf-weo-government-debt'], captionZh: '2025 年政府债务 %GDP：' + debtLines.latest, captionEn: '2025 government debt %GDP: ' + debtLines.latestEn });
+    const growthLines = lineVariant('imf-weo-real-gdp-growth', ['jpn', 'usa', 'deu', 'chn'], '实际 GDP 增速 %：日本、美国、德国、中国（2001–2025）', 'Real GDP growth %: Japan, US, Germany, China (2001–2025)', { fromYear: 2001, toYear: 2025 });
+    if (growthLines) variants.push({ key: 'growth-lines', labelZh: '四国增长走势', labelEn: 'Growth paths for four economies', svg: growthLines.svg, indicatorIds: ['imf-weo-real-gdp-growth'], captionZh: '2025 年实际 GDP 增速：' + growthLines.latest, captionEn: '2025 real GDP growth: ' + growthLines.latestEn });
+    addWeoRoom({ slug: 'debt-growth-mirror', titleZh: '债务与增长双面镜', titleEn: 'Debt–Growth Mirror', subtitleZh: '政府债务占 GDP 越高，增长就一定越低吗？16 个经济体 2001–2025 年的并排画像。', subtitleEn: 'Does higher government debt always mean slower growth? Sixteen economies, 2001–2025.', howZh: '散点图横轴为 2001–2025 年平均政府债务（%GDP），纵轴为同期平均实际 GDP 增速；折线图为日本、美国、德国、中国的年度走势。', howEn: 'Scatter: 2001–2025 average government debt (%GDP) on x, average real GDP growth on y; lines: annual paths for Japan, US, Germany, China.', methodZh: '取 IMF WEO 原始历史值（1980–2025，不含预测），2001–2025 共同年份按国家取算术平均；散点相关系数为 Pearson r（描述性）；不插值。', methodEn: 'Raw IMF WEO historical values (1980–2025, no forecasts); arithmetic mean over 2001–2025 common years by country; Pearson r on the scatter is descriptive; no interpolation.', limitsZh: ['债务与增长互为因果且受利率、汇率、人口与危机冲击影响；16 个经济体不是全球样本；均值散点掩盖国别时间路径，相关不等于因果。'], limitsEn: ['Debt and growth are jointly determined by rates, FX, demography and crises; 16 economies are not a global sample; average scatters hide country time paths; correlation is not causation.'], tags: ['imf', 'debt', 'growth', 'scatter'], indicatorIds: ['imf-weo-government-debt', 'imf-weo-real-gdp-growth'], variants });
+  }
+
+  // 33 inflation & unemployment
+  {
+    const variants = [];
+    const sc = scatterVariant('imf-weo-inflation', 'imf-weo-unemployment-rate', '通胀率 %', 'inflation %', '失业率 %', 'unemployment %', '通胀与失业的慢舞：菲利普斯曲线还灵吗？', 'Inflation and unemployment: is the Phillips curve still alive?', 1980, 2025, { yearsAvgLabel: '1980–2025 均值' });
+    if (sc) variants.push({ key: 'inflation-unemployment-scatter', labelZh: '通胀 × 失业（16 经济体均值）', labelEn: 'Inflation × unemployment (16-economy averages)', svg: sc.svg, indicatorIds: ['imf-weo-inflation', 'imf-weo-unemployment-rate'], captionZh: sc.captionZh, captionEn: sc.captionEn });
+    const infLines = lineVariant('imf-weo-inflation', ['usa', 'deu', 'jpn', 'chn'], '通货膨胀率 %：美国、德国、日本、中国（1980–2025）', 'Inflation %: US, Germany, Japan, China (1980–2025)', { fromYear: 1980, toYear: 2025 });
+    if (infLines) variants.push({ key: 'inflation-lines', labelZh: '四国通胀走势', labelEn: 'Inflation paths for four economies', svg: infLines.svg, indicatorIds: ['imf-weo-inflation'], captionZh: '2025 年通胀率：' + infLines.latest, captionEn: '2025 inflation: ' + infLines.latestEn });
+    const unLines = lineVariant('imf-weo-unemployment-rate', ['usa', 'deu', 'jpn', 'chn'], '失业率 %：美国、德国、日本、中国（1980–2025）', 'Unemployment %: US, Germany, Japan, China (1980–2025)', { fromYear: 1980, toYear: 2025 });
+    if (unLines) variants.push({ key: 'unemployment-lines', labelZh: '四国失业率走势', labelEn: 'Unemployment paths for four economies', svg: unLines.svg, indicatorIds: ['imf-weo-unemployment-rate'], captionZh: '2025 年失业率：' + unLines.latest, captionEn: '2025 unemployment: ' + unLines.latestEn });
+    addWeoRoom({ slug: 'inflation-unemployment-dance', titleZh: '通胀与失业的慢舞', titleEn: 'Inflation–Unemployment Dance', subtitleZh: '高通胀是否总伴随低失业？16 个经济体 45 年均值里找找看——但别急着下因果结论。', subtitleEn: 'Does high inflation always come with low unemployment? Sixteen economies over 45 years — without jumping to causal claims.', howZh: '散点图横轴 1980–2025 平均通胀，纵轴同期平均失业率；折线图为美国、德国、日本、中国的年度通胀与失业率。', howEn: 'Scatter: 1980–2025 average inflation vs average unemployment; lines: annual inflation and unemployment for US, Germany, Japan, China.', methodZh: 'IMF WEO 历史 CPI 年均通胀与失业率；按 1980–2025 共同年份取算术平均；Pearson r 仅作描述；缺失年份剔除。', methodEn: 'IMF WEO historical annual CPI inflation and unemployment; arithmetic mean over 1980–2025 common years; Pearson r descriptive only; missing years dropped.', limitsZh: ['各国通胀目标、劳动力统计口径与汇率制度差异很大；长期均值会抹平 1970s、2008、2020 等阶段性关系；散点与 r 不构成政策建议。'], limitsEn: ['Inflation targets, labour definitions and exchange-rate regimes differ widely; long-run averages erase period-specific relations (1970s, 2008, 2020); scatter and r are not policy advice.'], tags: ['imf', 'inflation', 'unemployment', 'phillips'], indicatorIds: ['imf-weo-inflation', 'imf-weo-unemployment-rate'], variants });
+  }
+
+  // 34 current account balance
+  {
+    const variants = [];
+    const sc1 = scatterVariant('imf-weo-current-account', 'imf-weo-real-gdp-growth', '经常账户 %GDP', 'current account %GDP', '实际 GDP 增速 %', 'real GDP growth %', '经常账户的天平：顺差国增长更快吗？', 'Current account scales: do surplus economies grow faster?', 1980, 2025, { yearsAvgLabel: '1980–2025 均值' });
+    if (sc1) variants.push({ key: 'current-account-growth-scatter', labelZh: '经常账户 × 增长', labelEn: 'Current account × growth', svg: sc1.svg, indicatorIds: ['imf-weo-current-account', 'imf-weo-real-gdp-growth'], captionZh: sc1.captionZh, captionEn: sc1.captionEn });
+    const sc2 = scatterVariant('imf-weo-gdp-per-capita-usd', 'imf-weo-current-account', '人均 GDP（美元，对数）', 'GDP per capita (USD, log)', '经常账户 %GDP', 'current account %GDP', '经常账户的天平：富国更倾向顺差还是逆差？', 'Current account scales: are richer economies in surplus or deficit?', 1980, 2025, { logX: true, yearsAvgLabel: '1980–2025 均值' });
+    if (sc2) variants.push({ key: 'current-account-income-scatter', labelZh: '人均 GDP × 经常账户', labelEn: 'GDP per capita × current account', svg: sc2.svg, indicatorIds: ['imf-weo-gdp-per-capita-usd', 'imf-weo-current-account'], captionZh: sc2.captionZh, captionEn: sc2.captionEn });
+    const lines = lineVariant('imf-weo-current-account', ['usa', 'chn', 'jpn', 'deu'], '经常账户余额 %GDP：美国、中国、日本、德国（1980–2025）', 'Current account %GDP: US, China, Japan, Germany (1980–2025)', { fromYear: 1980, toYear: 2025 });
+    if (lines) variants.push({ key: 'current-account-lines', labelZh: '四国经常账户走势', labelEn: 'Current account paths for four economies', svg: lines.svg, indicatorIds: ['imf-weo-current-account'], captionZh: '2025 年经常账户 %GDP：' + lines.latest, captionEn: '2025 current account %GDP: ' + lines.latestEn });
+    addWeoRoom({ slug: 'current-account-scales', titleZh: '经常账户的天平', titleEn: 'Current Account Scales', subtitleZh: '顺差与逆差如何分布在不同收入和增长的经济体之间？', subtitleEn: 'How are surpluses and deficits distributed across income and growth levels?', howZh: '两张散点图：经常账户 %GDP 对实际 GDP 增速、人均 GDP（对数）对经常账户 %GDP；折线图看美国、中国、日本、德国的年度经常账户。', howEn: 'Two scatters: current account %GDP vs real GDP growth, and log GDP per capita vs current account; lines for US, China, Japan, Germany.', methodZh: 'IMF WEO 历史值（1980–2025）；按共同年份取算术平均，人均 GDP 散点横轴取 log10 刻度；不插值、不外推。', methodEn: 'IMF WEO historical values (1980–2025); arithmetic means by common years; log10 scale for GDP per capita; no interpolation or extrapolation.', limitsZh: ['经常账户受油价、汇率、人口老龄化与全球储蓄过剩影响；人均 GDP 以现价美元计、受汇率影响；均值散点不显示危机年份的剧烈波动。'], limitsEn: ['Current accounts reflect oil, FX, ageing and global savings gluts; GDP per capita is current USD and FX-sensitive; mean scatters hide crisis-year swings.'], tags: ['imf', 'current-account', 'trade', 'scatter'], indicatorIds: ['imf-weo-current-account', 'imf-weo-real-gdp-growth', 'imf-weo-gdp-per-capita-usd'], variants });
+  }
+
+  // 35 deficit & debt snowball
+  {
+    const variants = [];
+    const sc = scatterVariant('imf-weo-government-balance', 'imf-weo-government-debt', '财政余额 %GDP', 'fiscal balance %GDP', '政府债务 %GDP', 'government debt %GDP', '赤字与债务的滚雪球：赤字越大，债务越高？', 'Deficits and debt: do larger deficits build higher debt?', 2001, 2025, { yearsAvgLabel: '2001–2025 均值' });
+    if (sc) variants.push({ key: 'balance-debt-scatter', labelZh: '财政余额 × 债务（16 经济体）', labelEn: 'Fiscal balance × debt (16 economies)', svg: sc.svg, indicatorIds: ['imf-weo-government-balance', 'imf-weo-government-debt'], captionZh: sc.captionZh, captionEn: sc.captionEn });
+    const balLines = lineVariant('imf-weo-government-balance', ['jpn', 'usa', 'deu', 'gbr'], '财政余额 %GDP：日本、美国、德国、英国（2001–2025）', 'Fiscal balance %GDP: Japan, US, Germany, UK (2001–2025)', { fromYear: 2001, toYear: 2025 });
+    if (balLines) variants.push({ key: 'balance-lines', labelZh: '四国财政余额走势', labelEn: 'Fiscal balance paths for four economies', svg: balLines.svg, indicatorIds: ['imf-weo-government-balance'], captionZh: '2025 年财政余额 %GDP：' + balLines.latest, captionEn: '2025 fiscal balance %GDP: ' + balLines.latestEn });
+    const debtLines = lineVariant('imf-weo-government-debt', ['jpn', 'usa', 'deu', 'gbr'], '政府债务 %GDP：日本、美国、德国、英国（2001–2025）', 'Government debt %GDP: Japan, US, Germany, UK (2001–2025)', { fromYear: 2001, toYear: 2025 });
+    if (debtLines) variants.push({ key: 'debt-lines', labelZh: '四国债务走势', labelEn: 'Debt paths for four economies', svg: debtLines.svg, indicatorIds: ['imf-weo-government-debt'], captionZh: '2025 年政府债务 %GDP：' + debtLines.latest, captionEn: '2025 government debt %GDP: ' + debtLines.latestEn });
+    addWeoRoom({ slug: 'deficit-debt-snowball', titleZh: '赤字与债务的滚雪球', titleEn: 'Deficit–Debt Snowball', subtitleZh: '持续赤字会把债务推高到哪里？增长率与利率谁跑得更快？', subtitleEn: 'Where do persistent deficits push debt — and is growth or the interest rate winning?', howZh: '散点图横轴为 2001–2025 年平均财政余额（%GDP，负值为赤字），纵轴平均政府债务（%GDP）；折线图看四国财政余额与债务的年度走势。', howEn: 'Scatter: 2001–2025 average fiscal balance (%GDP, negative = deficit) vs average debt; lines: annual balance and debt for four economies.', methodZh: 'IMF WEO 历史值 2001–2025 共同年份；财政余额为一般政府净借贷/净余额（%GDP）；均值相关系数仅作描述；不做利率—增长 r−g 推算。', methodEn: 'IMF WEO historical values 2001–2025 common years; fiscal balance is general government net lending/borrowing (%GDP); mean correlation descriptive only; no r−g projection.', limitsZh: ['债务动态取决于利率、增长、通胀与汇率，不能仅凭财政余额判断可持续性；日本、美国等债务水平与本国储蓄结构相关；样本仅 16 个经济体。'], limitsEn: ['Debt dynamics depend on interest rates, growth, inflation and FX, not on fiscal balance alone; Japan and the US debt levels reflect domestic savings structures; only 16 economies.'], tags: ['imf', 'fiscal', 'debt', 'scatter'], indicatorIds: ['imf-weo-government-balance', 'imf-weo-government-debt'], variants });
+  }
+
+  // 36 world growth ranking
+  {
+    const variants = [];
+    const rows = C16.map(([k, zh, en]) => { const l = latest('imf-weo-real-gdp-growth', k); return l ? { k, zh, en, v: l.value, year: l.year } : null; }).filter(Boolean).sort((a, b) => b.v - a.v);
+    if (rows.length >= 10) {
+      const W = 560, H = 42 + rows.length * 27 + 26, L = 66, R = 70, pw = W - L - R; const mx = Math.max(...rows.map((r) => Math.abs(r.v))), mn = Math.min(0, ...rows.map((r) => r.v));
+      let body = text(14, 20, `2025 年实际 GDP 增速排行（%，16 个经济体）`, 13, 'currentColor', 'start', 700);
+      const x0 = L + (0 - mn) / Math.max(1e-9, mx - mn) * pw;
+      rows.forEach((r, i) => { const yy = 42 + i * 27; const w = Math.abs(r.v) / Math.max(1e-9, mx - mn) * pw; const col = r.v >= 0 ? PALETTE[i % PALETTE.length] : '#e63946'; const bx = r.v >= 0 ? x0 : x0 - w; body += text(L - 8, yy + 13, r.zh, 10.5, 'currentColor', 'end', 550, 0.85) + rect(bx, yy, Math.max(2, w), 17, col, 0.85, 4) + text(W - 10, yy + 13, `${r.v >= 0 ? '+' : ''}${f1(r.v)}`, 10, col, 'end', 650); });
+      body += line(x0, 32, x0, H - 24, 'currentColor', 1, 0.35) + text(14, H - 9, 'IMF WEO 2025 历史值；不含预测；来源：IMF World Economic Outlook', 8.8, 'currentColor', 'start', 400, 0.5);
+      variants.push({ key: 'growth-2025-bar', labelZh: '2025 增速排行', labelEn: '2025 growth ranking', svg: svg(W, H, body, '2025 实际 GDP 增速排行'), indicatorIds: ['imf-weo-real-gdp-growth'], captionZh: `2025 年实际 GDP 增速最高 ${rows[0].zh} ${f1(rows[0].v)}%，最低 ${rows.at(-1).zh} ${f1(rows.at(-1).v)}%（16 个经济体）`, captionEn: `2025 real GDP growth highest in ${rows[0].en} ${f1(rows[0].v)}%, lowest in ${rows.at(-1).en} ${f1(rows.at(-1).v)}% (16 economies)` });
+    }
+    const lines = lineVariant('imf-weo-real-gdp-growth', ['world', 'chn', 'ind', 'usa'], '世界、中国、印度、美国实际 GDP 增速（1980–2025）', 'Real GDP growth: World, China, India, US (1980–2025)', { fromYear: 1980, toYear: 2025 });
+    if (lines) variants.push({ key: 'growth-world-lines', labelZh: '世界与三国长期增速', labelEn: 'World and three economies long-run growth', svg: lines.svg, indicatorIds: ['imf-weo-real-gdp-growth'], captionZh: '2025 年实际 GDP 增速：' + lines.latest, captionEn: '2025 real GDP growth: ' + lines.latestEn });
+    addWeoRoom({ slug: 'world-growth-ranking', titleZh: '世界增长排行', titleEn: 'World Growth Ranking', subtitleZh: '2025 年谁增长最快、谁几乎停滞？把 16 个经济体的增速排成一张条形图，再回看 45 年长周期。', subtitleEn: 'Who grew fastest and who stalled in 2025? Rank sixteen economies, then zoom out to 45 years.', howZh: '横向条形图为 2025 年实际 GDP 增速从高到低排序（负增长向零线左侧延伸）；折线图为世界、中国、印度、美国 1980–2025 年增速。', howEn: 'Horizontal bars rank 2025 real GDP growth (negative values extend left of zero); lines show World, China, India, US growth 1980–2025.', methodZh: 'IMF WEO 原始年度实际 GDP 增长率（%，1980–2025 历史值）；最新年份取 2025；不插值、不外推。', methodEn: 'Raw IMF WEO annual real GDP growth (%, 1980–2025 historical); latest year 2025; no interpolation or extrapolation.', limitsZh: ['增速是年度流量变化，受基数效应与汇率/价格口径影响；2025 为最新历史估计并可能随 WEO 更新修订；排行不含全部国家。'], limitsEn: ['Growth is an annual flow rate affected by base effects and price/FX definitions; 2025 is the latest historical estimate subject to WEO revisions; ranking covers 16 economies only.'], tags: ['imf', 'growth', 'ranking', 'bar'], indicatorIds: ['imf-weo-real-gdp-growth'], variants });
+  }
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };

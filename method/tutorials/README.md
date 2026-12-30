@@ -1,6 +1,6 @@
 # 方法与复刻教程（20 篇）
 
-本目录收录数据观象台的方法规范与复刻教程，与 `site-charts` 的“方法与边界”页面同步。每篇均提供中英文双语版本，数字与口径以 `data/snapshots/2026-12-22/indicators.json`（29 个指标）与 `data/snapshots/2026-12-29/indicators.json`（1,483 个指标）合并快照为准（共 1,521 项）。
+本目录收录数据观象台的方法规范与复刻教程，与 `site-charts` 的“方法与边界”页面同步。每篇均提供中英文双语版本，数字与口径以 `data/snapshots/2026-12-30/indicators.json` 及全部已登记快照的合并视图为准（2026-12-30 共 1,580 项、96 个 cleared 来源）。
 
 1. [数据来源与许可登记：先把出处写清楚](tutorials/01-source-license-register.md)
 2. [快照与原始 CSV：怎么保证可复算](tutorials/02-snapshots-and-raw-csv.md)

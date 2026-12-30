@@ -1,8 +1,8 @@
 ---
 slug: 10-rebuild-observatory-from-scratch
 order: 10
-titleZh: 复刻教程：从零重建 29 指标数据观象台
-titleEn: Rebuild tutorial: reconstructing the 29-indicator observatory from scratch
+titleZh: 复刻教程：从零重建数据观象台（以 29 指标最小示例）
+titleEn: Rebuild tutorial: reconstructing an observatory from scratch (29-indicator minimal example)
 summaryZh: 从空目录开始，按“来源登记—抓取—清洗—快照—构建—检查”的顺序，可以复刻同一套图表站。
 summaryEn: Starting from an empty folder, follow register, fetch, clean, snapshot, build and check to reproduce the same observatory site.
 updated: 2026-12-22

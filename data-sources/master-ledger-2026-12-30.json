@@ -1,23 +1,23 @@
 {
   "schema": "master-source-ledger/v1",
-  "generatedAt": "2026-12-30T10:22:45.527Z",
+  "generatedAt": "2026-12-30T12:57:20.673Z",
   "asOf": "2026-12-30",
-  "scope": "公开数据来源总台账：94 个 cleared 来源；候选池 52 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
+  "scope": "公开数据来源总台账：96 个 cleared 来源；候选池 52 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
   "totals": {
-    "sources": 94,
-    "indicators": 1574,
-    "series": 6013,
-    "points": 457874
+    "sources": 96,
+    "indicators": 1580,
+    "series": 6082,
+    "points": 459370
   },
   "byType": [
     {
       "key": "intl",
       "zh": "国际组织与多边机构",
       "en": "International & multilateral organisations",
-      "sources": 42,
-      "indicators": 1328,
-      "series": 5512,
-      "points": 276005,
+      "sources": 43,
+      "indicators": 1331,
+      "series": 5540,
+      "points": 276435,
       "names": [
         "worldbank-wdi",
         "imf",
@@ -45,6 +45,7 @@
         "worldbank-adi",
         "worldbank-ids",
         "faostat",
+        "unctadstat",
         "worldbank-ccd",
         "worldbank-fdx",
         "worldbank-gds",
@@ -158,11 +159,12 @@
       "key": "open",
       "zh": "开放平台与社区",
       "en": "Open platforms & communities",
-      "sources": 5,
-      "indicators": 8,
-      "series": 27,
-      "points": 2222,
+      "sources": 6,
+      "indicators": 11,
+      "series": 68,
+      "points": 3288,
       "names": [
+        "ember-electricity",
         "openmeteo",
         "wikimedia",
         "arxiv",
@@ -176,10 +178,10 @@
       "key": "global",
       "zh": "全球 / 多国",
       "en": "Global / multi-country",
-      "sources": 55,
-      "indicators": 1374,
-      "series": 5743,
-      "points": 297408,
+      "sources": 57,
+      "indicators": 1380,
+      "series": 5812,
+      "points": 298904,
       "names": [
         "worldbank-wdi",
         "imf",
@@ -207,6 +209,7 @@
         "worldbank-adi",
         "worldbank-ids",
         "faostat",
+        "unctadstat",
         "worldbank-ccd",
         "worldbank-fdx",
         "worldbank-gds",
@@ -231,6 +234,7 @@
         "maddison",
         "indeed",
         "altme",
+        "ember-electricity",
         "openmeteo",
         "wikimedia",
         "arxiv",
@@ -456,10 +460,10 @@
       "key": "energy",
       "zh": "能源、气候与环境",
       "en": "Energy, climate & environment",
-      "sources": 8,
-      "indicators": 29,
-      "series": 89,
-      "points": 12608,
+      "sources": 9,
+      "indicators": 32,
+      "series": 130,
+      "points": 13674,
       "names": [
         "worldbank-esg",
         "worldbank-ccd",
@@ -468,6 +472,7 @@
         "noaa",
         "eia",
         "prism",
+        "ember-electricity",
         "openmeteo"
       ]
     },
@@ -501,13 +506,14 @@
       "key": "trade",
       "zh": "贸易、航运与供应链",
       "en": "Trade, shipping & supply chains",
-      "sources": 4,
-      "indicators": 16,
-      "series": 68,
-      "points": 47826,
+      "sources": 5,
+      "indicators": 19,
+      "series": 96,
+      "points": 48256,
       "names": [
         "worldbank-lpi",
         "worldbank-ids",
+        "unctadstat",
         "portwatch",
         "uncomtrade"
       ]
@@ -650,7 +656,7 @@
     }
   ],
   "reviewCounts": {
-    "verified-standard": 67,
+    "verified-standard": 69,
     "watch": 21,
     "restricted-display": 6
   },
@@ -1715,7 +1721,7 @@
       "sourceUrl": "https://www.bis.org/statistics/",
       "apiEndpoint": "https://data.bis.org/",
       "licenseName": "BIS terms of use (free reuse with attribution)",
-      "licenseUrl": "https://www.bis.org/statistics/terms.htm",
+      "licenseUrl": "https://data.bis.org/help/legal",
       "licenseZh": "BIS 统计使用条款，免费复用须署名 BIS 并核对最新条款。",
       "licenseEn": "BIS statistical terms: free reuse with attribution; verify latest terms.",
       "attribution": "Bank for International Settlements (BIS)",
@@ -1899,6 +1905,48 @@
       "licenseReviewEn": "Standard",
       "useZh": "用于主粮产量指标页与“气候与粮仓”图室；署名 FAO, FAOSTAT（CC BY 4.0）并注明修改。",
       "useEn": "Staple crop production pages and the Climate & Harvest room; attribute FAO, FAOSTAT (CC BY 4.0) and indicate changes."
+    },
+    {
+      "sourceId": "unctadstat",
+      "publisher": "United Nations Trade and Development (UNCTAD) — UNCTADstat (via DBnomics UNCTAD)",
+      "datasetName": "UNCTADstat LSCIA (Liner Shipping Connectivity Index), FMCPIA21 (free-market commodity price indices, 2015=100), CPTA (container port throughput) via DBnomics UNCTAD mirror",
+      "region": "global",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "type": "intl",
+      "typeZh": "国际组织与多边机构",
+      "typeEn": "International & multilateral organisations",
+      "theme": "trade",
+      "themeZh": "贸易、航运与供应链",
+      "themeEn": "Trade, shipping & supply chains",
+      "indicatorCount": 3,
+      "seriesCount": 28,
+      "pointsCount": 430,
+      "coverage": "1995–2019",
+      "frequencies": [
+        "annual"
+      ],
+      "frequencyZh": "年度",
+      "frequencyEn": "annual",
+      "sourceUrl": "https://unctadstat.unctad.org/datacentre/",
+      "apiEndpoint": "https://api.db.nomics.world/v22/series/UNCTAD/",
+      "licenseName": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "licenseZh": "UNCTAD Data Hub 常见问题：网站所有材料采用 CC BY 3.0 IGO；数据与元数据可自由复制、重复与进一步分发，须注明“United Nations Trade and Development Data Hub (UNCTADstat)”为来源。本站经 DBnomics UNCTAD 镜像获取（索引 2022-04-04，数据止于 2018/2019），保留原值并明示版本。",
+      "licenseEn": "UNCTAD Data Hub FAQ: all materials are under CC BY 3.0 IGO; data and metadata may be copied, duplicated and further distributed with attribution to “United Nations Trade and Development Data Hub (UNCTADstat)”. Retrieved via the DBnomics UNCTAD mirror (indexed 2022-04-04, data ends 2018/2019), values unmodified and vintage disclosed.",
+      "attribution": "Source: United Nations Trade and Development Data Hub (UNCTADstat), via DBnomics UNCTAD mirror",
+      "boundaryZh": "可免费展示与再分发（含商业用途），须署名 UNCTADstat；DBnomics 镜像为 2018/2019 年数据，须标注版本",
+      "boundaryEn": "Free display and redistribution (incl. commercial) with UNCTADstat attribution; DBnomics mirror vintage 2018/2019 must be disclosed",
+      "commercialUse": "yes (CC BY 3.0 IGO permits commercial use with attribution)",
+      "redistribution": "yes (copy, duplicate and further distribute with UNCTADstat attribution)",
+      "modification": "yes (adapt with attribution; no additional legal/technological restrictions)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "licenseReview": "verified-standard",
+      "licenseReviewZh": "标准",
+      "licenseReviewEn": "Standard",
+      "useZh": "用于班轮航运连通性指数、初级商品价格指数与集装箱港口吞吐量指标页、图室与 Terminal 数据画板；按 CC BY 3.0 IGO 署名 UNCTADstat，并明示 DBnomics 镜像 2018/2019 年数据版本。",
+      "useEn": "UNCTADstat liner shipping connectivity, commodity price indices and container port throughput pages, theme rooms and Terminal data studio; CC BY 3.0 IGO attribution to UNCTADstat with DBnomics 2018/2019 vintage disclosed."
     },
     {
       "sourceId": "worldbank-ccd",
@@ -2177,7 +2225,7 @@
       "sourceUrl": "https://comtradeplus.un.org/",
       "apiEndpoint": "https://comtradeapi.un.org/public/v1/preview/",
       "licenseName": "UN Comtrade terms (public data with attribution)",
-      "licenseUrl": "https://comtradeplus.un.org/TermsConditions",
+      "licenseUrl": "https://comtradeplus.un.org/LicenseAgreement",
       "licenseZh": "UN Comtrade 公开数据，免费使用并署名 UN Comtrade；以 UN 条款为准。",
       "licenseEn": "UN Comtrade public data, free use with UN Comtrade attribution; subject to UN terms.",
       "attribution": "UN Comtrade Database, United Nations",
@@ -2763,7 +2811,7 @@
       ],
       "frequencyZh": "日度 / 月度",
       "frequencyEn": "daily / monthly",
-      "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center",
+      "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "apiEndpoint": "https://home.treasury.gov/",
       "licenseName": "U.S. Government Work (public domain)",
       "licenseUrl": "https://www.treasury.gov/about/Pages/Privacy.aspx",
@@ -3612,7 +3660,7 @@
       ],
       "frequencyZh": "月度",
       "frequencyEn": "monthly",
-      "sourceUrl": "https://www.stlouisfed.org/on-the-economy/2012/february/financial-stress-index",
+      "sourceUrl": "https://fred.stlouisfed.org/series/STLFSI4",
       "apiEndpoint": "https://fred.stlouisfed.org/",
       "licenseName": "Federal Reserve Bank of St. Louis public data; FRED citation terms",
       "licenseUrl": "https://fred.stlouisfed.org/legal/",
@@ -3742,7 +3790,7 @@
       "sourceUrl": "https://data.ecb.europa.eu/",
       "apiEndpoint": "https://data-api.ecb.europa.eu/",
       "licenseName": "ECB free reuse policy (attribution)",
-      "licenseUrl": "https://www.ecb.europa.eu/legal/copyright.en.html",
+      "licenseUrl": "https://www.ecb.europa.eu/services/using-our-site/html/index.en.html",
       "licenseZh": "ECB 免费复用政策，署名 European Central Bank。",
       "licenseEn": "ECB free reuse policy with attribution.",
       "attribution": "European Central Bank",
@@ -4564,6 +4612,48 @@
       "useEn": "Display and commentary only (SSE/Hang Seng index & MA20); no raw bulk download or redistribution."
     },
     {
+      "sourceId": "ember-electricity",
+      "publisher": "Ember",
+      "datasetName": "Ember Yearly Electricity Data (release_generation_yearly_global.csv, 2026 release, last-modified 2026-12-01, data 1985–2025; subset 2000–2025 used)",
+      "region": "global",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "type": "open",
+      "typeZh": "开放平台与社区",
+      "typeEn": "Open platforms & communities",
+      "theme": "energy",
+      "themeZh": "能源、气候与环境",
+      "themeEn": "Energy, climate & environment",
+      "indicatorCount": 3,
+      "seriesCount": 41,
+      "pointsCount": 1066,
+      "coverage": "2000–2025",
+      "frequencies": [
+        "annual"
+      ],
+      "frequencyZh": "年度",
+      "frequencyEn": "annual",
+      "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
+      "apiEndpoint": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseZh": "Ember 数据许可：CC BY 4.0——任何个人或商业用途均可使用、复制、发布与改编，须注明来源为 Ember（如“Yearly electricity data, Ember”），不得附加额外法律或技术限制。原始 CSV 16.1 MB 已原样保存并记录 sha256。",
+      "licenseEn": "Ember data licence: CC BY 4.0 — anyone may use, reproduce, publish and adapt for personal or commercial purposes with Ember attribution (e.g., “Yearly electricity data, Ember”) and no additional legal/technological restrictions. The 16.1 MB raw CSV is archived untouched with sha256.",
+      "attribution": "Yearly electricity data, Ember (2026), https://ember-energy.org/data/yearly-electricity-data/",
+      "boundaryZh": "可免费展示与再分发（含商业用途），须署名 Ember",
+      "boundaryEn": "Free display and redistribution (incl. commercial) with Ember attribution",
+      "commercialUse": "yes (CC BY 4.0 permits any personal or commercial use with attribution)",
+      "redistribution": "yes (copy, redistribute and adapt with Ember attribution; no additional restrictions)",
+      "modification": "yes (adapt with attribution; no additional legal/technological restrictions)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "licenseReview": "verified-standard",
+      "licenseReviewZh": "标准",
+      "licenseReviewEn": "Standard",
+      "useZh": "用于全球电力结构、发电量（总/清洁/化石）与电力碳排放强度指标页、图室与 Terminal 数据画板；按 CC BY 4.0 署名 Ember（Yearly electricity data, Ember）。",
+      "useEn": "Global electricity mix, generation (total/clean/fossil) and power emissions intensity pages, theme rooms and Terminal data studio; CC BY 4.0 attribution to Ember (Yearly electricity data, Ember)."
+    },
+    {
       "sourceId": "openmeteo",
       "publisher": "Open-Meteo",
       "datasetName": "Historical Weather API (ERA5 reanalysis)",
@@ -4669,7 +4759,7 @@
       ],
       "frequencyZh": "年度",
       "frequencyEn": "annual",
-      "sourceUrl": "https://arxiv.org/help/api/user-manual",
+      "sourceUrl": "https://info.arxiv.org/help/api/user-manual.html",
       "apiEndpoint": "https://export.arxiv.org/api/query",
       "licenseName": "arXiv API terms (metadata; counts only)",
       "licenseUrl": "https://info.arxiv.org/help/api/tou.html",
@@ -4775,10 +4865,10 @@
     }
   ],
   "candidateCounts": {
-    "cleared": 22,
-    "review-needed": 10,
+    "cleared": 24,
+    "review-needed": 6,
     "rejected": 7,
-    "link-only": 13
+    "link-only": 15
   },
   "candidates": [
     {
@@ -4872,10 +4962,10 @@
       "category": "energy-and-electricity",
       "status": "review-needed",
       "priority": "P1",
-      "licenseVerdict": "Grid operator public data — verify redistribution terms",
+      "licenseVerdict": "Re-checked 2026-12-30: https://ercot.com/gridinfo/load/load_hist/index.html HTTP 403 (863 bytes) and dashboard API https://www.ercot.com/api/1/services/read/dashboards/todays-outlook.json HTTP 403 (862 bytes); no public scripted access without registration/API key; not bypassed; terms/API access to verify",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：页面仍 403；保持 review-needed，未绕过。"
+      "notes": "2026-12-30 复测（R81/Wave C）：官网与看板 API 均 403，维持 review-needed；不绕过访问控制，未接入。"
     },
     {
       "id": "entsoe-load",
@@ -4884,10 +4974,10 @@
       "category": "energy-and-electricity",
       "status": "review-needed",
       "priority": "P2",
-      "licenseVerdict": "ENTSO-E Transparency Platform General Terms: reuse requires attribution; actual total load is NOT on the published List of Data Available for Free Re-use (prior TSO agreement may be required). DBnomics mirror exists but legal basis unverified.",
+      "licenseVerdict": "Re-checked 2026-12-30: https://transparency.entsoe.eu/ HTTP 200; official API requires a security token/registration; DBnomics ENTSOE provider reachable with 2 datasets (AGPT 330 series, ATL 36 series) but mirror is stale (DE.D index 2025-10-23, data ends 2025-10-22); ENTSO-E reuse/licence terms not yet cleared for redistribution",
       "licenseName": "ENTSO-E Transparency Platform General Terms and Conditions (actual total load not on free-reuse list)",
       "licenseUrl": "https://transparencyplatform.zendesk.com/hc/en-us/article_attachments/40921875159313",
-      "notes": "2026-12-30 复核：DBnomics ENTSOE/ATL 有 36 国日度实际总负荷（2015-01-01–2025-10-22，索引 2025-10），但 ENTSO-E 免费复用清单只覆盖目前负荷预测等条目，实际总负荷未见列入，需 TSO 事先同意；官方 API 需 token。未绕过，不接入，保留 review-needed 待明确授权。"
+      "notes": "2026-12-30 复测（R81/Wave C）：门户 200；官方 API 需 token；DBnomics ENTSOE/ATL 可用但镜像止于 2025-10-22（索引 2025-10-23），且许可/注册条款未清；维持 review-needed，未接入、未绕过。"
     },
     {
       "id": "prism-climate",
@@ -4908,10 +4998,10 @@
       "category": "attention-and-news",
       "status": "review-needed",
       "priority": "P1",
-      "licenseVerdict": "Verify GDELT terms before redistribution",
+      "licenseVerdict": "Re-checked 2026-12-30: GDELT DOC 2.0 API https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=artlist&maxrecords=1&format=json returned HTTP 000 (no response within 30s; blocked/timeout); no bypass; terms of use still to review",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：首页 200，DOC API 仍 429（query=inflation, maxrecords=2）；保持 review-needed，未绕过。"
+      "notes": "2026-12-30 复测（R81/Wave C）：API 000 超时无响应，维持 review-needed；未接入。"
     },
     {
       "id": "ilostat",
@@ -4980,10 +5070,10 @@
       "category": "housing",
       "status": "review-needed",
       "priority": "P2",
-      "licenseVerdict": "Dubai Pulse terms — verify",
+      "licenseVerdict": "Re-checked 2026-12-30: https://www.dubaipulse.gov.ae/data/dld-transactions/dld_transactions-open returned HTTP 000 (no response within 30s); no bypass; licence still to review",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：仍无响应（HTTP 000）；保持 review-needed。"
+      "notes": "2026-12-30 复测（R81/Wave C）：Dubai Pulse 页面 000 无响应，维持 review-needed；未接入。"
     },
     {
       "id": "wri-power-plants",
@@ -5280,34 +5370,34 @@
       "category": "macro",
       "status": "review-needed",
       "priority": "P2",
-      "licenseVerdict": "API endpoint no response via proxy (000); access/terms unverified",
+      "licenseVerdict": "Re-checked 2026-12-30: https://datacommons.org/ HTTP 200; https://api.datacommons.org/v1/bulk/lookup?nodes=geoId/06&property=name HTTP 401 without API key; API key requirement and terms/licence (data aggregated from multiple sources) not cleared; not bypassed",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 实测 api.datacommons.org/v1/stat/all 经代理无响应（000）；访问方式与许可待核。"
+      "notes": "2026-12-30 复测（R81/Wave C）：站点 200，API 无 key 401，且为多来源聚合数据、许可需逐源核；维持 review-needed，未接入。"
     },
     {
       "id": "unctadstat",
       "name": "UNCTADstat Data Centre",
       "url": "https://unctadstat.unctad.org/datacentre/",
       "category": "trade",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P2",
-      "licenseVerdict": "Portal reachable (200); API/下载端点和许可条款待核",
-      "licenseName": "",
-      "licenseUrl": "",
-      "notes": "2026-12-30 门户 200；贸易/投资/大宗商品/海运等数据；需进一步核 API 下载方式与 UN 条款。"
+      "licenseVerdict": "UNCTAD Data Hub FAQ: all materials copyrighted under Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO); data and metadata may be copied, duplicated and further distributed with attribution to “United Nations Trade and Development Data Hub (UNCTADstat)” (FAQ HTTP 200 verified 2026-12-30)",
+      "licenseName": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "notes": "2026-12-30 已接入（R81/Wave C）：官方 Data Centre 200，新 datamart API 需前端 path 参数、未用未文档化端点；经 DBnomics UNCTAD 镜像（索引 2022-04-04）接入 3 项原始指标 / 28 系列 / 430 点——unctad-liner-shipping-index（LSCIA 12 经济体 2004–2018，各 15 点）、unctad-commodity-price-indices（FMCPIA21 6 组 1995–2019，各 25 点，2015=100）、unctad-container-throughput（CPTA 10 经济体 2010–2019，各 10 点，TEU）。数据版本较旧已写入标题与 limits，不作为 2026 当年值；后续若 UNCTAD 公布脚本化 API/批量端点再刷新。"
     },
     {
       "id": "ember-electricity",
       "name": "Ember — Yearly Electricity Data",
       "url": "https://ember-energy.org/data/yearly-electricity-data/",
       "category": "energy",
-      "status": "review-needed",
+      "status": "cleared",
       "priority": "P2",
-      "licenseVerdict": "Data page returned 403 via proxy; access and licence to verify (CC BY 4.0 reported by Ember, not verified here)",
-      "licenseName": "",
-      "licenseUrl": "",
-      "notes": "2026-12-30 经代理访问数据页 403；电力结构/排放数据；待直接 CSV/API 与许可核对。"
+      "licenseVerdict": "Ember data licence CC BY 4.0: any personal or commercial use/reproduction/adaptation with Ember attribution, no additional legal/technological restrictions (Ember Data API docs and Electricity Data Explorer verified 2026-12-30); 16.1 MB yearly CSV reachable 200 at files.ember-energy.org after old object-storage URL returned a moved notice",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "notes": "2026-12-30 已接入（R81/Wave C）：ember-energy.org 数据页直连 403，但官方 CSV 镜像 files.ember-energy.org 200（last-modified 2026-12-01，16.1 MB，数据 1985–2025）；旧对象存储域名文件仅返回 320 字节迁移提示，已按提示改用新地址。接入 3 项原始指标 / 41 系列 / 1,066 点——ember-electricity-mix（世界/中国/美国/欧盟 × 6 电源发电占比，24 系列 624 点）、ember-electricity-generation（4 区域 × 总发电/清洁/化石，12 系列 312 点，TWh）、ember-emissions-intensity（5 区域，5 系列 130 点，gCO2e/kWh）；2000–2025 年。"
     },
     {
       "id": "gapminder",
@@ -5374,24 +5464,24 @@
       "name": "Harvard Atlas of Economic Complexity",
       "url": "https://atlas.hks.harvard.edu/",
       "category": "trade",
-      "status": "review-needed",
+      "status": "link-only",
       "priority": "P2",
-      "licenseVerdict": "Site reachable (200); API/download and licence to verify",
+      "licenseVerdict": "Reachable (200 at atlas.hks.harvard.edu/data-downloads); page says freely available public resource and encourages reuse/adaptation with citation, but no explicit open licence (e.g. CC BY) on the portal; API metadata/data endpoints 404; downloads through interactive data-downloads app / Dataverse with per-file citation requirements; no redistribution without clear licence conclusion",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 官网 200；经济复杂度 ECI/PCI 与贸易数据；与 World Bank Economic Fitness 部分互补；API/许可待核。"
+      "notes": "2026-12-30 复测（R81/Wave C）：atlas.hks.harvard.edu 与 /data-downloads 200；/api/metadata 与 /api/data 404；数据下载通过网页应用/Dataverse（每文件注明引用要求），未见明确开放许可标签；本轮不绕过、不复制数据，改 link-only 并保留官网/下载页外链。"
     },
     {
       "id": "euklems",
       "name": "EUKLEMS productivity database",
       "url": "https://euklems.eu/",
       "category": "macro",
-      "status": "review-needed",
+      "status": "link-only",
       "priority": "P2",
-      "licenseVerdict": "Site reachable (200); download and licence to verify",
+      "licenseVerdict": "Site and download page reachable (200); CSV/XLSX files served via public Dropbox links (national/labour/capital/growth accounts and variable list); no explicit licence statement found in the download page text; not integrated/redistributed without a clear licence conclusion",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 官网 200；行业级生产率/资本/劳动数据；许可与下载方式待核。"
+      "notes": "2026-12-30 复测（R81/Wave C）：euklems.eu 与 euklems-intanprod-llee.luiss.it/download/ 均 200；下载页列出 national/labour/capital/growth accounts CSV 与各国 xlsx 的 Dropbox 公开链接；页面未见明确许可条款（CC BY 等），不满足“先许可后抓取”，改 link-only 并保留外链，待官方许可说明后再评估。"
     },
     {
       "id": "ucdp",
@@ -5400,10 +5490,10 @@
       "category": "conflict",
       "status": "review-needed",
       "priority": "P2",
-      "licenseVerdict": "API endpoint returned 401; access token/terms to verify (UCDP data commonly CC BY 4.0, not verified here)",
+      "licenseVerdict": "Re-checked 2026-12-30: UCDP GED API https://ucdpapi.pcr.uu.se/api/gedevents/24.1?pagesize=1 returned HTTP 401 (65 bytes) without token/approval; also scope is armed-conflict event data outside core economic/life/environment focus",
       "licenseName": "",
       "licenseUrl": "",
-      "notes": "2026-12-30 实测 ucdpapi.pcr.uu.se/gedevents 返回 401；需要 API 访问方式；冲突数据仅作另类背景，不进入公司数据。"
+      "notes": "2026-12-30 复测（R81/Wave C）：API 无 token 401；且主题属武装冲突事件，超出宏观/生活/环境核心范围；维持 review-needed（低优先/不集成）。"
     }
   ],
   "licenceReviewFile": "data-sources/license-review-2026-Q4.json",

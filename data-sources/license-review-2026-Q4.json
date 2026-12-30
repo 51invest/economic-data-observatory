@@ -3,6 +3,19 @@
   "reviewPeriod": "2026-Q4",
   "reviewedAt": "2026-12-30",
   "nextReviewDue": "2027-03-31",
+  "reminders": {
+    "nextReviewDue": "2027-03-31",
+    "daysUntilNextReview": 91,
+    "dueSoon": false,
+    "overdue": false,
+    "messageZh": "季度许可复核下次到期 2027-03-31，还有 91 天",
+    "messageEn": "Next quarterly licence review is due 2027-03-31 (91 days away)",
+    "termsReviewOlderThan365Days": [],
+    "termsCheckedAtDistribution": {
+      "2026-12-29": 89,
+      "2026-12-30": 7
+    }
+  },
   "scope": "全部进入 registry.json 的 cleared 数据源；逐源核对许可名称、许可链接、署名要求、商用/再分发/修改边界与 termCheckedAt。",
   "policy": {
     "ingestionRule": "只接入许可明确允许展示、再分发与修改（或明确标注边界）的来源；NC/ND/SA 与内容仓 CC BY 4.0 不兼容者不接入；未核清或许可受限者保留 review-needed/link-only。",
@@ -10,13 +23,30 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 94,
-    "indicators": 1574,
+    "sources": 96,
+    "indicators": 1580,
     "reviewStatus": {
-      "verified-standard": 67,
+      "verified-standard": 69,
       "watch": 21,
       "restricted-display": 6
-    }
+    },
+    "statusStatistics": [
+      {
+        "status": "verified-standard",
+        "count": 69,
+        "sharePct": 71.9
+      },
+      {
+        "status": "watch",
+        "count": 21,
+        "sharePct": 21.9
+      },
+      {
+        "status": "restricted-display",
+        "count": 6,
+        "sharePct": 6.3
+      }
+    ]
   },
   "flaggedForFollowUp": [
     {
@@ -39,7 +69,7 @@
       "publisher": "Bank for International Settlements",
       "datasetName": "BIS statistics",
       "licenseName": "BIS terms of use (free reuse with attribution)",
-      "licenseUrl": "https://www.bis.org/statistics/terms.htm",
+      "licenseUrl": "https://data.bis.org/help/legal",
       "attribution": "Bank for International Settlements (BIS)",
       "commercialUse": "yes (per BIS terms)",
       "redistribution": "yes (per BIS terms)",
@@ -54,7 +84,7 @@
       "publisher": "European Central Bank",
       "datasetName": "ECB Data Portal",
       "licenseName": "ECB free reuse policy (attribution)",
-      "licenseUrl": "https://www.ecb.europa.eu/legal/copyright.en.html",
+      "licenseUrl": "https://www.ecb.europa.eu/services/using-our-site/html/index.en.html",
       "attribution": "European Central Bank",
       "commercialUse": "yes",
       "redistribution": "yes (with attribution)",
@@ -324,7 +354,7 @@
       "publisher": "United Nations Statistics Division",
       "datasetName": "UN Comtrade Database (preview API)",
       "licenseName": "UN Comtrade terms (public data with attribution)",
-      "licenseUrl": "https://comtradeplus.un.org/TermsConditions",
+      "licenseUrl": "https://comtradeplus.un.org/LicenseAgreement",
       "attribution": "UN Comtrade Database, United Nations",
       "commercialUse": "yes (per UN terms)",
       "redistribution": "verify (preview limits)",
@@ -491,7 +521,7 @@
       "publisher": "Bank for International Settlements",
       "datasetName": "BIS statistics",
       "licenseName": "BIS terms of use (free reuse with attribution)",
-      "licenseUrl": "https://www.bis.org/statistics/terms.htm",
+      "licenseUrl": "https://data.bis.org/help/legal",
       "attribution": "Bank for International Settlements (BIS)",
       "commercialUse": "yes (per BIS terms)",
       "redistribution": "yes (per BIS terms)",
@@ -506,7 +536,7 @@
       "publisher": "European Central Bank",
       "datasetName": "ECB Data Portal",
       "licenseName": "ECB free reuse policy (attribution)",
-      "licenseUrl": "https://www.ecb.europa.eu/legal/copyright.en.html",
+      "licenseUrl": "https://www.ecb.europa.eu/services/using-our-site/html/index.en.html",
       "attribution": "European Central Bank",
       "commercialUse": "yes",
       "redistribution": "yes (with attribution)",
@@ -1001,7 +1031,7 @@
       "publisher": "United Nations Statistics Division",
       "datasetName": "UN Comtrade Database (preview API)",
       "licenseName": "UN Comtrade terms (public data with attribution)",
-      "licenseUrl": "https://comtradeplus.un.org/TermsConditions",
+      "licenseUrl": "https://comtradeplus.un.org/LicenseAgreement",
       "attribution": "UN Comtrade Database, United Nations",
       "commercialUse": "yes (per UN terms)",
       "redistribution": "verify (preview limits)",
@@ -1831,6 +1861,36 @@
       "commercialUse": "yes (RBA notice permits personal or commercial use, reproduction, publication and communication with attribution; no implied endorsement or misrepresentation; no undisclosed fees)",
       "redistribution": "yes (attribute “Source: Reserve Bank of Australia [year]” / “Source: RBA [year]”; ABS-sourced data remains Commonwealth of Australia copyright under ABS terms)",
       "modification": "yes (CC BY 4.0 adaptation permitted for RBA material; cash rate/financial data may be used without misrepresentation; values unmodified here)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 3,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "unctadstat",
+      "publisher": "United Nations Trade and Development (UNCTAD) — UNCTADstat (via DBnomics UNCTAD)",
+      "datasetName": "UNCTADstat LSCIA (Liner Shipping Connectivity Index), FMCPIA21 (free-market commodity price indices, 2015=100), CPTA (container port throughput) via DBnomics UNCTAD mirror",
+      "licenseName": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "attribution": "Source: United Nations Trade and Development Data Hub (UNCTADstat), via DBnomics UNCTAD mirror",
+      "commercialUse": "yes (CC BY 3.0 IGO permits commercial use with attribution)",
+      "redistribution": "yes (copy, duplicate and further distribute with UNCTADstat attribution)",
+      "modification": "yes (adapt with attribution; no additional legal/technological restrictions)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 3,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "ember-electricity",
+      "publisher": "Ember",
+      "datasetName": "Ember Yearly Electricity Data (release_generation_yearly_global.csv, 2026 release, last-modified 2026-12-01, data 1985–2025; subset 2000–2025 used)",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Yearly electricity data, Ember (2026), https://ember-energy.org/data/yearly-electricity-data/",
+      "commercialUse": "yes (CC BY 4.0 permits any personal or commercial use with attribution)",
+      "redistribution": "yes (copy, redistribute and adapt with Ember attribution; no additional restrictions)",
+      "modification": "yes (adapt with attribution; no additional legal/technological restrictions)",
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-30",
       "indicatorCount": 3,

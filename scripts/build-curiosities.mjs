@@ -200,6 +200,20 @@ const extraPairs = [
   ['portwatch-chokepoint-vessels','portwatch-chokepoint-trade-volume','苏伊士运河通航船舶 vs 估计贸易量','Suez vessel transits vs estimated trade volume'],
   ['ilo-informal-employment-rate','ilo-unemployment-rate','澳大利亚非正规就业比例 vs 失业率','Australia informal employment vs unemployment']
 ];
+// R82 / Wave D4: 10 IMF WEO & cross-source pairings (347 → 357)
+const waveDPairs = [
+  ['imf-weo-government-debt','imf-weo-real-gdp-growth','政府债务 vs 实际 GDP 增速（美国）','Government debt vs real GDP growth (US)'],
+  ['imf-weo-inflation','imf-weo-unemployment-rate','通胀 vs 失业率（美国）','Inflation vs unemployment (US)'],
+  ['imf-weo-current-account','imf-weo-real-gdp-growth','经常账户 vs 实际 GDP 增速（美国）','Current account vs real GDP growth (US)'],
+  ['imf-weo-government-balance','imf-weo-government-debt','财政余额 vs 政府债务（美国）','Fiscal balance vs government debt (US)'],
+  ['imf-weo-gdp-per-capita-usd','imf-weo-unemployment-rate','人均 GDP vs 失业率（美国）','GDP per capita vs unemployment (US)'],
+  ['imf-weo-government-debt','imf-weo-gdp-per-capita-usd','政府债务 vs 人均 GDP（美国）','Government debt vs GDP per capita (US)'],
+  ['imf-weo-inflation','oecd-cpi-yoy','IMF WEO 通胀 vs OECD CPI 同比（美国）','IMF WEO inflation vs OECD CPI YoY (US)'],
+  ['imf-weo-unemployment-rate','oecd-unemployment-rate','IMF WEO 失业率 vs OECD 协调失业率（美国）','IMF WEO unemployment vs OECD harmonised unemployment (US)'],
+  ['imf-weo-real-gdp-growth','oecd-gdp-growth-qoq','IMF WEO 实际 GDP 增速 vs OECD 季度环比增速（美国）','IMF WEO real GDP growth vs OECD quarterly growth (US)'],
+  ['imf-weo-current-account','imf-weo-gdp-per-capita-usd','经常账户 vs 人均 GDP（美国）','Current account vs GDP per capita (US)']
+];
+for (const p of waveDPairs) pairs.push(p);
 for (const p of extraPairs) pairs.push(p);
 // R69: deterministic auto-mined cross-domain pairs to reach 320+ curated pairings
 const existingPairKeys = new Set(pairs.map(([a, b]) => [a, b].sort().join('|')));
