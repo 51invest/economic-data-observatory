@@ -3,8 +3,8 @@
   "updatedAt": "2026-12-30",
   "note": "候选数据源池：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
-    "cleared": 10,
-    "review-needed": 15,
+    "cleared": 12,
+    "review-needed": 13,
     "link-only": 11,
     "rejected": 3
   },
@@ -109,32 +109,42 @@
     },
     {
       "id": "imf-portwatch",
-      "name": "IMF PortWatch (port and shipping activity)",
+      "name": "IMF PortWatch — Daily Chokepoints Data",
       "url": "https://portwatch.imf.org/pages/data-and-methodology",
       "category": "trade-and-shipping",
       "discoveredFrom": [
         "JovaniPink/awesome-economic-data",
         "R70 GitHub research"
       ],
-      "licenseVerdict": "IMF terms/attribution — verify before ingestion",
-      "status": "review-needed",
+      "licenseVerdict": "IMF Data Terms: free non-commercial reuse with attribution (Kpler; UN Global Platform; IMF PortWatch); commercial reuse needs IMF permission",
+      "status": "cleared",
       "priority": "P0",
-      "integrated": false,
-      "notes": "全球港口停靠/吞吐/航线，高频高价值；需找到稳定下载接口并核对 IMF 条款。"
+      "integrated": true,
+      "notes": "8 个主要咽喉要道的每日通航船舶与估计贸易量（2019-01-01–2026-12-27，各 2,918 天）已接入 snapshot 2026-12-30；通过 ArcGIS FeatureServer 经 127.0.0.1:7890 获取。",
+      "sourceId": "portwatch",
+      "licenseName": "IMF Data Terms (non-commercial reuse with attribution)",
+      "licenseUrl": "https://www.imf.org/en/about/copyright-and-terms",
+      "attribution": "Sources: Kpler; UN Global Platform; IMF PortWatch (portwatch.imf.org)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "wikimedia-pageviews",
-      "name": "Wikimedia Pageviews API",
-      "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/",
+      "name": "Wikimedia Pageviews API (English & Chinese Wikipedia economic topics)",
+      "url": "https://api.wikimedia.org/wiki/API:Pageviews",
       "category": "attention-and-culture",
       "discoveredFrom": [
         "R70 GitHub research"
       ],
-      "licenseVerdict": "CC0 / API terms; endpoint blocked in current test",
-      "status": "review-needed",
+      "licenseVerdict": "CC0 1.0 (Wikimedia Pageviews API data)",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "词条关注度指数（inflation/recession/AI 等）；本轮抓取失败，换网络或 API 重试并核对许可。"
+      "integrated": true,
+      "notes": "6 个经济金融词条（通胀、衰退、失业、关税、比特币、黄金）英文/中文维基月浏览量 2015-07–2026-11，各 137 个月；通过官方 per-article API 经 127.0.0.1:7890 获取（aggregate 路由返回 404）。",
+      "sourceId": "wikimedia",
+      "licenseName": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Wikimedia Foundation, Pageviews API (CC0 1.0)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "ercot-load",
@@ -148,7 +158,7 @@
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "美国德州电网负荷；高频工业/天气代理，先确认下载格式与条款。"
+      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理访问页面均 403；保持 review-needed。"
     },
     {
       "id": "entsoe-load",
@@ -177,7 +187,7 @@
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "美国高分辨率温度/降水；适合生长度日与农业价格对照。"
+      "notes": "2026-12-30 复测：首页经代理 200；网格数据下载与许可条款仍待核对，保持 review-needed。"
     },
     {
       "id": "gdelt-events",
@@ -192,7 +202,7 @@
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "全球新闻事件/语调时间线；此前抓取失败，先核条款与接口稳定性。"
+      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理访问 DOC API 均 429；未绕过，保持 review-needed。"
     },
     {
       "id": "ilostat",
@@ -259,7 +269,7 @@
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "教育入学、识字、研发、文化支出。"
+      "notes": "2026-12-30 复测：官方 API `/api/public/versions` 与 `geoUnit=CHN` 查询可返回记录（2.7MB），但指标代码元数据映射未完成；许可条款待核。"
     },
     {
       "id": "hm-land-registry",
@@ -273,7 +283,7 @@
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "英国房产交易微观数据；仅作为地区样本，注意地址/个人数据脱敏。"
+      "notes": "2026-12-30 复测：首页 200，但 UKHPI CSV 下载接口 429；OGL v3.0 许可明确，待重试/改用其他官方接口。"
     },
     {
       "id": "dubai-pulse-transactions",
@@ -287,7 +297,7 @@
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "迪拜房产交易；地区样本。"
+      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理均无响应（000）；保持 review-needed。"
     },
     {
       "id": "wri-power-plants",
@@ -344,7 +354,7 @@
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "新企业申请/成立；换用公开 CSV 下载或合规 API 方式。"
+      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理访问官网/API 均 403；未绕过，保持 review-needed。"
     },
     {
       "id": "ameco",

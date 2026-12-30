@@ -894,6 +894,86 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   });
 }
 
+// ---------- 28 世界咽喉要道 ----------
+{
+  const vessels = seriesOf('portwatch-chokepoint-vessels');
+  const trade = seriesOf('portwatch-chokepoint-trade-volume');
+  const roll = (pts, n = 30) => pts.map((p, i) => { const a = pts.slice(Math.max(0, i - n + 1), i + 1); return [p[0], a.reduce((s, x) => s + x[1], 0) / a.length]; });
+  // small multiples: 8 chokepoints, 30-day average
+  const W = 640, H = 436, cols = 4, rows = 2, cw = (W - 28) / cols, ch = (H - 44) / rows;
+  let body = text(14, 20, '全球 8 大咽喉要道：每日通航船舶（30 日均线，2019–2026）', 13, 'currentColor', 'start', 700);
+  const latestRows = [];
+  vessels.forEach((s, i) => {
+    const pts = s.points || []; if (pts.length < 10) return;
+    const avg = roll(pts, 30).filter((_, j) => j % 7 === 0 || j === pts.length - 1);
+    const vals = avg.map((p) => p[1]); const mn = Math.min(...vals), mx = Math.max(...vals);
+    const ox = 14 + (i % cols) * cw, oy = 40 + Math.floor(i / cols) * ch, px = ox + 8, pw = cw - 18, py = oy + 46, ph = ch - 68;
+    const x = (j) => px + (j / Math.max(1, avg.length - 1)) * pw, y = (v) => py + ph - ((v - mn) / (mx - mn || 1)) * ph;
+    const col = PALETTE[i % PALETTE.length]; const rawLast = pts.at(-1);
+    body += `<rect x="${ox}" y="${oy}" width="${cw - 6}" height="${ch - 6}" rx="8" fill="currentColor" opacity="0.045"/>`;
+    body += text(px, oy + 16, s.nameZh, 10.5, 'currentColor', 'start', 650, 0.85) + text(ox + cw - 14, oy + 16, `${rawLast[1]} 艘`, 12, col, 'end', 750);
+    body += text(px, oy + 30, `最新 ${rawLast[0]} · 30日均值 ${(avg.at(-1)[1]).toFixed(1)}`, 8.5, 'currentColor', 'start', 400, 0.55);
+    body += `<polyline fill="none" stroke="${col}" stroke-width="1.8" points="${avg.map((p, j) => `${x(j).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')}"/>`;
+    body += line(px, py + ph, px + pw, py + ph, 'currentColor', 1, 0.18) + text(px, py + ph + 12, '2019', 8, 'currentColor', 'start', 400, 0.5) + text(px + pw, py + ph + 12, '2026', 8, 'currentColor', 'end', 400, 0.5);
+    latestRows.push({ s, last: rawLast, avg90: pts.slice(-90).reduce((a, b) => a + b[1], 0) / Math.min(90, pts.length) });
+  });
+  body += text(14, H - 8, '小图=该海峡/运河每 30 日均值（每 7 天抽样绘制）；大数字=最新交易日原始值；数据：IMF PortWatch', 9, 'currentColor', 'start', 400, 0.5);
+  // trade lines top 4
+  const pickKeys = ['suez-canal', 'panama-canal', 'strait-of-hormuz', 'malacca-strait'];
+  const td = pickKeys.map((k) => trade.find((s) => s.key === k)).filter(Boolean);
+  const W2 = 620, H2 = 360, L2 = 56, R2 = 128, T2 = 44, B2 = 38, pw2 = W2 - L2 - R2, ph2 = H2 - T2 - B2;
+  const rolled = td.map((s) => ({ s, avg: roll(s.points || [], 30).filter((_, j) => j % 7 === 0 || j === (s.points || []).length - 1) }));
+  const allVals = rolled.flatMap((d) => d.avg.map((p) => p[1])); const tmn = Math.min(...allVals) * 0.92, tmx = Math.max(...allVals) * 1.05;
+  const tx = (j, n) => L2 + (j / Math.max(1, n - 1)) * pw2, ty = (v) => T2 + ph2 - ((v - tmn) / (tmx - tmn || 1)) * ph2;
+  let tbody = text(14, 20, '四大咽喉要道：每日估计贸易量（百万吨/日，30 日均线）', 13, 'currentColor', 'start', 700);
+  for (const tv of nice(tmn, tmx, 4)) tbody += line(L2, ty(tv), L2 + pw2, ty(tv), 'currentColor', 1, 0.1) + text(L2 - 7, ty(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+  rolled.forEach((d, i) => { const col = PALETTE[i % PALETTE.length]; const n = d.avg.length; tbody += `<polyline fill="none" stroke="${col}" stroke-width="2.1" points="${d.avg.map((p, j) => `${tx(j, n).toFixed(1)},${ty(p[1]).toFixed(1)}`).join(' ')}"/>`; const rawLast = d.s.points.at(-1); tbody += text(W2 - 12, T2 + 4 + i * 16, `${d.s.nameZh} ${rawLast[1].toFixed(2)}`, 10, col, 'end', 650); });
+  tbody += text(L2, H2 - 14, '2019', 9.5, 'currentColor', 'start', 400, 0.55) + text(L2 + pw2, H2 - 14, '2026', 9.5, 'currentColor', 'end', 400, 0.55) + text(14, H2 - 6, '估计贸易量=船舶载重吨×模型估计载荷率（公吨÷1e6）；非海关统计', 8.5, 'currentColor', 'start', 400, 0.5);
+  const topV = [...latestRows].sort((a, b) => b.last[1] - a.last[1])[0], lowV = [...latestRows].sort((a, b) => a.last[1] - b.last[1])[0];
+  const variants = [
+    { key: 'vessels', labelZh: '8 大咽喉要道：通航船舶', labelEn: '8 chokepoints: vessel transits', svg: svg(W, H, body, '世界咽喉要道通航船舶'), indicatorIds: ['portwatch-chokepoint-vessels'], captionZh: `最新交易日 ${lowV.last[0]}：最高 ${topV.s.nameZh} ${topV.last[1]} 艘，最低 ${lowV.s.nameZh} ${lowV.last[1]} 艘（8 个咽喉要道，2019–2026）`, captionEn: `Latest ${lowV.last[0]}: highest ${topV.s.nameEn} ${topV.last[1]} vessels, lowest ${lowV.s.nameEn} ${lowV.last[1]} (8 chokepoints, 2019–2026)` },
+    { key: 'trade', labelZh: '四大咽喉要道：估计贸易量', labelEn: 'Four chokepoints: estimated trade', svg: svg(W2, H2, tbody, '咽喉要道估计贸易量'), indicatorIds: ['portwatch-chokepoint-trade-volume'], captionZh: '苏伊士、巴拿马、霍尔木兹、马六甲 2019–2026 日度估计贸易量（30 日均线）', captionEn: 'Suez, Panama, Hormuz, Malacca daily estimated trade volume 2019–2026 (30-day average)' }
+  ];
+  addRoom({
+    slug: 'chokepoint-pulse', titleZh: '世界咽喉要道', titleEn: 'Chokepoint Pulse', subtitleZh: '苏伊士、巴拿马、霍尔木兹、马六甲……每天有多少船、多少货穿过世界最窄的门？', subtitleEn: 'How many ships and how much trade pass through the world’s narrowest gates each day?',
+    howZh: '8 张小多图=8 个海峡/运河的 30 日均通航船舶（每 7 天抽样画点）；大数字=最新交易日原始通航量；折线图=四大咽喉要道 30 日均估计贸易量（百万吨/日）。', howEn: 'Eight small multiples show 30-day average vessel transits (weekly sampling); big numbers = latest raw day; lines show 30-day average estimated trade (million tonnes/day) for four chokepoints.',
+    methodZh: 'IMF PortWatch Daily_Chokepoints_Data 原始值（2019-01-01–2026-12-27，各 2,918 天）；n_total 为每日通航呼叫，capacity 实为估计贸易量（公吨÷1e6 转百万吨/日）；30 日均线仅用于图形。', methodEn: 'IMF PortWatch Daily_Chokepoints_Data raw values (2019-01-01–2026-12-27, 2,918 days each); n_total = daily transit calls; capacity is estimated trade volume (tonnes/1e6); 30-day average for display only.',
+    limitsZh: ['基于 AIS 与模型估计，非海关统计；同一船跨日只计一次并设 48 小时阈值；地缘冲突、天气、数据修订会改变序列；部分咽喉要道（如霍尔木兹）近期水平显著低于历史常态，需结合原始数据页与数据修订核对，不能凭图推断原因。'], limitsEn: ['AIS/model estimates, not customs; multi-day transits count once with 48h threshold; geopolitical events, weather and revisions matter; some chokepoints (e.g. Hormuz) are far below historical norms recently—check raw data/revisions and do not infer causes from the chart alone.'],
+    tags: ['shipping', 'trade', 'chokepoint'], indicatorIds: ['portwatch-chokepoint-vessels', 'portwatch-chokepoint-trade-volume'], variants
+  });
+}
+
+// ---------- 29 注意力温度计 ----------
+{
+  const makeAttention = (id) => {
+    const series = seriesOf(id);
+    const W = 620, H = 360, L = 54, R = 104, T = 44, B = 40, pw = W - L - R, ph = H - T - B;
+    const idxed = series.map((s) => { const base = (s.points || []).slice(0, 12).map((p) => p[1]); const b = base.reduce((a, c) => a + c, 0) / Math.max(1, base.length); return { s, pts: (s.points || []).map((p, i) => [p[0], b > 0 ? +(p[1] / b * 100).toFixed(1) : null, i]).filter((p) => p[1] != null) }; }).filter((d) => d.pts.length > 10);
+    const allVals = idxed.flatMap((d) => d.pts.map((p) => p[1])); const mn = 0, mx = Math.max(...allVals) * 1.06;
+    const maxN = Math.max(...idxed.map((d) => d.pts.length)); const x = (i) => L + (i / Math.max(1, maxN - 1)) * pw, y = (v) => T + ph - ((v - mn) / (mx - mn || 1)) * ph;
+    let body = text(14, 20, `${id.endsWith('-zh') ? '中文维基' : '英文维基'}经济词条注意力：以 2015-07 至 2016-06 月均=100`, 13, 'currentColor', 'start', 700);
+    for (const tv of nice(0, mx, 4)) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, `${tv.toFixed(0)}`, 9.5, 'currentColor', 'end', 400, 0.6);
+    idxed.forEach((d, i) => { const col = PALETTE[i % PALETTE.length]; body += `<polyline fill="none" stroke="${col}" stroke-width="1.9" opacity="0.9" points="${d.pts.map((p) => `${x(p[2]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')}"/>`; const last = d.pts.at(-1); body += text(W - 10, T + 2 + i * 14, `${d.s.nameZh.replace(/（.*$/, '')} ${last[1].toFixed(0)}`, 9.5, col, 'end', 650); });
+    const first = idxed[0].pts[0][0], lastM = idxed[0].pts.at(-1)[0];
+    body += text(L, T + ph + 18, first, 9.5, 'currentColor', 'start', 400, 0.55) + text(L + pw, T + ph + 18, lastM, 9.5, 'currentColor', 'end', 400, 0.55) + text(L, H - 8, '以最早 12 个月均值=100 的指数（非绝对浏览量）；原始月浏览量见指标页', 9, 'currentColor', 'start', 400, 0.5);
+    const peak = idxed.flatMap((d) => d.pts.map((p) => ({ name: d.s.nameZh.replace(/（.*$/, ''), m: p[0], v: p[1] }))).sort((a, b) => b.v - a.v)[0];
+    return { svg: svg(W, H, body, '维基百科经济词条注意力指数'), peak, latest: idxed.map((d) => ({ name: d.s.nameZh.replace(/（.*$/, ''), v: d.pts.at(-1)[1] })), count: idxed[0]?.pts.length || 0 };
+  };
+  const en = makeAttention('wikimedia-econ-attention-en'), zh = makeAttention('wikimedia-econ-attention-zh');
+  const blurb = (r) => `最高峰：${r.peak.name} ${r.peak.m} 达 ${r.peak.v.toFixed(0)}（=基准的 ${(r.peak.v / 100).toFixed(1)} 倍）；最新：${r.latest.map((x) => `${x.name} ${x.v.toFixed(0)}`).join('、')}`;
+  const variants = [
+    { key: 'english', labelZh: '英文维基 6 词条注意力', labelEn: 'English Wikipedia attention', svg: en.svg, indicatorIds: ['wikimedia-econ-attention-en'], captionZh: blurb(en), captionEn: `Peak ${en.peak.name} ${en.peak.m} at ${en.peak.v.toFixed(0)}; latest ${en.latest.map((x) => `${x.name} ${x.v.toFixed(0)}`).join(', ')}` },
+    { key: 'chinese', labelZh: '中文维基 6 词条注意力', labelEn: 'Chinese Wikipedia attention', svg: zh.svg, indicatorIds: ['wikimedia-econ-attention-zh'], captionZh: blurb(zh), captionEn: `Peak ${zh.peak.name} ${zh.peak.m} at ${zh.peak.v.toFixed(0)}; latest ${zh.latest.map((x) => `${x.name} ${x.v.toFixed(0)}`).join(', ')}` }
+  ];
+  addRoom({
+    slug: 'attention-barometer', titleZh: '注意力温度计', titleEn: 'Attention Barometer', subtitleZh: '通胀、衰退、失业、关税、比特币、黄金……公众什么时候突然开始搜这些词？', subtitleEn: 'When does the public suddenly start looking up inflation, recession, tariffs or Bitcoin?',
+    howZh: '每条线=一个经济金融维基词条的月浏览量指数：以该词最早 12 个月（2015-07–2016-06）月均=100；100=与基准期持平，200=翻倍；不是绝对浏览量。', howEn: 'Each line is a monthly pageview index for an economic topic (first 12 months 2015-07–2016-06 = 100); 100 = baseline, 200 = double; not absolute views.',
+    methodZh: 'Wikimedia Pageviews REST API per-article 月度量（all-access, user, project=en.wikipedia / zh.wikipedia），2015-07 至 2026-11；每词条用最早 12 个完整月均值归一化为 100；不插值。', methodEn: 'Wikimedia Pageviews REST API per-article monthly views (all-access, user, en/zh Wikipedia), 2015-07 to 2026-11; each topic normalised to its first 12-month average = 100; no interpolation.',
+    limitsZh: ['浏览量是注意力而非民意或实际行为；只计人类用户（agent=user）；页面更名、重定向、机器人过滤与统计口径变化都会造成断点；中文与英文维基受众不可比。'], limitsEn: ['Pageviews measure attention, not opinion or behaviour; human users only (agent=user); renames, redirects, bot filtering and methodology changes create breaks; English and Chinese audiences are not comparable.'],
+    tags: ['attention', 'wikipedia', 'culture'], indicatorIds: ['wikimedia-econ-attention-en', 'wikimedia-econ-attention-zh'], variants
+  });
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };
