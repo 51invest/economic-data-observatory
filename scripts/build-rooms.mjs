@@ -974,6 +974,71 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   });
 }
 
+// ---------- 30 英国房价脉搏 ----------
+{
+  const idx = seriesOf('ukhpi-house-price-index');
+  const avg = seriesOf('ukhpi-average-price');
+  const W = 640, H = 390, L = 54, R = 116, T = 44, B = 40, pw = W - L - R, ph = H - T - B;
+  const allVals = idx.flatMap((s) => (s.points || []).map((p) => Number(p[1]))).filter(Number.isFinite);
+  const mn = Math.min(...allVals) * 0.95, mx = Math.max(...allVals) * 1.03;
+  const maxN = Math.max(...idx.map((s) => s.points.length)); const x = (i) => L + (i / Math.max(1, maxN - 1)) * pw, y = (v) => T + ph - ((v - mn) / (mx - mn || 1)) * ph;
+  let body = text(14, 20, '英国房价指数：5 个地区，1995-01 → 2026-10（2015-01=100）', 13, 'currentColor', 'start', 700);
+  for (const tv of nice(mn, mx, 5)) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, tv.toFixed(0), 9.5, 'currentColor', 'end', 400, 0.6);
+  for (const yr of [1995, 2000, 2005, 2010, 2015, 2020, 2026]) { const i = idx[0].points.findIndex((p) => String(p[0]).startsWith(String(yr))); if (i >= 0) body += line(x(i), T, x(i), T + ph, 'currentColor', 1, 0.06) + text(x(i), T + ph + 18, yr, 9.5, 'currentColor', 'middle', 400, 0.55); }
+  idx.forEach((s, i) => { const col = PALETTE[i % PALETTE.length]; body += `<polyline fill="none" stroke="${col}" stroke-width="${i === 0 ? 2.6 : 1.9}" opacity="0.92" points="${s.points.map((p, j) => `${x(j).toFixed(1)},${y(Number(p[1])).toFixed(1)}`).join(' ')}"/>`; const last = s.points.at(-1); body += text(W - 10, T + 4 + i * 16, `${s.nameZh} ${Number(last[1]).toFixed(1)}`, 10, col, 'end', 650); });
+  body += text(L, H - 8, 'UKHPI 非官方统计；登记滞后 1–2 个月，北爱尔兰按季更新；来源：HM Land Registry（OGL v3.0）', 9, 'currentColor', 'start', 400, 0.5);
+  const rows = avg.map((s) => ({ s, last: s.points.at(-1) })).sort((a, b) => b.last[1] - a.last[1]);
+  const W2 = 580, H2 = 54 + rows.length * 30 + 24, L2 = 104, R2 = 104, pw2 = W2 - L2 - R2; const maxP = Math.max(...rows.map((r) => r.last[1]));
+  let bars = text(14, 20, '平均住宅成交价（最新 2026-10，英镑）', 13, 'currentColor', 'start', 700);
+  rows.forEach((r, i) => { const yy = 44 + i * 30; const col = PALETTE[i % PALETTE.length]; bars += text(L2 - 8, yy + 13, r.s.nameZh, 11, 'currentColor', 'end', 550, 0.82) + rect(L2, yy, Math.max(2, (r.last[1] / maxP) * pw2), 18, col, 0.82, 4) + text(W2 - 10, yy + 13, `£${Math.round(r.last[1]).toLocaleString('en-US')}`, 10, col, 'end', 650); });
+  bars += text(14, H2 - 10, '价格水平受房屋结构、地区与成交构成影响；不构成投资建议', 9, 'currentColor', 'start', 400, 0.5);
+  const uk = idx.find((s) => s.key === 'united_kingdom');
+  const peak = uk.points.reduce((a, b) => Number(b[1]) > Number(a[1]) ? b : a, uk.points[0]);
+  const variants = [
+    { key: 'index-lines', labelZh: '五地区房价指数（1995–2026）', labelEn: 'Five-region house price index', svg: svg(W, H, body, '英国房价指数'), indicatorIds: ['ukhpi-house-price-index'], captionZh: `英国最新指数 ${Number(uk.points.at(-1)[1]).toFixed(1)}（${uk.points.at(-1)[0]}），峰值 ${Number(peak[1]).toFixed(1)}（${peak[0]}）；苏格兰最新 ${Number(idx.find((s) => s.key === 'scotland').points.at(-1)[1]).toFixed(1)}，北爱尔兰 ${Number(idx.find((s) => s.key === 'northern_ireland').points.at(-1)[1]).toFixed(1)}`, captionEn: `UK latest index ${Number(uk.points.at(-1)[1]).toFixed(1)} (${uk.points.at(-1)[0]}), peak ${Number(peak[1]).toFixed(1)} (${peak[0]}); Scotland latest ${Number(idx.find((s) => s.key === 'scotland').points.at(-1)[1]).toFixed(1)}, Northern Ireland ${Number(idx.find((s) => s.key === 'northern_ireland').points.at(-1)[1]).toFixed(1)}` },
+    { key: 'average-price', labelZh: '五地区平均成交价排行（2026-10）', labelEn: 'Average price ranking (Oct 2026)', svg: svg(W2, H2, bars, '英国平均住宅成交价'), indicatorIds: ['ukhpi-average-price'], captionZh: `2026-10 平均价最高 ${rows[0].s.nameZh} £${Math.round(rows[0].last[1]).toLocaleString('en-US')}，最低 ${rows.at(-1).s.nameZh} £${Math.round(rows.at(-1).last[1]).toLocaleString('en-US')}`, captionEn: `Oct 2026 average highest ${rows[0].s.nameEn} £${Math.round(rows[0].last[1]).toLocaleString('en-US')}, lowest ${rows.at(-1).s.nameEn} £${Math.round(rows.at(-1).last[1]).toLocaleString('en-US')}` }
+  ];
+  addRoom({
+    slug: 'uk-house-price', titleZh: '英国房价脉搏', titleEn: 'UK House Price Pulse', subtitleZh: '从 1995 到 2026，英国与四地区的房价指数怎么走？哪里最贵、哪里涨得最猛？', subtitleEn: 'How did UK and regional house prices move from 1995 to 2026—and where is the most expensive market?',
+    howZh: '折线图：英国与英格兰、威尔士、苏格兰、北爱尔兰的 UKHPI 月度指数（2015=100）；条形图：2026-10 平均住宅成交价排行。', howEn: 'Lines: monthly UKHPI (2015=100) for UK, England, Wales, Scotland and Northern Ireland; bars: average residential price ranking for Oct 2026.',
+    methodZh: 'HM Land Registry UKHPI SPARQL 端点（MonthlyIndicesByRegion）：housePriceIndex 与 averagePrice 月度原始值，1995-01 至 2026-10，5 个地区；不插值。', methodEn: 'HM Land Registry UKHPI SPARQL endpoint (MonthlyIndicesByRegion): monthly housePriceIndex and averagePrice, 1995-01 to 2026-10, five regions; no interpolation.',
+    limitsZh: ['UKHPI 基于实际成交登记，存在 1–2 个月登记滞后与后续修订；北爱尔兰按季度更新；平均价受成交房屋类型与地区构成影响，指数为 2015=100 的相对价格，不等于每平米单价；非官方统计，不构成投资建议。'], limitsEn: ['UKHPI is based on registrations with a 1–2 month lag and later revisions; Northern Ireland updates quarterly; average price mixes property types/regions; index is relative (2015=100), not price per square metre; not an official statistic or investment advice.'],
+    tags: ['housing', 'uk', 'ukhpi'], indicatorIds: ['ukhpi-house-price-index', 'ukhpi-average-price'], variants
+  });
+}
+
+// ---------- 31 气候与粮仓 ----------
+{
+  const temp = seriesOf('prism-monthly-tmean');
+  const W = 640, H = 390, L = 50, R = 108, T = 44, B = 40, pw = W - L - R, ph = H - T - B;
+  const allVals = temp.flatMap((s) => (s.points || []).map((p) => Number(p[1]))).filter(Number.isFinite);
+  const mn = Math.floor(Math.min(...allVals) - 2), mx = Math.ceil(Math.max(...allVals) + 2);
+  const maxN = Math.max(...temp.map((s) => s.points.length)); const x = (i) => L + (i / Math.max(1, maxN - 1)) * pw, y = (v) => T + ph - ((v - mn) / (mx - mn || 1)) * ph;
+  let body = text(14, 20, '美国六城月平均气温：2015-01 → 2026-10（°C）', 13, 'currentColor', 'start', 700);
+  for (const tv of nice(mn, mx, 5)) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, tv.toFixed(0), 9.5, 'currentColor', 'end', 400, 0.6);
+  for (const yr of [2015, 2017, 2019, 2021, 2023, 2025]) { const i = temp[0].points.findIndex((p) => String(p[0]).startsWith(String(yr))); if (i >= 0) body += line(x(i), T, x(i), T + ph, 'currentColor', 1, 0.06) + text(x(i), T + ph + 18, yr, 9.5, 'currentColor', 'middle', 400, 0.55); }
+  temp.forEach((s, i) => { const col = PALETTE[i % PALETTE.length]; body += `<polyline fill="none" stroke="${col}" stroke-width="1.7" opacity="0.88" points="${s.points.map((p, j) => `${x(j).toFixed(1)},${y(Number(p[1])).toFixed(1)}`).join(' ')}"/>`; const last = s.points.at(-1); body += text(W - 10, T + 4 + i * 16, `${s.nameZh} ${Number(last[1]).toFixed(1)}°C`, 10, col, 'end', 650); });
+  body += text(L, H - 8, 'PRISM 4km 网格（4kmD2，provisional）城市中心坐标值；来源：PRISM Climate Group, Oregon State University', 8.5, 'currentColor', 'start', 400, 0.5);
+  const maize = seriesOf('faostat-maize-production');
+  const rows = maize.map((s) => ({ s, last: s.points.at(-1) })).sort((a, b) => b.last[1] - a.last[1]);
+  const W2 = 580, H2 = 54 + rows.length * 27 + 24, L2 = 92, R2 = 84, pw2 = W2 - L2 - R2; const maxM = Math.max(...rows.map((r) => r.last[1]));
+  let bars = text(14, 20, '玉米产量排行：2024 年，12 个主产国（百万吨）', 13, 'currentColor', 'start', 700);
+  rows.forEach((r, i) => { const yy = 42 + i * 27; const col = PALETTE[i % PALETTE.length]; bars += text(L2 - 8, yy + 12, r.s.nameZh, 10.5, 'currentColor', 'end', 550, 0.82) + rect(L2, yy, Math.max(2, (r.last[1] / maxM) * pw2), 16, col, 0.82, 4) + text(W2 - 10, yy + 12, `${(r.last[1] / 1e6).toFixed(1)}`, 10, col, 'end', 650); });
+  bars += text(14, H2 - 10, 'FAOSTAT 2024 年原始产量（吨÷1e6）；产量≠库存或出口；来源：FAO, FAOSTAT（CC BY 4.0）', 9, 'currentColor', 'start', 400, 0.5);
+  const hot = temp.find((s) => s.key === 'miami'), cool = temp.find((s) => s.key === 'seattle');
+  const variants = [
+    { key: 'city-temperatures', labelZh: '六城月平均气温', labelEn: 'Six-city monthly mean temperature', svg: svg(W, H, body, '美国六城月平均气温'), indicatorIds: ['prism-monthly-tmean'], captionZh: `2026-10 最暖 ${hot.nameZh} ${Number(hot.points.at(-1)[1]).toFixed(1)}°C，最凉 ${cool.nameZh} ${Number(cool.points.at(-1)[1]).toFixed(1)}°C；六城均呈显著季节波动`, captionEn: `Oct 2026 warmest ${hot.nameEn} ${Number(hot.points.at(-1)[1]).toFixed(1)}°C, coolest ${cool.nameEn} ${Number(cool.points.at(-1)[1]).toFixed(1)}°C; strong seasonality in all six cities` },
+    { key: 'maize-rank', labelZh: '2024 玉米产量排行', labelEn: '2024 maize production ranking', svg: svg(W2, H2, bars, '2024 玉米产量排行'), indicatorIds: ['faostat-maize-production'], captionZh: `2024 年玉米产量最高 ${rows[0].s.nameZh} ${(rows[0].last[1] / 1e6).toFixed(1)} 百万吨，其次 ${rows[1].s.nameZh} ${(rows[1].last[1] / 1e6).toFixed(1)} 百万吨`, captionEn: `2024 maize production highest in ${rows[0].s.nameEn} ${(rows[0].last[1] / 1e6).toFixed(1)} Mt, followed by ${rows[1].s.nameEn} ${(rows[1].last[1] / 1e6).toFixed(1)} Mt` }
+  ];
+  addRoom({
+    slug: 'climate-harvest', titleZh: '气候与粮仓', titleEn: 'Climate & Harvest', subtitleZh: '六座美国城市的月气温节律，对比全球 12 个主产国的玉米产量版图。', subtitleEn: 'Monthly temperature rhythms in six US cities, set against the global maize production map of 12 major producers.',
+    howZh: '折线图：六座城市 2015-01 至 2026-10 的 PRISM 月平均气温（°C）；条形图：FAOSTAT 2024 年玉米产量（百万吨，12 国）。', howEn: 'Lines: PRISM monthly mean temperature (°C) for six US cities, 2015-01 to 2026-10; bars: FAOSTAT 2024 maize production (million tonnes, 12 countries).',
+    methodZh: 'PRISM Data Explorer monthly time series（4km、4kmD2、SI、provisional）取城市中心网格月平均气温；FAOSTAT QCL Item=Maize (corn)（56），Element=Production，单位 t，2024 年原始值÷1e6 转百万吨；不插值、不聚合。', methodEn: 'PRISM Data Explorer monthly time series (4km, 4kmD2, SI, provisional) at city-centre grid cells; FAOSTAT QCL Item=Maize (corn) (56), Element=Production, unit t, 2024 raw value ÷1e6 for million tonnes; no interpolation or aggregation.',
+    limitsZh: ['城市网格气温代表网格点而非整个都市区；PRISM 为 provisional 数据；玉米产量为国家报告/估算的年度实物量，受气候、价格、政策与统计修订影响；两图仅并置呈现，不构成因果推断。'], limitsEn: ['City grid temperature represents a grid cell, not the whole metro; PRISM is provisional; maize production is nationally reported/estimated annual physical output affected by weather, prices, policy and revisions; the two panels are juxtaposed, not causal.'],
+    tags: ['climate', 'agriculture', 'food'], indicatorIds: ['prism-monthly-tmean', 'faostat-maize-production'], variants
+  });
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };

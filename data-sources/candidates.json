@@ -1,12 +1,12 @@
 {
   "schema": "51invest-source-candidates@1",
   "updatedAt": "2026-12-30",
-  "note": "候选数据源池：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
+  "note": "候选数据源池（2026-12-30 R77 更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
-    "cleared": 12,
-    "review-needed": 13,
-    "link-only": 11,
-    "rejected": 3
+    "cleared": 16,
+    "review-needed": 4,
+    "link-only": 12,
+    "rejected": 7
   },
   "candidates": [
     {
@@ -158,7 +158,8 @@
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理访问页面均 403；保持 review-needed。"
+      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：页面仍 403；保持 review-needed，未绕过。",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "entsoe-load",
@@ -169,11 +170,14 @@
         "DBnomics providers",
         "R70 GitHub research"
       ],
-      "licenseVerdict": "ENTSO-E terms + API token required — verify",
+      "licenseVerdict": "ENTSO-E Transparency Platform General Terms: reuse requires attribution; actual total load is NOT on the published List of Data Available for Free Re-use (prior TSO agreement may be required). DBnomics mirror exists but legal basis unverified.",
       "status": "review-needed",
-      "priority": "P1",
+      "priority": "P2",
       "integrated": false,
-      "notes": "欧洲电网负荷/发电；API 需 token；DBnomics 有 ENTSOE provider 可试抓。"
+      "notes": "2026-12-30 复核：DBnomics ENTSOE/ATL 有 36 国日度实际总负荷（2015-01-01–2025-10-22，索引 2025-10），但 ENTSO-E 免费复用清单只覆盖目前负荷预测等条目，实际总负荷未见列入，需 TSO 事先同意；官方 API 需 token。未绕过，不接入，保留 review-needed 待明确授权。",
+      "licenseName": "ENTSO-E Transparency Platform General Terms and Conditions (actual total load not on free-reuse list)",
+      "licenseUrl": "https://transparencyplatform.zendesk.com/hc/en-us/article_attachments/40921875159313",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "prism-climate",
@@ -183,11 +187,16 @@
       "discoveredFrom": [
         "toddrjones/datasets"
       ],
-      "licenseVerdict": "Public data — verify terms/attribution",
-      "status": "review-needed",
+      "licenseVerdict": "PRISM Terms of Use — data may be freely reproduced and distributed with attribution (PRISM Group, OSU, URL, access date); not for very long-term trends",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "2026-12-30 复测：首页经代理 200；网格数据下载与许可条款仍待核对，保持 review-needed。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入：通过 PRISM Data Explorer rpc.php 的 pp/monthly_timeseries（4km、4kmD2、provisional、SI）获取 6 个美国城市 2015-01–2026-10 共 142 个月；新增 2 指标（月度降水量 mm/month、月平均气温 °C），12 系列；Terms 页面可读并明确可自由复制/分发须署名。",
+      "licenseName": "PRISM Terms of Use",
+      "licenseUrl": "https://prism.oregonstate.edu/terms/",
+      "attribution": "PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 2026-12-30",
+      "termsCheckedAt": "2026-12-30",
+      "sourceId": "prism"
     },
     {
       "id": "gdelt-events",
@@ -202,7 +211,8 @@
       "status": "review-needed",
       "priority": "P1",
       "integrated": false,
-      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理访问 DOC API 均 429；未绕过，保持 review-needed。"
+      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：首页 200，DOC API 仍 429（query=inflation, maxrecords=2）；保持 review-needed，未绕过。",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "ilostat",
@@ -251,11 +261,16 @@
         "DBnomics providers",
         "R70 GitHub research"
       ],
-      "licenseVerdict": "FAO terms may be CC BY-NC-SA — verify; do not ingest if NC-SA",
-      "status": "review-needed",
-      "priority": "P2",
-      "integrated": false,
-      "notes": "作物/畜牧/食物平衡表；若 NC-SA 则不进入构建。"
+      "licenseVerdict": "CC BY 4.0 — verified: FAO Open Data Licensing Policy (2025) & Statistical Database Terms of Use, from 2024-07-01 default CC BY 4.0 unless metadata says otherwise",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "notes": "2026-12-30 已接入：FAO 2025 Open Data Licensing Policy 明确自 2024-07-01 起统计数据库默认 CC BY 4.0（此前 2020 政策为 CC BY-NC-SA 3.0 IGO，已更新）；bulk zip（33.9 MB）官方直连可下载，流式筛选玉米/小麦/稻谷 Production（Element=Production，单位 t）12 个主产国 1961–2024；新增 3 指标、36 系列、2,304 点。",
+      "licenseName": "CC BY 4.0 (FAO Statistical Database Terms of Use)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "FAO, FAOSTAT, https://www.fao.org/faostat/ (CC BY 4.0)",
+      "termsCheckedAt": "2026-12-30",
+      "sourceId": "faostat"
     },
     {
       "id": "unesco-uis",
@@ -265,11 +280,14 @@
       "discoveredFrom": [
         "R70 GitHub research"
       ],
-      "licenseVerdict": "UIS terms — verify",
-      "status": "review-needed",
+      "licenseVerdict": "CC BY-SA 4.0 (ShareAlike) — verified in official API documentation; rejected for ingestion because share-alike is incompatible with the CC BY 4.0 content repository policy",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复测：官方 API `/api/public/versions` 与 `geoUnit=CHN` 查询可返回记录（2.7MB），但指标代码元数据映射未完成；许可条款待核。"
+      "notes": "2026-12-30 已核清：官方 API 可读（/definitions/indicators 2,097,395 bytes；/data/indicators?indicator=CR.1&geoUnit=CHN 返回 2010–2020 完成率）；但 API 文档明确数据为 CC BY-SA 4.0（相同方式共享），与内容仓 CC BY 4.0 及既有不纳入 SA/NC 政策不兼容，故不接入。",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "hm-land-registry",
@@ -279,11 +297,16 @@
       "discoveredFrom": [
         "happyendpointhq/awesome-alternative-data"
       ],
-      "licenseVerdict": "Open Government Licence v3.0 — verify attribution",
-      "status": "review-needed",
-      "priority": "P2",
-      "integrated": false,
-      "notes": "2026-12-30 复测：首页 200，但 UKHPI CSV 下载接口 429；OGL v3.0 许可明确，待重试/改用其他官方接口。"
+      "licenseVerdict": "Open Government Licence v3.0 — verified (HM Land Registry copyright; attribution + indicate changes)",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "notes": "2026-12-30 已接入：CSV 下载 429，改用官方 SPARQL 端点 https://landregistry.data.gov.uk/landregistry/query（1995-01 至 2026-10，5 地区×382 月）。新增 2 指标：UKHPI 房价指数（2015=100）与平均住宅成交价（英镑）；原始值不插值。",
+      "licenseName": "Open Government Licence v3.0",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "attribution": "HM Land Registry, UK House Price Index (OGL v3.0); contains HM Land Registry and Land Registry copyright",
+      "termsCheckedAt": "2026-12-30",
+      "sourceId": "hm-land-registry"
     },
     {
       "id": "dubai-pulse-transactions",
@@ -297,7 +320,8 @@
       "status": "review-needed",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理均无响应（000）；保持 review-needed。"
+      "notes": "2026-12-30 再次经 127.0.0.1:7890 代理复测：仍无响应（HTTP 000）；保持 review-needed。",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "wri-power-plants",
@@ -307,11 +331,15 @@
       "discoveredFrom": [
         "R70 GitHub research"
       ],
-      "licenseVerdict": "WRI data licence — verify",
-      "status": "review-needed",
-      "priority": "P1",
+      "licenseVerdict": "CC BY 4.0 (README verified: output_database v1.3.0; code MIT); cross-sectional plant-level dataset — retained as link-only for future map layer, not a time series",
+      "status": "link-only",
+      "priority": "P2",
       "integrated": false,
-      "notes": "全球电厂燃料/容量/位置/投产年份；适合地图/点图。"
+      "notes": "2026-12-30 已核清许可：README 明确 output_database v1.3.0 为 CC BY 4.0（代码 MIT）；CSV 11.97 MB 可下载。该库为电厂级横截面（燃料/容量/位置/投产年），不是时间序列，现有指标 schema 要求时间序列原始值且不做聚合派生，故不进入 registry，保留为未来地图层/点图素材。",
+      "licenseName": "CC BY 4.0 (data); MIT (code)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Resources Institute, Global Power Plant Database v1.3.0 (CC BY 4.0)",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "open-food-facts",
@@ -322,11 +350,14 @@
         "happyendpointhq/awesome-alternative-data",
         "awesomedata/awesome-public-datasets"
       ],
-      "licenseVerdict": "Likely ODbL (share-alike) — verify before use",
-      "status": "review-needed",
+      "licenseVerdict": "ODbL 1.0 (attribution + share-alike) — incompatible with CC BY 4.0 repository policy",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "产品成分/营养/品牌数据；ODbL 相同方式共享需评估合规。"
+      "notes": "ODbL 相同方式共享（数据库衍生作品需同许可）与内容仓 CC BY 4.0 不兼容；不接入。",
+      "licenseName": "Open Database Licence (ODbL) 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "openstreetmap",
@@ -336,11 +367,14 @@
       "discoveredFrom": [
         "happyendpointhq/awesome-alternative-data"
       ],
-      "licenseVerdict": "ODbL — attribution + share-alike",
-      "status": "review-needed",
+      "licenseVerdict": "ODbL 1.0 (attribution + share-alike) — incompatible with CC BY 4.0 repository policy",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "POI/道路/基础设施密度；只适合聚合派生并遵守 ODbL。"
+      "notes": "ODbL 相同方式共享；Overpass 数据不适合直接以 CC BY 4.0 再分发；不接入。",
+      "licenseName": "Open Database Licence (ODbL) 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "census-bfs",
@@ -350,11 +384,16 @@
       "discoveredFrom": [
         "JovaniPink/awesome-economic-data"
       ],
-      "licenseVerdict": "U.S. Government Work (public domain); API returned 403 in current test",
-      "status": "review-needed",
+      "licenseVerdict": "U.S. Government Work (public domain); accessed via FRED graph CSV under FRED citation terms",
+      "status": "cleared",
       "priority": "P1",
-      "integrated": false,
-      "notes": "2026-12-30 复测：直连与 127.0.0.1:7890 代理访问官网/API 均 403；未绕过，保持 review-needed。"
+      "integrated": true,
+      "notes": "2026-12-30 已接入：Census 官网/API 仍 403（未绕过）；改经已 cleared 的 FRED graph CSV 获取 Census BFS 官方序列：BABATOTALSAUS（月度季调，2004-07–2026-11，269 点）与 BUSAPPWNSAUS（周度非季调，2006-01-07–2026-11-28，1,090 点）；新增 2 指标。",
+      "licenseName": "U.S. Government Work (public domain) + FRED citation terms",
+      "licenseUrl": "https://www.census.gov/about/policies/copyright.html",
+      "attribution": "U.S. Census Bureau, Business Formation Statistics (via FRED)",
+      "termsCheckedAt": "2026-12-30",
+      "sourceId": "census-bfs"
     },
     {
       "id": "ameco",
@@ -403,11 +442,14 @@
       "discoveredFrom": [
         "R70 GitHub research"
       ],
-      "licenseVerdict": "Repository NOASSERTION; per-bank terms need verification",
-      "status": "review-needed",
+      "licenseVerdict": "Data files CC BY-NC 4.0 (NonCommercial); scripts MIT — NC data incompatible with open CC BY 4.0 repository redistribution",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "141 家央行 + 68 家税务/海关官方汇率；作为发现线索逐国核对。"
+      "notes": "2026-12-30 核对 LICENSE：data/ 为 CC BY-NC 4.0（非商业），scripts/ 为 MIT；NC 数据与内容仓开放再分发不兼容，不接入（官方央行/税务汇率可逐国核对作为发现线索）。",
+      "licenseName": "CC BY-NC 4.0 (data)",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "termsCheckedAt": "2026-12-30"
     },
     {
       "id": "gmd-global-macro-database",
