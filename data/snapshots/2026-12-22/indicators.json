@@ -3187,7 +3187,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/tencent-sh000001-day.json",
+      "rawSha256": "6d6cb0914c34ba50dbdc72298060d2f6228a6630f280e96d18043112aea74525"
     },
     {
       "id": "fear-greed",
@@ -4699,7 +4701,9 @@
       "extra": {
         "allTimeFirst": "2018-02-01",
         "allTimeCount": 3243
-      }
+      },
+      "rawFile": "data/raw/2026-12-22/alternative-fng.json",
+      "rawSha256": "a2bb6b4c7ba72fffa3554efecfae2954c893f965a5ee5108fa6994d1a3787ac3"
     },
     {
       "id": "vix",
@@ -9965,7 +9969,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-VIXCLS.csv",
+      "rawSha256": "eea0852daea41f204df30a7791cf64274b42b827ede15203c09fa1754a826395"
     },
     {
       "id": "initial-claims",
@@ -12108,7 +12114,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-ICSA.csv",
+      "rawSha256": "453332d7b4e46a455b7f5144d39b1e033eb47425f144e4414ea158a3efdecf5a"
     },
     {
       "id": "mortgage30",
@@ -13198,7 +13206,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-MORTGAGE30US.csv",
+      "rawSha256": "765aa0c382ada4a3380f09f05ad29e98986a184686471d06969180382152367e"
     },
     {
       "id": "copper-oil",
@@ -14702,7 +14712,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-PCOPPUSDM.csv",
+      "rawSha256": "62d758236b5d118e1d9d04305cbb88d6ee43f15ac0f0fd98c8d386f1b6ea3e1b"
     },
     {
       "id": "t10y2y",
@@ -19964,7 +19976,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-T10Y2Y.csv",
+      "rawSha256": "7d5fa81783a9ccb0d315d9b00544e39321896aff172882daa0d6d5f8e434e8c6"
     },
     {
       "id": "usdcny",
@@ -23146,7 +23160,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-DEXCHUS.csv",
+      "rawSha256": "18495deb28cba02e0ad864fac3024074f5272a823921b5ae04106f190607e07a"
     },
     {
       "id": "gold-silver",
@@ -24666,7 +24682,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/worldbank-CMO-Historical-Data-Monthly.xlsx",
+      "rawSha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14"
     },
     {
       "id": "us-gasoline",
@@ -25760,7 +25778,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-GASREGW.csv",
+      "rawSha256": "415869c11cf3084e9dbdd6ad3dfb8dd5019c7bbc93bb629036b4b5484a8a28f0"
     },
     {
       "id": "us-unemployment",
@@ -26290,7 +26310,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-UNRATE.csv",
+      "rawSha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754"
     },
     {
       "id": "hang-seng",
@@ -28437,7 +28459,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/tencent-hkHSI-day.json",
+      "rawSha256": "04738663f50f5ba12cebfb8b07491792204413c23ffc75f7d12b2f558eab3d66"
     },
     {
       "id": "usd-broad",
@@ -33707,7 +33731,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-DTWEXBGS.csv",
+      "rawSha256": "7a5aa441f86f1a35ccc8b8a653655fdf7e0de1880ddcd63da9501012a1e42d86"
     },
     {
       "id": "crude-oil",
@@ -44198,7 +44224,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "rawFile": "data/raw/2026-12-22/fred-DCOILWTICO.csv",
+      "rawSha256": "5626d77e9c5fc8b5a8c5019b445d1756f45279ed3149f3db374f7c0b09be22f9"
     },
     {
       "id": "us-10y",
@@ -49468,7 +49496,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
-      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display."
+      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-DGS10.csv",
+      "rawSha256": "b528a65a295dbc0c6e58785ff7e22f340f5e6ad30ddd29a36d8b7b53679a582f"
     },
     {
       "id": "us-2y",
@@ -54738,7 +54768,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
-      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display."
+      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-DGS2.csv",
+      "rawSha256": "e674960d9bc144f871a3329d9479f699bafbe5938d05f869cbe0ebd9770e6df2"
     },
     {
       "id": "fed-funds",
@@ -62092,7 +62124,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美联储 H.15 公开数据，非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is Federal Reserve H.15 public data; non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is Federal Reserve H.15 public data; non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-DFF.csv",
+      "rawSha256": "31249129f58474b6384b65075421671149aede77d97490ebfaaf2389e39f9851"
     },
     {
       "id": "us-cpi-yoy",
@@ -62622,7 +62656,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-CPIAUCSL.csv",
+      "rawSha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080"
     },
     {
       "id": "us-core-cpi-yoy",
@@ -63152,7 +63188,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-CPILFESL.csv",
+      "rawSha256": "abff017b57d7cae6951060865e5ea43a15ce17375b9a3573f1c89b8c5ccd925c"
     },
     {
       "id": "us-industrial-yoy",
@@ -63686,7 +63724,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美联储公开数据（G.17），非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is Federal Reserve public data (G.17); non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is Federal Reserve public data (G.17); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-INDPRO.csv",
+      "rawSha256": "18803ae0a322197e7b0f5a4514f665a2779170a7a3ecbb67182d286d0bfbeadc"
     },
     {
       "id": "us-payrolls",
@@ -63980,7 +64020,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（BLS），非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (BLS); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-PAYEMS.csv",
+      "rawSha256": "29bdd624081ff5b8fbe062c0ef67afc6107c523b4d42407e6f10f089d2b12ad1"
     },
     {
       "id": "us-sentiment",
@@ -64514,7 +64556,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列归密歇根大学，非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series belongs to the University of Michigan; non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series belongs to the University of Michigan; non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-UMCSENT.csv",
+      "rawSha256": "3dcc12e6ff93b58d17e501c55d5a29a45a6a9d2a86174bfb2b0c3640ad561786"
     },
     {
       "id": "hy-spread",
@@ -67732,7 +67776,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列归 ICE BofA，非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series belongs to ICE BofA; non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series belongs to ICE BofA; non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-BAMLH0A0HYM2.csv",
+      "rawSha256": "ee9076c9d881eee8ff551ee97017913a2d6ce90bfc5760fbac02a1a3d2bc375d"
     },
     {
       "id": "usdjpy",
@@ -73002,7 +73048,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美联储 H.10 统计，非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is Federal Reserve H.10 statistics; non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is Federal Reserve H.10 statistics; non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-DEXJPUS.csv",
+      "rawSha256": "e44cba0410186aef058a8f5f9657a927d5c2a16578a1f9e3ed9b48f9e3562de9"
     },
     {
       "id": "us-30y",
@@ -78272,7 +78320,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
-      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display."
+      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-DGS30.csv",
+      "rawSha256": "2f984b0ad0f157660c442b8a921af32ce3e02d544ec2a4a88bb9e4499735f6e5"
     },
     {
       "id": "term-spread-10y3m",
@@ -83538,7 +83588,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始收益率序列为美国联邦公开数据（财政部 H.15），非商业展示。",
-      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display."
+      "licenseEn": "Cited under FRED terms; underlying yields are US federal public data (Treasury H.15); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-T10Y3M.csv",
+      "rawSha256": "e6346eb4aca66c27ff82126ea87f2186f9928c4b39a3000c858e3ba78efad843"
     },
     {
       "id": "us-breakeven-5y",
@@ -88804,7 +88856,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列基于美联储 H.15 与财政部数据，非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series based on Federal Reserve H.15 and Treasury data; non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series based on Federal Reserve H.15 and Treasury data; non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-T5YIE.csv",
+      "rawSha256": "296294e9ca033b913aecd051cf2511757fd8f0434921a3f32d39fdc59975e0c5"
     },
     {
       "id": "us-natural-gas",
@@ -94066,7 +94120,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始序列为美国联邦公开数据（EIA），非商业展示。",
-      "licenseEn": "Cited under FRED terms; original series is US federal public data (EIA); non-commercial display."
+      "licenseEn": "Cited under FRED terms; original series is US federal public data (EIA); non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/worldbank-CMO-Historical-Data-Monthly.xlsx",
+      "rawSha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14"
     },
     {
       "id": "nasdaq-composite",
@@ -99324,7 +99380,9 @@
         }
       ],
       "licenseZh": "按 FRED 引用条款署名；原始指数归纳斯达克 OMX，非商业展示。",
-      "licenseEn": "Cited under FRED terms; original index belongs to Nasdaq OMX; non-commercial display."
+      "licenseEn": "Cited under FRED terms; original index belongs to Nasdaq OMX; non-commercial display.",
+      "rawFile": "data/raw/2026-12-22/fred-NASDAQCOM.csv",
+      "rawSha256": "be90d0213fdc33614be74b45750040a32c3ff466e74fd47d4b7751b9c5c8f6b4"
     }
   ]
 }

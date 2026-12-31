@@ -117,7 +117,7 @@ if (licTotal !== undefined && licTotal !== totalSources) errors.push(`license-re
 const reviewNeeded = candidates.candidates.filter((x) => x.status === 'review-needed');
 for (const x of reviewNeeded) if (!x.notes || !x.licenseVerdict) errors.push(`candidate ${x.id}: review-needed without notes/licenseVerdict`);
 const clearedIntegrated = candidates.candidates.filter((x) => x.status === 'cleared' && x.integrated);
-for (const x of clearedIntegrated) { if (!x.sourceId) errors.push(`candidate ${x.id}: integrated without sourceId`); else if (!reg.sources[x.sourceId] && !Object.keys(reg.sources).some((k) => k.includes(x.sourceId) || x.sourceId.includes(k))) warnings.push(`candidate ${x.id}: sourceId ${x.sourceId} uses legacy alias not equal to registry key`); }
+for (const x of clearedIntegrated) { if (!x.sourceId) errors.push(`candidate ${x.id}: integrated without sourceId`); else if (!reg.sources.some((s) => s.sourceId === x.sourceId)) warnings.push(`candidate ${x.id}: sourceId ${x.sourceId} uses legacy alias not equal to registry key`); }
 
 // 8) summary
 const summary = {
