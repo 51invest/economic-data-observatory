@@ -1161,6 +1161,249 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   }
 }
 
+// ---------- 37–46: market / rates / macro rooms (R94, real snapshot data only) ----------
+{
+  const samplePoints = (pts, max = 130) => {
+    if (pts.length <= max) return pts;
+    const step = (pts.length - 1) / (max - 1);
+    const out = [];
+    for (let i = 0; i < max; i++) out.push(pts[Math.round(i * step)]);
+    return out;
+  };
+  const sparkVariant = (id, titleZh, titleEn, opts = {}) => {
+    const ind = get(id);
+    if (!ind) return null;
+    const maxSeries = opts.maxSeries || 1;
+    const raw = (ind.series || []).slice(0, maxSeries).map((s, si) => {
+      let pts = (s.points || []).filter((p) => p && p[0] && Number.isFinite(Number(p[1]))).map((p) => [String(p[0]), Number(p[1])]);
+      if (opts.minDate) pts = pts.filter((p) => p[0].slice(0, 10) >= opts.minDate);
+      return { labelZh: s.nameZh || s.labelZh || s.key, labelEn: s.nameEn || s.labelEn || s.key, color: PALETTE[si % PALETTE.length], pts };
+    }).filter((s) => s.pts.length >= 3);
+    if (!raw.length) return null;
+    const allDates = [...new Set(raw.flatMap((s) => s.pts.map((p) => p[0].slice(0, 10))))].sort();
+    const dates = samplePoints(allDates, 120);
+    const lookup = raw.map((s) => new Map(s.pts.map((p) => [p[0].slice(0, 10), p[1]])));
+    const values = [];
+    raw.forEach((s, si) => dates.forEach((d) => { if (lookup[si].has(d)) values.push(lookup[si].get(d)); }));
+    if (!values.length) return null;
+    const mn = Math.min(...values), mx = Math.max(...values);
+    const ticks = nice(mn, mx, 4);
+    const W = 560, H = 296, L = 56, R = 22, T = 34, B = 34;
+    const pw = W - L - R, ph = H - T - B;
+    const x = (i) => L + (i / Math.max(1, dates.length - 1)) * pw;
+    const y = (v) => T + ph - ((v - ticks[0]) / Math.max(1e-9, ticks.at(-1) - ticks[0])) * ph;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    for (const tv of ticks) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    const xi = [0, Math.round((dates.length - 1) / 3), Math.round((dates.length - 1) * 2 / 3), dates.length - 1];
+    for (const i of [...new Set(xi)]) body += text(x(i), H - B + 17, dates[i].slice(0, 4), 9.5, 'currentColor', i === 0 ? 'start' : i === dates.length - 1 ? 'end' : 'middle', 400, 0.6);
+    raw.forEach((s, si) => {
+      const pts = [];
+      dates.forEach((d, i) => { if (lookup[si].has(d)) pts.push([x(i), y(lookup[si].get(d)), lookup[si].get(d), d]); });
+      if (pts.length < 2) return;
+      const dPath = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+      if (raw.length === 1) {
+        body += `<path d="${dPath}L${pts.at(-1)[0].toFixed(1)} ${(T + ph).toFixed(1)}L${pts[0][0].toFixed(1)} ${(T + ph).toFixed(1)}Z" fill="${s.color}" opacity="0.12"/>`;
+      }
+      body += `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="${raw.length === 1 ? 2.4 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const last = pts.at(-1);
+      body += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="${s.color}" stroke="var(--surface, #fff)" stroke-width="1.3"/>`;
+      if (raw.length > 1) body += text(W - 10, last[1] + 3, s.labelZh.length > 8 ? s.labelZh.slice(0, 7) + '…' : s.labelZh, 9.5, s.color, 'end', 650);
+    });
+    const first = raw[0], last = raw[0].pts.at(-1);
+    const src = (ind.sourceZh || '').replace(/[<>&]/g, '').slice(0, 64);
+    body += text(14, H - 8, `数据截至 ${last[0].slice(0, 10)} · 来源：${src}`, 8.8, 'currentColor', 'start', 400, 0.52);
+    return {
+      svg: svg(W, H, body, `${titleZh} ${titleEn}`),
+      labelZh: titleZh, labelEn: titleEn,
+      captionZh: `最新读数：${f1(last[1])}（${last[0].slice(0, 10)}）`,
+      captionEn: `Latest reading: ${f1(last[1])} (${last[0].slice(0, 10)})`,
+      indicatorIds: [id]
+    };
+  };
+  const addSparkRoom = (meta, specsArg) => {
+    const specs = specsArg || meta.specs || [];
+    const { specs: _specs, ...roomMeta } = meta;
+    const variants = [];
+    specs.forEach(([id, zh, en, opts], idx) => {
+      const v = sparkVariant(id, zh, en, opts || {});
+      if (v) variants.push({ key: `${id}-${idx}`, ...v });
+    });
+    if (!variants.length) return;
+    addRoom({ ...roomMeta, indicatorIds: [...new Set(variants.flatMap((v) => v.indicatorIds))], variants });
+  };
+
+  addSparkRoom({
+    slug: 'treasury-yield-wall', titleZh: '美债利率全景', titleEn: 'US Treasury Yield Wall',
+    subtitleZh: '2 年、10 年、30 年期收益率与 10 年–2 年利差并排看，利率曲线在告诉你什么？',
+    subtitleEn: '2Y, 10Y and 30Y yields beside the 10Y–2Y spread — what is the Treasury curve saying?',
+    howZh: '四张真实快照折线：美国 10 年期、30 年期国债收益率、10 年–2 年利差与 FRED 2 年期收益率；每张图按最近若干年展示，最新点加圆点。',
+    howEn: 'Four real-snapshot lines: US 10Y and 30Y Treasury yields, the 10Y–2Y spread and FRED 2Y yield; recent years only, latest point marked.',
+    methodZh: '直接读取数据观象台 FRED/US Treasury 快照；日度序列，缺失不插值；不推算未来利率路径。',
+    methodEn: 'Reads FRED/US Treasury snapshots directly; daily series, missing values not interpolated; no forward rate projection.',
+    limitsZh: ['收益率受通胀预期、期限溢价与避险需求共同影响；单张曲线不能单独证明衰退即将到来。'],
+    limitsEn: ['Yields reflect inflation expectations, term premium and safe-haven demand; one curve alone cannot prove an imminent recession.'],
+    tags: ['market', 'rates', 'treasury', 'lines'], specs: [
+      ['us-10y', '美国 10 年期国债收益率', 'US 10-year Treasury yield', { minDate: '2000-01-01' }],
+      ['us-30y', '美国 30 年期国债收益率', 'US 30-year Treasury yield', { minDate: '2000-01-01' }],
+      ['t10y2y', '美债 10 年–2 年利差（百分点）', 'US 10Y–2Y Treasury spread (pp)', { minDate: '2000-01-01' }],
+      ['fredx-dgs2', 'FRED 补充：美国 2 年期国债收益率', 'FRED: US 2-year Treasury yield', { minDate: '2000-01-01' }]
+    ]
+  });
+  addSparkRoom({
+    slug: 'equity-volatility-room', titleZh: '美股与波动率', titleEn: 'US Equities and Volatility',
+    subtitleZh: '标普 500、纳斯达克与 VIX 放在同一房间：上涨时恐慌指数在什么位置？',
+    subtitleEn: 'S&P 500, Nasdaq and VIX in one room: where is the fear gauge during rallies?',
+    howZh: '四张折线：标普 500、纳斯达克综合指数、VIX 恐慌指数与 FRED VIX 波动率指数；按最近可用区间展示。',
+    howEn: 'Four lines: S&P 500, Nasdaq Composite, the VIX fear gauge and FRED VIX volatility index over their latest available windows.',
+    methodZh: '直接读取数据观象台 FRED 与 CBOE 快照；不同指标起始日期不同，不作合并指数化。',
+    methodEn: 'Reads FRED and CBOE snapshots directly; indicators have different start dates and are not re-indexed together.',
+    limitsZh: ['指数点位与波动率不是买卖信号；指数成分、分红处理与时间窗口差异需在原始页面核对。'],
+    limitsEn: ['Index levels and volatility are not trading signals; check constituents, dividend treatment and date windows on the source pages.'],
+    tags: ['market', 'equity', 'volatility', 'lines'], specs: [
+      ['fredx-sp500', 'FRED 补充：标普 500 指数', 'FRED: S&P 500 index'],
+      ['fredx-nasdaqcom', 'FRED 补充：纳斯达克综合指数', 'FRED: Nasdaq Composite'],
+      ['vix', 'VIX 恐慌指数（CBOE）', 'CBOE Volatility Index (VIX)'],
+      ['fredx-vixcls', 'FRED 补充：VIX 波动率指数', 'FRED: VIX volatility index']
+    ]
+  });
+  addSparkRoom({
+    slug: 'credit-conditions-room', titleZh: '信用利差与金融条件', titleEn: 'Credit Spreads and Financial Conditions',
+    subtitleZh: '高收益债利差、投资级利差、金融压力指数与 10 年–3 个月利差：风险补偿在扩张还是收缩？',
+    subtitleEn: 'High-yield spreads, investment-grade spreads, a financial stress index and the 10Y–3M gap: is risk compensation widening or compressing?',
+    howZh: '四张折线：美国高收益债利差、ICE BofA 投资级企业债利差、圣路易斯联储金融压力指数与 10 年–3 个月美债利差。',
+    howEn: 'Four lines: US high-yield spread, ICE BofA investment-grade spread, St. Louis Fed financial stress index and the 10Y–3M Treasury gap.',
+    methodZh: '直接读取数据观象台 FRED 快照；不同利差口径与历史长度不同，不做跨指标标准化。',
+    methodEn: 'Reads FRED snapshots directly; different spread definitions and histories are not standardised across indicators.',
+    limitsZh: ['信用利差受无风险利率、违约预期与流动性溢价影响；压力指数上升不等于危机必然发生。'],
+    limitsEn: ['Credit spreads mix risk-free rates, default expectations and liquidity premia; a higher stress index does not guarantee a crisis.'],
+    tags: ['market', 'credit', 'spreads', 'lines'], specs: [
+      ['hy-spread', '美国高收益债利差', 'US high-yield bond spread'],
+      ['fredx-bamlc0a0cm', 'FRED 补充：ICE BofA 投资级企业债利差', 'FRED: ICE BofA US investment-grade spread'],
+      ['stlouisfed-financial-stress', '圣路易斯联储金融压力指数', 'St. Louis Fed Financial Stress Index'],
+      ['fredx-t10y3m', 'FRED 补充：10 年–3 个月美债利差', 'FRED: 10Y–3M Treasury spread']
+    ]
+  });
+  addSparkRoom({
+    slug: 'dollar-fx-room', titleZh: '美元与主要汇率', titleEn: 'Dollar and Major FX',
+    subtitleZh: '美元兑人民币、美元兑欧元、美元兑日元与广义美元贸易加权指数：美元强弱的四种视角。',
+    subtitleEn: 'USD/CNY, USD/EUR, USD/JPY and the broad trade-weighted dollar: four views of dollar strength.',
+    howZh: '四张折线：美元兑人民币、欧元兑美元、美元兑日元与 FRED 美元广义贸易加权指数；各自按可用历史展示。',
+    howEn: 'Four lines: USD/CNY, EUR/USD, USD/JPY and the FRED broad trade-weighted dollar index, each over its available history.',
+    methodZh: '直接读取数据观象台 FRED/ECB 快照；各货币对报价方向不同，需先看标题中的货币顺序。',
+    methodEn: 'Reads FRED/ECB snapshots directly; currency pairs differ in quotation direction — check the pair order in each title.',
+    limitsZh: ['汇率受利差、贸易、资本流动与政策干预影响；单看美元指数不能推断某个货币对的未来方向。'],
+    limitsEn: ['FX reflects rate differentials, trade, capital flows and intervention; the dollar index alone cannot forecast a specific pair.'],
+    tags: ['market', 'fx', 'dollar', 'lines'], specs: [
+      ['usdcny', '美元兑人民币（USD/CNY）', 'US dollar to Chinese yuan (USD/CNY)'],
+      ['ecb-eurusd', '欧元兑美元汇率（ECB 参考）', 'EUR/USD ECB reference rate'],
+      ['fredx-dexjpus', 'FRED 补充：美元兑日元汇率', 'FRED: USD/JPY exchange rate'],
+      ['fredx-dtwexbgs', 'FRED 补充：美元广义贸易加权指数', 'FRED: Broad trade-weighted US dollar index']
+    ]
+  });
+  addSparkRoom({
+    slug: 'oil-energy-prices-room', titleZh: '原油与能源价格', titleEn: 'Crude Oil and Energy Prices',
+    subtitleZh: 'WTI、布伦特、天然气与汽油零售价：从国际原油到终端燃料的价格链。',
+    subtitleEn: 'WTI, Brent, natural gas and retail gasoline: the price chain from crude to the pump.',
+    howZh: '四张折线：WTI 与布伦特原油现货价（双线）、WTI 原油现货价、Henry Hub 天然气现货价、美国普通汽油零售价。',
+    howEn: 'Four lines: WTI and Brent spot (two series), WTI spot, Henry Hub natural gas spot and US regular gasoline retail price.',
+    methodZh: '直接读取数据观象台 FRED 与市场快照；各序列频率与单位不同，不合并换算。',
+    methodEn: 'Reads FRED and market snapshots directly; frequencies and units differ and are not converted into one series.',
+    limitsZh: ['能源价格受库存、地缘政治、炼厂开工与季节性需求影响；零售价与原油价传导存在时滞。'],
+    limitsEn: ['Energy prices reflect inventories, geopolitics, refinery runs and seasonal demand; retail prices pass through with a lag.'],
+    tags: ['market', 'energy', 'oil', 'lines'], specs: [
+      ['crude-oil', 'WTI 与布伦特原油现货价', 'WTI and Brent crude spot prices', { maxSeries: 2 }],
+      ['fredx-dcoilwtico', 'FRED 补充：WTI 原油现货价', 'FRED: WTI crude spot price'],
+      ['fredx-dhhngsp', 'FRED 补充：亨利港天然气现货价', 'FRED: Henry Hub natural gas spot'],
+      ['fredx-gasregw', 'FRED 补充：美国普通汽油零售价', 'FRED: US regular gasoline retail price']
+    ]
+  });
+  addSparkRoom({
+    slug: 'metals-ratios-room', titleZh: '贵金属与商品比价', titleEn: 'Precious Metals and Commodity Ratios',
+    subtitleZh: '金银比与铜油比：两个跨资产比价指标如何反映避险与工业周期？',
+    subtitleEn: 'Gold/silver and copper/oil ratios: what do two cross-asset ratios say about safety demand and the industrial cycle?',
+    howZh: '三张折线：金银比（ratio）、铜油比（ratio）与黄金、白银现货价；比价与价格分开看，避免混读。',
+    howEn: 'Three lines: gold/silver ratio, copper/oil ratio and gold/silver spot prices, shown separately to avoid unit confusion.',
+    methodZh: '直接读取数据观象台金银比与铜油比快照；比值为原始序列，不做额外变换。',
+    methodEn: 'Reads gold/silver and copper/oil ratio snapshots directly; ratios are original series with no extra transformation.',
+    limitsZh: ['比价变化可能来自分子也可能来自分母；不能单凭比值判断经济周期或买卖商品。'],
+    limitsEn: ['A ratio can move because of its numerator or denominator; it cannot alone diagnose the cycle or justify a trade.'],
+    tags: ['market', 'commodities', 'metals', 'ratios'], specs: [
+      ['gold-silver', '金银比', 'Gold/silver ratio'],
+      ['copper-oil', '铜油比', 'Copper/oil ratio'],
+      ['gold-silver', '黄金与白银现货价（双线）', 'Gold and silver spot prices (two lines)', { maxSeries: 3 }],
+      ['crude-oil', 'WTI 与布伦特原油现货价（双线）', 'WTI and Brent crude spot prices (two lines)', { maxSeries: 2 }]
+    ]
+  });
+  addSparkRoom({
+    slug: 'housing-mortgage-room', titleZh: '房贷利率与房价', titleEn: 'Mortgages and House Prices',
+    subtitleZh: '30 年与 15 年按揭利率、Case-Shiller 房价指数与新屋开工：利率如何传到住房市场？',
+    subtitleEn: '30-year and 15-year mortgage rates, Case-Shiller home prices and housing starts: how do rates reach housing?',
+    howZh: '四张折线：美国 30 年按揭利率、15 年期固定房贷利率、Case-Shiller 房价指数与美国新屋开工（年化）。',
+    howEn: 'Four lines: US 30-year mortgage rate, 15-year fixed mortgage rate, Case-Shiller home price index and US housing starts (annualised).',
+    methodZh: '直接读取数据观象台 FRED 与 S&P Dow Jones 快照；指标频率不同，不合并指数化。',
+    methodEn: 'Reads FRED and S&P Dow Jones snapshots directly; frequencies differ and are not combined into one index.',
+    limitsZh: ['房价指数有发布滞后与修订；按揭利率与房价的关系还受供给、收入、人口与信贷条件影响。'],
+    limitsEn: ['House-price indices lag and revise; the rate–price link also depends on supply, income, demographics and credit conditions.'],
+    tags: ['market', 'housing', 'mortgage', 'lines'], specs: [
+      ['mortgage30', '美国 30 年按揭利率', 'US 30-year mortgage rate'],
+      ['fredx-mortgage15us', 'FRED 补充：15 年期固定房贷利率', 'FRED: 15-year fixed mortgage rate'],
+      ['spdj-case-shiller', '美国 Case-Shiller 房价指数', 'US Case-Shiller home price index'],
+      ['census-housing-starts', '美国新屋开工（年化）', 'US housing starts (annualised)']
+    ]
+  });
+  addSparkRoom({
+    slug: 'labor-wages-room', titleZh: '就业与工资脉搏', titleEn: 'Jobs and Wages Pulse',
+    subtitleZh: '美国失业率、非农就业、平均时薪与 OECD 失业率：劳动力市场是紧还是松？',
+    subtitleEn: 'US unemployment, non-farm payrolls, average hourly earnings and OECD unemployment: how tight is the labour market?',
+    howZh: '四张折线：美国失业率、非农就业人数、美国平均时薪与 OECD 调和失业率；不同指标各自展示最新区间。',
+    howEn: 'Four lines: US unemployment rate, non-farm payrolls, US average hourly earnings and OECD harmonised unemployment, each over its latest window.',
+    methodZh: '直接读取数据观象台 FRED、BLS 与 OECD 快照；就业人数与工资为水平值，不换算为同比。',
+    methodEn: 'Reads FRED, BLS and OECD snapshots directly; payroll levels and wages are shown as levels, not converted to growth rates.',
+    limitsZh: ['失业率口径、季调与参与率变化会改变解读；就业数据会修订，初值与终值可能不同。'],
+    limitsEn: ['Unemployment definitions, seasonal adjustment and participation matter; payroll data revise, so advance and final values can differ.'],
+    tags: ['market', 'labour', 'wages', 'lines'], specs: [
+      ['us-unemployment', '美国失业率（季调）', 'US unemployment rate (SA)'],
+      ['fredx-payems', 'FRED 补充：非农就业人数', 'FRED: Non-farm payrolls'],
+      ['wage-ahe', '美国平均时薪（总私人部门）', 'US average hourly earnings, total private'],
+      ['oecd-unemployment-rate', 'OECD 调和失业率', 'OECD harmonised unemployment rate']
+    ]
+  });
+  addSparkRoom({
+    slug: 'fiscal-debt-room', titleZh: '财政与债务山', titleEn: 'Fiscal and Debt Mountain',
+    subtitleZh: '美国联邦未偿债务构成、政府债务占 GDP、税收占 GDP 与 30 年期收益率：债务如何滚动？',
+    subtitleEn: 'US federal debt composition, government debt to GDP, tax revenue to GDP and the 30-year yield: how does debt roll?',
+    howZh: '四张折线：美国联邦政府未偿债务总额（总债务、公众持有、政府内部持有，三线）、政府债务占 GDP、税收收入占 GDP 与 30 年期国债收益率。',
+    howEn: 'Four lines: US federal debt outstanding (total, public, intragovernmental, three series), government debt to GDP, tax revenue to GDP and the 30-year Treasury yield.',
+    methodZh: '直接读取数据观象台 US Treasury Fiscal Data、World Bank 与 FRED 快照；不同频率不合并。',
+    methodEn: 'Reads US Treasury Fiscal Data, World Bank and FRED snapshots directly; frequencies are not merged.',
+    limitsZh: ['债务水平需结合利率、增长率、币种与债权人结构判断；债务占 GDP 高不等于马上违约。'],
+    limitsEn: ['Debt levels must be read with rates, growth, currency and creditor structure; high debt/GDP does not imply imminent default.'],
+    tags: ['market', 'fiscal', 'debt', 'lines'], specs: [
+      ['us-federal-debt-outstanding', '美国联邦政府未偿债务（总/公众/政府内部）', 'US federal debt outstanding (total/public/intragov)', { maxSeries: 3, minDate: '2000-01-01' }],
+      ['government-debt-gdp', '中央政府债务占 GDP 比例', 'Central government debt (% of GDP)'],
+      ['tax-revenue-gdp', '税收收入占 GDP 比例', 'Tax revenue (% of GDP)'],
+      ['us-30y', '美国 30 年期国债收益率', 'US 30-year Treasury yield', { minDate: '2000-01-01' }]
+    ]
+  });
+  addSparkRoom({
+    slug: 'sentiment-consumer-room', titleZh: '情绪与消费信心', titleEn: 'Sentiment and Consumer Confidence',
+    subtitleZh: '密歇根消费者信心、加密恐惧与贪婪指数与 VIX：情绪指标在极端区间时发生了什么？',
+    subtitleEn: 'Michigan consumer sentiment, crypto fear and greed and VIX: what happens when sentiment sits at extremes?',
+    howZh: '四张折线：密歇根大学消费者信心指数、FRED 密歇根消费者信心指数、VIX 恐慌指数与加密恐惧与贪婪指数（最近一年）。',
+    howEn: 'Four lines: University of Michigan consumer sentiment, FRED consumer sentiment, VIX and the crypto Fear & Greed index (latest year).',
+    methodZh: '直接读取数据观象台密歇根、CBOE 与 Alternative.me 快照；不同情绪指标口径不同，不合并。',
+    methodEn: 'Reads Michigan, CBOE and Alternative.me snapshots directly; different sentiment measures are not combined.',
+    limitsZh: ['情绪调查是主观回答，可能滞后于实际支出；恐惧与贪婪指数仅反映加密市场情绪。'],
+    limitsEn: ['Sentiment surveys are subjective and may lag spending; the Fear & Greed index reflects crypto-market sentiment only.'],
+    tags: ['market', 'sentiment', 'consumer', 'lines'], specs: [
+      ['us-sentiment', '密歇根大学消费者信心指数', 'University of Michigan Consumer Sentiment'],
+      ['fredx-umcsent', 'FRED 补充：密歇根消费者信心指数', 'FRED: University of Michigan sentiment'],
+      ['vix', 'VIX 恐慌指数（CBOE）', 'CBOE Volatility Index (VIX)'],
+      ['fear-greed', '加密恐惧与贪婪指数（最近一年）', 'Crypto Fear & Greed Index (latest year)']
+    ]
+  });
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };
