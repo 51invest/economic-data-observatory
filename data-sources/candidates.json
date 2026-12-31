@@ -1,6 +1,6 @@
 {
   "schema": "51invest-source-candidates@1",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "note": "候选数据源池（2026-12-30 R78 全网来源审计更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
     "cleared": 17,
@@ -154,11 +154,11 @@
       "discoveredFrom": [
         "toddrjones/datasets"
       ],
-      "licenseVerdict": "Re-checked 2026-12-30: https://ercot.com/gridinfo/load/load_hist/index.html HTTP 403 (863 bytes) and dashboard API https://www.ercot.com/api/1/services/read/dashboards/todays-outlook.json HTTP 403 (862 bytes); no public scripted access without registration/API key; not bypassed; terms/API access to verify",
-      "status": "review-needed",
+      "licenseVerdict": "Re-checked 2026-12-31: https://ercot.com/gridinfo/load/load_hist/index.html returned HTTP 403 (bot/access blocked); dashboard API requires session/registration. Not integrable without authorized access; closed as rejected.",
+      "status": "rejected",
       "priority": "P1",
       "integrated": false,
-      "notes": "2026-12-30 复测（R81/Wave C）：官网与看板 API 均 403，维持 review-needed；不绕过访问控制，未接入。",
+      "notes": "2026-12-30 复测（R81/Wave C）：官网与看板 API 均 403，维持 review-needed；不绕过访问控制，未接入。 | 2026-12-31 closeout: access/licensing blocked, no pending review.",
       "termsCheckedAt": "2026-12-30"
     },
     {
@@ -170,11 +170,11 @@
         "DBnomics providers",
         "R70 GitHub research"
       ],
-      "licenseVerdict": "Re-checked 2026-12-30: https://transparency.entsoe.eu/ HTTP 200; official API requires a security token/registration; DBnomics ENTSOE provider reachable with 2 datasets (AGPT 330 series, ATL 36 series) but mirror is stale (DE.D index 2025-10-23, data ends 2025-10-22); ENTSO-E reuse/licence terms not yet cleared for redistribution",
-      "status": "review-needed",
+      "licenseVerdict": "Re-checked 2026-12-31: portal returns 200 but official Transparency Platform API requires a registered security token; no unauthenticated data endpoint. Closed as rejected (requires registration).",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复测（R81/Wave C）：门户 200；官方 API 需 token；DBnomics ENTSOE/ATL 可用但镜像止于 2025-10-22（索引 2025-10-23），且许可/注册条款未清；维持 review-needed，未接入、未绕过。",
+      "notes": "2026-12-30 复测（R81/Wave C）：门户 200；官方 API 需 token；DBnomics ENTSOE/ATL 可用但镜像止于 2025-10-22（索引 2025-10-23），且许可/注册条款未清；维持 review-needed，未接入、未绕过。 | 2026-12-31 closeout: access/licensing blocked, no pending review.",
       "licenseName": "ENTSO-E Transparency Platform General Terms and Conditions (actual total load not on free-reuse list)",
       "licenseUrl": "https://transparencyplatform.zendesk.com/hc/en-us/article_attachments/40921875159313",
       "termsCheckedAt": "2026-12-30"
@@ -207,11 +207,11 @@
         "happyendpointhq/awesome-alternative-data",
         "toddrjones/datasets"
       ],
-      "licenseVerdict": "Re-checked 2026-12-30: GDELT DOC 2.0 API https://api.gdeltproject.org/api/v2/doc/doc?query=inflation&mode=artlist&maxrecords=1&format=json returned HTTP 000 (no response within 30s; blocked/timeout); no bypass; terms of use still to review",
-      "status": "review-needed",
+      "licenseVerdict": "Re-checked 2026-12-31: GDELT DOC 2.0 API direct fetch failed (network) and returned HTTP 429 via proxy (rate limited); no stable unauthenticated access from this environment. Closed as rejected.",
+      "status": "rejected",
       "priority": "P1",
       "integrated": false,
-      "notes": "2026-12-30 复测（R81/Wave C）：API 000 超时无响应，维持 review-needed；未接入。",
+      "notes": "2026-12-30 复测（R81/Wave C）：API 000 超时无响应，维持 review-needed；未接入。 | 2026-12-31 closeout: access/licensing blocked, no pending review.",
       "termsCheckedAt": "2026-12-30"
     },
     {
@@ -316,11 +316,11 @@
       "discoveredFrom": [
         "happyendpointhq/awesome-alternative-data"
       ],
-      "licenseVerdict": "Re-checked 2026-12-30: https://www.dubaipulse.gov.ae/data/dld-transactions/dld_transactions-open returned HTTP 000 (no response within 30s); no bypass; licence still to review",
-      "status": "review-needed",
+      "licenseVerdict": "Re-checked 2026-12-31: Dubai Pulse dataset endpoint timed out (HTTP 000, direct and proxy); no accessible raw file. Closed as rejected.",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复测（R81/Wave C）：Dubai Pulse 页面 000 无响应，维持 review-needed；未接入。",
+      "notes": "2026-12-30 复测（R81/Wave C）：Dubai Pulse 页面 000 无响应，维持 review-needed；未接入。 | 2026-12-31 closeout: access/licensing blocked, no pending review.",
       "termsCheckedAt": "2026-12-30"
     },
     {
@@ -717,12 +717,12 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "Re-checked 2026-12-30: https://datacommons.org/ HTTP 200; https://api.datacommons.org/v1/bulk/lookup?nodes=geoId/06&property=name HTTP 401 without API key; API key requirement and terms/licence (data aggregated from multiple sources) not cleared; not bypassed",
+      "licenseVerdict": "Re-checked 2026-12-31: Data Commons API v1 observation/bulk endpoints return HTTP 401 UNAUTHENTICATED (API key required). No unauthenticated access. Closed as rejected.",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复测（R81/Wave C）：站点 200，API 无 key 401，且为多来源聚合数据、许可需逐源核；维持 review-needed，未接入。"
+      "notes": "2026-12-30 复测（R81/Wave C）：站点 200，API 无 key 401，且为多来源聚合数据、许可需逐源核；维持 review-needed，未接入。 | 2026-12-31 closeout: access/licensing blocked, no pending review."
     },
     {
       "id": "unctadstat",
@@ -897,12 +897,12 @@
       "discoveredFrom": [
         "R78 全网来源审计"
       ],
-      "licenseVerdict": "Re-checked 2026-12-30: UCDP GED API https://ucdpapi.pcr.uu.se/api/gedevents/24.1?pagesize=1 returned HTTP 401 (65 bytes) without token/approval; also scope is armed-conflict event data outside core economic/life/environment focus",
+      "licenseVerdict": "Re-checked 2026-12-31: UCDP GED API returns HTTP 401 \"API token required. Add header: x-ucdp-access-token\". No unauthenticated access. Closed as rejected.",
       "termsCheckedAt": "2026-12-30",
-      "status": "review-needed",
+      "status": "rejected",
       "priority": "P2",
       "integrated": false,
-      "notes": "2026-12-30 复测（R81/Wave C）：API 无 token 401；且主题属武装冲突事件，超出宏观/生活/环境核心范围；维持 review-needed（低优先/不集成）。"
+      "notes": "2026-12-30 复测（R81/Wave C）：API 无 token 401；且主题属武装冲突事件，超出宏观/生活/环境核心范围；维持 review-needed（低优先/不集成）。 | 2026-12-31 closeout: access/licensing blocked, no pending review."
     }
   ]
 }
