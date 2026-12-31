@@ -1,13 +1,13 @@
 {
   "summary": {
-    "checkedAt": "2026-12-31T06:21:48.246Z",
+    "checkedAt": "2026-12-31T10:18:48.169Z",
     "snapshotDate": "2026-12-30",
     "indicators": 1580,
     "sources": 96,
     "series": 6082,
-    "points": 458585,
+    "points": 457674,
     "emptySeries": 0,
-    "nullValues": 41,
+    "nullValues": 38,
     "nonFiniteValues": 0,
     "unsortedDates": 0,
     "duplicateDates": 0,
@@ -24,8 +24,9 @@
       "quarterly": 10
     },
     "bySnapshot": {
-      "data/snapshots/2026-12-22/indicators.json": 29,
-      "data/snapshots/2026-12-29/indicators.json": 1483,
+      "data/snapshots/2026-12-22/indicators.json": 8,
+      "data/snapshots/2026-12-31/indicators.json": 79,
+      "data/snapshots/2026-12-29/indicators.json": 1425,
       "data/snapshots/2026-12-30/indicators.json": 68
     },
     "topSources": {
@@ -80,7 +81,7 @@
       "indicators": 1580,
       "sources": 96,
       "series": 6082,
-      "points": 458585
+      "points": 457674
     }
   },
   "errors": [],
@@ -2973,20 +2974,20 @@
     "vix": {
       "ok": true,
       "series": 1,
-      "points": 1305,
-      "latest": "2026-12-18"
+      "points": 1295,
+      "latest": "2026-12-29"
     },
     "initial-claims": {
       "ok": true,
       "series": 2,
-      "points": 522,
-      "latest": "2026-12-12"
+      "points": 524,
+      "latest": "2026-12-19"
     },
     "mortgage30": {
       "ok": true,
       "series": 1,
-      "points": 261,
-      "latest": "2026-12-17"
+      "points": 262,
+      "latest": "2026-12-24"
     },
     "copper-oil": {
       "ok": true,
@@ -2997,14 +2998,14 @@
     "t10y2y": {
       "ok": true,
       "series": 1,
-      "points": 1304,
-      "latest": "2026-12-21"
+      "points": 1254,
+      "latest": "2026-12-30"
     },
     "usdcny": {
       "ok": true,
       "series": 1,
-      "points": 784,
-      "latest": "2026-12-18"
+      "points": 755,
+      "latest": "2026-12-24"
     },
     "gold-silver": {
       "ok": true,
@@ -3015,13 +3016,13 @@
     "us-gasoline": {
       "ok": true,
       "series": 1,
-      "points": 261,
-      "latest": "2026-12-14"
+      "points": 263,
+      "latest": "2026-12-28"
     },
     "us-unemployment": {
       "ok": true,
       "series": 1,
-      "points": 120,
+      "points": 119,
       "latest": "2026-11-01"
     },
     "hang-seng": {
@@ -3033,43 +3034,43 @@
     "usd-broad": {
       "ok": true,
       "series": 1,
-      "points": 1305,
-      "latest": "2026-12-18"
+      "points": 1254,
+      "latest": "2026-12-24"
     },
     "crude-oil": {
       "ok": true,
       "series": 2,
-      "points": 2608,
-      "latest": "2026-12-15"
+      "points": 2528,
+      "latest": "2026-12-29"
     },
     "us-10y": {
       "ok": true,
       "series": 1,
-      "points": 1305,
-      "latest": "2026-12-18"
+      "points": 1255,
+      "latest": "2026-12-29"
     },
     "us-2y": {
       "ok": true,
       "series": 1,
-      "points": 1305,
-      "latest": "2026-12-18"
+      "points": 1255,
+      "latest": "2026-12-29"
     },
     "fed-funds": {
       "ok": true,
       "series": 1,
-      "points": 1826,
-      "latest": "2026-12-18"
+      "points": 1837,
+      "latest": "2026-12-29"
     },
     "us-cpi-yoy": {
       "ok": true,
       "series": 1,
-      "points": 120,
+      "points": 119,
       "latest": "2026-11-01"
     },
     "us-core-cpi-yoy": {
       "ok": true,
       "series": 1,
-      "points": 120,
+      "points": 119,
       "latest": "2026-11-01"
     },
     "us-industrial-yoy": {
@@ -3093,44 +3094,44 @@
     "hy-spread": {
       "ok": true,
       "series": 1,
-      "points": 792,
-      "latest": "2026-12-18"
+      "points": 785,
+      "latest": "2026-12-29"
     },
     "usdjpy": {
       "ok": true,
       "series": 1,
-      "points": 1305,
-      "latest": "2026-12-18"
+      "points": 1254,
+      "latest": "2026-12-24"
     },
     "us-30y": {
       "ok": true,
       "series": 1,
-      "points": 1305,
-      "latest": "2026-12-18"
+      "points": 1255,
+      "latest": "2026-12-29"
     },
     "term-spread-10y3m": {
       "ok": true,
       "series": 1,
-      "points": 1304,
-      "latest": "2026-12-21"
+      "points": 1254,
+      "latest": "2026-12-30"
     },
     "us-breakeven-5y": {
       "ok": true,
       "series": 1,
-      "points": 1304,
-      "latest": "2026-12-21"
+      "points": 1254,
+      "latest": "2026-12-30"
     },
     "us-natural-gas": {
       "ok": true,
       "series": 1,
-      "points": 1303,
-      "latest": "2026-12-15"
+      "points": 1257,
+      "latest": "2026-12-29"
     },
     "nasdaq-composite": {
       "ok": true,
       "series": 1,
-      "points": 1302,
-      "latest": "2026-12-21"
+      "points": 1260,
+      "latest": "2026-12-30"
     },
     "population-total": {
       "ok": true,
@@ -4791,14 +4792,14 @@
     "spdj-case-shiller": {
       "ok": true,
       "series": 1,
-      "points": 477,
-      "latest": "2026-09"
+      "points": 478,
+      "latest": "2026-10"
     },
     "spdj-sp500-return": {
       "ok": true,
       "series": 1,
-      "points": 321,
-      "latest": "2026-09"
+      "points": 322,
+      "latest": "2026-10"
     },
     "nar-existing-home-sales": {
       "ok": true,
@@ -4815,8 +4816,8 @@
     "chicagofed-nfci": {
       "ok": true,
       "series": 1,
-      "points": 2920,
-      "latest": "2026-12-18"
+      "points": 2921,
+      "latest": "2026-12-25"
     },
     "clevelandfed-expinf": {
       "ok": true,
@@ -11289,8 +11290,8 @@
     "stlouisfed-financial-stress": {
       "ok": true,
       "series": 1,
-      "points": 1721,
-      "latest": "2026-12-18"
+      "points": 1722,
+      "latest": "2026-12-25"
     },
     "nasa-power-shanghai-t2m": {
       "ok": true,
@@ -11319,13 +11320,13 @@
     "fredx-cpiaucsl": {
       "ok": true,
       "series": 1,
-      "points": 959,
+      "points": 958,
       "latest": "2026-11"
     },
     "fredx-cpilfesl": {
       "ok": true,
       "series": 1,
-      "points": 839,
+      "points": 838,
       "latest": "2026-11"
     },
     "fredx-pcepi": {
@@ -11361,13 +11362,13 @@
     "fredx-unrate": {
       "ok": true,
       "series": 1,
-      "points": 947,
+      "points": 946,
       "latest": "2026-11"
     },
     "fredx-umcsent": {
       "ok": true,
       "series": 1,
-      "points": 889,
+      "points": 679,
       "latest": "2026-11"
     },
     "fredx-m2sl": {
@@ -11499,7 +11500,7 @@
     "fredx-dhhngsp": {
       "ok": true,
       "series": 1,
-      "points": 360,
+      "points": 359,
       "latest": "2026-12"
     },
     "fredx-gasregw": {
@@ -11547,13 +11548,13 @@
     "fredx-djia": {
       "ok": true,
       "series": 1,
-      "points": 121,
+      "points": 120,
       "latest": "2026-12"
     },
     "fredx-sp500": {
       "ok": true,
       "series": 1,
-      "points": 121,
+      "points": 120,
       "latest": "2026-12"
     },
     "eurostat-pop-austria": {
@@ -11655,43 +11656,43 @@
     "fredy-dgs20": {
       "ok": true,
       "series": 1,
-      "points": 780,
+      "points": 699,
       "latest": "2026-12"
     },
     "fredy-cpiaucns": {
       "ok": true,
       "series": 1,
-      "points": 1367,
+      "points": 1366,
       "latest": "2026-11"
     },
     "fredy-cpilfens": {
       "ok": true,
       "series": 1,
-      "points": 839,
+      "points": 838,
       "latest": "2026-11"
     },
     "fredy-cusr0000sah1": {
       "ok": true,
       "series": 1,
-      "points": 887,
+      "points": 886,
       "latest": "2026-11"
     },
     "fredy-cusr0000sas": {
       "ok": true,
       "series": 1,
-      "points": 851,
+      "points": 850,
       "latest": "2026-11"
     },
     "fredy-cusr0000sefv": {
       "ok": true,
       "series": 1,
-      "points": 887,
+      "points": 886,
       "latest": "2026-11"
     },
     "fredy-cusr0000seha": {
       "ok": true,
       "series": 1,
-      "points": 551,
+      "points": 550,
       "latest": "2026-11"
     },
     "fredy-cusr0000setb01": {
@@ -11703,43 +11704,43 @@
     "fredy-cusr0000sehc": {
       "ok": true,
       "series": 1,
-      "points": 527,
+      "points": 526,
       "latest": "2026-11"
     },
     "fredy-cuur0000sah1": {
       "ok": true,
       "series": 1,
-      "points": 888,
+      "points": 887,
       "latest": "2026-11"
     },
     "fredy-civpart": {
       "ok": true,
       "series": 1,
-      "points": 947,
+      "points": 946,
       "latest": "2026-11"
     },
     "fredy-u6rate": {
       "ok": true,
       "series": 1,
-      "points": 395,
+      "points": 394,
       "latest": "2026-11"
     },
     "fredy-emratio": {
       "ok": true,
       "series": 1,
-      "points": 947,
+      "points": 946,
       "latest": "2026-11"
     },
     "fredy-unemploy": {
       "ok": true,
       "series": 1,
-      "points": 947,
+      "points": 946,
       "latest": "2026-11"
     },
     "fredy-uempmed": {
       "ok": true,
       "series": 1,
-      "points": 713,
+      "points": 712,
       "latest": "2026-11"
     },
     "fredy-awhaetp": {
@@ -11763,13 +11764,13 @@
     "fredy-m1real": {
       "ok": true,
       "series": 1,
-      "points": 815,
+      "points": 814,
       "latest": "2026-11"
     },
     "fredy-m2real": {
       "ok": true,
       "series": 1,
-      "points": 815,
+      "points": 814,
       "latest": "2026-11"
     },
     "fredy-bogmbase": {

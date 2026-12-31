@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const snapRoot = path.join(ROOT, 'data', 'snapshots');
-const snapDates = ['2026-12-22', '2026-12-29', '2026-12-30'];
+const snapDates = fs.readdirSync(snapRoot, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(snapRoot, entry.name, 'indicators.json')))
+  .map((entry) => entry.name)
+  .sort();
 const merged = new Map();
 for (const d of snapDates) {
   const sf = path.join(snapRoot, d, 'indicators.json');
@@ -143,6 +146,14 @@ function sourceIdFor(ind) {
   return 'fred';
 }
 
+const prevRegFile = path.join(ROOT, 'data-sources', 'registry.json');
+const prevTerms = new Map();
+if (fs.existsSync(prevRegFile)) {
+  try {
+    const prev = JSON.parse(fs.readFileSync(prevRegFile, 'utf8'));
+    for (const item of prev.indicators || []) if (item.termsCheckedAt) prevTerms.set(item.id, item.termsCheckedAt);
+  } catch {}
+}
 const indicators = [];
 const counts = {};
 for (const [id, ind] of merged) {
@@ -156,7 +167,7 @@ for (const [id, ind] of merged) {
     id, snapshot: ind.snapshotFile, group: ind.group, frequency: ind.frequency || 'annual', titleZh: ind.titleZh, titleEn: ind.titleEn,
     unitZh: ind.unitZh || '', unitEn: ind.unitEn || '', sourceId: sid, publisher: src.publisher, datasetName: src.datasetName,
     sourceZh: ind.sourceZh, sourceEn: ind.sourceEn, sourceUrl: ind.sourceUrl || src.sourceUrl,
-    licenseName: src.licenseName, licenseUrl: src.licenseUrl, termsCheckedAt: snapDate === '2026-12-30' ? '2026-12-30' : '2026-12-29', attribution: src.attribution,
+    licenseName: src.licenseName, licenseUrl: src.licenseUrl, termsCheckedAt: prevTerms.get(id) || src.termsCheckedAt || (snapDate >= '2026-12-30' ? '2026-12-30' : '2026-12-29'), attribution: src.attribution,
     licenseStatus: 'cleared', commercialUse: src.commercialUse, redistribution: src.redistribution, modification: src.modification, shareAlike: src.shareAlike,
     licenseZh: ind.licenseZh || src.licenseZh, licenseEn: ind.licenseEn || src.licenseEn,
     displayBoundaryZh: src.boundaryZh, displayBoundaryEn: src.boundaryEn,

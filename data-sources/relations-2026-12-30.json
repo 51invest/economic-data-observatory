@@ -1,6 +1,6 @@
 {
   "schema": "data-relations/v1",
-  "generatedAt": "2026-12-30T11:05:32.931Z",
+  "generatedAt": "2026-12-31T10:14:02.656Z",
   "asOf": "2026-12-30",
   "policy": "Static relations derived from registry only; sameSource = same sourceId; sameTopic = different source sharing a rule-based topic keyword; compare = sameTopic peers with identical frequency; no derived indicators, no causal claims.",
   "counts": {
@@ -8,7 +8,7 @@
     "sources": 96,
     "sameSourceLinks": 8862,
     "sameTopicLinks": 9472,
-    "compareLinks": 9321,
+    "compareLinks": 9289,
     "indicatorsWithNoPeer": 0,
     "byTopic": {
       "tech": 173,
@@ -145,7 +145,8 @@
       ],
       "compare": [
         "nasdaq-composite",
-        "vix"
+        "vix",
+        "fred-ted-spread"
       ]
     },
     "vix": {
@@ -166,7 +167,8 @@
       ],
       "compare": [
         "fear-greed",
-        "nasdaq-composite"
+        "nasdaq-composite",
+        "fred-ted-spread"
       ]
     },
     "initial-claims": {
@@ -636,12 +638,12 @@
         "wdi-fm-ast-domo-zg-m3"
       ],
       "compare": [
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "fredy-a191rl1q225sbea",
         "fredy-gdp",
         "indeed-wage-growth-country",
-        "indeed-wage-growth-sector"
+        "indeed-wage-growth-sector",
+        "oecd-cpi-yoy"
       ]
     },
     "us-payrolls": {
@@ -696,7 +698,7 @@
         "bea-personal-income",
         "census-bfs-business-applications-sa",
         "census-manufacturers-orders",
-        "fred-ted-spread"
+        "fredx-anfci"
       ]
     },
     "hy-spread": {
@@ -892,7 +894,8 @@
       ],
       "compare": [
         "fear-greed",
-        "vix"
+        "vix",
+        "fred-ted-spread"
       ]
     },
     "population-total": {
@@ -9329,12 +9332,8 @@
         "rba-cash-rate"
       ],
       "compare": [
-        "clevelandfed-expinf",
-        "phillyfed-leading-index",
-        "rba-cash-rate",
-        "rba-unemployment",
-        "fredx-dexchus",
-        "fredx-dexjpus"
+        "fred-wei",
+        "stlouisfed-financial-stress"
       ]
     },
     "clevelandfed-expinf": {
@@ -9358,9 +9357,9 @@
         "boj-cgpi",
         "boj-sppi",
         "bundesbank-cpi-yoy",
-        "chicagofed-nfci",
         "oecd-cpi-yoy",
-        "phillyfed-leading-index"
+        "phillyfed-leading-index",
+        "rba-cash-rate"
       ]
     },
     "eurostat-eu-population": {
@@ -9669,12 +9668,9 @@
         "fredx-t10y3m"
       ],
       "compare": [
-        "fredx-anfci",
-        "fredx-bamlc0a0cm",
-        "fredx-djia",
-        "fredx-nasdaqcom",
-        "fredx-sp500",
-        "fredx-t10y3m"
+        "fear-greed",
+        "nasdaq-composite",
+        "vix"
       ]
     },
     "github-ai-repos": {
@@ -41745,12 +41741,12 @@
         "rba-cash-rate"
       ],
       "compare": [
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "rba-cash-rate",
         "rba-unemployment",
         "fredx-dexchus",
-        "fredx-dexjpus"
+        "fredx-dexjpus",
+        "fredx-dexuseu"
       ]
     },
     "stlouisfed-financial-stress": {
@@ -41768,12 +41764,8 @@
         "fredx-m2sl"
       ],
       "compare": [
-        "fredx-dexchus",
-        "fredx-dexjpus",
-        "fredx-dexuseu",
-        "fredx-m2sl",
-        "fredy-bogmbase",
-        "fredy-currcir"
+        "chicagofed-nfci",
+        "fred-wei"
       ]
     },
     "nasa-power-shanghai-t2m": {
@@ -42164,8 +42156,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -42194,12 +42184,12 @@
         "fredx-sp500"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-bamlc0a0cm",
         "fredx-djia",
         "fredx-nasdaqcom",
-        "fredx-sp500"
+        "fredx-sp500",
+        "fredx-t10y3m"
       ]
     },
     "fredx-dff": {
@@ -42314,12 +42304,12 @@
         "fredx-sp500"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-bamlc0a0cm",
         "fredx-djia",
         "fredx-nasdaqcom",
-        "fredx-sp500"
+        "fredx-sp500",
+        "fredx-vixcls"
       ]
     },
     "fredx-t5yie": {
@@ -42399,12 +42389,12 @@
         "fredx-t10y3m"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-djia",
         "fredx-nasdaqcom",
         "fredx-sp500",
-        "fredx-t10y3m"
+        "fredx-t10y3m",
+        "fredx-vixcls"
       ]
     },
     "fredx-mortgage15us": {
@@ -42464,8 +42454,8 @@
         "other"
       ],
       "sameSource": [
-        "chicagofed-nfci",
-        "fredx-cfnai"
+        "fredx-cfnai",
+        "chicagofed-nfci"
       ],
       "sameTopic": [
         "fred-ted-spread",
@@ -42476,12 +42466,12 @@
         "fredx-t10y3m"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-bamlc0a0cm",
         "fredx-djia",
         "fredx-nasdaqcom",
         "fredx-sp500",
-        "fredx-t10y3m"
+        "fredx-t10y3m",
+        "fredx-vixcls"
       ]
     },
     "fredx-cfnai": {
@@ -42490,8 +42480,8 @@
         "tech"
       ],
       "sameSource": [
-        "chicagofed-nfci",
-        "fredx-anfci"
+        "fredx-anfci",
+        "chicagofed-nfci"
       ],
       "sameTopic": [
         "air-transport",
@@ -42648,7 +42638,7 @@
         "bea-personal-income",
         "census-bfs-business-applications-sa",
         "census-manufacturers-orders",
-        "fred-ted-spread"
+        "fredx-anfci"
       ]
     },
     "fredx-pcoppusdm": {
@@ -42849,8 +42839,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -42879,8 +42867,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -42909,8 +42895,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -42934,12 +42918,12 @@
         "fredx-sp500"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-bamlc0a0cm",
         "fredx-djia",
         "fredx-nasdaqcom",
-        "fredx-sp500"
+        "fredx-sp500",
+        "fredx-t10y3m"
       ]
     },
     "fredx-nasdaqcom": {
@@ -42959,12 +42943,12 @@
         "fredx-t10y3m"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-bamlc0a0cm",
         "fredx-djia",
         "fredx-sp500",
-        "fredx-t10y3m"
+        "fredx-t10y3m",
+        "fredx-vixcls"
       ]
     },
     "fredx-djia": {
@@ -42988,12 +42972,12 @@
         "fredx-vixcls"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-bamlc0a0cm",
         "fredx-nasdaqcom",
         "fredx-t10y3m",
-        "fredx-vixcls"
+        "fredx-vixcls",
+        "fredx-walcl"
       ]
     },
     "fredx-sp500": {
@@ -43017,12 +43001,12 @@
         "fredx-vixcls"
       ],
       "compare": [
-        "fred-ted-spread",
         "fredx-anfci",
         "fredx-bamlc0a0cm",
         "fredx-nasdaqcom",
         "fredx-t10y3m",
-        "fredx-vixcls"
+        "fredx-vixcls",
+        "fredx-walcl"
       ]
     },
     "eurostat-pop-austria": {
@@ -44045,8 +44029,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44075,8 +44057,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44105,8 +44085,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44135,8 +44113,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44165,8 +44141,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44195,8 +44169,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44225,8 +44197,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44255,8 +44225,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44285,8 +44253,6 @@
         "clevelandfed-expinf"
       ],
       "compare": [
-        "stlouisfed-financial-stress",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "phillyfed-leading-index",
         "rba-cash-rate",
@@ -44300,8 +44266,8 @@
       ],
       "sameSource": [
         "fredy-dbaa",
-        "fred-ted-spread",
         "fredy-tedrate",
+        "fred-ted-spread",
         "fred-gdpnow",
         "fred-wei"
       ],
@@ -44329,8 +44295,8 @@
       ],
       "sameSource": [
         "fredy-daaa",
-        "fred-ted-spread",
         "fredy-tedrate",
+        "fred-ted-spread",
         "fred-gdpnow",
         "fred-wei"
       ],
@@ -46467,7 +46433,10 @@
         "rba-cash-rate",
         "rba-cpi"
       ],
-      "compare": []
+      "compare": [
+        "chicagofed-nfci",
+        "stlouisfed-financial-stress"
+      ]
     },
     "oecd-unemployment-rate": {
       "sourceId": "oecd-sdmx",
@@ -46948,11 +46917,11 @@
       ],
       "compare": [
         "bundesbank-policy-rates",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "oecd-long-term-rate",
         "oecd-short-term-rate",
-        "phillyfed-leading-index"
+        "phillyfed-leading-index",
+        "boe-bank-rate"
       ]
     },
     "rba-cpi": {
@@ -46999,11 +46968,11 @@
       ],
       "compare": [
         "bundesbank-unemployment-rate",
-        "chicagofed-nfci",
         "clevelandfed-expinf",
         "fredx-icsa",
         "fredx-jtsjol",
-        "fredx-payems"
+        "fredx-payems",
+        "fredx-unrate"
       ]
     },
     "unctad-liner-shipping-index": {

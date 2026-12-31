@@ -13,7 +13,10 @@ const cand = readJson(path.join(ROOT, 'data-sources', 'candidates.json'));
 const lic = readJson(path.join(ROOT, 'data-sources', 'license-review-2026-Q4.json'));
 
 // Merge snapshots to compute per-source series/points/coverage.
-const snapshots = ['2026-12-22', '2026-12-29', '2026-12-30'];
+const snapshots = fs.readdirSync(path.join(ROOT, 'data', 'snapshots'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(ROOT, 'data', 'snapshots', entry.name, 'indicators.json')))
+  .map((entry) => entry.name)
+  .sort();
 const indMap = new Map();
 for (const d of snapshots) {
   const sf = path.join(ROOT, 'data', 'snapshots', d, 'indicators.json');
