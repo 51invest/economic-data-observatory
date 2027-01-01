@@ -1,6 +1,6 @@
 {
   "schema": "master-source-ledger/v1",
-  "generatedAt": "2026-12-31T10:14:03.265Z",
+  "generatedAt": "2027-01-01T00:51:28.869Z",
   "asOf": "2026-12-30",
   "scope": "公开数据来源总台账：96 个 cleared 来源；候选池 52 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
   "totals": {
@@ -810,6 +810,83 @@
       ]
     }
   },
+  "freshness": {
+    "snapshotId": "2026-12-31",
+    "retrievedAt": "2026-12-31T10:13:27.757Z",
+    "indicatorCount": 1580,
+    "sourceCount": 96,
+    "frequencies": [
+      {
+        "key": "daily",
+        "zh": "日度",
+        "en": "daily",
+        "count": 26
+      },
+      {
+        "key": "weekly",
+        "zh": "周度",
+        "en": "weekly",
+        "count": 9
+      },
+      {
+        "key": "monthly",
+        "zh": "月度",
+        "en": "monthly",
+        "count": 147
+      },
+      {
+        "key": "quarterly",
+        "zh": "季度",
+        "en": "quarterly",
+        "count": 10
+      },
+      {
+        "key": "annual",
+        "zh": "年度",
+        "en": "annual",
+        "count": 1388
+      }
+    ],
+    "latestObservation": {
+      "min": "2009",
+      "median": "2025",
+      "max": "2026-12-30"
+    },
+    "snapshots": [
+      {
+        "date": "2026-12-22",
+        "snapshotId": "2026-12-22",
+        "retrievedAt": "2026-12-22T06:13:15.067Z",
+        "updated": 29,
+        "added": 29,
+        "total": 29
+      },
+      {
+        "date": "2026-12-29",
+        "snapshotId": "2026-12-29",
+        "retrievedAt": "2026-12-30T00:26:12.671Z",
+        "updated": 1483,
+        "added": 1483,
+        "total": 1512
+      },
+      {
+        "date": "2026-12-30",
+        "snapshotId": "2026-12-30",
+        "retrievedAt": "2026-12-30T10:59:18.402Z",
+        "updated": 68,
+        "added": 68,
+        "total": 1580
+      },
+      {
+        "date": "2026-12-31",
+        "snapshotId": "2026-12-31",
+        "retrievedAt": "2026-12-31T10:13:27.757Z",
+        "updated": 79,
+        "added": 0,
+        "total": 1580
+      }
+    ]
+  },
   "sources": [
     {
       "sourceId": "worldbank-wdi",
@@ -828,6 +905,9 @@
       "seriesCount": 4555,
       "pointsCount": 171462,
       "coverage": "1960–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2009",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -870,6 +950,9 @@
       "seriesCount": 70,
       "pointsCount": 3715,
       "coverage": "1980–2026-Q4",
+      "latestObservation": "2026-11-01",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual",
         "monthly",
@@ -914,6 +997,9 @@
       "seriesCount": 135,
       "pointsCount": 5761,
       "coverage": "1980–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -956,6 +1042,9 @@
       "seriesCount": 16,
       "pointsCount": 240,
       "coverage": "2005–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -998,6 +1087,9 @@
       "seriesCount": 23,
       "pointsCount": 244,
       "coverage": "1960–2010",
+      "latestObservation": "2010",
+      "latestObservationMin": "2010",
+      "latestObservationMedian": "2010",
       "frequencies": [
         "annual"
       ],
@@ -1040,6 +1132,9 @@
       "seriesCount": 36,
       "pointsCount": 1345,
       "coverage": "1961–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2022",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -1082,6 +1177,9 @@
       "seriesCount": 22,
       "pointsCount": 106,
       "coverage": "2004–2021",
+      "latestObservation": "2021",
+      "latestObservationMin": "2017",
+      "latestObservationMedian": "2021",
       "frequencies": [
         "annual"
       ],
@@ -1124,6 +1222,9 @@
       "seriesCount": 24,
       "pointsCount": 86,
       "coverage": "2010–2020",
+      "latestObservation": "2020",
+      "latestObservationMin": "2020",
+      "latestObservationMedian": "2020",
       "frequencies": [
         "annual"
       ],
@@ -1166,6 +1267,9 @@
       "seriesCount": 24,
       "pointsCount": 80,
       "coverage": "2010–2020",
+      "latestObservation": "2020",
+      "latestObservationMin": "2020",
+      "latestObservationMedian": "2020",
       "frequencies": [
         "annual"
       ],
@@ -1208,6 +1312,9 @@
       "seriesCount": 40,
       "pointsCount": 1640,
       "coverage": "1960–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -1250,6 +1357,9 @@
       "seriesCount": 17,
       "pointsCount": 41,
       "coverage": "2017–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -1292,6 +1402,9 @@
       "seriesCount": 39,
       "pointsCount": 1757,
       "coverage": "1961–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -1334,6 +1447,9 @@
       "seriesCount": 32,
       "pointsCount": 224,
       "coverage": "2007–2023",
+      "latestObservation": "2023",
+      "latestObservationMin": "2022",
+      "latestObservationMedian": "2022",
       "frequencies": [
         "annual"
       ],
@@ -1376,6 +1492,9 @@
       "seriesCount": 36,
       "pointsCount": 1735,
       "coverage": "1961–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -1418,6 +1537,9 @@
       "seriesCount": 28,
       "pointsCount": 206,
       "coverage": "1995–2013",
+      "latestObservation": "2013",
+      "latestObservationMin": "2013",
+      "latestObservationMedian": "2013",
       "frequencies": [
         "annual"
       ],
@@ -1460,6 +1582,9 @@
       "seriesCount": 24,
       "pointsCount": 624,
       "coverage": "1995–2020",
+      "latestObservation": "2020",
+      "latestObservationMin": "2020",
+      "latestObservationMedian": "2020",
       "frequencies": [
         "annual"
       ],
@@ -1502,6 +1627,9 @@
       "seriesCount": 32,
       "pointsCount": 1504,
       "coverage": "1970–2021",
+      "latestObservation": "2021",
+      "latestObservationMin": "2021",
+      "latestObservationMedian": "2021",
       "frequencies": [
         "annual"
       ],
@@ -1544,6 +1672,9 @@
       "seriesCount": 20,
       "pointsCount": 106,
       "coverage": "2002–2019",
+      "latestObservation": "2019",
+      "latestObservationMin": "2019",
+      "latestObservationMedian": "2019",
       "frequencies": [
         "annual"
       ],
@@ -1586,6 +1717,9 @@
       "seriesCount": 24,
       "pointsCount": 648,
       "coverage": "1996–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -1628,6 +1762,9 @@
       "seriesCount": 66,
       "pointsCount": 24746,
       "coverage": "1990-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-07-01",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly",
         "quarterly"
@@ -1671,6 +1808,9 @@
       "seriesCount": 12,
       "pointsCount": 60,
       "coverage": "1999–2015",
+      "latestObservation": "2015",
+      "latestObservationMin": "2015",
+      "latestObservationMedian": "2015",
       "frequencies": [
         "annual"
       ],
@@ -1713,6 +1853,9 @@
       "seriesCount": 5,
       "pointsCount": 713,
       "coverage": "2015-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -1755,6 +1898,9 @@
       "seriesCount": 23,
       "pointsCount": 797,
       "coverage": "1990–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -1797,6 +1943,9 @@
       "seriesCount": 18,
       "pointsCount": 624,
       "coverage": "1990–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -1839,6 +1988,9 @@
       "seriesCount": 18,
       "pointsCount": 904,
       "coverage": "1970–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -1881,6 +2033,9 @@
       "seriesCount": 34,
       "pointsCount": 1990,
       "coverage": "1961–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -1923,6 +2078,9 @@
       "seriesCount": 28,
       "pointsCount": 430,
       "coverage": "1995–2019",
+      "latestObservation": "2019",
+      "latestObservationMin": "2018",
+      "latestObservationMedian": "2019",
       "frequencies": [
         "annual"
       ],
@@ -1965,6 +2123,9 @@
       "seriesCount": 15,
       "pointsCount": 807,
       "coverage": "1961–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -2007,6 +2168,9 @@
       "seriesCount": 9,
       "pointsCount": 33,
       "coverage": "2014–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -2049,6 +2213,9 @@
       "seriesCount": 9,
       "pointsCount": 33,
       "coverage": "2014–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -2091,6 +2258,9 @@
       "seriesCount": 29,
       "pointsCount": 1047,
       "coverage": "1947–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -2133,6 +2303,9 @@
       "seriesCount": 2,
       "pointsCount": 1678,
       "coverage": "1955-01–2025-09",
+      "latestObservation": "2025-09",
+      "latestObservationMin": "2024-01",
+      "latestObservationMedian": "2024-01",
       "frequencies": [
         "monthly"
       ],
@@ -2175,6 +2348,9 @@
       "seriesCount": 16,
       "pointsCount": 46688,
       "coverage": "2019-01-01–2026-12-27",
+      "latestObservation": "2026-12-27",
+      "latestObservationMin": "2026-12-27",
+      "latestObservationMedian": "2026-12-27",
       "frequencies": [
         "daily"
       ],
@@ -2217,6 +2393,9 @@
       "seriesCount": 2,
       "pointsCount": 10,
       "coverage": "2020–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -2259,6 +2438,9 @@
       "seriesCount": 20,
       "pointsCount": 3020,
       "coverage": "1950–2100",
+      "latestObservation": "2026",
+      "latestObservationMin": "2026",
+      "latestObservationMedian": "2026",
       "frequencies": [
         "annual"
       ],
@@ -2301,6 +2483,9 @@
       "seriesCount": 6,
       "pointsCount": 108,
       "coverage": "2007–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -2343,6 +2528,9 @@
       "seriesCount": 6,
       "pointsCount": 126,
       "coverage": "1995–2015",
+      "latestObservation": "2015",
+      "latestObservationMin": "2015",
+      "latestObservationMedian": "2015",
       "frequencies": [
         "annual"
       ],
@@ -2385,6 +2573,9 @@
       "seriesCount": 10,
       "pointsCount": 360,
       "coverage": "1990–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -2427,6 +2618,9 @@
       "seriesCount": 3,
       "pointsCount": 9,
       "coverage": "2023–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -2469,6 +2663,9 @@
       "seriesCount": 3,
       "pointsCount": 363,
       "coverage": "2016-11-01–2026-11-01",
+      "latestObservation": "2026-11-01",
+      "latestObservationMin": "2026-11-01",
+      "latestObservationMedian": "2026-11-01",
       "frequencies": [
         "monthly"
       ],
@@ -2511,6 +2708,9 @@
       "seriesCount": 2,
       "pointsCount": 18,
       "coverage": "2016–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -2553,6 +2753,9 @@
       "seriesCount": 2,
       "pointsCount": 17,
       "coverage": "1993–2020",
+      "latestObservation": "2020",
+      "latestObservationMin": "2020",
+      "latestObservationMedian": "2020",
       "frequencies": [
         "annual"
       ],
@@ -2595,6 +2798,9 @@
       "seriesCount": 5,
       "pointsCount": 330,
       "coverage": "1960–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -2637,6 +2843,9 @@
       "seriesCount": 4,
       "pointsCount": 1300,
       "coverage": "2000-01–2024-13",
+      "latestObservation": "2024-13",
+      "latestObservationMin": "2024-13",
+      "latestObservationMedian": "2024-13",
       "frequencies": [
         "monthly"
       ],
@@ -2679,6 +2888,9 @@
       "seriesCount": 1,
       "pointsCount": 146,
       "coverage": "1880–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -2721,6 +2933,9 @@
       "seriesCount": 1,
       "pointsCount": 825,
       "coverage": "1958-03–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -2763,6 +2978,9 @@
       "seriesCount": 35,
       "pointsCount": 20875,
       "coverage": "1913-01–2026-11-01",
+      "latestObservation": "2026-11-01",
+      "latestObservationMin": "2026-07",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -2805,6 +3023,9 @@
       "seriesCount": 22,
       "pointsCount": 34445,
       "coverage": "1962-01–2026-12-30",
+      "latestObservation": "2026-12-30",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "daily",
         "monthly"
@@ -2848,6 +3069,9 @@
       "seriesCount": 12,
       "pointsCount": 6803,
       "coverage": "1947-01–2026-Q3",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-07",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly",
         "quarterly"
@@ -2891,6 +3115,9 @@
       "seriesCount": 8,
       "pointsCount": 5812,
       "coverage": "1986-01–2026-12-29",
+      "latestObservation": "2026-12-29",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "daily",
         "monthly",
@@ -2935,6 +3162,9 @@
       "seriesCount": 3,
       "pointsCount": 1651,
       "coverage": "1959-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-10",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -2977,6 +3207,9 @@
       "seriesCount": 2,
       "pointsCount": 1359,
       "coverage": "2004-07-01–2026-11-28",
+      "latestObservation": "2026-11-28",
+      "latestObservationMin": "2026-11-01",
+      "latestObservationMedian": "2026-11-01",
       "frequencies": [
         "monthly",
         "weekly"
@@ -3020,6 +3253,9 @@
       "seriesCount": 3,
       "pointsCount": 1244,
       "coverage": "1967-01–2026-12-19",
+      "latestObservation": "2026-12-19",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "monthly",
         "weekly"
@@ -3063,6 +3299,9 @@
       "seriesCount": 1,
       "pointsCount": 26,
       "coverage": "2000–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -3105,6 +3344,9 @@
       "seriesCount": 1,
       "pointsCount": 362,
       "coverage": "2026-01-01–2026-12-28",
+      "latestObservation": "2026-12-28",
+      "latestObservationMin": "2026-12-28",
+      "latestObservationMedian": "2026-12-28",
       "frequencies": [
         "daily"
       ],
@@ -3147,6 +3389,9 @@
       "seriesCount": 1,
       "pointsCount": 56,
       "coverage": "1970–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -3189,6 +3434,9 @@
       "seriesCount": 10,
       "pointsCount": 3820,
       "coverage": "1995-01–2026-10",
+      "latestObservation": "2026-10",
+      "latestObservationMin": "2026-10",
+      "latestObservationMedian": "2026-10",
       "frequencies": [
         "monthly"
       ],
@@ -3231,6 +3479,9 @@
       "seriesCount": 1,
       "pointsCount": 37,
       "coverage": "1989–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -3273,6 +3524,9 @@
       "seriesCount": 33,
       "pointsCount": 2086,
       "coverage": "1960–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -3315,6 +3569,9 @@
       "seriesCount": 19,
       "pointsCount": 772,
       "coverage": "1960–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -3357,6 +3614,9 @@
       "seriesCount": 14,
       "pointsCount": 2994,
       "coverage": "1961-01-01–2026-10",
+      "latestObservation": "2026-10",
+      "latestObservationMin": "2026-07-01",
+      "latestObservationMedian": "2026-07-01",
       "frequencies": [
         "monthly",
         "quarterly"
@@ -3400,6 +3660,9 @@
       "seriesCount": 22,
       "pointsCount": 17690,
       "coverage": "1917-08–2026-12-29",
+      "latestObservation": "2026-12-29",
+      "latestObservationMin": "2025-10",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "daily",
         "monthly"
@@ -3443,6 +3706,9 @@
       "seriesCount": 6,
       "pointsCount": 11358,
       "coverage": "1983-01–2026-12-19",
+      "latestObservation": "2026-12-19",
+      "latestObservationMin": "2022-01",
+      "latestObservationMedian": "2026-10-01",
       "frequencies": [
         "daily",
         "monthly",
@@ -3488,6 +3754,9 @@
       "seriesCount": 3,
       "pointsCount": 4310,
       "coverage": "1967-03–2026-12-25",
+      "latestObservation": "2026-12-25",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "monthly",
         "weekly"
@@ -3531,6 +3800,9 @@
       "seriesCount": 2,
       "pointsCount": 1080,
       "coverage": "1982-01–2026-12",
+      "latestObservation": "2026-12",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "monthly"
       ],
@@ -3573,6 +3845,9 @@
       "seriesCount": 1,
       "pointsCount": 2181,
       "coverage": "2018-04-02–2026-12-24",
+      "latestObservation": "2026-12-24",
+      "latestObservationMin": "2026-12-24",
+      "latestObservationMedian": "2026-12-24",
       "frequencies": [
         "daily"
       ],
@@ -3615,6 +3890,9 @@
       "seriesCount": 1,
       "pointsCount": 458,
       "coverage": "1982-01–2020-02",
+      "latestObservation": "2020-02",
+      "latestObservationMin": "2020-02",
+      "latestObservationMedian": "2020-02",
       "frequencies": [
         "monthly"
       ],
@@ -3657,6 +3935,9 @@
       "seriesCount": 1,
       "pointsCount": 1722,
       "coverage": "1993-12-31–2026-12-25",
+      "latestObservation": "2026-12-25",
+      "latestObservationMin": "2026-12-25",
+      "latestObservationMedian": "2026-12-25",
       "frequencies": [
         "weekly"
       ],
@@ -3699,6 +3980,9 @@
       "seriesCount": 1,
       "pointsCount": 324,
       "coverage": "2000-01–2026-12",
+      "latestObservation": "2026-12",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "monthly"
       ],
@@ -3741,6 +4025,9 @@
       "seriesCount": 8,
       "pointsCount": 3142,
       "coverage": "1949-06–2026-06",
+      "latestObservation": "2026-06",
+      "latestObservationMin": "2026-01-01",
+      "latestObservationMedian": "2026-06",
       "frequencies": [
         "monthly",
         "quarterly"
@@ -3784,6 +4071,9 @@
       "seriesCount": 1,
       "pointsCount": 6968,
       "coverage": "2000-01-03–2026-12-28",
+      "latestObservation": "2026-12-28",
+      "latestObservationMin": "2026-12-28",
+      "latestObservationMedian": "2026-12-28",
       "frequencies": [
         "daily"
       ],
@@ -3826,6 +4116,9 @@
       "seriesCount": 1,
       "pointsCount": 4599,
       "coverage": "2009-04-21–2026-12-24",
+      "latestObservation": "2026-12-24",
+      "latestObservationMin": "2026-12-24",
+      "latestObservationMedian": "2026-12-24",
       "frequencies": [
         "daily"
       ],
@@ -3868,6 +4161,9 @@
       "seriesCount": 6,
       "pointsCount": 3328,
       "coverage": "1960-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-10",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -3910,6 +4206,9 @@
       "seriesCount": 10,
       "pointsCount": 4568,
       "coverage": "1922-04-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-07-01",
+      "latestObservationMedian": "2026-10",
       "frequencies": [
         "monthly",
         "quarterly"
@@ -3953,6 +4252,9 @@
       "seriesCount": 130,
       "pointsCount": 9374,
       "coverage": "1000–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2010",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -3995,6 +4297,9 @@
       "seriesCount": 20,
       "pointsCount": 1222,
       "coverage": "1950–2019",
+      "latestObservation": "2019",
+      "latestObservationMin": "2019",
+      "latestObservationMedian": "2019",
       "frequencies": [
         "annual"
       ],
@@ -4037,6 +4342,9 @@
       "seriesCount": 18,
       "pointsCount": 2963,
       "coverage": "1820–2022",
+      "latestObservation": "2022",
+      "latestObservationMin": "2022",
+      "latestObservationMedian": "2022",
       "frequencies": [
         "annual"
       ],
@@ -4079,6 +4387,9 @@
       "seriesCount": 6,
       "pointsCount": 2016,
       "coverage": "2016-01-16–2026-12-18",
+      "latestObservation": "2026-12-18",
+      "latestObservationMin": "2026-07-31",
+      "latestObservationMedian": "2026-11-14",
       "frequencies": [
         "monthly",
         "weekly"
@@ -4122,6 +4433,9 @@
       "seriesCount": 12,
       "pointsCount": 1704,
       "coverage": "2015-01–2026-10",
+      "latestObservation": "2026-10",
+      "latestObservationMin": "2026-10",
+      "latestObservationMedian": "2026-10",
       "frequencies": [
         "monthly"
       ],
@@ -4164,6 +4478,9 @@
       "seriesCount": 2,
       "pointsCount": 800,
       "coverage": "1952-11–2026-11-01",
+      "latestObservation": "2026-11-01",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -4206,6 +4523,9 @@
       "seriesCount": 1,
       "pointsCount": 2064,
       "coverage": "1854-12–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -4248,6 +4568,9 @@
       "seriesCount": 29,
       "pointsCount": 2755,
       "coverage": "2019-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -4290,6 +4613,9 @@
       "seriesCount": 1,
       "pointsCount": 365,
       "coverage": "2025-12-23–2026-12-22",
+      "latestObservation": "2026-12-22",
+      "latestObservationMin": "2026-12-22",
+      "latestObservationMedian": "2026-12-22",
       "frequencies": [
         "daily"
       ],
@@ -4332,6 +4658,9 @@
       "seriesCount": 6,
       "pointsCount": 1840,
       "coverage": "1987-01–2026-12",
+      "latestObservation": "2026-12",
+      "latestObservationMin": "2026-10",
+      "latestObservationMedian": "2026-10",
       "frequencies": [
         "monthly"
       ],
@@ -4374,6 +4703,9 @@
       "seriesCount": 2,
       "pointsCount": 1739,
       "coverage": "1990-01–2026-12-29",
+      "latestObservation": "2026-12-29",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "daily",
         "monthly"
@@ -4417,6 +4749,9 @@
       "seriesCount": 2,
       "pointsCount": 687,
       "coverage": "1991-08–2026-12-24",
+      "latestObservation": "2026-12-24",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "monthly",
         "weekly"
@@ -4460,6 +4795,9 @@
       "seriesCount": 2,
       "pointsCount": 822,
       "coverage": "2023-12–2026-12-29",
+      "latestObservation": "2026-12-29",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "daily",
         "monthly"
@@ -4503,6 +4841,9 @@
       "seriesCount": 2,
       "pointsCount": 26,
       "coverage": "2025-11–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -4545,6 +4886,9 @@
       "seriesCount": 2,
       "pointsCount": 1931,
       "coverage": "1971-02–2026-12-30",
+      "latestObservation": "2026-12-30",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "daily",
         "monthly"
@@ -4588,6 +4932,9 @@
       "seriesCount": 5,
       "pointsCount": 1302,
       "coverage": "2025-11-26–2026-12-22",
+      "latestObservation": "2026-12-22",
+      "latestObservationMin": "2026-12-21",
+      "latestObservationMedian": "2026-12-21",
       "frequencies": [
         "daily"
       ],
@@ -4630,6 +4977,9 @@
       "seriesCount": 41,
       "pointsCount": 1066,
       "coverage": "2000–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -4672,6 +5022,9 @@
       "seriesCount": 12,
       "pointsCount": 544,
       "coverage": "1980–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -4714,6 +5067,9 @@
       "seriesCount": 12,
       "pointsCount": 1644,
       "coverage": "2015-07–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
       "frequencies": [
         "monthly"
       ],
@@ -4756,6 +5112,9 @@
       "seriesCount": 1,
       "pointsCount": 10,
       "coverage": "2015–2024",
+      "latestObservation": "2024",
+      "latestObservationMin": "2024",
+      "latestObservationMedian": "2024",
       "frequencies": [
         "annual"
       ],
@@ -4798,6 +5157,9 @@
       "seriesCount": 1,
       "pointsCount": 8,
       "coverage": "2018–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],
@@ -4840,6 +5202,9 @@
       "seriesCount": 1,
       "pointsCount": 16,
       "coverage": "2010–2025",
+      "latestObservation": "2025",
+      "latestObservationMin": "2025",
+      "latestObservationMedian": "2025",
       "frequencies": [
         "annual"
       ],

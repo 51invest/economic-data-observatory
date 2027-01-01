@@ -25,6 +25,41 @@ for (const d of snapshots) {
 }
 const licBySource = new Map(lic.sources.map((s) => [s.sourceId, s]));
 
+// R101 (2027-01-01): freshness facts — date comparisons and counts only; values and snapshots untouched.
+const DATE_RE = /^\d{4}(-\d{2}(-\d{2})?)?$/;
+const FRESH_CAP = snapshots.length ? snapshots[snapshots.length - 1] : null; // ignore projection dates beyond the latest snapshot
+const latestDateOf = (ind) => {
+  let best = null;
+  for (const se of ind?.series || []) {
+    const pts = se.points || [];
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const d = String(pts[i]?.[0] ?? '');
+      if (DATE_RE.test(d) && (!FRESH_CAP || d <= FRESH_CAP)) { if (!best || d > best) best = d; break; }
+    }
+  }
+  return best;
+};
+const medianOf = (arr) => {
+  const a = arr.filter(Boolean).slice().sort();
+  if (!a.length) return null;
+  return a[Math.floor((a.length - 1) / 2)];
+};
+const FRESH_FREQ = ['daily', 'weekly', 'monthly', 'quarterly', 'annual'];
+const indLatest = new Map();
+for (const [id, ind] of indMap) indLatest.set(id, latestDateOf(ind));
+const snapTimeline = [];
+{
+  const seenIds = new Set();
+  for (const d of snapshots) {
+    const sf = path.join(ROOT, 'data', 'snapshots', d, 'indicators.json');
+    const sj = readJson(sf);
+    const list = sj.indicators || [];
+    let added = 0;
+    for (const ind of list) { if (!seenIds.has(ind.id)) { seenIds.add(ind.id); added++; } }
+    snapTimeline.push({ date: d, snapshotId: sj.snapshotId || d, retrievedAt: sj.retrievedAt || null, updated: list.length, added, total: seenIds.size });
+  }
+}
+
 const REGION = {
   global: ['全球 / 多国', 'Global / multi-country'],
   us: ['美国', 'United States'],
@@ -197,11 +232,13 @@ for (const s of reg.sources) {
   if (!meta) throw new Error(`missing META for ${s.sourceId}`);
   const [region, type, theme] = meta;
   const list = srcInds.get(s.sourceId) || [];
-  let seriesCount = 0; let pointsCount = 0; let min = null; let max = null; const freqs = new Set();
+  let seriesCount = 0; let pointsCount = 0; let min = null; let max = null; const freqs = new Set(); const latestList = [];
   for (const ri of list) {
     freqs.add(ri.frequency);
     const ind = indMap.get(ri.id);
     if (!ind) continue;
+    const ld = indLatest.get(ri.id);
+    if (ld) latestList.push(ld);
     for (const se of ind.series || []) {
       seriesCount++;
       const pts = se.points || [];
@@ -237,6 +274,9 @@ for (const s of reg.sources) {
     theme, themeZh: THEME[theme][0], themeEn: THEME[theme][1],
     indicatorCount: s.indicatorCount, seriesCount, pointsCount,
     coverage: min && max ? (min === max ? min : `${min}–${max}`) : '—',
+    latestObservation: latestList.length ? latestList.slice().sort().at(-1) : null,
+    latestObservationMin: latestList.length ? latestList.slice().sort()[0] : null,
+    latestObservationMedian: medianOf(latestList),
     frequencies: [...freqs].sort(), frequencyZh: [...freqs].sort().map((f) => FREQ_ZH[f] || f).join(' / '), frequencyEn: [...freqs].sort().map((f) => FREQ_EN[f] || f).join(' / '),
     sourceUrl: s.sourceUrl, apiEndpoint: s.apiEndpoint || s.sourceUrl,
     licenseName: s.licenseName, licenseUrl: s.licenseUrl, licenseZh: s.licenseZh, licenseEn: s.licenseEn,
@@ -266,10 +306,26 @@ const reviewCounts = sources.reduce((m, s) => { m[s.licenseReview] = (m[s.licens
 const candidates = (cand.candidates || []).map((c) => ({ id: c.id, name: c.name, url: c.url, category: c.category, status: c.status, priority: c.priority, licenseVerdict: c.licenseVerdict || '', licenseName: c.licenseName || '', licenseUrl: c.licenseUrl || '', notes: c.notes || '' }));
 const candidateCounts = candidates.reduce((m, c) => { m[c.status] = (m[c.status] || 0) + 1; return m; }, {});
 
+// R101 (2027-01-01): global freshness summary + snapshot timeline (counts and dates only).
+const allLatest = [...indLatest.values()].filter(Boolean).sort();
+const freqCounts = {};
+for (const ind of indMap.values()) { const k = ind.frequency || 'unknown'; freqCounts[k] = (freqCounts[k] || 0) + 1; }
+const freqKeys = [...FRESH_FREQ, ...Object.keys(freqCounts).filter((k) => !FRESH_FREQ.includes(k))];
+const freshness = {
+  snapshotId: snapTimeline.length ? snapTimeline.at(-1).snapshotId : null,
+  retrievedAt: snapTimeline.length ? snapTimeline.at(-1).retrievedAt : null,
+  indicatorCount: indMap.size,
+  sourceCount: sources.length,
+  frequencies: freqKeys.filter((k) => freqCounts[k]).map((k) => ({ key: k, zh: FREQ_ZH[k] || k, en: FREQ_EN[k] || k, count: freqCounts[k] })),
+  latestObservation: { min: allLatest[0] || null, median: medianOf(allLatest), max: allLatest.at(-1) || null },
+  snapshots: snapTimeline
+};
+
 const payload = {
   schema: 'master-source-ledger/v1', generatedAt: new Date().toISOString(), asOf: DATE,
   scope: `公开数据来源总台账：${totals.sources} 个 cleared 来源；候选池 ${candidates.length} 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。`,
   totals, byType, byRegion, byTheme, reviewCounts, labels: { region: REGION, type: TYPE, theme: THEME, review: REVIEW },
+  freshness,
   sources, candidateCounts, candidates,
   licenceReviewFile: 'data-sources/license-review-2026-Q4.json', licenceNextReview: '2027-03-31'
 };
@@ -281,11 +337,11 @@ const outMd = path.resolve(ROOT, '..', '..', 'core', 'docs', `103-data-sources-m
 fs.writeFileSync(outJson, JSON.stringify(payload, null, 2) + '\n', 'utf8');
 
 // CSV (UTF-8 BOM for Excel)
-const csvCols = ['序号', '来源ID', '发布机构', '数据集/内容', '地区', '来源类型', '主题/行业', '指标数', '序列数', '观测点', '时间覆盖', '频率', '许可名称', '许可链接', '署名要求', '展示/再分发边界', '商用', '再分发', '修改', '相同方式共享', '复核状态', '条款核对日期', '本站如何使用', '来源链接', 'API/下载入口'];
+const csvCols = ['序号', '来源ID', '发布机构', '数据集/内容', '地区', '来源类型', '主题/行业', '指标数', '序列数', '观测点', '时间覆盖', '最新观测', '频率', '许可名称', '许可链接', '署名要求', '展示/再分发边界', '商用', '再分发', '修改', '相同方式共享', '复核状态', '条款核对日期', '本站如何使用', '来源链接', 'API/下载入口'];
 const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const csvLines = [csvCols.map(csvEsc).join(',')];
 sources.forEach((s, i) => {
-  const row = [i + 1, s.sourceId, s.publisher, s.datasetName, s.regionZh, s.typeZh, s.themeZh, s.indicatorCount, s.seriesCount, s.pointsCount, s.coverage, s.frequencyZh, s.licenseName, s.licenseUrl, s.publisher + ' — ' + s.attribution, s.boundaryZh, s.commercialUse, s.redistribution, s.modification, s.shareAlike, s.licenseReviewZh, s.termsCheckedAt || '', s.useZh, s.sourceUrl, s.apiEndpoint];
+  const row = [i + 1, s.sourceId, s.publisher, s.datasetName, s.regionZh, s.typeZh, s.themeZh, s.indicatorCount, s.seriesCount, s.pointsCount, s.coverage, s.latestObservation || '', s.frequencyZh, s.licenseName, s.licenseUrl, s.publisher + ' — ' + s.attribution, s.boundaryZh, s.commercialUse, s.redistribution, s.modification, s.shareAlike, s.licenseReviewZh, s.termsCheckedAt || '', s.useZh, s.sourceUrl, s.apiEndpoint];
   csvLines.push(row.map(csvEsc).join(','));
 });
 fs.writeFileSync(outCsv, '\uFEFF' + csvLines.join('\r\n') + '\r\n', 'utf8');
@@ -297,6 +353,7 @@ md += `## 一、总览\n\n`;
 md += `- **已清权并接入来源：${totals.sources} 个**（cleared + integrated），覆盖 **${fmt(totals.indicators)} 项原始指标 / ${fmt(totals.series)} 条序列 / ${fmt(totals.points)} 个观测点**。\n`;
 md += `- **许可复核（2026-Q4）**：标准 ${reviewCounts['verified-standard'] || 0} 个 / 观察 ${reviewCounts.watch || 0} 个 / 限展示 ${reviewCounts['restricted-display'] || 0} 个；下一次复核 **2027-03-31**。\n`;
 md += `- **候选池 ${candidates.length} 条**：cleared ${candidateCounts.cleared || 0} / review-needed ${candidateCounts['review-needed'] || 0} / link-only ${candidateCounts['link-only'] || 0} / rejected ${candidateCounts.rejected || 0}；未接入来源与原因见第四节。\n`;
+md += `- **数据有多新（截至快照 ${freshness.snapshotId}）**：各指标最新观测日最早 ${freshness.latestObservation.min || '—'}、中位 ${freshness.latestObservation.median || '—'}、最晚 ${freshness.latestObservation.max || '—'}；快照时间线：${freshness.snapshots.map((x) => `${x.date}（本期 ${x.updated} / 累计 ${x.total}）`).join(' → ')}。快照制、非实时行情。\n`;
 md += `- **采集原则**：只接入许可明确允许展示与再分发（或明确标注仅展示边界）的公开来源；优先官方 API / 官方 bulk 文件 / 官方 SPARQL；官方站点受限时仅在已 cleared 的官方数据平台（如 FRED）获取并保留原始发布方署名；不绕过登录、付费、验证码或 403/429 限制；不做公司微观数据。\n\n`;
 
 md += `## 二、分门别类汇总\n\n### 2.1 按来源类型\n\n| 类型 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
@@ -309,10 +366,10 @@ for (const r of byTheme) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} 
 
 md += `\n## 三、详细来源总表（${sources.length} 个 cleared 来源）\n\n`;
 md += `> 排序：来源类型 → 地区 → 指标数。每个来源的完整字段（含商用/再分发/修改/相同方式共享、许可中文全文、英文版、API 入口等）见同目录 JSON/CSV。\n\n`;
-md += `| # | 来源 ID | 来源 / 发布机构（链接） | 地区 | 类型 | 主题 / 行业 | 指标 / 系列 / 点 | 时间覆盖 | 授权与使用边界 | 本站如何使用 | 复核 |\n| ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- | --- |\n`;
+md += `| # | 来源 ID | 来源 / 发布机构（链接） | 地区 | 类型 | 主题 / 行业 | 指标 / 系列 / 点 | 时间覆盖 | 最新观测 | 授权与使用边界 | 本站如何使用 | 复核 |\n| ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- | --- | --- |\n`;
 sources.forEach((s, i) => {
   const licText = `${s.licenseName}${s.licenseUrl ? `（[许可](${s.licenseUrl})）` : ''}<br>边界：${s.boundaryZh}`;
-  md += `| ${i + 1} | \`${s.sourceId}\` | [${esc(s.publisher)}](${s.sourceUrl})<br>${esc(s.datasetName)} | ${s.regionZh} | ${s.typeZh} | ${s.themeZh} | ${s.indicatorCount} / ${fmt(s.seriesCount)} / ${fmt(s.pointsCount)} | ${esc(s.coverage)}（${s.frequencyZh}） | ${licText} | ${esc(s.useZh)} | ${s.licenseReviewZh} |\n`;
+  md += `| ${i + 1} | \`${s.sourceId}\` | [${esc(s.publisher)}](${s.sourceUrl})<br>${esc(s.datasetName)} | ${s.regionZh} | ${s.typeZh} | ${s.themeZh} | ${s.indicatorCount} / ${fmt(s.seriesCount)} / ${fmt(s.pointsCount)} | ${esc(s.coverage)}（${s.frequencyZh}） | ${esc(s.latestObservation || '—')} | ${licText} | ${esc(s.useZh)} | ${s.licenseReviewZh} |\n`;
 });
 
 md += `\n## 四、候选池与未接入来源（${candidates.length} 条）\n\n`;
