@@ -1,11 +1,11 @@
 {
   "summary": {
-    "checkedAt": "2027-01-01T01:11:39.234Z",
+    "checkedAt": "2027-01-01T03:06:46.389Z",
     "snapshotDate": "2026-12-30",
-    "indicators": 1580,
-    "sources": 96,
-    "series": 6082,
-    "points": 457674,
+    "indicators": 1598,
+    "sources": 99,
+    "series": 6261,
+    "points": 470635,
     "emptySeries": 0,
     "nullValues": 38,
     "nonFiniteValues": 0,
@@ -19,15 +19,16 @@
     "byFrequency": {
       "daily": 26,
       "weekly": 9,
-      "monthly": 147,
-      "annual": 1388,
+      "monthly": 148,
+      "annual": 1405,
       "quarterly": 10
     },
     "bySnapshot": {
       "data/snapshots/2026-12-22/indicators.json": 8,
       "data/snapshots/2026-12-31/indicators.json": 79,
       "data/snapshots/2026-12-29/indicators.json": 1425,
-      "data/snapshots/2026-12-30/indicators.json": 68
+      "data/snapshots/2026-12-30/indicators.json": 68,
+      "data/snapshots/2027-01-01/indicators.json": 18
     },
     "topSources": {
       "worldbank-wdi": 1113,
@@ -44,44 +45,49 @@
       "worldbank-job": 8
     },
     "candidatePool": {
-      "total": 52,
-      "cleared": 24,
-      "review-needed": 0,
+      "total": 58,
+      "cleared": 27,
+      "review-needed": 1,
       "link-only": 15,
-      "rejected": 13
+      "rejected": 15
     },
-    "reviewNeeded": [],
+    "reviewNeeded": [
+      {
+        "id": "transparency-cpi",
+        "reason": "Unverified — site fetch failed (network error) and data XLSX returned HTTP 403 on 2027-01-01; no licence conclusion"
+      }
+    ],
     "licenseReview": {
-      "sources": 96,
-      "indicators": 1580,
+      "sources": 99,
+      "indicators": 1598,
       "reviewStatus": {
-        "verified-standard": 69,
+        "verified-standard": 72,
         "watch": 21,
         "restricted-display": 6
       },
       "statusStatistics": [
         {
           "status": "verified-standard",
-          "count": 69,
-          "sharePct": 71.9
+          "count": 72,
+          "sharePct": 72.7
         },
         {
           "status": "watch",
           "count": 21,
-          "sharePct": 21.9
+          "sharePct": 21.2
         },
         {
           "status": "restricted-display",
           "count": 6,
-          "sharePct": 6.3
+          "sharePct": 6.1
         }
       ]
     },
     "ledgerCrossCheck": {
-      "indicators": 1580,
-      "sources": 96,
-      "series": 6082,
-      "points": 457674
+      "indicators": 1598,
+      "sources": 99,
+      "series": 6261,
+      "points": 470635
     }
   },
   "errors": [],
@@ -12437,6 +12443,114 @@
       "ok": true,
       "series": 5,
       "points": 130,
+      "latest": "2025"
+    },
+    "unwpp-fertility-rate": {
+      "ok": true,
+      "series": 10,
+      "points": 1510,
+      "latest": "2100"
+    },
+    "unwpp-life-expectancy": {
+      "ok": true,
+      "series": 10,
+      "points": 1510,
+      "latest": "2100"
+    },
+    "unwpp-infant-mortality": {
+      "ok": true,
+      "series": 10,
+      "points": 1510,
+      "latest": "2100"
+    },
+    "unwpp-net-migration": {
+      "ok": true,
+      "series": 10,
+      "points": 1510,
+      "latest": "2100"
+    },
+    "ember-power-capacity": {
+      "ok": true,
+      "series": 28,
+      "points": 728,
+      "latest": "2025"
+    },
+    "ember-power-emissions": {
+      "ok": true,
+      "series": 15,
+      "points": 390,
+      "latest": "2025"
+    },
+    "undp-hdi": {
+      "ok": true,
+      "series": 13,
+      "points": 468,
+      "latest": "2025"
+    },
+    "undp-life-expectancy": {
+      "ok": true,
+      "series": 13,
+      "points": 468,
+      "latest": "2025"
+    },
+    "undp-expected-schooling": {
+      "ok": true,
+      "series": 13,
+      "points": 468,
+      "latest": "2025"
+    },
+    "undp-mean-schooling": {
+      "ok": true,
+      "series": 13,
+      "points": 468,
+      "latest": "2025"
+    },
+    "undp-gni-per-capita": {
+      "ok": true,
+      "series": 13,
+      "points": 468,
+      "latest": "2025"
+    },
+    "fao-food-price-index": {
+      "ok": true,
+      "series": 6,
+      "points": 2658,
+      "latest": "2026-11"
+    },
+    "unhcr-forced-displacement-world": {
+      "ok": true,
+      "series": 4,
+      "points": 300,
+      "latest": "2025"
+    },
+    "unhcr-refugees-hosted": {
+      "ok": true,
+      "series": 10,
+      "points": 260,
+      "latest": "2025"
+    },
+    "unhcr-refugees-origin": {
+      "ok": true,
+      "series": 8,
+      "points": 197,
+      "latest": "2025"
+    },
+    "openalex-economics-papers": {
+      "ok": true,
+      "series": 1,
+      "points": 16,
+      "latest": "2025"
+    },
+    "openalex-climate-papers": {
+      "ok": true,
+      "series": 1,
+      "points": 16,
+      "latest": "2025"
+    },
+    "openalex-inequality-papers": {
+      "ok": true,
+      "series": 1,
+      "points": 16,
       "latest": "2025"
     }
   }

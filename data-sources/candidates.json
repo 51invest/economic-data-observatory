@@ -1,6 +1,6 @@
 {
   "schema": "51invest-source-candidates@1",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "note": "候选数据源池（2026-12-30 R78 全网来源审计更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
     "cleared": 17,
@@ -903,6 +903,108 @@
       "priority": "P2",
       "integrated": false,
       "notes": "2026-12-30 复测（R81/Wave C）：API 无 token 401；且主题属武装冲突事件，超出宏观/生活/环境核心范围；维持 review-needed（低优先/不集成）。 | 2026-12-31 closeout: access/licensing blocked, no pending review."
+    },
+    {
+      "id": "undp-hdr",
+      "name": "UNDP Human Development Report — Composite indices complete time series",
+      "url": "https://hdr.undp.org/data-center/documentation-and-downloads",
+      "category": "human-development",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)",
+        "UNDP HDR data center"
+      ],
+      "licenseVerdict": "CC BY 3.0 IGO (official Terms of Use verified 2027-01-01; attribution + modification notice)",
+      "licenseName": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "attribution": "United Nations Development Programme (UNDP), Human Development Report 2026 — Composite indices complete time series (CC BY 3.0 IGO)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P0",
+      "integrated": true,
+      "sourceId": "undp-hdr",
+      "notes": "2027-01-01 接入：HDR26 complete time series CSV（2.17 MB，CC BY 3.0 IGO）；新增 HDI、出生时预期寿命、预期受教育年限、平均受教育年限、人均 GNI（2017 PPP 美元）5 项指标 × 13 国（1990–2025）。"
+    },
+    {
+      "id": "fao-fpi",
+      "name": "FAO Food Price Index (monthly CSV)",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+      "category": "prices-and-food",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)",
+        "FAO Markets and Trade"
+      ],
+      "licenseVerdict": "FAO Statistical Databases Terms of Use (Open Data Licensing Policy; CC BY 4.0 default since 2024-07-01; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0 (FAO Statistical Databases Terms of Use, from 2024-07-01)",
+      "licenseUrl": "https://www.fao.org/contact-us/terms/en/",
+      "attribution": "FAO — FAO Food Price Index (https://www.fao.org/worldfoodsituation/foodpricesindex/en/)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "fao-fpi",
+      "notes": "2027-01-01 接入：月度 CSV（1990-01 至 2026-11，443 个月）；总指数 + 肉类/乳制品/谷物/植物油/糖 5 分项，单位 2014–2016=100。"
+    },
+    {
+      "id": "unhcr",
+      "name": "UNHCR Refugee Population Statistics Database (population API v1)",
+      "url": "https://www.unhcr.org/refugee-statistics/",
+      "category": "society-and-displacement",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)",
+        "UNHCR Refugee Data Finder"
+      ],
+      "licenseVerdict": "CC BY 4.0 (UNHCR Refugee Data Portal Terms verified 2027-01-01; attribution + modification notice, no endorsement implication)",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "UNHCR Refugee Population Statistics Database",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P0",
+      "integrated": true,
+      "sourceId": "unhcr",
+      "notes": "2027-01-01 接入：population API v1 年度汇总/按庇护国/按来源国；新增全球被迫流离失所（1951–2025，4 系列）、10 个主要接收国难民人数、8 个主要来源国难民人数。"
+    },
+    {
+      "id": "vdem",
+      "name": "V-Dem Dataset (Varieties of Democracy)",
+      "url": "https://www.v-dem.net/data/the-v-dem-dataset/",
+      "category": "governance",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)"
+      ],
+      "licenseVerdict": "CC BY-SA 4.0 (official dataset page verified 2027-01-01; ShareAlike incompatible with our CC BY 4.0 content repository)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "rejected",
+      "priority": "P2",
+      "notes": "2027-01-01 核对：V-Dem 官网明确 CC BY-SA 4.0（相同方式共享）；与 51invest 内容仓 CC BY 4.0 的再分发口径不兼容；不接入数据，仅保留记录。"
+    },
+    {
+      "id": "yale-epi",
+      "name": "Yale Environmental Performance Index (EPI)",
+      "url": "https://epi.yale.edu/",
+      "category": "environment",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)"
+      ],
+      "licenseVerdict": "CC BY-NC-SA 4.0 (site footer verified 2027-01-01; NonCommercial + ShareAlike incompatible)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "rejected",
+      "priority": "P2",
+      "notes": "2027-01-01 核对：官网页脚明确 CC BY-NC-SA 4.0；非商业与相同方式共享双重不兼容；不接入。"
+    },
+    {
+      "id": "transparency-cpi",
+      "name": "Transparency International — Corruption Perceptions Index (CPI)",
+      "url": "https://www.transparency.org/en/cpi/2024",
+      "category": "governance",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)"
+      ],
+      "licenseVerdict": "Unverified — site fetch failed (network error) and data XLSX returned HTTP 403 on 2027-01-01; no licence conclusion",
+      "termsCheckedAt": "2027-01-01",
+      "status": "review-needed",
+      "priority": "P2",
+      "notes": "2027-01-01 复测：主页 fetch failed，数据文件 403；未绕过访问控制；许可与可复用性待后续核实（已有 World Bank WGI 覆盖治理主题）。"
     }
   ]
 }

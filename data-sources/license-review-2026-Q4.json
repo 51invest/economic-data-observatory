@@ -1,19 +1,20 @@
 {
   "schema": "license-review/v1",
   "reviewPeriod": "2026-Q4",
-  "reviewedAt": "2026-12-30",
+  "reviewedAt": "2027-01-01",
   "nextReviewDue": "2027-03-31",
   "reminders": {
     "nextReviewDue": "2027-03-31",
-    "daysUntilNextReview": 91,
+    "daysUntilNextReview": 89,
     "dueSoon": false,
     "overdue": false,
-    "messageZh": "季度许可复核下次到期 2027-03-31，还有 91 天",
-    "messageEn": "Next quarterly licence review is due 2027-03-31 (91 days away)",
+    "messageZh": "季度许可复核下次到期 2027-03-31，还有 89 天",
+    "messageEn": "Next quarterly licence review is due 2027-03-31 (89 days away)",
     "termsReviewOlderThan365Days": [],
     "termsCheckedAtDistribution": {
       "2026-12-29": 89,
-      "2026-12-30": 7
+      "2026-12-30": 7,
+      "2027-01-01": 3
     }
   },
   "scope": "全部进入 registry.json 的 cleared 数据源；逐源核对许可名称、许可链接、署名要求、商用/再分发/修改边界与 termCheckedAt。",
@@ -23,28 +24,28 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 96,
-    "indicators": 1580,
+    "sources": 99,
+    "indicators": 1598,
     "reviewStatus": {
-      "verified-standard": 69,
+      "verified-standard": 72,
       "watch": 21,
       "restricted-display": 6
     },
     "statusStatistics": [
       {
         "status": "verified-standard",
-        "count": 69,
-        "sharePct": 71.9
+        "count": 72,
+        "sharePct": 72.7
       },
       {
         "status": "watch",
         "count": 21,
-        "sharePct": 21.9
+        "sharePct": 21.2
       },
       {
         "status": "restricted-display",
         "count": 6,
-        "sharePct": 6.3
+        "sharePct": 6.1
       }
     ]
   },
@@ -69,7 +70,7 @@
       "publisher": "Bank for International Settlements",
       "datasetName": "BIS statistics",
       "licenseName": "BIS terms of use (free reuse with attribution)",
-      "licenseUrl": "https://data.bis.org/help/legal",
+      "licenseUrl": "https://www.bis.org/statistics/terms.htm",
       "attribution": "Bank for International Settlements (BIS)",
       "commercialUse": "yes (per BIS terms)",
       "redistribution": "yes (per BIS terms)",
@@ -84,7 +85,7 @@
       "publisher": "European Central Bank",
       "datasetName": "ECB Data Portal",
       "licenseName": "ECB free reuse policy (attribution)",
-      "licenseUrl": "https://www.ecb.europa.eu/services/using-our-site/html/index.en.html",
+      "licenseUrl": "https://www.ecb.europa.eu/legal/copyright.en.html",
       "attribution": "European Central Bank",
       "commercialUse": "yes",
       "redistribution": "yes (with attribution)",
@@ -354,7 +355,7 @@
       "publisher": "United Nations Statistics Division",
       "datasetName": "UN Comtrade Database (preview API)",
       "licenseName": "UN Comtrade terms (public data with attribution)",
-      "licenseUrl": "https://comtradeplus.un.org/LicenseAgreement",
+      "licenseUrl": "https://comtradeplus.un.org/TermsConditions",
       "attribution": "UN Comtrade Database, United Nations",
       "commercialUse": "yes (per UN terms)",
       "redistribution": "verify (preview limits)",
@@ -521,7 +522,7 @@
       "publisher": "Bank for International Settlements",
       "datasetName": "BIS statistics",
       "licenseName": "BIS terms of use (free reuse with attribution)",
-      "licenseUrl": "https://data.bis.org/help/legal",
+      "licenseUrl": "https://www.bis.org/statistics/terms.htm",
       "attribution": "Bank for International Settlements (BIS)",
       "commercialUse": "yes (per BIS terms)",
       "redistribution": "yes (per BIS terms)",
@@ -536,7 +537,7 @@
       "publisher": "European Central Bank",
       "datasetName": "ECB Data Portal",
       "licenseName": "ECB free reuse policy (attribution)",
-      "licenseUrl": "https://www.ecb.europa.eu/services/using-our-site/html/index.en.html",
+      "licenseUrl": "https://www.ecb.europa.eu/legal/copyright.en.html",
       "attribution": "European Central Bank",
       "commercialUse": "yes",
       "redistribution": "yes (with attribution)",
@@ -993,7 +994,7 @@
       "modification": "yes",
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
-      "indicatorCount": 1,
+      "indicatorCount": 4,
       "reviewStatus": "verified-standard"
     },
     {
@@ -1031,7 +1032,7 @@
       "publisher": "United Nations Statistics Division",
       "datasetName": "UN Comtrade Database (preview API)",
       "licenseName": "UN Comtrade terms (public data with attribution)",
-      "licenseUrl": "https://comtradeplus.un.org/LicenseAgreement",
+      "licenseUrl": "https://comtradeplus.un.org/TermsConditions",
       "attribution": "UN Comtrade Database, United Nations",
       "commercialUse": "yes (per UN terms)",
       "redistribution": "verify (preview limits)",
@@ -1668,7 +1669,7 @@
       "modification": "yes (indicate changes)",
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
-      "indicatorCount": 2,
+      "indicatorCount": 6,
       "reviewStatus": "verified-standard"
     },
     {
@@ -1893,6 +1894,51 @@
       "modification": "yes (adapt with attribution; no additional legal/technological restrictions)",
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-30",
+      "indicatorCount": 5,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "undp-hdr",
+      "publisher": "United Nations Development Programme (UNDP)",
+      "datasetName": "Human Development Report 2026 — Composite indices complete time series (HDI, life expectancy, expected/mean years of schooling, GNI per capita)",
+      "licenseName": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "attribution": "United Nations Development Programme (UNDP), Human Development Report 2026 — Composite indices complete time series (CC BY 3.0 IGO)",
+      "commercialUse": "yes (CC BY 3.0 IGO permits commercial use with attribution)",
+      "redistribution": "yes (copy, redistribute and adapt with UNDP attribution and modification notice)",
+      "modification": "yes (adapt with attribution; indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 5,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "fao-fpi",
+      "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
+      "datasetName": "FAO Food Price Index (monthly CSV, 2014–2016=100, headline + Meat/Dairy/Cereals/Oils/Sugar)",
+      "licenseName": "CC BY 4.0 (FAO Statistical Databases Terms of Use, from 2024-07-01)",
+      "licenseUrl": "https://www.fao.org/contact-us/terms/en/",
+      "attribution": "FAO — FAO Food Price Index (https://www.fao.org/worldfoodsituation/foodpricesindex/en/)",
+      "commercialUse": "yes (FAO Statistical Databases Terms of Use: CC BY 4.0 by default since 2024-07-01)",
+      "redistribution": "yes (copy, redistribute and adapt with FAO attribution and modification notice)",
+      "modification": "yes (adapt with attribution; indicate changes; no FAO endorsement)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "unhcr",
+      "publisher": "United Nations High Commissioner for Refugees (UNHCR)",
+      "datasetName": "Refugee Population Statistics Database — population API v1 (refugees, asylum-seekers, IDPs, stateless persons by year; world totals, host and origin countries)",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "UNHCR Refugee Population Statistics Database",
+      "commercialUse": "yes (CC BY 4.0 permits commercial use with attribution and modification notice)",
+      "redistribution": "yes (redistribute with attribution and modification notice; do not imply UNHCR endorsement)",
+      "modification": "yes (adapt with attribution and modification notice; do not present as official UNHCR information)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
       "indicatorCount": 3,
       "reviewStatus": "verified-standard"
     }

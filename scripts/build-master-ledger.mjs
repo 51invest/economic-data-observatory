@@ -34,7 +34,8 @@ const latestDateOf = (ind) => {
     const pts = se.points || [];
     for (let i = pts.length - 1; i >= 0; i--) {
       const d = String(pts[i]?.[0] ?? '');
-      if (DATE_RE.test(d) && (!FRESH_CAP || d <= FRESH_CAP)) { if (!best || d > best) best = d; break; }
+      const dEnd = /^\d{4}$/.test(d) ? `${d}-12-31` : d; // year-only annual values are dated at year-end for the freshness cap
+      if (DATE_RE.test(d) && (!FRESH_CAP || dEnd <= FRESH_CAP)) { if (!best || d > best) best = d; break; }
     }
   }
   return best;
@@ -99,6 +100,28 @@ const THEME = {
   poverty: ['贫困、发展与不平等', 'Poverty, development & inequality']
 };
 const REVIEW = { 'verified-standard': ['标准', 'Standard'], watch: ['观察', 'Watch'], 'restricted-display': ['限展示', 'Display-only'] };
+// R105 (2027-01-01): explicit, per-source licence-use verdict (based on reviewed licence fields; not legal advice).
+function buildUseVerdict(reviewKey, s) {
+  if (reviewKey === 'restricted-display') {
+    return {
+      usePermitted: 'display-only',
+      useVerdictZh: `符合许可条款（限展示）：${s.licenseName} 仅允许页面展示、评论与署名；不提供原始批量下载、不批量再分发。`,
+      useVerdictEn: `Compliant (display-only): ${s.licenseName} allows page display, commentary and attribution only; no raw bulk download or bulk redistribution.`
+    };
+  }
+  if (reviewKey === 'watch') {
+    return {
+      usePermitted: 'conditional',
+      useVerdictZh: `符合许可条款（有条件，观察级）：已按 ${s.licenseName} 署名并限定在非商业展示/评论范围；第三方原始序列不批量再分发，每季度复核条款。`,
+      useVerdictEn: `Compliant (conditional, watch): attributed under ${s.licenseName} and limited to non-commercial display/commentary; no bulk redistribution of third-party series; terms reviewed quarterly.`
+    };
+  }
+  return {
+    usePermitted: 'yes',
+    useVerdictZh: `符合许可条款：${s.licenseName} 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。`,
+    useVerdictEn: `Compliant: ${s.licenseName} permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.`
+  };
+}
 
 // [region, type, theme]
 const META = {
@@ -165,7 +188,10 @@ const META = {
   uncomtrade: ['global', 'intl', 'trade'],
   unwpp: ['global', 'intl', 'society'],
   usgs: ['us', 'gov', 'disaster'],
-  wikimedia: ['global', 'open', 'attention']
+  wikimedia: ['global', 'open', 'attention'],
+  'undp-hdr': ['global', 'intl', 'society'],
+  'fao-fpi': ['global', 'intl', 'agri'],
+  unhcr: ['global', 'intl', 'society']
 };
 const WB_THEME = {
   wdi: 'macro', pink: 'prices', wgi: 'governance', ids: 'trade', eds: 'society', gds: 'society', hnp: 'society',
@@ -251,6 +277,7 @@ for (const s of reg.sources) {
     }
   }
   const reviewKey = licBySource.get(s.sourceId)?.reviewStatus || 'verified-standard';
+  const verdict = buildUseVerdict(reviewKey, s);
   let useZh;
   let useEn;
   if (USE_ZH[s.sourceId]) { useZh = USE_ZH[s.sourceId]; useEn = USE_EN[s.sourceId]; }
@@ -284,6 +311,7 @@ for (const s of reg.sources) {
     commercialUse: s.commercialUse, redistribution: s.redistribution, modification: s.modification, shareAlike: s.shareAlike,
     termsCheckedAt: s.termsCheckedAt || null,
     licenseReview: reviewKey, licenseReviewZh: REVIEW[reviewKey][0], licenseReviewEn: REVIEW[reviewKey][1],
+    usePermitted: verdict.usePermitted, useVerdictZh: verdict.useVerdictZh, useVerdictEn: verdict.useVerdictEn,
     useZh, useEn
   });
 }
@@ -303,6 +331,7 @@ const totals = { sources: sources.length, indicators: sources.reduce((a, s) => a
 if (totals.indicators !== reg.indicators.length) throw new Error(`indicator total mismatch ${totals.indicators} vs ${reg.indicators.length}`);
 const byType = summarize(sources, 'type', TYPE), byRegion = summarize(sources, 'region', REGION), byTheme = summarize(sources, 'theme', THEME);
 const reviewCounts = sources.reduce((m, s) => { m[s.licenseReview] = (m[s.licenseReview] || 0) + 1; return m; }, {});
+const useVerdictCounts = sources.reduce((m, s) => { m[s.usePermitted] = (m[s.usePermitted] || 0) + 1; return m; }, {});
 const candidates = (cand.candidates || []).map((c) => ({ id: c.id, name: c.name, url: c.url, category: c.category, status: c.status, priority: c.priority, licenseVerdict: c.licenseVerdict || '', licenseName: c.licenseName || '', licenseUrl: c.licenseUrl || '', notes: c.notes || '' }));
 const candidateCounts = candidates.reduce((m, c) => { m[c.status] = (m[c.status] || 0) + 1; return m; }, {});
 
@@ -324,7 +353,7 @@ const freshness = {
 const payload = {
   schema: 'master-source-ledger/v1', generatedAt: new Date().toISOString(), asOf: DATE,
   scope: `公开数据来源总台账：${totals.sources} 个 cleared 来源；候选池 ${candidates.length} 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。`,
-  totals, byType, byRegion, byTheme, reviewCounts, labels: { region: REGION, type: TYPE, theme: THEME, review: REVIEW },
+  totals, byType, byRegion, byTheme, reviewCounts, useVerdictCounts, labels: { region: REGION, type: TYPE, theme: THEME, review: REVIEW },
   freshness,
   sources, candidateCounts, candidates,
   licenceReviewFile: 'data-sources/license-review-2026-Q4.json', licenceNextReview: '2027-03-31'
@@ -337,11 +366,11 @@ const outMd = path.resolve(ROOT, '..', '..', 'core', 'docs', `103-data-sources-m
 fs.writeFileSync(outJson, JSON.stringify(payload, null, 2) + '\n', 'utf8');
 
 // CSV (UTF-8 BOM for Excel)
-const csvCols = ['序号', '来源ID', '发布机构', '数据集/内容', '地区', '来源类型', '主题/行业', '指标数', '序列数', '观测点', '时间覆盖', '最新观测', '频率', '许可名称', '许可链接', '署名要求', '展示/再分发边界', '商用', '再分发', '修改', '相同方式共享', '复核状态', '条款核对日期', '本站如何使用', '来源链接', 'API/下载入口'];
+const csvCols = ['序号', '来源ID', '发布机构', '数据集/内容', '地区', '来源类型', '主题/行业', '指标数', '序列数', '观测点', '时间覆盖', '最新观测', '频率', '许可名称', '许可链接', '署名要求', '展示/再分发边界', '商用', '再分发', '修改', '相同方式共享', '复核状态', '许可使用判断', '条款核对日期', '本站如何使用', '来源链接', 'API/下载入口'];
 const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const csvLines = [csvCols.map(csvEsc).join(',')];
 sources.forEach((s, i) => {
-  const row = [i + 1, s.sourceId, s.publisher, s.datasetName, s.regionZh, s.typeZh, s.themeZh, s.indicatorCount, s.seriesCount, s.pointsCount, s.coverage, s.latestObservation || '', s.frequencyZh, s.licenseName, s.licenseUrl, s.publisher + ' — ' + s.attribution, s.boundaryZh, s.commercialUse, s.redistribution, s.modification, s.shareAlike, s.licenseReviewZh, s.termsCheckedAt || '', s.useZh, s.sourceUrl, s.apiEndpoint];
+  const row = [i + 1, s.sourceId, s.publisher, s.datasetName, s.regionZh, s.typeZh, s.themeZh, s.indicatorCount, s.seriesCount, s.pointsCount, s.coverage, s.latestObservation || '', s.frequencyZh, s.licenseName, s.licenseUrl, s.publisher + ' — ' + s.attribution, s.boundaryZh, s.commercialUse, s.redistribution, s.modification, s.shareAlike, s.licenseReviewZh, s.useVerdictZh, s.termsCheckedAt || '', s.useZh, s.sourceUrl, s.apiEndpoint];
   csvLines.push(row.map(csvEsc).join(','));
 });
 fs.writeFileSync(outCsv, '\uFEFF' + csvLines.join('\r\n') + '\r\n', 'utf8');
@@ -352,6 +381,7 @@ md += `> 本表由 \`content/economic-data-observatory/scripts/build-master-ledg
 md += `## 一、总览\n\n`;
 md += `- **已清权并接入来源：${totals.sources} 个**（cleared + integrated），覆盖 **${fmt(totals.indicators)} 项原始指标 / ${fmt(totals.series)} 条序列 / ${fmt(totals.points)} 个观测点**。\n`;
 md += `- **许可复核（2026-Q4）**：标准 ${reviewCounts['verified-standard'] || 0} 个 / 观察 ${reviewCounts.watch || 0} 个 / 限展示 ${reviewCounts['restricted-display'] || 0} 个；下一次复核 **2027-03-31**。\n`;
+md += `- **许可使用判断（逐源）**：符合许可且可展示再分发 ${useVerdictCounts.yes || 0} 个 / 有条件（观察级）${useVerdictCounts.conditional || 0} 个 / 仅限展示 ${useVerdictCounts['display-only'] || 0} 个；${totals.sources}/${totals.sources} 源均登记许可名称、许可链接、署名要求、使用边界、商用/再分发/修改结论与条款核对日期（详见第三节逐源“许可使用判断”；本表不构成法律意见）。\n`;
 md += `- **候选池 ${candidates.length} 条**：cleared ${candidateCounts.cleared || 0} / review-needed ${candidateCounts['review-needed'] || 0} / link-only ${candidateCounts['link-only'] || 0} / rejected ${candidateCounts.rejected || 0}；未接入来源与原因见第四节。\n`;
 md += `- **数据有多新（截至快照 ${freshness.snapshotId}）**：各指标最新观测日最早 ${freshness.latestObservation.min || '—'}、中位 ${freshness.latestObservation.median || '—'}、最晚 ${freshness.latestObservation.max || '—'}；快照时间线：${freshness.snapshots.map((x) => `${x.date}（本期 ${x.updated} / 累计 ${x.total}）`).join(' → ')}。快照制、非实时行情。\n`;
 md += `- **采集原则**：只接入许可明确允许展示与再分发（或明确标注仅展示边界）的公开来源；优先官方 API / 官方 bulk 文件 / 官方 SPARQL；官方站点受限时仅在已 cleared 的官方数据平台（如 FRED）获取并保留原始发布方署名；不绕过登录、付费、验证码或 403/429 限制；不做公司微观数据。\n\n`;
@@ -366,10 +396,10 @@ for (const r of byTheme) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} 
 
 md += `\n## 三、详细来源总表（${sources.length} 个 cleared 来源）\n\n`;
 md += `> 排序：来源类型 → 地区 → 指标数。每个来源的完整字段（含商用/再分发/修改/相同方式共享、许可中文全文、英文版、API 入口等）见同目录 JSON/CSV。\n\n`;
-md += `| # | 来源 ID | 来源 / 发布机构（链接） | 地区 | 类型 | 主题 / 行业 | 指标 / 系列 / 点 | 时间覆盖 | 最新观测 | 授权与使用边界 | 本站如何使用 | 复核 |\n| ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- | --- | --- |\n`;
+md += `| # | 来源 ID | 来源 / 发布机构（链接） | 地区 | 类型 | 主题 / 行业 | 指标 / 系列 / 点 | 时间覆盖 | 最新观测 | 授权与使用边界 | 许可使用判断 | 本站如何使用 | 复核 |\n| ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- | --- | --- | --- |\n`;
 sources.forEach((s, i) => {
   const licText = `${s.licenseName}${s.licenseUrl ? `（[许可](${s.licenseUrl})）` : ''}<br>边界：${s.boundaryZh}`;
-  md += `| ${i + 1} | \`${s.sourceId}\` | [${esc(s.publisher)}](${s.sourceUrl})<br>${esc(s.datasetName)} | ${s.regionZh} | ${s.typeZh} | ${s.themeZh} | ${s.indicatorCount} / ${fmt(s.seriesCount)} / ${fmt(s.pointsCount)} | ${esc(s.coverage)}（${s.frequencyZh}） | ${esc(s.latestObservation || '—')} | ${licText} | ${esc(s.useZh)} | ${s.licenseReviewZh} |\n`;
+  md += `| ${i + 1} | \`${s.sourceId}\` | [${esc(s.publisher)}](${s.sourceUrl})<br>${esc(s.datasetName)} | ${s.regionZh} | ${s.typeZh} | ${s.themeZh} | ${s.indicatorCount} / ${fmt(s.seriesCount)} / ${fmt(s.pointsCount)} | ${esc(s.coverage)}（${s.frequencyZh}） | ${esc(s.latestObservation || '—')} | ${licText} | ${esc(s.useVerdictZh)} | ${esc(s.useZh)} | ${s.licenseReviewZh} |\n`;
 });
 
 md += `\n## 四、候选池与未接入来源（${candidates.length} 条）\n\n`;
@@ -384,7 +414,7 @@ for (const c of candidates) {
 
 md += `\n## 五、授权类型速查（如何使用与署名）\n\n`;
 md += `| 授权类型 | 涉及来源示例 | 本站怎么用 | 必须注意 |\n| --- | --- | --- | --- |\n`;
-md += `| CC BY 4.0 / CC BY 3.0 IGO | World Bank 32 库、OWID、Maddison/GGDC、Penn World Table、Eurostat、EC AMECO、ILOSTAT、FAOSTAT、Open-Meteo、Indeed Hiring Lab、PRISM（自定义条款接近 CC BY） | 原始值展示、图表、主题图室、奇趣对照、Terminal 数据画板；可再分发 | 署名发布方及原始提供方；注明是否修改；不暗示背书 |\n`;
+md += `| CC BY 4.0 / CC BY 3.0 IGO | World Bank 32 库、OWID、Maddison/GGDC、Penn World Table、Eurostat、EC AMECO、ILOSTAT、FAOSTAT、FAO Food Price Index、Ember、UNHCR、UNDP HDR、Open-Meteo、Indeed Hiring Lab、PRISM（自定义条款接近 CC BY） | 原始值展示、图表、主题图室、奇趣对照、Terminal 数据画板；可再分发 | 署名发布方及原始提供方；注明是否修改；不暗示背书 |\n`;
 md += `| 美国政府作品（公有领域）+ FRED 引用条款 | BLS、BEA、Census/BFS、DOL、EIA、Treasury、Fed 理事会、地区联储、DOL、FEMA、USGS、TSA、NASA/NOAA 等 | 展示与再分发；经 FRED 获取的序列同时署名原始发布方和 FRED | 第三方经 FRED 的序列（S&P、ICE BofA、Nasdaq、Cboe、NAR、UMich、NBER 等）标注为观察，非商业展示、不批量再分发 |\n`;
 md += `| 英国 Open Government Licence v3.0 | Bank of England、ONS、HM Land Registry | 展示与再分发；用于英国房价/通胀/利率指标页与新图室 | 署名机构与 OGL v3.0；注明是否修改；UKHPI 非官方统计 |\n`;
 md += `| 央行/国际组织自定义开放条款 | BIS、ECB、BoC、NY Fed、OECD、UN Comtrade、IMF PortWatch（非商业）、IMF 大宗商品（经 FRED）、World Bank 等 | 署名展示；PortWatch 仅在非商业范围再分发 | IMF PortWatch 商业再分发需 copyright@imf.org；其他机构以各自条款为准 |\n`;
