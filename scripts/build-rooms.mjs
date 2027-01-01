@@ -3,11 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATES = ['2026-12-22', '2026-12-29', '2026-12-30'];
+const DATES = fs.readdirSync(path.join(ROOT, 'data', 'snapshots')).filter((d) => fs.existsSync(path.join(ROOT, 'data', 'snapshots', d, 'indicators.json'))).sort();
 const inds = new Map();
 for (const d of DATES) {
   const f = path.join(ROOT, 'data', 'snapshots', d, 'indicators.json');
-  if (!fs.existsSync(f)) continue;
   for (const x of JSON.parse(fs.readFileSync(f, 'utf8')).indicators || []) inds.set(x.id, x);
 }
 const PALETTE = ['#e63946', '#2a9d8f', '#f4a261', '#3a86ff', '#8338ec', '#ff006e', '#fb8500', '#06d6a0', '#118ab2', '#ffbe0b', '#9b5de5', '#00b4d8'];
@@ -1402,6 +1401,231 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
       ['fear-greed', '加密恐惧与贪婪指数（最近一年）', 'Crypto Fear & Greed Index (latest year)']
     ]
   });
+}
+
+// ---------- 38–42: R108 rooms built from R105–R107 sources (real snapshot data only) ----------
+{
+  const parseT = (d) => { const s = String(d); if (/^\d{4}$/.test(s)) return Date.UTC(Number(s), 0, 1); const m = s.match(/^(\d{4})-(\d{2})/); return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, 1) : NaN; };
+  const fmtYM = (t) => { const dt = new Date(t); return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}`; };
+  const samplePts = (pts, max = 150) => { if (pts.length <= max) return pts; const step = (pts.length - 1) / (max - 1); const out = []; for (let i = 0; i < max; i++) out.push(pts[Math.round(i * step)]); return [...new Map(out.map((p) => [p[0], p])).values()]; };
+
+  const multiLine = (titleZh, titleEn, specs, opts = {}) => {
+    const raw = specs.map((sp, i) => {
+      const ind = get(sp.id); if (!ind) return null;
+      const s = (sp.key && (ind.series || []).find((x) => x.key === sp.key)) || (ind.series || [])[0]; if (!s) return null;
+      let pts = (s.points || []).map((p) => [parseT(p[0]), String(p[0]), Number(p[1])]).filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[2]));
+      if (opts.from) pts = pts.filter((p) => p[0] >= parseT(opts.from));
+      if (opts.to) pts = pts.filter((p) => p[0] <= parseT(opts.to));
+      if (opts.dropZero && opts.dropZero.includes(sp.key)) pts = pts.filter((p) => p[2] > 0);
+      pts.sort((a, b) => a[0] - b[0]);
+      const labelZh = sp.labelZh || s.nameZh || s.key, labelEn = sp.labelEn || s.nameEn || s.key;
+      return { ...sp, ind, pts, labelZh, labelEn, color: sp.color || PALETTE[i % PALETTE.length] };
+    }).filter((x) => x && x.pts.length >= 3);
+    if (!raw.length) return null;
+    const allT = raw.flatMap((s) => s.pts.map((p) => p[0]));
+    const tmin = Math.min(...allT), tmax = Math.max(...allT);
+    const allV = raw.flatMap((s) => s.pts.map((p) => p[2]));
+    const mn = Math.min(...allV), mx = Math.max(...allV);
+    const ticks = nice(mn, mx, 4);
+    const W = 560, H = 312, L = 58, R = 128, T = 40, B = 36, pw = W - L - R, ph = H - T - B;
+    const x = (t) => L + ((t - tmin) / Math.max(1, tmax - tmin)) * pw;
+    const y = (v) => T + ph - ((v - ticks[0]) / Math.max(1e-9, ticks.at(-1) - ticks[0])) * ph;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    for (const tv of ticks) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    const spanYears = (tmax - tmin) / (365.25 * 86400000);
+    const showMonth = spanYears <= 3.2;
+    for (let k = 0; k < 4; k++) { const t = tmin + ((tmax - tmin) * k) / 3; body += line(x(t), T, x(t), T + ph, 'currentColor', 1, 0.06) + text(x(t), T + ph + 18, showMonth ? fmtYM(t) : String(new Date(t).getUTCFullYear()), 9.5, 'currentColor', k === 0 ? 'start' : k === 3 ? 'end' : 'middle', 400, 0.55); }
+    const endLabels = [];
+    raw.forEach((s) => {
+      const sp = samplePts(s.pts, 150);
+      const pts = sp.map((p) => [x(p[0]), y(p[2])]);
+      if (pts.length < 2) return;
+      const dPath = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+      if (opts.area && raw.length === 1) body += `<path d="${dPath}L${pts.at(-1)[0].toFixed(1)} ${(T + ph).toFixed(1)}L${pts[0][0].toFixed(1)} ${(T + ph).toFixed(1)}Z" fill="${s.color}" opacity="0.12"/>`;
+      body += `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="${raw.length === 1 ? 2.5 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (raw.length === 1) { const last = s.pts.at(-1); body += `<circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[2]).toFixed(1)}" r="3.4" fill="${s.color}" stroke="var(--surface, #fff)" stroke-width="1.4"/>`; }
+      endLabels.push({ y: y(s.pts.at(-1)[2]), text: `${short(s.labelZh, 8)} ${f1(s.pts.at(-1)[2])}`, color: s.color });
+    });
+    endLabels.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < endLabels.length; i++) endLabels[i].y = Math.max(endLabels[i].y, endLabels[i - 1].y + 12);
+    if (endLabels.length) { const over = endLabels.at(-1).y - (T + ph); if (over > 0) for (const l of endLabels) l.y -= over; for (let i = endLabels.length - 2; i >= 0; i--) endLabels[i].y = Math.min(endLabels[i].y, endLabels[i + 1].y - 12); }
+    for (const l of endLabels) body += text(L + pw + 7, Math.max(T + 8, l.y + 3), l.text, 9.2, l.color, 'start', 650);
+    const sources = [...new Set(raw.map((s) => (s.ind.sourceZh || '').split(' — ')[0].split(' (')[0].trim()))].join(' / ').slice(0, 86);
+    body += text(14, H - 9, `数据：${sources} · 见指标页口径；不插值、不外推`, 8.6, 'currentColor', 'start', 400, 0.5);
+    const partsZh = raw.map((s) => { const p = s.pts.at(-1); return `${s.labelZh} ${f1(p[2])}（${p[1].length === 4 ? p[1] : p[1].slice(0, 7)}）`; });
+    const partsEn = raw.map((s) => { const p = s.pts.at(-1); return `${s.labelEn} ${f1(p[2])} (${p[1].length === 4 ? p[1] : p[1].slice(0, 7)})`; });
+    return { svg: svg(W, H, body, titleZh), labelZh: titleZh, labelEn: titleEn, captionZh: `最新读数：${partsZh.join('；')}${opts.unit ? `（${opts.unit}）` : ''}`, captionEn: `Latest: ${partsEn.join('; ')}${opts.unit ? ` (${opts.unit})` : ''}`, indicatorIds: [...new Set(raw.map((s) => s.id))] };
+  };
+
+  const barVariant = (titleZh, titleEn, rowsIn, opts = {}) => {
+    const rows = rowsIn.filter((r) => Number.isFinite(Number(r.value))).slice().sort((a, b) => b.value - a.value);
+    if (rows.length < 2) return null;
+    const W = 560, L = 116, R = 92, T = 44, rowH = 26, H = T + rows.length * rowH + 28;
+    const pw = W - L - R, mx = Math.max(...rows.map((r) => Math.abs(r.value))) || 1;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    rows.forEach((r, i) => { const yy = T + i * rowH, w = Math.max(2, (Math.abs(r.value) / mx) * pw), col = r.color || PALETTE[i % PALETTE.length]; body += text(L - 8, yy + 14, short(r.labelZh, 8), 10.5, 'currentColor', 'end', 550, 0.86) + rect(L, yy + 2, w, 17, col, 0.86, 4) + text(W - 12, yy + 15, f1(r.value), 10, col, 'end', 650); });
+    body += text(14, H - 9, opts.footer || '数据：见指标页；按最新可得年份直接排序，不插值', 8.6, 'currentColor', 'start', 400, 0.5);
+    return { svg: svg(W, H, body, titleZh), labelZh: titleZh, labelEn: titleEn, captionZh: `${opts.period || ''}最高：${rows[0].labelZh} ${f1(rows[0].value)}，最低：${rows.at(-1).labelZh} ${f1(rows.at(-1).value)}${opts.unit ? `（${opts.unit}）` : ''}`, captionEn: `${opts.period || ''}highest: ${rows[0].labelEn || rows[0].labelZh} ${f1(rows[0].value)}, lowest: ${rows.at(-1).labelEn || rows.at(-1).labelZh} ${f1(rows.at(-1).value)}${opts.unit ? ` (${opts.unit})` : ''}`, indicatorIds: opts.indicatorIds || [] };
+  };
+
+  const latestOf = (id, key) => { const ind = get(id); const s = (key && (ind?.series || []).find((x) => x.key === key)) || (ind?.series || [])[0]; const p = s?.points?.filter((q) => Number.isFinite(Number(q[1]))).at(-1); return p ? { v: Number(p[1]), d: String(p[0]), nameZh: s.nameZh || s.key, nameEn: s.nameEn || s.key } : null; };
+
+  // 38 global food prices (FAO FPI)
+  {
+    const variants = [];
+    const vTotal = multiLine('FAO 食品价格指数：总指数（1990-01–2026-11，2014–2016=100）', 'FAO Food Price Index: headline (Jan 1990–Nov 2026, 2014–2016=100)', [{ id: 'fao-food-price-index', key: 'food-price-index', labelZh: '总指数', labelEn: 'Headline', color: PALETTE[0] }], { area: true, unit: '指数' });
+    if (vTotal) variants.push({ key: 'fpi-total', ...vTotal });
+    const comps = [['meat', '肉类', 'Meat', PALETTE[0]], ['dairy', '乳制品', 'Dairy', PALETTE[1]], ['cereals', '谷物', 'Cereals', PALETTE[2]], ['oils', '植物油', 'Oils', PALETTE[3]], ['sugar', '糖', 'Sugar', PALETTE[4]]];
+    const vComp = multiLine('FAO 食品价格指数五大分项（1990-01–2026-11，2014–2016=100）', 'FAO Food Price Index components (Jan 1990–Nov 2026, 2014–2016=100)', comps.map(([key, labelZh, labelEn, color]) => ({ id: 'fao-food-price-index', key, labelZh, labelEn, color })), { unit: '指数' });
+    if (vComp) variants.push({ key: 'fpi-components', ...vComp });
+    const rows = comps.map(([key, labelZh, labelEn]) => { const l = latestOf('fao-food-price-index', key); return l ? { labelZh, labelEn, value: l.v } : null; }).filter(Boolean);
+    const vBar = barVariant('2026 年 11 月 FAO 食品价格指数：五大分项', 'FAO Food Price Index components in Nov 2026', rows, { period: '2026-11 ', unit: '指数', indicatorIds: ['fao-food-price-index'], footer: '数据：FAO Food Price Index（2014–2016=100，名义指数）；2026-11 为最新完整月' });
+    if (vBar) variants.push({ key: 'fpi-latest-bars', ...vBar });
+    addRoom({
+      slug: 'global-food-prices', titleZh: '全球餐桌价格', titleEn: 'Global Food Prices',
+      subtitleZh: '联合国粮农组织食品价格指数：从 1990 年到 2026 年，谷物、植物油、肉类与糖的月度价格脉搏。',
+      subtitleEn: 'The FAO Food Price Index from 1990 to 2026: monthly price pulses for cereals, oils, meat, dairy and sugar.',
+      howZh: '折线图：食品价格指数总指数与五大分项（肉、乳、谷物、植物油、糖）月度走势，基期 2014–2016 年均值=100；条形图：2026 年 11 月各分项读数从高到低排序。',
+      howEn: 'Lines: headline Food Price Index and five components (meat, dairy, cereals, oils, sugar), base 2014–2016 average = 100; bars rank component readings in Nov 2026.',
+      methodZh: 'FAO 月度名义价格指数原始值（1990-01 至 2026-11，443 个月）；折线超过 150 点时等距抽样显示，完整点列见指标页；条形图取各分项最新月份值；不插值。',
+      methodEn: 'Raw FAO monthly nominal index (Jan 1990–Nov 2026, 443 months); lines are evenly sampled above 150 points and the full series is on the indicator page; bars use the latest month per component; no interpolation.',
+      limitsZh: ['该指数衡量国际贸易中的名义价格、按出口份额加权，不等于任何国家的超市零售价；不剔除通胀；分项权重不同，单月波动不应外推为长期趋势。'],
+      limitsEn: ['The index tracks nominal international trade prices weighted by export shares, not national retail prices; it is not inflation-adjusted; component weights differ and one-month moves should not be extrapolated.'],
+      tags: ['food', 'agriculture', 'prices', 'lines'], indicatorIds: ['fao-food-price-index'], variants
+    });
+  }
+
+  // 39 policy rates & unemployment (SNB + Eurostat + FRED)
+  {
+    const variants = [];
+    const vBanks = multiLine('四大央行政策利率（2000-01–2026-11，月末，%）', 'Major central bank policy rates (Jan 2000–Nov 2026, month-end, %)', [
+      { id: 'snb-key-interest-rates', key: 'fed_target_upper', labelZh: '美联储上限', labelEn: 'Fed upper', color: PALETTE[0] },
+      { id: 'snb-key-interest-rates', key: 'ecb_deposit_facility', labelZh: '欧央行存款', labelEn: 'ECB deposit', color: PALETTE[3] },
+      { id: 'snb-key-interest-rates', key: 'boe_bank_rate', labelZh: '英国央行', labelEn: 'Bank of England', color: PALETTE[1] },
+      { id: 'snb-key-interest-rates', key: 'boj_call_rate', labelZh: '日本央行', labelEn: 'Bank of Japan', color: PALETTE[4] }
+    ], { unit: '%' });
+    if (vBanks) variants.push({ key: 'four-central-banks', ...vBanks });
+    const vUs = multiLine('美国：联邦基金目标上限 vs 失业率（2016-12–2026-11，%）', 'US: Fed funds target upper bound vs unemployment rate (Dec 2016–Nov 2026, %)', [
+      { id: 'snb-key-interest-rates', key: 'fed_target_upper', labelZh: '政策利率上限', labelEn: 'Policy rate upper', color: PALETTE[0] },
+      { id: 'us-unemployment', key: 'unrate', labelZh: '失业率', labelEn: 'Unemployment', color: PALETTE[3] }
+    ], { unit: '%' });
+    if (vUs) variants.push({ key: 'us-rate-unemployment', ...vUs });
+    const vEu = multiLine('欧元区：欧洲央行存款便利利率 vs 失业率（2000-01–2026-10，%）', 'Euro area: ECB deposit facility rate vs unemployment (Jan 2000–Oct 2026, %)', [
+      { id: 'snb-key-interest-rates', key: 'ecb_deposit_facility', labelZh: '欧央行存款便利', labelEn: 'ECB deposit facility', color: PALETTE[3] },
+      { id: 'eurostat-unemployment-rate-monthly', key: 'eu27', labelZh: '欧盟 27 国失业率', labelEn: 'EU27 unemployment', color: PALETTE[0] }
+    ], { unit: '%' });
+    if (vEu) variants.push({ key: 'ecb-eu-unemployment', ...vEu });
+    addRoom({
+      slug: 'policy-rates-and-jobs', titleZh: '利率与就业', titleEn: 'Policy Rates and Jobs',
+      subtitleZh: '美联储、欧洲央行、英格兰银行与日本央行的政策利率，和欧美失业率并排看：加息之后，就业市场怎么走？',
+      subtitleEn: 'Policy rates of the Fed, ECB, Bank of England and Bank of Japan beside US and euro-area unemployment.',
+      howZh: '图 1：四大央行政策利率月度走势（2000-01–2026-11）；图 2：美联储目标区间上限与美国季调失业率（2016-12–2026-11，按共同月份）；图 3：欧洲央行存款便利利率与欧盟 27 国季调失业率（2000-01–2026-10）。',
+      howEn: 'Chart 1: monthly policy rates for four central banks (Jan 2000–Nov 2026); chart 2: Fed target upper bound vs US SA unemployment (Dec 2016–Nov 2026, common months); chart 3: ECB deposit facility rate vs EU27 SA unemployment (Jan 2000–Oct 2026).',
+      methodZh: '政策利率取瑞士央行（SNB）Data portal 月度月末值（%）：美联储目标区间上限、欧央行存款便利利率、英格兰银行银行利率、日本央行无担保隔夜拆借利率；失业率取 Eurostat 季调月度值（15–74 岁，%劳动力）与 FRED UNRATE 季调值；两线按共同月份对齐，不插值、不外推。',
+      methodEn: 'Policy rates are SNB Data portal month-end values (%): Fed target upper bound, ECB deposit facility, BoE Bank Rate, BoJ uncollateralised overnight call rate; unemployment is Eurostat SA monthly (15–74, % of labour force) and FRED UNRATE SA; series are aligned on common months with no interpolation or extrapolation.',
+      limitsZh: ['政策利率不是家庭或企业的实际借贷利率，按揭、企业贷款与存款利率还取决于期限溢价与信用风险；失业率受劳动参与率、人口结构与统计修订影响；两条线并排不表示利率变动是失业变动的唯一原因，也不构成投资建议。'],
+      limitsEn: ['Policy rates are not the rates households or firms actually pay; mortgages, loans and deposits also reflect term premia and credit risk. Unemployment reflects participation, demography and revisions. Side-by-side lines do not imply that policy rates are the sole cause of unemployment moves, nor are they investment advice.'],
+      tags: ['rates', 'central-bank', 'employment', 'lines'], indicatorIds: ['snb-key-interest-rates', 'us-unemployment', 'eurostat-unemployment-rate-monthly'], variants
+    });
+  }
+
+  // 40 displacement world (UNHCR)
+  {
+    const variants = [];
+    const vRef = multiLine('全球难民与寻求庇护者（1951–2025，人）', 'Global refugees and asylum-seekers (1951–2025, persons)', [
+      { id: 'unhcr-forced-displacement-world', key: 'refugees', labelZh: '难民', labelEn: 'Refugees', color: PALETTE[0] },
+      { id: 'unhcr-forced-displacement-world', key: 'asylum-seekers', labelZh: '寻求庇护者', labelEn: 'Asylum-seekers', color: PALETTE[3] }
+    ], { unit: '人' });
+    if (vRef) variants.push({ key: 'refugees-asylum', ...vRef });
+    const vIdp = multiLine('全球境内流离失所者与无国籍者（1951–2025，人）', 'Global IDPs and stateless people (1951–2025, persons)', [
+      { id: 'unhcr-forced-displacement-world', key: 'idps', labelZh: '境内流离失所', labelEn: 'IDPs', color: PALETTE[4] },
+      { id: 'unhcr-forced-displacement-world', key: 'stateless', labelZh: '无国籍者', labelEn: 'Stateless', color: PALETTE[1] }
+    ], { unit: '人' });
+    if (vIdp) variants.push({ key: 'idps-stateless', ...vIdp });
+    const hosted = (get('unhcr-refugees-hosted')?.series || []).map((s) => { const p = s.points?.filter((q) => String(q[0]) === '2025').at(-1) || s.points?.at(-1); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]) } : null; }).filter(Boolean);
+    const vHost = barVariant('2025 年接收难民最多的十个国家（UNHCR 覆盖样本，人）', 'Refugees hosted in 2025: ten countries in the UNHCR sample', hosted, { period: '2025 ', unit: '人', indicatorIds: ['unhcr-refugees-hosted'], footer: '数据：UNHCR Refugee Population Statistics Database；样本为所覆盖的 10 个主要接收国' });
+    if (vHost) variants.push({ key: 'hosts-2025', ...vHost });
+    const origin = (get('unhcr-refugees-origin')?.series || []).map((s) => { const p = s.points?.filter((q) => String(q[0]) === '2025').at(-1) || s.points?.at(-1); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]) } : null; }).filter(Boolean);
+    const vOrigin = barVariant('2025 年难民来源最多的八个国家（UNHCR 覆盖样本，人）', 'Refugees by origin in 2025: eight countries in the UNHCR sample', origin, { period: '2025 ', unit: '人', indicatorIds: ['unhcr-refugees-origin'], footer: '数据：UNHCR Refugee Population Statistics Database；样本为所覆盖的 8 个主要来源国' });
+    if (vOrigin) variants.push({ key: 'origins-2025', ...vOrigin });
+    addRoom({
+      slug: 'displacement-world', titleZh: '流离失所的世界', titleEn: 'A World Displaced',
+      subtitleZh: '从 1951 到 2025：全球难民、寻求庇护者、境内流离失所者与无国籍者如何变化？谁在接收，谁在离开？',
+      subtitleEn: 'From 1951 to 2025: how have refugees, asylum-seekers, IDPs and stateless people changed — and which countries host or send them?',
+      howZh: '图 1：全球难民与寻求庇护者年度人数；图 2：全球境内流离失所者与无国籍者；图 3：2025 年 UNHCR 所覆盖十个主要接收国的难民人数排行；图 4：2025 年所覆盖八个主要来源国的难民人数排行。',
+      howEn: 'Charts 1–2: annual global refugees, asylum-seekers, IDPs and stateless people; charts 3–4: 2025 rankings for the ten host and eight origin countries covered by the dataset.',
+      methodZh: 'UNHCR Refugee Population Statistics Database（population API v1）年度时点人数；序列直接绘制，不插值；排行取 2025 年值；名单为快照中覆盖的 10 个接收国与 8 个来源国，并非全球完整排名。',
+      methodEn: 'UNHCR Refugee Population Statistics Database (population API v1) annual end-year figures; raw series plotted without interpolation; rankings use 2025 values; the lists cover the 10 host and 8 origin countries in the snapshot, not a complete global ranking.',
+      limitsZh: ['境内流离失所者多依赖国内统计与估算，跨国可比性弱于难民数据；难民、寻求庇护者与无国籍者是不同法律身份，不能简单相加为“被迫流离失所总人数”；部分来源国序列起始年份较晚；2025 年数据可能随 UNHCR 修订。'],
+      limitsEn: ['IDP estimates rely more on national counts and are less comparable across countries than refugee data; refugees, asylum-seekers and stateless people are distinct legal categories and should not be summed into one total; some origin series start later; 2025 figures may be revised by UNHCR.'],
+      tags: ['people', 'migration', 'unhcr', 'lines'], indicatorIds: ['unhcr-forced-displacement-world', 'unhcr-refugees-hosted', 'unhcr-refugees-origin'], variants
+    });
+  }
+
+  // 41 crisis attention (Wikimedia pageviews II + I)
+  {
+    const topicsEn = [['interest-rate', '利率', 'Interest rate'], ['gdp', 'GDP', 'GDP'], ['stock-market', '股票市场', 'Stock market'], ['central-bank', '中央银行', 'Central bank'], ['economic-growth', '经济增长', 'Economic growth'], ['financial-crisis', '金融危机', 'Financial crisis']];
+    const topicsZh = [['interest-rate', '利率', 'Interest rate'], ['gdp', 'GDP', 'GDP'], ['stock-market', '股市', 'Stock market'], ['central-bank', '中央银行', 'Central bank'], ['economic-growth', '经济增长', 'Economic growth'], ['financial-crisis', '金融危机', 'Financial crisis']];
+    const variants = [];
+    const vEn = multiLine('英文维基六大经济词条月浏览量（2015-07–2026-12，次）', 'English Wikipedia: six economic articles, monthly pageviews (Jul 2015–Dec 2026)', topicsEn.map(([key, labelZh, labelEn], i) => ({ id: 'wikimedia-econ-attention-en-2', key, labelZh, labelEn, color: PALETTE[i % PALETTE.length] })), { unit: '次/月' });
+    if (vEn) variants.push({ key: 'en-six-topics', ...vEn });
+    const vZh = multiLine('中文维基六大经济词条月浏览量（2015-07–2026-12，次）', 'Chinese Wikipedia: six economic articles, monthly pageviews (Jul 2015–Dec 2026)', topicsZh.map(([key, labelZh, labelEn], i) => ({ id: 'wikimedia-econ-attention-zh-2', key, labelZh, labelEn, color: PALETTE[i % PALETTE.length] })), { unit: '次/月' });
+    if (vZh) variants.push({ key: 'zh-six-topics', ...vZh });
+    const vCrisis = multiLine('“金融危机”词条月浏览量：英文维基 vs 中文维基（2015-07–2026-12，次）', '"Financial crisis" monthly pageviews: English vs Chinese Wikipedia (Jul 2015–Dec 2026)', [
+      { id: 'wikimedia-econ-attention-en-2', key: 'financial-crisis', labelZh: '英文维基', labelEn: 'English Wikipedia', color: PALETTE[0] },
+      { id: 'wikimedia-econ-attention-zh-2', key: 'financial-crisis', labelZh: '中文维基', labelEn: 'Chinese Wikipedia', color: PALETTE[3] }
+    ], { unit: '次/月' });
+    if (vCrisis) variants.push({ key: 'crisis-en-vs-zh', ...vCrisis });
+    const vEnPair = multiLine('英文维基：金融危机 vs 中央银行月浏览量（2015-07–2026-12，次）', 'English Wikipedia: financial crisis vs central bank pageviews (Jul 2015–Dec 2026)', [
+      { id: 'wikimedia-econ-attention-en-2', key: 'central-bank', labelZh: '中央银行', labelEn: 'Central bank', color: PALETTE[1] },
+      { id: 'wikimedia-econ-attention-en-2', key: 'financial-crisis', labelZh: '金融危机', labelEn: 'Financial crisis', color: PALETTE[0] }
+    ], { unit: '次/月' });
+    if (vEnPair) variants.push({ key: 'en-crisis-vs-central-bank', ...vEnPair });
+    const vZhPair = multiLine('中文维基：金融危机 vs 中央银行月浏览量（2015-07–2026-12，次）', 'Chinese Wikipedia: financial crisis vs central bank pageviews (Jul 2015–Dec 2026)', [
+      { id: 'wikimedia-econ-attention-zh-2', key: 'central-bank', labelZh: '中央银行', labelEn: 'Central bank', color: PALETTE[1] },
+      { id: 'wikimedia-econ-attention-zh-2', key: 'financial-crisis', labelZh: '金融危机', labelEn: 'Financial crisis', color: PALETTE[0] }
+    ], { unit: '次/月' });
+    if (vZhPair) variants.push({ key: 'zh-crisis-vs-central-bank', ...vZhPair });
+    addRoom({
+      slug: 'crisis-attention', titleZh: '危机的注意力', titleEn: 'Attention to Crisis',
+      subtitleZh: '2015 年以来，英文与中文维基百科上的经济词条浏览量：什么时刻人们突然开始搜索“金融危机”与“中央银行”？',
+      subtitleEn: 'Economic article pageviews on English and Chinese Wikipedia since 2015: when do people suddenly look up “financial crisis” or “central bank”?',
+      howZh: '图 1–2：英文与中文维基各六个经济词条的月浏览量（2015-07–2026-12）；图 3：英文 vs 中文“金融危机”词条；图 4–5：英文与中文维基“金融危机”与“中央银行”并排比较。',
+      howEn: 'Charts 1–2: monthly pageviews for six economic articles on English and Chinese Wikipedia (Jul 2015–Dec 2026); chart 3: “financial crisis” in English vs Chinese; charts 4–5: “financial crisis” vs “central bank” for each language.',
+      methodZh: 'Wikimedia REST API per-article monthly pageviews 原始值（en.wikipedia / zh.wikipedia，all-access，user）；2015-07 至 2026-12 共 138 个完整月；2026-11 与 2026-12 于 R108 按完整月份重抓；保留整数，不插值、不滚动平均；超过 150 点时等距抽样显示，完整点列见指标页。',
+      methodEn: 'Raw per-article monthly pageviews from the Wikimedia REST API (en.wikipedia / zh.wikipedia, all-access, user); 138 complete months Jul 2015–Dec 2026; Nov and Dec 2026 re-fetched as complete months in R108; integers preserved, no interpolation or smoothing; lines sampled evenly above 150 points and full points are on the indicator pages.',
+      limitsZh: ['页面浏览量只是公众关注度的代理变量，不等于经济预期或交易行为；词条标题固定，重定向、拆分或改名会造成口径断点；关注度受新闻事件、搜索排名、机器人/批量访问与语言用户规模影响，英中两条线的绝对量级不可直接当作关注强度之比；不构成因果证据。'],
+      limitsEn: ['Pageviews proxy public attention, not expectations or trading. Fixed article titles mean redirects, splits or renames can create breaks. Attention is driven by news, search ranking, automated/bulk traffic and language audience size; English and Chinese absolute levels are not a like-for-like intensity ratio, and none of this is causal evidence.'],
+      tags: ['attention', 'wikipedia', 'crisis', 'lines'], indicatorIds: ['wikimedia-econ-attention-en-2', 'wikimedia-econ-attention-zh-2'], variants
+    });
+  }
+
+  // 42 human development (UNDP HDR)
+  {
+    const countries = [['chn', '中国', 'China', PALETTE[0]], ['ind', '印度', 'India', PALETTE[2]], ['usa', '美国', 'United States', PALETTE[3]], ['jpn', '日本', 'Japan', PALETTE[5]], ['deu', '德国', 'Germany', PALETTE[4]], ['nga', '尼日利亚', 'Nigeria', PALETTE[1]]];
+    const variants = [];
+    const vHdi = multiLine('人类发展指数 HDI：六国（1990–2025）', 'Human Development Index: six countries (1990–2025)', countries.map(([key, labelZh, labelEn, color]) => ({ id: 'undp-hdi', key, labelZh, labelEn, color })), { unit: 'HDI 0–1' });
+    if (vHdi) variants.push({ key: 'hdi-six', ...vHdi });
+    const vLife = multiLine('出生时预期寿命：六国（1990–2025，岁）', 'Life expectancy at birth: six countries (1990–2025, years)', countries.map(([key, labelZh, labelEn, color]) => ({ id: 'undp-life-expectancy', key, labelZh, labelEn, color })), { unit: '岁' });
+    if (vLife) variants.push({ key: 'life-six', ...vLife });
+    const vGni = multiLine('人均国民总收入（2017 PPP 美元）：六国（1990–2025）', 'GNI per capita (2017 PPP USD): six countries (1990–2025)', countries.map(([key, labelZh, labelEn, color]) => ({ id: 'undp-gni-per-capita', key, labelZh, labelEn, color })), { unit: '2017 PPP 美元' });
+    if (vGni) variants.push({ key: 'gni-six', ...vGni });
+    const rows = (get('undp-hdi')?.series || []).map((s) => { const p = s.points?.filter((q) => String(q[0]) === '2025').at(-1) || s.points?.at(-1); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]) } : null; }).filter(Boolean);
+    const vRank = barVariant('2025 年人类发展指数 HDI：13 国', 'Human Development Index 2025: 13 countries', rows, { period: '2025 ', unit: 'HDI 0–1', indicatorIds: ['undp-hdi'], footer: '数据：UNDP Human Development Report 2026 复合指数完整时间序列；HDI 取值 0–1' });
+    if (vRank) variants.push({ key: 'hdi-2025-bars', ...vRank });
+    addRoom({
+      slug: 'human-development', titleZh: '发展的刻度', titleEn: 'The Measure of Development',
+      subtitleZh: '人类发展指数把健康、教育与收入放进同一把尺子：1990–2025，六国走了多远？',
+      subtitleEn: 'HDI puts health, education and income on one scale: how far did six countries travel from 1990 to 2025?',
+      howZh: '图 1：人类发展指数 HDI（0–1）；图 2：出生时预期寿命（岁）；图 3：人均国民总收入（2017 PPP 美元）；图 4：2025 年 13 个覆盖国家 HDI 从高到低排行。',
+      howEn: 'Charts 1–3: HDI (0–1), life expectancy (years) and GNI per capita (2017 PPP USD) for six countries; chart 4 ranks the 13 covered countries by HDI in 2025.',
+      methodZh: 'UNDP Human Development Report 2026 Composite indices complete time series：HDI、出生时预期寿命、人均 GNI（2017 PPP 美元）；年度值直接绘制，不插值；排行取 2025 年值，样本为数据覆盖的 13 国，并非全球排名。',
+      methodEn: 'UNDP Human Development Report 2026 composite indices complete time series: HDI, life expectancy at birth and GNI per capita (2017 PPP USD); annual values plotted directly without interpolation; ranking uses 2025 values for the 13 covered countries, not a global ranking.',
+      limitsZh: ['HDI 是三项指标的几何平均，不能反映收入分配、生态成本或自由等维度；GNI 为 2017 PPP 美元、跨国比较受价格与汇率估算影响；2025 年 HDI 含部分模型估计与修订；13 国样本不是全球代表样本。'],
+      limitsEn: ['HDI is a geometric mean of three dimensions and omits distribution, ecological costs and freedoms; GNI is in 2017 PPP USD and cross-country comparisons depend on price and FX estimates; 2025 HDI includes modelled estimates and revisions; the 13-country sample is not globally representative.'],
+      tags: ['development', 'health', 'income', 'lines'], indicatorIds: ['undp-hdi', 'undp-life-expectancy', 'undp-gni-per-capita'], variants
+    });
+  }
 }
 
 // write outputs

@@ -1,11 +1,11 @@
 {
   "summary": {
-    "checkedAt": "2027-01-01T09:47:58.577Z",
+    "checkedAt": "2027-01-01T11:11:42.122Z",
     "snapshotDate": "2026-12-30",
     "indicators": 1603,
     "sources": 101,
     "series": 6296,
-    "points": 481076,
+    "points": 481100,
     "emptySeries": 0,
     "nullValues": 38,
     "nonFiniteValues": 0,
@@ -27,8 +27,8 @@
       "data/snapshots/2026-12-22/indicators.json": 8,
       "data/snapshots/2026-12-31/indicators.json": 79,
       "data/snapshots/2026-12-29/indicators.json": 1425,
-      "data/snapshots/2026-12-30/indicators.json": 68,
-      "data/snapshots/2027-01-01/indicators.json": 23
+      "data/snapshots/2026-12-30/indicators.json": 66,
+      "data/snapshots/2027-01-01/indicators.json": 25
     },
     "topSources": {
       "worldbank-wdi": 1113,
@@ -54,11 +54,11 @@
     "reviewNeeded": [
       {
         "id": "transparency-cpi",
-        "reason": "Unverified — site fetch failed (network error) and data XLSX returned HTTP 403 on 2027-01-01; no licence conclusion"
+        "reason": "Unverified — official CPI 2025 pages return Cloudflare challenge HTTP 403 via local proxy (2027-01-01 18:40 CST); XLSX earlier 403; challenge not bypassed; no licence conclusion"
       },
       {
         "id": "wid-world",
-        "reason": "Unclear — official terms page not retrievable / no explicit open redistribution licence found on 2027-01-01; not ingested"
+        "reason": "Unclear — wid.world/data/ returns HTTP 200 via local proxy (2027-01-01) but page, /graphs-faq/, /methodology/ contain no explicit open-redistribution licence; /terms-of-use/ and /legal-notice/ return 404; not ingested"
       }
     ],
     "licenseReview": {
@@ -91,7 +91,7 @@
       "indicators": 1603,
       "sources": 101,
       "series": 6296,
-      "points": 481076
+      "points": 481100
     }
   },
   "errors": [],
@@ -12170,14 +12170,14 @@
     "wikimedia-econ-attention-en": {
       "ok": true,
       "series": 6,
-      "points": 822,
-      "latest": "2026-11"
+      "points": 828,
+      "latest": "2026-12"
     },
     "wikimedia-econ-attention-zh": {
       "ok": true,
       "series": 6,
-      "points": 822,
-      "latest": "2026-11"
+      "points": 828,
+      "latest": "2026-12"
     },
     "ukhpi-house-price-index": {
       "ok": true,
@@ -12578,14 +12578,14 @@
     "wikimedia-econ-attention-en-2": {
       "ok": true,
       "series": 6,
-      "points": 822,
-      "latest": "2026-11"
+      "points": 828,
+      "latest": "2026-12"
     },
     "wikimedia-econ-attention-zh-2": {
       "ok": true,
       "series": 6,
-      "points": 822,
-      "latest": "2026-11"
+      "points": 828,
+      "latest": "2026-12"
     }
   }
 }

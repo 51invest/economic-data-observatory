@@ -1,13 +1,13 @@
 {
   "schema": "master-source-ledger/v1",
-  "generatedAt": "2027-01-01T09:44:45.245Z",
+  "generatedAt": "2027-01-01T10:44:44.214Z",
   "asOf": "2026-12-30",
   "scope": "公开数据来源总台账：101 个 cleared 来源；候选池 61 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
   "totals": {
     "sources": 101,
     "indicators": 1603,
     "series": 6296,
-    "points": 481076
+    "points": 481100
   },
   "byType": [
     {
@@ -167,7 +167,7 @@
       "sources": 6,
       "indicators": 18,
       "series": 126,
-      "points": 6098,
+      "points": 6122,
       "names": [
         "ember-electricity",
         "openalex",
@@ -186,7 +186,7 @@
       "sources": 60,
       "indicators": 1400,
       "series": 6003,
-      "points": 313278,
+      "points": 313302,
       "names": [
         "worldbank-wdi",
         "imf",
@@ -637,7 +637,7 @@
       "sources": 1,
       "indicators": 4,
       "series": 24,
-      "points": 3288,
+      "points": 3312,
       "names": [
         "wikimedia"
       ]
@@ -862,7 +862,7 @@
   },
   "freshness": {
     "snapshotId": "2027-01-01",
-    "retrievedAt": "2027-01-01T09:44:33.670Z",
+    "retrievedAt": "2027-01-01T10:43:24.704Z",
     "indicatorCount": 1603,
     "sourceCount": 101,
     "frequencies": [
@@ -938,8 +938,8 @@
       {
         "date": "2027-01-01",
         "snapshotId": "2027-01-01",
-        "retrievedAt": "2027-01-01T09:44:33.670Z",
-        "updated": 23,
+        "retrievedAt": "2027-01-01T10:43:24.704Z",
+        "updated": 25,
         "added": 23,
         "total": 1603
       }
@@ -5640,11 +5640,11 @@
       "themeEn": "Public attention & culture",
       "indicatorCount": 4,
       "seriesCount": 24,
-      "pointsCount": 3288,
-      "coverage": "2015-07–2026-11",
-      "latestObservation": "2026-11",
-      "latestObservationMin": "2026-11",
-      "latestObservationMedian": "2026-11",
+      "pointsCount": 3312,
+      "coverage": "2015-07–2026-12",
+      "latestObservation": "2026-12",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
       "frequencies": [
         "monthly"
       ],

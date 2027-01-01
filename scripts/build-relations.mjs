@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CORE = path.resolve(ROOT, '..', '..', 'core');
-const DATE = '2026-12-30';
+const DATE = fs.readdirSync(path.join(ROOT, 'data', 'snapshots')).filter((d) => fs.existsSync(path.join(ROOT, 'data', 'snapshots', d, 'indicators.json'))).sort().at(-1) || '2026-12-30';
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-sources', 'registry.json'), 'utf8'));
 
 const TOPICS = [
@@ -84,7 +84,7 @@ fs.writeFileSync(path.join(CORE, 'src', 'modules', 'charts', 'indicatorRelations
 
 const md = [];
 md.push(`# 指标关系元数据（同源 / 同主题 / 对比，${DATE}，R81 / Wave C4）`, '');
-md.push('> 生成脚本：`content/economic-data-observatory/scripts/build-relations.mjs`；输入仅为 `registry.json`（不读取也不生成任何派生指标）；输出 `data-sources/relations-2026-12-30.json` 与 `core/src/modules/charts/indicatorRelations.generated.json`，供指标页“同源指标 / 同主题对比 / 来源台账”只读调用。', '');
+md.push(`> 生成脚本：\`content/economic-data-observatory/scripts/build-relations.mjs\`；输入仅为 \`registry.json\`（不读取也不生成任何派生指标）；输出 \`data-sources/relations-${DATE}.json\` 与 \`core/src/modules/charts/indicatorRelations.generated.json\`，供指标页“同源指标 / 同主题对比 / 来源台账”只读调用。`, '');
 md.push('## 规则', '', '- **同源（sameSource）**：同一 `sourceId` 下的其他指标，最多 6 条；按共同主题数、同频率、同分组排序。', '- **同主题（sameTopic）**：不同来源、共享至少一个规则关键词主题的指标，最多 6 条；规则来自标题/简称/来源文本，属于可解释的粗分类，不是统计聚类。', '- **对比（compare）**：同主题候选中频率一致的指标，最多 6 条；只表示可并排比较，不代表因果或领先关系。', '- 未匹配到任何主题词的指标归入 `other`，仍可通过同源关系找到相邻指标。', '');
 md.push('## 总览', '', '| 项目 | 数值 |', '| --- | --- |');
 md.push(`| 指标数 | ${items.length} |`);

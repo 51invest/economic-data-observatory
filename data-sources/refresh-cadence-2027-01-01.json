@@ -1,13 +1,13 @@
 {
   "schema": "refresh-cadence/v1",
-  "generatedAt": "2027-01-01T09:44:45.440Z",
+  "generatedAt": "2027-01-01T10:44:44.427Z",
   "snapshotId": "2027-01-01",
   "note": "建议更新节律按每个来源所含指标的最高原始频率（daily > weekly > monthly > quarterly > annual）推导，用于安排日常手动批次、避免对年频来源反复抓取；不改变任何数据值。",
   "basis": {
     "sourceCount": 101,
     "indicatorCount": 1603,
     "seriesCount": 6296,
-    "pointsCount": 481076,
+    "pointsCount": 481100,
     "rule": "highest native frequency of indicators in the source"
   },
   "nativeFrequencyTotals": {
@@ -194,7 +194,7 @@
       "sources": 29,
       "indicators": 161,
       "series": 391,
-      "points": 108401,
+      "points": 108425,
       "sourceIds": [
         "bls",
         "eurostat",
@@ -1022,11 +1022,11 @@
       "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
       "indicatorCount": 4,
       "seriesCount": 24,
-      "pointsCount": 3288,
+      "pointsCount": 3312,
       "frequencies": [
         "monthly"
       ],
-      "latestObservation": "2026-11",
+      "latestObservation": "2026-12",
       "licenseName": "CC0 1.0 Public Domain Dedication",
       "licenseReview": "verified-standard",
       "usePermitted": "yes",

@@ -4,12 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-sources', 'registry.json'), 'utf8'));
-const snaps = ['2026-12-22', '2026-12-29', '2026-12-30'].map((d) => path.join(ROOT, 'data', 'snapshots', d, 'indicators.json')).filter((p) => fs.existsSync(p));
+const snaps = fs.readdirSync(path.join(ROOT, 'data', 'snapshots')).filter((d) => fs.existsSync(path.join(ROOT, 'data', 'snapshots', d, 'indicators.json'))).sort().map((d) => path.join(ROOT, 'data', 'snapshots', d, 'indicators.json'));
 const inds = new Map();
 for (const f of snaps) for (const x of JSON.parse(fs.readFileSync(f, 'utf8')).indicators || []) inds.set(x.id, x);
 const regMap = new Map(reg.indicators.map((x) => [x.id, x]));
-const avgAnnual = (ind, exact) => {
-  const s = ind.series?.[0]; if (!s) return new Map();
+const avgAnnual = (ind, key) => {
+  const s = (key && ind.series?.find((x) => x.key === key)) || ind.series?.[0]; if (!s) return new Map();
   const m = new Map();
   for (const [d, v] of s.points || []) {
     if (v == null || !Number.isFinite(Number(v))) continue;
@@ -215,6 +215,23 @@ const waveDPairs = [
 ];
 for (const p of waveDPairs) pairs.push(p);
 for (const p of extraPairs) pairs.push(p);
+// R108: explicitly keyed pairs for sources added in R105–R107 (monthly series averaged to annual before comparing)
+const r108Pairs = [
+  ['snb-key-interest-rates','us-unemployment','美国政策利率上限 vs 失业率（年度均值）','US policy rate upper bound vs unemployment (annual avg)','fed_target_upper','unrate'],
+  ['snb-key-interest-rates','eurostat-unemployment-rate-monthly','欧洲央行存款便利利率 vs 欧元区失业率（年度均值）','ECB deposit facility rate vs euro-area unemployment (annual avg)','ecb_deposit_facility','eu27'],
+  ['cbs-consumer-confidence','eurostat-unemployment-rate-monthly','荷兰消费者信心 vs 荷兰失业率（年度均值）','Dutch consumer confidence vs Dutch unemployment (annual avg)','nl_consumer_confidence','netherlands'],
+  ['fao-food-price-index','us-cpi-yoy','FAO 食品价格指数 vs 美国 CPI 同比（年度均值）','FAO Food Price Index vs US CPI YoY (annual avg)','food-price-index','cpi-yoy'],
+  ['wikimedia-econ-attention-en-2','us-unemployment','英文维基“金融危机”浏览量 vs 美国失业率','English Wikipedia "financial crisis" views vs US unemployment','financial-crisis','unrate'],
+  ['wikimedia-econ-attention-en-2','wikimedia-econ-attention-zh-2','英文 vs 中文维基“金融危机”浏览量','English vs Chinese Wikipedia "financial crisis" views','financial-crisis','financial-crisis'],
+  ['wikimedia-econ-attention-en-2','snb-key-interest-rates','英文维基“利率”浏览量 vs 美联储政策利率上限','English Wikipedia "interest rate" views vs Fed policy rate','interest-rate','fed_target_upper'],
+  ['undp-hdi','undp-gni-per-capita','中国 HDI vs 人均 GNI','China HDI vs GNI per capita','chn','chn'],
+  ['undp-hdi','undp-life-expectancy','中国 HDI vs 预期寿命','China HDI vs life expectancy','chn','chn'],
+  ['openalex-economics-papers','openalex-climate-papers','经济学论文 vs 气候变化论文（OpenAlex）','Economics papers vs climate papers (OpenAlex)','world','world'],
+  ['ember-power-capacity','ember-power-emissions','世界太阳能装机 vs 电力部门排放','World solar capacity vs power-sector emissions','world-solar','world-total-generation'],
+  ['unhcr-forced-displacement-world','unhcr-refugees-hosted','全球境内流离失所者 vs 德国接收难民','Global IDPs vs refugees hosted in Germany','idps','deu'],
+  ['unwpp-life-expectancy','undp-life-expectancy','联合国 vs UNDP：中国预期寿命','UN WPP vs UNDP: China life expectancy','chn','chn']
+];
+for (const p of r108Pairs) pairs.push(p);
 // R69: deterministic auto-mined cross-domain pairs to reach 320+ curated pairings
 const existingPairKeys = new Set(pairs.map(([a, b]) => [a, b].sort().join('|')));
 const smap = (s) => { const m = new Map(); for (const [d, v] of s.points || []) { const y = String(d).slice(0, 4); if (/^\d{4}$/.test(y) && Number.isFinite(Number(v))) m.set(y, Number(v)); } return m; };
@@ -251,10 +268,10 @@ const avgChange = (obj, years, event) => {
   }
   return { meanPct: r2(mean(vals)), n: vals.length };
 };
-for (const [aId, bId, zh, en] of pairs) {
+for (const [aId, bId, zh, en, keyA, keyB] of pairs) {
   const a = inds.get(aId), b = inds.get(bId);
   if (!a || !b || !regMap.has(aId) || !regMap.has(bId)) { console.log('SKIP missing', aId, bId); continue; }
-  const ma = avgAnnual(a), mb = avgAnnual(b);
+  const ma = avgAnnual(a, keyA), mb = avgAnnual(b, keyB);
   const years = [...ma.keys()].filter((y) => mb.has(y)).sort();
   const va = years.map((y) => ma.get(y)), vb = years.map((y) => mb.get(y));
   const r = corr(va, vb);

@@ -1001,11 +1001,11 @@
       "discoveredFrom": [
         "R105 full-web open-data scan (2027-01-01)"
       ],
-      "licenseVerdict": "Unverified — site fetch failed (network error) and data XLSX returned HTTP 403 on 2027-01-01; no licence conclusion",
+      "licenseVerdict": "Unverified — official CPI 2025 pages return Cloudflare challenge HTTP 403 via local proxy (2027-01-01 18:40 CST); XLSX earlier 403; challenge not bypassed; no licence conclusion",
       "termsCheckedAt": "2027-01-01",
       "status": "review-needed",
       "priority": "P2",
-      "notes": "2027-01-01 复测：主页 fetch failed，数据文件 403；未绕过访问控制；许可与可复用性待后续核实（已有 World Bank WGI 覆盖治理主题）。"
+      "notes": "2027-01-01 复测：主页 fetch failed，数据文件 403；未绕过访问控制；许可与可复用性待后续核实（已有 World Bank WGI 覆盖治理主题）。 | R108 代理复测（2027-01-01）：transparency.org/en/cpi/2025 与 /cpi/2025/index 经 127.0.0.1:7890 返回 HTTP 403（Cloudflare Just a moment... 挑战页），不绕过；仍 review-needed，治理主题已有 World Bank WGI 覆盖。"
     },
     {
       "id": "cbs-statline-consumer-confidence",
@@ -1055,11 +1055,11 @@
       "discoveredFrom": [
         "R105 full-web open-data scan (2027-01-01)"
       ],
-      "licenseVerdict": "Unclear — official terms page not retrievable / no explicit open redistribution licence found on 2027-01-01; not ingested",
+      "licenseVerdict": "Unclear — wid.world/data/ returns HTTP 200 via local proxy (2027-01-01) but page, /graphs-faq/, /methodology/ contain no explicit open-redistribution licence; /terms-of-use/ and /legal-notice/ return 404; not ingested",
       "termsCheckedAt": "2027-01-01",
       "status": "review-needed",
       "priority": "P1",
-      "notes": "2027-01-01 尝试：WID.world 提供全球收入与财富分布长序列，但未找到明确开放再分发许可条款；不接入、不绕过，保留待许可核验。"
+      "notes": "2027-01-01 尝试：WID.world 提供全球收入与财富分布长序列，但未找到明确开放再分发许可条款；不接入、不绕过，保留待许可核验。 | R108 代理复测（2027-01-01）：wid.world/data/、/graphs-faq/、/methodology/ 可读但源码未检出 Creative Commons / licence / terms of use 文本，/terms-of-use/ 与 /legal-notice/ 为 404；不凭空推定许可，维持 review-needed。"
     }
   ]
 }
