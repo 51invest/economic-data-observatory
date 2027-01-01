@@ -1,19 +1,19 @@
 {
   "schema": "refresh-cadence/v1",
-  "generatedAt": "2027-01-01T03:02:07.416Z",
+  "generatedAt": "2027-01-01T09:07:54.641Z",
   "snapshotId": "2027-01-01",
   "note": "建议更新节律按每个来源所含指标的最高原始频率（daily > weekly > monthly > quarterly > annual）推导，用于安排日常手动批次、避免对年频来源反复抓取；不改变任何数据值。",
   "basis": {
-    "sourceCount": 99,
-    "indicatorCount": 1598,
-    "seriesCount": 6261,
-    "pointsCount": 470635,
+    "sourceCount": 101,
+    "indicatorCount": 1601,
+    "seriesCount": 6284,
+    "pointsCount": 479432,
     "rule": "highest native frequency of indicators in the source"
   },
   "nativeFrequencyTotals": {
     "daily": 26,
     "weekly": 9,
-    "monthly": 148,
+    "monthly": 151,
     "annual": 1405,
     "quarterly": 10
   },
@@ -191,12 +191,13 @@
       "zh": "每月",
       "en": "Monthly",
       "order": 3,
-      "sources": 26,
-      "indicators": 123,
-      "series": 323,
-      "points": 95874,
+      "sources": 29,
+      "indicators": 159,
+      "series": 379,
+      "points": 106757,
       "sourceIds": [
         "bls",
+        "eurostat",
         "imf",
         "bea",
         "oecd-sdmx",
@@ -217,10 +218,12 @@
         "umich",
         "wikimedia",
         "boe",
+        "cbs-nl",
         "fao-fpi",
         "nber",
         "noaa",
         "philadelphiafed",
+        "snb",
         "worldbank-pink"
       ]
     },
@@ -240,13 +243,12 @@
       "zh": "每年（部分半年复核）",
       "en": "Annual (semi-annual review)",
       "order": 5,
-      "sources": 53,
-      "indicators": 1392,
-      "series": 5831,
-      "points": 227161,
+      "sources": 52,
+      "indicators": 1359,
+      "series": 5798,
+      "points": 225075,
       "sourceIds": [
         "worldbank-wdi",
-        "eurostat",
         "owid",
         "imf-datamapper",
         "worldbank-cpi",
@@ -801,6 +803,30 @@
       "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
     },
     {
+      "sourceId": "eurostat",
+      "publisher": "Eurostat (European Commission)",
+      "datasetName": "Eurostat statistics (demo_pjan)",
+      "indicatorCount": 34,
+      "seriesCount": 43,
+      "pointsCount": 6658,
+      "frequencies": [
+        "monthly",
+        "annual"
+      ],
+      "latestObservation": "2026-11",
+      "licenseName": "CC BY 4.0 (Eurostat)",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "monthly",
+      "recommendedCadenceZh": "每月",
+      "recommendedCadenceEn": "Monthly",
+      "mixedFrequency": true,
+      "reasonZh": "混合频率（月度 / 年度）→ 按最高频率「每月」安排批次",
+      "reasonEn": "Mixed frequencies (monthly / annual) → schedule by the highest frequency (Monthly)",
+      "suggestedActionZh": "放入每月批次；等官方月报发布后再跑，避免月初空跑",
+      "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
+    },
+    {
       "sourceId": "imf",
       "publisher": "International Monetary Fund",
       "datasetName": "IMF Primary Commodity Prices",
@@ -1268,6 +1294,29 @@
       "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
     },
     {
+      "sourceId": "cbs-nl",
+      "publisher": "Statistics Netherlands (CBS)",
+      "datasetName": "StatLine 83693NED — Consumer confidence, economic climate and willingness to buy; adjusted (monthly)",
+      "indicatorCount": 1,
+      "seriesCount": 3,
+      "pointsCount": 1467,
+      "frequencies": [
+        "monthly"
+      ],
+      "latestObservation": "2026-12",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "monthly",
+      "recommendedCadenceZh": "每月",
+      "recommendedCadenceEn": "Monthly",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每月指标（月度）",
+      "reasonEn": "All indicators are monthly (monthly)",
+      "suggestedActionZh": "放入每月批次；等官方月报发布后再跑，避免月初空跑",
+      "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
+    },
+    {
       "sourceId": "fao-fpi",
       "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
       "datasetName": "FAO Food Price Index (monthly CSV, 2014–2016=100, headline + Meat/Dairy/Cereals/Oils/Sugar)",
@@ -1360,6 +1409,29 @@
       "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
     },
     {
+      "sourceId": "snb",
+      "publisher": "Swiss National Bank (SNB)",
+      "datasetName": "Data portal — Key interest rates (cube snboffzisa: SNB policy rate, 3-month Libor target range, Fed target range, ECB key rates, BoE bank rate, BoJ call rate)",
+      "indicatorCount": 1,
+      "seriesCount": 10,
+      "pointsCount": 2758,
+      "frequencies": [
+        "monthly"
+      ],
+      "latestObservation": "2026-11",
+      "licenseName": "SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission)",
+      "licenseReview": "restricted-display",
+      "usePermitted": "display-only",
+      "recommendedCadence": "monthly",
+      "recommendedCadenceZh": "每月",
+      "recommendedCadenceEn": "Monthly",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每月指标（月度）",
+      "reasonEn": "All indicators are monthly (monthly)",
+      "suggestedActionZh": "放入每月批次；等官方月报发布后再跑，避免月初空跑",
+      "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
+    },
+    {
       "sourceId": "worldbank-pink",
       "publisher": "World Bank",
       "datasetName": "Commodity Markets / Pink Sheet",
@@ -1394,29 +1466,6 @@
       ],
       "latestObservation": "2025",
       "licenseName": "CC BY 4.0",
-      "licenseReview": "verified-standard",
-      "usePermitted": "yes",
-      "recommendedCadence": "annual",
-      "recommendedCadenceZh": "每年（部分半年复核）",
-      "recommendedCadenceEn": "Annual (semi-annual review)",
-      "mixedFrequency": false,
-      "reasonZh": "全部为每年（部分半年复核）指标（年度）",
-      "reasonEn": "All indicators are annual (semi-annual review) (annual)",
-      "suggestedActionZh": "年度更新季（1–4 月及秋季 IMF/UNDP/OECD 发布期）集中跑；平时不反复抓取",
-      "suggestedActionEn": "Run in release seasons (Jan–Apr and autumn IMF/UNDP/OECD releases); do not repeatedly fetch in between"
-    },
-    {
-      "sourceId": "eurostat",
-      "publisher": "Eurostat (European Commission)",
-      "datasetName": "Eurostat statistics (demo_pjan)",
-      "indicatorCount": 33,
-      "seriesCount": 33,
-      "pointsCount": 2086,
-      "frequencies": [
-        "annual"
-      ],
-      "latestObservation": "2025",
-      "licenseName": "CC BY 4.0 (Eurostat)",
       "licenseReview": "verified-standard",
       "usePermitted": "yes",
       "recommendedCadence": "annual",

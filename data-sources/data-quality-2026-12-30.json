@@ -1,11 +1,11 @@
 {
   "summary": {
-    "checkedAt": "2027-01-01T03:06:46.389Z",
+    "checkedAt": "2027-01-01T09:13:46.906Z",
     "snapshotDate": "2026-12-30",
-    "indicators": 1598,
-    "sources": 99,
-    "series": 6261,
-    "points": 470635,
+    "indicators": 1601,
+    "sources": 101,
+    "series": 6284,
+    "points": 479432,
     "emptySeries": 0,
     "nullValues": 38,
     "nonFiniteValues": 0,
@@ -19,7 +19,7 @@
     "byFrequency": {
       "daily": 26,
       "weekly": 9,
-      "monthly": 148,
+      "monthly": 151,
       "annual": 1405,
       "quarterly": 10
     },
@@ -28,12 +28,12 @@
       "data/snapshots/2026-12-31/indicators.json": 79,
       "data/snapshots/2026-12-29/indicators.json": 1425,
       "data/snapshots/2026-12-30/indicators.json": 68,
-      "data/snapshots/2027-01-01/indicators.json": 18
+      "data/snapshots/2027-01-01/indicators.json": 21
     },
     "topSources": {
       "worldbank-wdi": 1113,
       "bls": 35,
-      "eurostat": 33,
+      "eurostat": 34,
       "owid": 27,
       "fed": 22,
       "treasury": 20,
@@ -45,9 +45,9 @@
       "worldbank-job": 8
     },
     "candidatePool": {
-      "total": 58,
-      "cleared": 27,
-      "review-needed": 1,
+      "total": 61,
+      "cleared": 29,
+      "review-needed": 2,
       "link-only": 15,
       "rejected": 15
     },
@@ -55,39 +55,43 @@
       {
         "id": "transparency-cpi",
         "reason": "Unverified — site fetch failed (network error) and data XLSX returned HTTP 403 on 2027-01-01; no licence conclusion"
+      },
+      {
+        "id": "wid-world",
+        "reason": "Unclear — official terms page not retrievable / no explicit open redistribution licence found on 2027-01-01; not ingested"
       }
     ],
     "licenseReview": {
-      "sources": 99,
-      "indicators": 1598,
+      "sources": 101,
+      "indicators": 1601,
       "reviewStatus": {
-        "verified-standard": 72,
+        "verified-standard": 73,
         "watch": 21,
-        "restricted-display": 6
+        "restricted-display": 7
       },
       "statusStatistics": [
         {
           "status": "verified-standard",
-          "count": 72,
-          "sharePct": 72.7
+          "count": 73,
+          "sharePct": 72.3
         },
         {
           "status": "watch",
           "count": 21,
-          "sharePct": 21.2
+          "sharePct": 20.8
         },
         {
           "status": "restricted-display",
-          "count": 6,
-          "sharePct": 6.1
+          "count": 7,
+          "sharePct": 6.9
         }
       ]
     },
     "ledgerCrossCheck": {
-      "indicators": 1598,
-      "sources": 99,
-      "series": 6261,
-      "points": 470635
+      "indicators": 1601,
+      "sources": 101,
+      "series": 6284,
+      "points": 479432
     }
   },
   "errors": [],
@@ -12552,6 +12556,24 @@
       "series": 1,
       "points": 16,
       "latest": "2025"
+    },
+    "cbs-consumer-confidence": {
+      "ok": true,
+      "series": 3,
+      "points": 1467,
+      "latest": "2026-12"
+    },
+    "snb-key-interest-rates": {
+      "ok": true,
+      "series": 10,
+      "points": 2758,
+      "latest": "2026-11"
+    },
+    "eurostat-unemployment-rate-monthly": {
+      "ok": true,
+      "series": 10,
+      "points": 4572,
+      "latest": "2026-10"
     }
   }
 }

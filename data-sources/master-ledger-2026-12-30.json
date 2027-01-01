@@ -1,13 +1,13 @@
 {
   "schema": "master-source-ledger/v1",
-  "generatedAt": "2027-01-01T03:02:07.233Z",
+  "generatedAt": "2027-01-01T09:07:54.444Z",
   "asOf": "2026-12-30",
-  "scope": "公开数据来源总台账：99 个 cleared 来源；候选池 58 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
+  "scope": "公开数据来源总台账：101 个 cleared 来源；候选池 61 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
   "totals": {
-    "sources": 99,
-    "indicators": 1598,
-    "series": 6261,
-    "points": 470635
+    "sources": 101,
+    "indicators": 1601,
+    "series": 6284,
+    "points": 479432
   },
   "byType": [
     {
@@ -71,10 +71,10 @@
       "key": "gov",
       "zh": "政府统计与公共机构",
       "en": "Government statistics & public bodies",
-      "sources": 18,
-      "indicators": 131,
-      "series": 171,
-      "points": 84613,
+      "sources": 19,
+      "indicators": 133,
+      "series": 184,
+      "points": 90652,
       "names": [
         "nasa-power",
         "nasa",
@@ -93,17 +93,18 @@
         "ons",
         "eurostat",
         "ameco",
-        "statcan"
+        "statcan",
+        "cbs-nl"
       ]
     },
     {
       "key": "cb",
       "zh": "央行与金融监管",
       "en": "Central banks & financial authorities",
-      "sources": 13,
-      "indicators": 49,
-      "series": 63,
-      "points": 61728,
+      "sources": 14,
+      "indicators": 50,
+      "series": 73,
+      "points": 64486,
       "names": [
         "fed",
         "fred",
@@ -117,7 +118,8 @@
         "ecb",
         "bankofcanada",
         "boj",
-        "rba"
+        "rba",
+        "snb"
       ]
     },
     {
@@ -291,9 +293,9 @@
       "zh": "欧元区 / 欧盟",
       "en": "Euro area / EU",
       "sources": 4,
-      "indicators": 39,
-      "series": 61,
-      "points": 12968,
+      "indicators": 40,
+      "series": 71,
+      "points": 17540,
       "names": [
         "eurostat",
         "ameco",
@@ -363,6 +365,30 @@
       "names": [
         "tencent"
       ]
+    },
+    {
+      "key": "netherlands",
+      "zh": "荷兰",
+      "en": "Netherlands",
+      "sources": 1,
+      "indicators": 1,
+      "series": 3,
+      "points": 1467,
+      "names": [
+        "cbs-nl"
+      ]
+    },
+    {
+      "key": "switzerland",
+      "zh": "瑞士",
+      "en": "Switzerland",
+      "sources": 1,
+      "indicators": 1,
+      "series": 10,
+      "points": 2758,
+      "names": [
+        "snb"
+      ]
     }
   ],
   "byTheme": [
@@ -399,9 +425,9 @@
       "zh": "人口、健康、教育与社会",
       "en": "Population, health, education & society",
       "sources": 14,
-      "indicators": 132,
-      "series": 492,
-      "points": 26337,
+      "indicators": 133,
+      "series": 502,
+      "points": 30909,
       "names": [
         "worldbank-eds",
         "worldbank-hci",
@@ -423,10 +449,10 @@
       "key": "money",
       "zh": "货币、利率与金融市场",
       "en": "Money, rates & financial markets",
-      "sources": 17,
-      "indicators": 62,
-      "series": 86,
-      "points": 56181,
+      "sources": 18,
+      "indicators": 63,
+      "series": 96,
+      "points": 58939,
       "names": [
         "worldbank-gfd",
         "bis",
@@ -440,6 +466,7 @@
         "boe",
         "ecb",
         "bankofcanada",
+        "snb",
         "altme",
         "cboe",
         "ice-bofa",
@@ -451,15 +478,16 @@
       "key": "prices",
       "zh": "价格、通胀与消费",
       "en": "Prices, inflation & consumption",
-      "sources": 6,
-      "indicators": 57,
-      "series": 113,
-      "points": 26870,
+      "sources": 7,
+      "indicators": 58,
+      "series": 116,
+      "points": 28337,
       "names": [
         "imf",
         "worldbank-pink",
         "bls",
         "ons",
+        "cbs-nl",
         "clevelandfed",
         "umich"
       ]
@@ -665,14 +693,14 @@
     }
   ],
   "reviewCounts": {
-    "verified-standard": 72,
+    "verified-standard": 73,
     "watch": 21,
-    "restricted-display": 6
+    "restricted-display": 7
   },
   "useVerdictCounts": {
-    "yes": 72,
+    "yes": 73,
     "conditional": 21,
-    "display-only": 6
+    "display-only": 7
   },
   "labels": {
     "region": {
@@ -707,6 +735,14 @@
       "australia": [
         "澳大利亚",
         "Australia"
+      ],
+      "netherlands": [
+        "荷兰",
+        "Netherlands"
+      ],
+      "switzerland": [
+        "瑞士",
+        "Switzerland"
       ]
     },
     "type": {
@@ -826,9 +862,9 @@
   },
   "freshness": {
     "snapshotId": "2027-01-01",
-    "retrievedAt": "2027-01-01T02:57:27.705Z",
-    "indicatorCount": 1598,
-    "sourceCount": 99,
+    "retrievedAt": "2027-01-01T09:07:02.949Z",
+    "indicatorCount": 1601,
+    "sourceCount": 101,
     "frequencies": [
       {
         "key": "daily",
@@ -846,7 +882,7 @@
         "key": "monthly",
         "zh": "月度",
         "en": "monthly",
-        "count": 148
+        "count": 151
       },
       {
         "key": "quarterly",
@@ -902,10 +938,10 @@
       {
         "date": "2027-01-01",
         "snapshotId": "2027-01-01",
-        "retrievedAt": "2027-01-01T02:57:27.705Z",
-        "updated": 18,
-        "added": 18,
-        "total": 1598
+        "retrievedAt": "2027-01-01T09:07:02.949Z",
+        "updated": 21,
+        "added": 21,
+        "total": 1601
       }
     ]
   },
@@ -3860,18 +3896,19 @@
       "theme": "society",
       "themeZh": "人口、健康、教育与社会",
       "themeEn": "Population, health, education & society",
-      "indicatorCount": 33,
-      "seriesCount": 33,
-      "pointsCount": 2086,
-      "coverage": "1960–2025",
-      "latestObservation": "2025",
+      "indicatorCount": 34,
+      "seriesCount": 43,
+      "pointsCount": 6658,
+      "coverage": "1960–2026-11",
+      "latestObservation": "2026-11",
       "latestObservationMin": "2025",
       "latestObservationMedian": "2025",
       "frequencies": [
-        "annual"
+        "annual",
+        "monthly"
       ],
-      "frequencyZh": "年度",
-      "frequencyEn": "annual",
+      "frequencyZh": "年度 / 月度",
+      "frequencyEn": "annual / monthly",
       "sourceUrl": "https://ec.europa.eu/eurostat/",
       "apiEndpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
       "licenseName": "CC BY 4.0 (Eurostat)",
@@ -3991,6 +4028,54 @@
       "useVerdictEn": "Compliant: Statistics Canada Open Licence permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.",
       "useZh": "用于加拿大联邦财政收支、一般政府债务、支出法实际 GDP 与服务贸易指标页、图室与 Terminal 数据画板；按 Statistics Canada Open Licence 标注“Adapted from Statistics Canada”。",
       "useEn": "Canada federal fiscal, general government debt, real GDP and services trade pages, theme rooms and Terminal data studio; “Adapted from Statistics Canada” notice under the Open Licence."
+    },
+    {
+      "sourceId": "cbs-nl",
+      "publisher": "Statistics Netherlands (CBS)",
+      "datasetName": "StatLine 83693NED — Consumer confidence, economic climate and willingness to buy; adjusted (monthly)",
+      "region": "netherlands",
+      "regionZh": "荷兰",
+      "regionEn": "Netherlands",
+      "type": "gov",
+      "typeZh": "政府统计与公共机构",
+      "typeEn": "Government statistics & public bodies",
+      "theme": "prices",
+      "themeZh": "价格、通胀与消费",
+      "themeEn": "Prices, inflation & consumption",
+      "indicatorCount": 1,
+      "seriesCount": 3,
+      "pointsCount": 1467,
+      "coverage": "1986-04–2026-12",
+      "latestObservation": "2026-12",
+      "latestObservationMin": "2026-12",
+      "latestObservationMedian": "2026-12",
+      "frequencies": [
+        "monthly"
+      ],
+      "frequencyZh": "月度",
+      "frequencyEn": "monthly",
+      "sourceUrl": "https://opendata.cbs.nl/ODataApi/odata/83693NED",
+      "apiEndpoint": "https://opendata.cbs.nl/ODataApi/odata/83693NED/TypedDataSet",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseZh": "CBS 开放数据采用 CC BY 4.0：可复制、分发与改编（含商业用途），须署名 CBS 并注明是否修改；不得暗示 CBS 认可或背书本站；原始 JSON 归档并记录 sha256。",
+      "licenseEn": "CBS open data is licensed CC BY 4.0: copy, redistribute and adapt (including commercial use) with attribution to CBS and a modification notice; do not imply CBS endorsement; raw JSON archived with sha256.",
+      "attribution": "Statistics Netherlands (CBS), StatLine table 83693NED (CC BY 4.0)",
+      "boundaryZh": "可免费展示与再分发（含商业用途），须署名 CBS 并注明修改，不得暗示 CBS 背书",
+      "boundaryEn": "Free display and redistribution (incl. commercial) with CBS attribution and modification notice; no implied CBS endorsement",
+      "commercialUse": "yes (CC BY 4.0 permits commercial use with attribution and modification notice)",
+      "redistribution": "yes (copy, redistribute and adapt with CBS attribution and modification notice; do not imply CBS endorsement)",
+      "modification": "yes (adapt with attribution; indicate modifications)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "licenseReview": "verified-standard",
+      "licenseReviewZh": "标准",
+      "licenseReviewEn": "Standard",
+      "usePermitted": "yes",
+      "useVerdictZh": "符合许可条款：Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "useVerdictEn": "Compliant: Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.",
+      "useZh": "用于图表站指标页、主题图室、奇趣对照与 Terminal 数据画板；展示原始值、来源与方法/限制，署名并注明修改。",
+      "useEn": "Used on charts indicator pages, theme rooms, curiosity pairs and Terminal data studio; raw values with source, method, limits, attribution and modification notice."
     },
     {
       "sourceId": "fed",
@@ -4622,6 +4707,54 @@
       "useVerdictEn": "Compliant: Reserve Bank of Australia Copyright and Disclaimer Notice (CC BY 4.0 with special terms for the Cash Rate and Financial Data; ABS-sourced data under ABS terms) permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.",
       "useZh": "用于澳大利亚现金利率、CPI 通胀与劳动力市场（失业率/参与率/就业）指标页、图室与 Terminal 数据画板；按 RBA 版权声明署名“Source: Reserve Bank of Australia”，ABS 来源数据另注 ABS。",
       "useEn": "Australia cash rate, CPI inflation and labour market (unemployment/participation/employment) pages, theme rooms and Terminal data studio; RBA attribution, ABS-sourced data noted."
+    },
+    {
+      "sourceId": "snb",
+      "publisher": "Swiss National Bank (SNB)",
+      "datasetName": "Data portal — Key interest rates (cube snboffzisa: SNB policy rate, 3-month Libor target range, Fed target range, ECB key rates, BoE bank rate, BoJ call rate)",
+      "region": "switzerland",
+      "regionZh": "瑞士",
+      "regionEn": "Switzerland",
+      "type": "cb",
+      "typeZh": "央行与金融监管",
+      "typeEn": "Central banks & financial authorities",
+      "theme": "money",
+      "themeZh": "货币、利率与金融市场",
+      "themeEn": "Money, rates & financial markets",
+      "indicatorCount": 1,
+      "seriesCount": 10,
+      "pointsCount": 2758,
+      "coverage": "2000-01–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
+      "frequencies": [
+        "monthly"
+      ],
+      "frequencyZh": "月度",
+      "frequencyEn": "monthly",
+      "sourceUrl": "https://data.snb.ch/en/topics/snb/cube/snboffzisa",
+      "apiEndpoint": "https://data.snb.ch/api/cube/snboffzisa/data/json/en",
+      "licenseName": "SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission)",
+      "licenseUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "licenseZh": "瑞士央行（SNB）网站版权与使用条款：非商业用途可保存、翻译、传输或以其他合规方式再利用，须注明来源 SNB；商业用途须事先取得 SNB 许可；原始 JSON 归档并记录 sha256。本站为非商业免费发布，按非商业边界署名展示，不提供原始批量再分发。",
+      "licenseEn": "Swiss National Bank (SNB) copyright and terms of use: non-commercial reuse (storage, translation, transmission and other compliant use) is permitted with source attribution to SNB; commercial use requires prior SNB permission; raw JSON archived with sha256. This non-commercial site displays with attribution and does not offer raw bulk redistribution.",
+      "attribution": "Source: Swiss National Bank (SNB), data portal cube snboffzisa",
+      "boundaryZh": "仅限非商业展示与署名引用；商业使用须 SNB 许可，不批量再分发原始文件",
+      "boundaryEn": "Non-commercial display and attributed citation only; commercial use requires SNB permission; no raw bulk redistribution",
+      "commercialUse": "no (non-commercial reuse permitted with source attribution; commercial use requires prior SNB permission)",
+      "redistribution": "limited (non-commercial transmission/reuse with source attribution; no raw bulk redistribution and no commercial redistribution)",
+      "modification": "yes (translation and other compliant use for non-commercial purposes with source attribution)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "licenseReview": "restricted-display",
+      "licenseReviewZh": "限展示",
+      "licenseReviewEn": "Display-only",
+      "usePermitted": "display-only",
+      "useVerdictZh": "符合许可条款（限展示）：SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission) 仅允许页面展示、评论与署名；不提供原始批量下载、不批量再分发。",
+      "useVerdictEn": "Compliant (display-only): SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission) allows page display, commentary and attribution only; no raw bulk download or bulk redistribution.",
+      "useZh": "仅页面展示与评论并署名；不提供原始批量下载或再分发；每季度复核条款。",
+      "useEn": "Display and commentary only with attribution; no raw bulk download or redistribution; quarterly licence review."
     },
     {
       "sourceId": "owid",
@@ -5686,10 +5819,10 @@
     }
   ],
   "candidateCounts": {
-    "cleared": 27,
+    "cleared": 29,
     "rejected": 15,
     "link-only": 15,
-    "review-needed": 1
+    "review-needed": 2
   },
   "candidates": [
     {
@@ -6387,6 +6520,42 @@
       "licenseName": "",
       "licenseUrl": "",
       "notes": "2027-01-01 复测：主页 fetch failed，数据文件 403；未绕过访问控制；许可与可复用性待后续核实（已有 World Bank WGI 覆盖治理主题）。"
+    },
+    {
+      "id": "cbs-statline-consumer-confidence",
+      "name": "Statistics Netherlands (CBS) StatLine — Consumer confidence (83693NED)",
+      "url": "https://opendata.cbs.nl/ODataApi/odata/83693NED",
+      "category": "consumer-confidence",
+      "status": "cleared",
+      "priority": "P1",
+      "licenseVerdict": "CC BY 4.0 (CBS open data; data.overheid.nl record and CBS terms, verified 2027-01-01; attribution + modification notice)",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "notes": "2027-01-01 接入：CBS OData 83693NED 月度消费者信心（总体/经济景气/购买意愿 3 系列，1986-04–2026-12，1,467 点），纳入 R106 快照 2027-01-01。"
+    },
+    {
+      "id": "snb-key-interest-rates",
+      "name": "Swiss National Bank (SNB) — Key interest rates (cube snboffzisa)",
+      "url": "https://data.snb.ch/en/topics/snb/cube/snboffzisa",
+      "category": "central-banking",
+      "status": "cleared",
+      "priority": "P1",
+      "licenseVerdict": "SNB website copyright/terms: non-commercial reuse with source attribution; commercial use requires SNB permission (verified 2027-01-01)",
+      "licenseName": "SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission)",
+      "licenseUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "notes": "2027-01-01 接入：SNB cube snboffzisa 月度主要央行政策利率 10 系列（瑞士政策利率/Libor 目标区间、美联储目标区间上下限、ECB 三类利率、BoE 银行利率、BoJ 隔夜利率；共 2,758 点），列入 restricted-display（非商业展示）。"
+    },
+    {
+      "id": "wid-world",
+      "name": "World Inequality Database (WID.world)",
+      "url": "https://wid.world/data/",
+      "category": "inequality",
+      "status": "review-needed",
+      "priority": "P1",
+      "licenseVerdict": "Unclear — official terms page not retrievable / no explicit open redistribution licence found on 2027-01-01; not ingested",
+      "licenseName": "",
+      "licenseUrl": "",
+      "notes": "2027-01-01 尝试：WID.world 提供全球收入与财富分布长序列，但未找到明确开放再分发许可条款；不接入、不绕过，保留待许可核验。"
     }
   ],
   "licenceReviewFile": "data-sources/license-review-2026-Q4.json",

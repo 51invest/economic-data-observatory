@@ -14,7 +14,7 @@
     "termsCheckedAtDistribution": {
       "2026-12-29": 89,
       "2026-12-30": 7,
-      "2027-01-01": 3
+      "2027-01-01": 5
     }
   },
   "scope": "全部进入 registry.json 的 cleared 数据源；逐源核对许可名称、许可链接、署名要求、商用/再分发/修改边界与 termCheckedAt。",
@@ -24,28 +24,28 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 99,
-    "indicators": 1598,
+    "sources": 101,
+    "indicators": 1601,
     "reviewStatus": {
-      "verified-standard": 72,
+      "verified-standard": 73,
       "watch": 21,
-      "restricted-display": 6
+      "restricted-display": 7
     },
     "statusStatistics": [
       {
         "status": "verified-standard",
-        "count": 72,
-        "sharePct": 72.7
+        "count": 73,
+        "sharePct": 72.3
       },
       {
         "status": "watch",
         "count": 21,
-        "sharePct": 21.2
+        "sharePct": 20.8
       },
       {
         "status": "restricted-display",
-        "count": 6,
-        "sharePct": 6.1
+        "count": 7,
+        "sharePct": 6.9
       }
     ]
   },
@@ -453,6 +453,21 @@
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-30",
       "indicatorCount": 3,
+      "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "snb",
+      "publisher": "Swiss National Bank (SNB)",
+      "datasetName": "Data portal — Key interest rates (cube snboffzisa: SNB policy rate, 3-month Libor target range, Fed target range, ECB key rates, BoE bank rate, BoJ call rate)",
+      "licenseName": "SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission)",
+      "licenseUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "attribution": "Source: Swiss National Bank (SNB), data portal cube snboffzisa",
+      "commercialUse": "no (non-commercial reuse permitted with source attribution; commercial use requires prior SNB permission)",
+      "redistribution": "limited (non-commercial transmission/reuse with source attribution; no raw bulk redistribution and no commercial redistribution)",
+      "modification": "yes (translation and other compliant use for non-commercial purposes with source attribution)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 1,
       "reviewStatus": "restricted-display"
     }
   ],
@@ -964,7 +979,7 @@
       "modification": "yes (indicate changes)",
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
-      "indicatorCount": 33,
+      "indicatorCount": 34,
       "reviewStatus": "verified-standard"
     },
     {
@@ -1941,6 +1956,36 @@
       "termsCheckedAt": "2027-01-01",
       "indicatorCount": 3,
       "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "cbs-nl",
+      "publisher": "Statistics Netherlands (CBS)",
+      "datasetName": "StatLine 83693NED — Consumer confidence, economic climate and willingness to buy; adjusted (monthly)",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Statistics Netherlands (CBS), StatLine table 83693NED (CC BY 4.0)",
+      "commercialUse": "yes (CC BY 4.0 permits commercial use with attribution and modification notice)",
+      "redistribution": "yes (copy, redistribute and adapt with CBS attribution and modification notice; do not imply CBS endorsement)",
+      "modification": "yes (adapt with attribution; indicate modifications)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "snb",
+      "publisher": "Swiss National Bank (SNB)",
+      "datasetName": "Data portal — Key interest rates (cube snboffzisa: SNB policy rate, 3-month Libor target range, Fed target range, ECB key rates, BoE bank rate, BoJ call rate)",
+      "licenseName": "SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission)",
+      "licenseUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "attribution": "Source: Swiss National Bank (SNB), data portal cube snboffzisa",
+      "commercialUse": "no (non-commercial reuse permitted with source attribution; commercial use requires prior SNB permission)",
+      "redistribution": "limited (non-commercial transmission/reuse with source attribution; no raw bulk redistribution and no commercial redistribution)",
+      "modification": "yes (translation and other compliant use for non-commercial purposes with source attribution)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 1,
+      "reviewStatus": "restricted-display"
     }
   ]
 }

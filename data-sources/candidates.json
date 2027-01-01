@@ -3,10 +3,10 @@
   "updatedAt": "2027-01-01",
   "note": "候选数据源池（2026-12-30 R78 全网来源审计更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
-    "cleared": 17,
-    "review-needed": 15,
-    "link-only": 13,
-    "rejected": 7
+    "cleared": 29,
+    "rejected": 15,
+    "link-only": 15,
+    "review-needed": 2
   },
   "candidates": [
     {
@@ -1005,6 +1005,60 @@
       "status": "review-needed",
       "priority": "P2",
       "notes": "2027-01-01 复测：主页 fetch failed，数据文件 403；未绕过访问控制；许可与可复用性待后续核实（已有 World Bank WGI 覆盖治理主题）。"
+    },
+    {
+      "id": "cbs-statline-consumer-confidence",
+      "name": "Statistics Netherlands (CBS) StatLine — Consumer confidence (83693NED)",
+      "url": "https://opendata.cbs.nl/ODataApi/odata/83693NED",
+      "category": "consumer-confidence",
+      "discoveredFrom": [
+        "R106 open-data expansion (2027-01-01)",
+        "CBS StatLine OData API"
+      ],
+      "licenseVerdict": "CC BY 4.0 (CBS open data; data.overheid.nl record and CBS terms, verified 2027-01-01; attribution + modification notice)",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0) — CBS open data",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Statistics Netherlands (CBS), StatLine table 83693NED (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "cbs-nl",
+      "notes": "2027-01-01 接入：CBS OData 83693NED 月度消费者信心（总体/经济景气/购买意愿 3 系列，1986-04–2026-12，1,467 点），纳入 R106 快照 2027-01-01。"
+    },
+    {
+      "id": "snb-key-interest-rates",
+      "name": "Swiss National Bank (SNB) — Key interest rates (cube snboffzisa)",
+      "url": "https://data.snb.ch/en/topics/snb/cube/snboffzisa",
+      "category": "central-banking",
+      "discoveredFrom": [
+        "R106 open-data expansion (2027-01-01)",
+        "SNB data portal"
+      ],
+      "licenseVerdict": "SNB website copyright/terms: non-commercial reuse with source attribution; commercial use requires SNB permission (verified 2027-01-01)",
+      "licenseName": "SNB website copyright / terms of use (non-commercial reuse with source attribution; commercial use requires SNB permission)",
+      "licenseUrl": "https://www.snb.ch/en/srv/disclaimer_copyright",
+      "attribution": "Source: Swiss National Bank (SNB), data portal cube snboffzisa",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "snb",
+      "notes": "2027-01-01 接入：SNB cube snboffzisa 月度主要央行政策利率 10 系列（瑞士政策利率/Libor 目标区间、美联储目标区间上下限、ECB 三类利率、BoE 银行利率、BoJ 隔夜利率；共 2,758 点），列入 restricted-display（非商业展示）。"
+    },
+    {
+      "id": "wid-world",
+      "name": "World Inequality Database (WID.world)",
+      "url": "https://wid.world/data/",
+      "category": "inequality",
+      "discoveredFrom": [
+        "R105 full-web open-data scan (2027-01-01)"
+      ],
+      "licenseVerdict": "Unclear — official terms page not retrievable / no explicit open redistribution licence found on 2027-01-01; not ingested",
+      "termsCheckedAt": "2027-01-01",
+      "status": "review-needed",
+      "priority": "P1",
+      "notes": "2027-01-01 尝试：WID.world 提供全球收入与财富分布长序列，但未找到明确开放再分发许可条款；不接入、不绕过，保留待许可核验。"
     }
   ]
 }

@@ -69,7 +69,9 @@ const REGION = {
   canada: ['加拿大', 'Canada'],
   china: ['中国 / 香港', 'China / Hong Kong'],
   japan: ['日本', 'Japan'],
-  australia: ['澳大利亚', 'Australia']
+  australia: ['澳大利亚', 'Australia'],
+  netherlands: ['荷兰', 'Netherlands'],
+  switzerland: ['瑞士', 'Switzerland']
 };
 const TYPE = {
   intl: ['国际组织与多边机构', 'International & multilateral organisations'],
@@ -125,6 +127,8 @@ function buildUseVerdict(reviewKey, s) {
 
 // [region, type, theme]
 const META = {
+  'cbs-nl': ['netherlands', 'gov', 'prices'],
+  snb: ['switzerland', 'cb', 'money'],
   altme: ['global', 'market', 'money'],
   ameco: ['eu', 'gov', 'macro'],
   arxiv: ['global', 'open', 'tech'],
@@ -389,7 +393,7 @@ md += `- **采集原则**：只接入许可明确允许展示与再分发（或�
 md += `## 二、分门别类汇总\n\n### 2.1 按来源类型\n\n| 类型 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
 for (const r of byType) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(r.names.slice(0, 8).join('、'))}${r.names.length > 8 ? ' 等' : ''} |\n`;
 md += `\n### 2.2 按国家 / 地区\n\n| 地区 | 来源数 | 指标数 | 序列数 | 观测点 | 说明 / 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
-const regionNote = { global: '世界银行、IMF、BIS、OECD、UN、ILO、FAO、OWID、Maddison、GHG/气候、开放平台等', us: '美国联邦统计与央行、FRED 第三方美国序列、亚特兰大联储 GDPNow、达拉斯联储 WEI、PRISM、美国高校与市场数据', uk: 'Bank of England、ONS、HM Land Registry', eu: 'ECB、Eurostat、EC AMECO、Deutsche Bundesbank', canada: 'Bank of Canada、Statistics Canada（经 DBnomics STATCAN：财政、债务、GDP、服务贸易）', china: '腾讯财经公开日 K（原始：上交所/港交所）', japan: 'Bank of Japan（CGPI、SPPI、国际收支）', australia: 'Reserve Bank of Australia（现金利率、CPI、劳动力）' };
+const regionNote = { global: '世界银行、IMF、BIS、OECD、UN、ILO、FAO、OWID、Maddison、GHG/气候、开放平台等', us: '美国联邦统计与央行、FRED 第三方美国序列、亚特兰大联储 GDPNow、达拉斯联储 WEI、PRISM、美国高校与市场数据', uk: 'Bank of England、ONS、HM Land Registry', eu: 'ECB、Eurostat、EC AMECO、Deutsche Bundesbank', canada: 'Bank of Canada、Statistics Canada（经 DBnomics STATCAN：财政、债务、GDP、服务贸易）', china: '腾讯财经公开日 K（原始：上交所/港交所）', japan: 'Bank of Japan（CGPI、SPPI、国际收支）', australia: 'Reserve Bank of Australia（现金利率、CPI、劳动力）', netherlands: 'Statistics Netherlands (CBS)（消费者信心月度调查）', switzerland: 'Swiss National Bank (SNB)（主要央行政策利率）' };
 for (const r of byRegion) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(regionNote[r.key] || '')} |\n`;
 md += `\n### 2.3 按主题 / 行业\n\n| 主题 / 行业 | 来源数 | 指标数 | 序列数 | 观测点 | 代表来源 |\n| --- | ---: | ---: | ---: | ---: | --- |\n`;
 for (const r of byTheme) md += `| ${r.zh} | ${r.sources} | ${fmt(r.indicators)} | ${fmt(r.series)} | ${fmt(r.points)} | ${esc(r.names.slice(0, 6).join('、'))}${r.names.length > 6 ? ' 等' : ''} |\n`;
