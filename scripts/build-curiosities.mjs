@@ -252,6 +252,26 @@ const r109Pairs = [
   ['wb-se4-clean-cooking','undp-life-expectancy','中国：清洁烹饪普及率 vs 预期寿命','China: clean cooking access vs life expectancy','chn','chn']
 ];
 for (const p of r109Pairs) pairs.push(p);
+// R110: keyed pairs for quarterly debt / NOAA temperature / OWID consumption CO2 / EDB exporter dynamics / RPW receiving cost
+const r110Pairs = [
+  ['wb-qpsd-gg-debt-gdp','us-unemployment','美国政府总债务 vs 失业率（年度均值）','US general government debt vs unemployment (annual avg)','usa','unrate'],
+  ['wb-qpsd-gg-debt-gdp','wb-gem-unemployment-rate','日本政府总债务 vs 失业率','Japan general government debt vs unemployment','jpn','jpn'],
+  ['wb-qpsd-gg-debt-gdp','wb-qeds-external-debt-usd','英国政府总债务 vs 对外总债务（年度均值）','UK government gross debt vs gross external debt (annual avg)','gbr','gbr'],
+  ['wb-qeds-external-debt-usd','wb-jedh-reserves-ex-gold','中国对外总债务 vs 国际储备（年度均值）','China gross external debt vs international reserves (annual avg)','chn','chn'],
+  ['wb-qeds-external-debt-usd','wb-jedh-portfolio-assets','美国对外总债务 vs 境外证券资产（年度均值）','US gross external debt vs portfolio investment assets (annual avg)','usa','usa'],
+  ['wb-jedh-intl-debt-securities','atlas-exports','中国国际债务证券 vs 商品出口额','China international debt securities vs merchandise exports','chn','chn'],
+  ['wb-jedh-debt-securities-nonres','wb-jedh-intl-debt-securities','美国：非居民持有债务证券 vs 国际债务证券总额','US: debt securities held by non-residents vs international debt securities','usa','usa'],
+  ['noaa-ncei-global-temp-anomaly','co2-mauna-loa-monthly','全球温度距平 vs Mauna Loa CO₂（年度均值）','Global temperature anomaly vs Mauna Loa CO₂ (annual avg)','land_ocean','world'],
+  ['noaa-ncei-global-temp-anomaly','nasa-temperature-anomaly','NOAA NCEI vs NASA GISTEMP 全球温度距平','NOAA NCEI vs NASA GISTEMP global temperature anomaly','land_ocean','world'],
+  ['noaa-ncei-global-temp-anomaly','gcp-global-carbon-budget','全球温度距平 vs 全球化石排放','Global temperature anomaly vs global fossil emissions','land_ocean','fossil'],
+  ['owid-consumption-co2-per-capita','owid-territorial-co2-per-capita','中国：消费端 vs 生产端人均 CO₂','China: consumption-based vs territorial CO₂ per capita','chn','chn'],
+  ['owid-consumption-co2-per-capita','co2-per-capita','美国：消费端 vs 生产端人均 CO₂','US: consumption-based vs territorial CO₂ per capita','usa','usa'],
+  ['wb-edb-exporters','atlas-exports','巴西出口商数量 vs 商品出口额','Brazil exporter count vs merchandise exports','bra','bra'],
+  ['wb-edb-entrants','wb-edb-exiters','巴西出口商进入 vs 退出','Brazil exporter entrants vs exiters','bra','bra'],
+  ['wb-rpw-recv-cost','remittances-gdp','中国接收端汇款成本 vs 个人汇款占 GDP','China remittance cost (receiving side) vs remittances % of GDP','chn','china'],
+  ['wb-qpsd-gg-domestic-currency-gdp','wb-qpsd-gg-debt-gdp','美国：本币计价债务 vs 一般政府总债务','US: domestic-currency debt vs gross general government debt','usa','usa']
+];
+for (const p of r110Pairs) pairs.push(p);
 // R69: deterministic auto-mined cross-domain pairs to reach 320+ curated pairings
 const existingPairKeys = new Set(pairs.map(([a, b]) => [a, b].sort().join('|')));
 const smap = (s) => { const m = new Map(); for (const [d, v] of s.points || []) { const y = String(d).slice(0, 4); if (/^\d{4}$/.test(y) && Number.isFinite(Number(v))) m.set(y, Number(v)); } return m; };

@@ -1,10 +1,10 @@
 {
   "schema": "51invest-source-candidates@1",
-  "updatedAt": "2027-01-01T19:50:00+08:00",
+  "updatedAt": "2027-01-01T12:59:10.482Z",
   "note": "候选数据源池（2026-12-30 R78 全网来源审计更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
-    "cleared": 29,
-    "rejected": 15,
+    "cleared": 45,
+    "rejected": 17,
     "link-only": 15,
     "review-needed": 2
   },
@@ -1270,6 +1270,162 @@
       "integrated": true,
       "sourceId": "fdic",
       "notes": "2027-01-01 接入：1 指标 / 2 系列 / 175 点（4,120 条官方记录按 FAILDATE 年度汇总：记录数 88 年 1934–2026；QBFASSET 资产合计 87 年；2026 部分年至 11-27）；派生方法已写入 method；公开领域。"
+    },
+    {
+      "id": "worldbank-qpsd",
+      "name": "World Bank Quarterly Public Sector Debt (QPSD) — general government gross debt, external creditors and domestic currency",
+      "url": "https://databank.worldbank.org/source/quarterly-public-sector-debt",
+      "category": "macro",
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 20; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Quarterly Public Sector Debt (CC BY 4.0)",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-qpsd",
+      "notes": "2027-01-01 R110 接入：3 指标 / 36 系列 / 3,467 点（一般政府总债务 GDP 占比 14 国 1,412 点；外部债权人持有 12 国 1,142 点；本币计价 10 国 913 点；季度 1995Q1–2026Q2）。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "worldbank-qeds",
+      "name": "World Bank Quarterly External Debt Statistics (QEDS SDDS) — gross external debt position and foreign-currency share",
+      "url": "https://databank.worldbank.org/source/quarterly-external-debt-statistics-(sdds)",
+      "category": "macro",
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 22; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Quarterly External Debt Statistics (CC BY 4.0)",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-qeds",
+      "notes": "2027-01-01 R110 接入：2 指标 / 32 系列 / 2,277 点（对外总债务 16 国 1,500 点；外币计价对外债务 16 国 777 点；季度 1998Q1–2026Q2）。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "worldbank-jedh",
+      "name": "World Bank Joint External Debt Hub (JEDH) — creditor/market external debt and foreign assets",
+      "url": "https://www.jedh.org/",
+      "category": "macro",
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 with attribution to data providers (World Bank API source 54; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Joint External Debt Hub (CC BY 4.0); underlying BIS, IMF, OECD",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-jedh",
+      "notes": "2027-01-01 R110 接入：4 指标 / 64 系列 / 5,405 点（非居民持有债务证券 16 国 592 点；国际债务证券 16 国 1,936 点；证券投资资产 16 国 557 点；国际储备不含黄金 16 国 2,320 点；季度 1990Q1–2026Q1）。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "worldbank-edb",
+      "name": "World Bank Exporter Dynamics Database (EDB) — exporters, entrants and exiters",
+      "url": "https://databank.worldbank.org/source/exporter-dynamics-database",
+      "category": "trade",
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 30; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Exporter Dynamics Database (CC BY 4.0)",
+      "status": "cleared",
+      "priority": "P2",
+      "integrated": true,
+      "sourceId": "worldbank-edb",
+      "notes": "2027-01-01 R110 接入：3 指标 / 12 系列 / 123 点（出口商 45 点 1997–2014；新进入 39 点 1998–2014；退出 39 点 1998–2014；16 国中仅 4 国，已披露）。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "worldbank-rpwrecv",
+      "name": "World Bank Remittance Prices Worldwide (Receiving Countries) — average remittance cost to a country",
+      "url": "https://remittanceprices.worldbank.org/",
+      "category": "macro",
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 77; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Remittance Prices Worldwide (CC BY 4.0)",
+      "status": "cleared",
+      "priority": "P2",
+      "integrated": true,
+      "sourceId": "worldbank-rpwrecv",
+      "notes": "2027-01-01 R110 接入：1 指标 / 6 系列 / 179 点（接收端平均汇款成本，2011Q1–2020Q3，序列已止于 2020，已在局限披露）。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "noaa-ncei",
+      "name": "NOAA NCEI Climate at a Glance — global land/ocean annual temperature anomalies",
+      "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/",
+      "category": "climate",
+      "licenseVerdict": "U.S. Government Work / public domain (NOAA NCEI public data; verified 2027-01-01)",
+      "licenseName": "U.S. Government Work (public domain)",
+      "licenseUrl": "https://www.noaa.gov/information-technology/foia",
+      "attribution": "NOAA National Centers for Environmental Information (NCEI), Climate at a Glance",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "noaa-ncei",
+      "notes": "2027-01-01 R110 接入：1 指标 / 3 系列 / 528 点（land_ocean、land、ocean 年度距平，1850–2025，基准 1901–2000，°C）。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "unicef-data",
+      "name": "UNICEF Data Warehouse (child mortality, nutrition, immunization, education)",
+      "url": "https://data.unicef.org/",
+      "category": "society",
+      "licenseVerdict": "CC BY-NC 3.0 IGO (UNICEF Data Warehouse metadata: Attribution-NonCommercial 3.0 IGO; NonCommercial incompatible with 51invest CC BY 4.0 redistribution)",
+      "licenseName": "CC BY-NC 3.0 IGO",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/igo/",
+      "attribution": "United Nations Children’s Fund (UNICEF)",
+      "status": "rejected",
+      "priority": "P2",
+      "notes": "2027-01-01 R110 评估：UNICEF SDMX API 可访问（HTTP 200），但 UNICEF Data Warehouse 许可为 CC BY-NC 3.0 IGO（非商业），与内容仓 CC BY 4.0 的开放再分发口径不兼容；不接入、不绕过。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
+    },
+    {
+      "id": "berkeley-earth",
+      "name": "Berkeley Earth — global land/ocean temperature record",
+      "url": "https://berkeleyearth.org/data/",
+      "category": "climate",
+      "licenseVerdict": "Reported CC BY 4.0; not independently verified because endpoint TLS handshake failed through local proxy (2027-01-01); no access-control bypass",
+      "licenseName": "CC BY 4.0 (reported, unverified)",
+      "licenseUrl": "https://berkeleyearth.org/data/",
+      "attribution": "Berkeley Earth",
+      "status": "rejected",
+      "priority": "P2",
+      "notes": "2027-01-01 R110 评估：官方数据地址 berkeleyearth.lbl.gov/auto/Global/*.txt 经本机代理 TLS 握手失败（HTTP 000），未绕过网络限制；暂不接入，NOAA NCEI / NASA GISTEMP 已覆盖全球温度记录。",
+      "discoveredFrom": [
+        "R110 full-source sweep (2027-01-01)",
+        "official public API / public data files"
+      ],
+      "termsCheckedAt": "2027-01-01"
     }
   ]
 }

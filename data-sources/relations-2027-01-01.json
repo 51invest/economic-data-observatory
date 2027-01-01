@@ -1,34 +1,34 @@
 {
   "schema": "data-relations/v1",
-  "generatedAt": "2027-01-01T12:01:16.428Z",
+  "generatedAt": "2027-01-01T13:06:44.675Z",
   "asOf": "2027-01-01",
   "policy": "Static relations derived from registry only; sameSource = same sourceId; sameTopic = different source sharing a rule-based topic keyword; compare = sameTopic peers with identical frequency; no derived indicators, no causal claims.",
   "counts": {
-    "indicators": 1626,
-    "sources": 111,
-    "sameSourceLinks": 9000,
-    "sameTopicLinks": 9750,
-    "compareLinks": 9574,
+    "indicators": 1643,
+    "sources": 117,
+    "sameSourceLinks": 9044,
+    "sameTopicLinks": 9852,
+    "compareLinks": 9693,
     "indicatorsWithNoPeer": 0,
     "byTopic": {
       "tech": 183,
       "other": 366,
       "labor": 159,
       "rates": 37,
-      "housing": 284,
-      "energy": 69,
-      "debt": 48,
-      "money": 71,
-      "inflation": 102,
-      "trade": 175,
-      "growth": 154,
+      "housing": 290,
+      "energy": 72,
+      "debt": 60,
+      "money": 74,
+      "inflation": 105,
+      "trade": 179,
+      "growth": 157,
       "population": 308,
       "attention": 14,
       "agri": 50,
-      "governance": 49,
+      "governance": 52,
       "poverty": 17,
       "travel": 21,
-      "climate": 20
+      "climate": 21
     }
   },
   "topics": {
@@ -313,10 +313,10 @@
       "sameTopic": [
         "fredx-pallfnfindexq",
         "unctad-commodity-price-indices",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-trad-xq",
         "bis-china-cpi",
-        "bis-cpi-china",
-        "bis-cpi-japan"
+        "bis-cpi-china"
       ],
       "compare": [
         "bis-china-cpi",
@@ -633,9 +633,9 @@
         "domestic-credit-private",
         "fred-gdpnow",
         "wb-gep-nygdpmktpkdz",
+        "wb-qpsd-gg-external-creditors-gdp",
         "wdi-fd-ast-prvt-gd-zs",
-        "wdi-fm-ast-cgov-zg-m3",
-        "wdi-fm-ast-domo-zg-m3"
+        "wdi-fm-ast-cgov-zg-m3"
       ],
       "compare": [
         "clevelandfed-expinf",
@@ -1067,16 +1067,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "forest-area": {
@@ -1127,16 +1127,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "electricity-access": {
@@ -1794,16 +1794,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "mobile-subscriptions": {
@@ -2187,10 +2187,10 @@
       "sameTopic": [
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "imf-ggxcnl-ngdp",
-        "imf-weo-government-balance",
-        "statcan-gov-debt",
-        "us-federal-debt-outstanding"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp",
+        "imf-ggxcnl-ngdp"
       ],
       "compare": [
         "imf-ggxwdg-ngdp",
@@ -2706,7 +2706,7 @@
         "imf-weo-government-balance",
         "imf-weo-government-debt",
         "wb-esg-eg-egy-prim-pp-kd",
-        "owid-gdp-per-capita"
+        "wb-qpsd-gg-debt-gdp"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -2856,16 +2856,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "freshwater-withdrawals": {
@@ -3268,10 +3268,10 @@
       "sameTopic": [
         "fred-gdpnow",
         "wb-gep-nygdpmktpkdz",
+        "wb-qpsd-gg-external-creditors-gdp",
         "us-industrial-yoy",
         "bea-gdp",
-        "bundesbank-real-gdp",
-        "chicagofed-nfci"
+        "bundesbank-real-gdp"
       ],
       "compare": [
         "wb-gep-nygdpmktpkdz",
@@ -3391,16 +3391,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "energy-imports": {
@@ -3422,16 +3422,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "co2-emissions-total": {
@@ -3452,16 +3452,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "irrigated-land": {
@@ -4030,9 +4030,9 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
+        "noaa-ncei-global-temp-anomaly",
         "openmeteo-city-precipitation",
-        "openmeteo-city-temperature",
-        "fema-disasters"
+        "openmeteo-city-temperature"
       ]
     },
     "wdi-ag-lnd-totl-k2": {
@@ -4353,10 +4353,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4414,10 +4414,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4445,10 +4445,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4506,10 +4506,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4809,10 +4809,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4840,10 +4840,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4931,10 +4931,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -4960,12 +4960,12 @@
         "wdi-fi-res-totl-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -5173,10 +5173,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -5204,10 +5204,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -5235,10 +5235,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -5296,10 +5296,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -5418,10 +5418,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -5629,10 +5629,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6624,8 +6624,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6682,12 +6682,12 @@
         "wdi-dt-dod-dstc-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
-        "wb-ids-bx-trf-pwkr-cd-dt",
-        "us-breakeven-5y",
-        "boj-current-account"
+        "wb-ids-bx-trf-pwkr-cd-dt"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6717,8 +6717,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6748,8 +6748,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6779,8 +6779,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6810,8 +6810,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6837,12 +6837,12 @@
         "wdi-dt-dod-dect-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qpsd-gg-external-creditors-gdp",
         "us-breakeven-5y",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei",
-        "imf-ggxwdg-ngdp"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-ggxwdg-ngdp",
@@ -6870,10 +6870,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "oppins-job-postings-us",
-        "portwatch-chokepoint-trade-volume"
+        "oppins-job-postings-us"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -6989,12 +6989,12 @@
         "wdi-fi-res-totl-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -7024,8 +7024,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -7053,10 +7053,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "oppins-job-postings-us",
-        "portwatch-chokepoint-trade-volume"
+        "oppins-job-postings-us"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -7144,10 +7144,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -7177,8 +7177,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -7654,12 +7654,12 @@
         "wdi-fi-res-totl-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -7685,12 +7685,12 @@
         "wdi-fi-res-totl-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -8323,8 +8323,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -8352,10 +8352,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "oppins-job-postings-us",
-        "portwatch-chokepoint-trade-volume"
+        "oppins-job-postings-us"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -8411,12 +8411,12 @@
         "wdi-fi-res-totl-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -8444,10 +8444,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "oppins-job-postings-us",
-        "portwatch-chokepoint-trade-volume"
+        "oppins-job-postings-us"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -8477,8 +8477,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -8744,10 +8744,10 @@
       "sameSource": [
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
         "owid-per-capita-energy-use",
-        "owid-child-mortality",
-        "owid-gdp-per-capita",
-        "owid-happiness"
+        "owid-territorial-co2-per-capita"
       ],
       "sameTopic": [
         "co2-emissions-total",
@@ -8866,10 +8866,10 @@
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
+        "noaa-ncei-global-temp-anomaly",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wdi-ag-lnd-prcp-mm",
-        "wdi-en-clc-drsk-xq"
+        "wdi-ag-lnd-prcp-mm"
       ]
     },
     "ecb-eurusd": {
@@ -8965,8 +8965,8 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
-        "sdg-water-stress",
-        "wb-se4-clean-cooking"
+        "noaa-ncei-global-temp-anomaly",
+        "sdg-water-stress"
       ]
     },
     "bea-gdp": {
@@ -8994,7 +8994,9 @@
         "bundesbank-real-gdp",
         "fred-gdpnow",
         "oecd-gdp-growth-qoq",
-        "statcan-real-gdp"
+        "statcan-real-gdp",
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp"
       ]
     },
     "bea-pce": {
@@ -9224,10 +9226,10 @@
       "sameTopic": [
         "ukhpi-average-price",
         "ukhpi-house-price-index",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-prop-xq",
-        "wdi-ny-gdp-fcst-cd",
-        "wdi-ny-gdp-fcst-cn",
-        "crude-oil"
+        "wdi-ny-gdp-fcst-cd"
       ],
       "compare": [
         "ukhpi-average-price",
@@ -9254,10 +9256,10 @@
       "sameTopic": [
         "ukhpi-average-price",
         "ukhpi-house-price-index",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-prop-xq",
-        "wdi-ny-gdp-fcst-cd",
-        "wdi-ny-gdp-fcst-cn",
-        "crude-oil"
+        "wdi-ny-gdp-fcst-cd"
       ],
       "compare": [
         "ukhpi-average-price",
@@ -9473,8 +9475,8 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation",
-        "openmeteo-city-temperature"
+        "noaa-ncei-global-temp-anomaly",
+        "openmeteo-city-precipitation"
       ]
     },
     "openalex-ai-papers": {
@@ -9720,10 +9722,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -9875,8 +9877,8 @@
         "wb-ids-bn-cab-xoka-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-ids-bx-trf-pwkr-cd-dt",
-        "boj-current-account",
-        "census-housing-starts"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -9967,7 +9969,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
@@ -9975,7 +9977,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ]
     },
     "wdi-eg-elc-accs-ru-zs": {
@@ -10058,16 +10060,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-fosl-zs": {
@@ -10088,16 +10090,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-hyro-zs": {
@@ -10118,16 +10120,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-loss-zs": {
@@ -10178,16 +10180,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-nucl-zs": {
@@ -10208,16 +10210,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-petr-zs": {
@@ -10238,16 +10240,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-rnwx-kh": {
@@ -10268,16 +10270,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-elc-rnwx-zs": {
@@ -10298,16 +10300,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-gdp-puse-ko-pp": {
@@ -10330,7 +10332,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
@@ -10338,7 +10340,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ]
     },
     "wdi-eg-gdp-puse-ko-pp-kd": {
@@ -10361,7 +10363,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
@@ -10369,7 +10371,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ]
     },
     "wdi-eg-use-comm-cl-zs": {
@@ -10390,16 +10392,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-use-comm-fo-zs": {
@@ -10420,16 +10422,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-eg-use-comm-gd-pp-kd": {
@@ -10452,7 +10454,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
@@ -10460,7 +10462,7 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2"
       ]
     },
     "wdi-eg-use-crnw-zs": {
@@ -10481,16 +10483,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-en-atm-pm25-mc-zs": {
@@ -10580,9 +10582,9 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
+        "noaa-ncei-global-temp-anomaly",
         "openmeteo-city-precipitation",
-        "openmeteo-city-temperature",
-        "fema-disasters"
+        "openmeteo-city-temperature"
       ]
     },
     "wdi-en-clc-mdat-zs": {
@@ -10611,9 +10613,9 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
+        "noaa-ncei-global-temp-anomaly",
         "openmeteo-city-precipitation",
-        "openmeteo-city-temperature",
-        "wb-esg-eg-cft-accs-zs"
+        "openmeteo-city-temperature"
       ]
     },
     "wdi-en-fsh-thrd-no": {
@@ -10664,16 +10666,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-en-hpt-thrd-no": {
@@ -11234,16 +11236,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-er-h2o-intr-pc": {
@@ -11264,16 +11266,16 @@
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "compare": [
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ]
     },
     "wdi-er-lnd-ptld-zs": {
@@ -11533,10 +11535,10 @@
       "sameTopic": [
         "fred-gdpnow",
         "wb-gep-nygdpmktpkdz",
+        "wb-qpsd-gg-external-creditors-gdp",
         "us-industrial-yoy",
         "bea-gdp",
-        "bundesbank-real-gdp",
-        "chicagofed-nfci"
+        "bundesbank-real-gdp"
       ],
       "compare": [
         "wb-gep-nygdpmktpkdz",
@@ -11592,12 +11594,12 @@
         "wdi-dt-tds-dimf-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -11623,12 +11625,12 @@
         "wdi-dt-dod-dect-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qpsd-gg-external-creditors-gdp",
         "us-breakeven-5y",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei",
-        "imf-ggxwdg-ngdp"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-ggxwdg-ngdp",
@@ -11685,12 +11687,12 @@
         "wdi-dt-tds-dimf-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -11718,12 +11720,12 @@
         "wdi-fd-ast-prvt-gd-zs"
       ],
       "sameTopic": [
+        "wb-qpsd-gg-external-creditors-gdp",
         "bundesbank-real-gdp",
         "fred-gdpnow",
         "imf-ggxcnl-ngdp",
         "imf-ggxwdg-ngdp",
-        "imf-weo-government-balance",
-        "imf-weo-government-debt"
+        "imf-weo-government-balance"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -11754,8 +11756,8 @@
         "fred-gdpnow",
         "statcan-real-gdp",
         "wb-gep-nygdpmktpkdz",
-        "us-industrial-yoy",
-        "wb-sdg-bn-cab-xoka-gd-zs"
+        "wb-qpsd-gg-external-creditors-gdp",
+        "us-industrial-yoy"
       ],
       "compare": [
         "wb-gep-nygdpmktpkdz",
@@ -11781,12 +11783,12 @@
         "wdi-dt-tds-dimf-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -11847,8 +11849,8 @@
         "fred-gdpnow",
         "statcan-real-gdp",
         "wb-gep-nygdpmktpkdz",
-        "us-industrial-yoy",
-        "wb-sdg-bn-cab-xoka-gd-zs"
+        "wb-qpsd-gg-external-creditors-gdp",
+        "us-industrial-yoy"
       ],
       "compare": [
         "wb-gep-nygdpmktpkdz",
@@ -11874,12 +11876,12 @@
         "wdi-dt-tds-dimf-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -11907,10 +11909,10 @@
       "sameTopic": [
         "fred-gdpnow",
         "wb-gep-nygdpmktpkdz",
+        "wb-qpsd-gg-external-creditors-gdp",
         "us-industrial-yoy",
         "bea-gdp",
-        "bundesbank-real-gdp",
-        "chicagofed-nfci"
+        "bundesbank-real-gdp"
       ],
       "compare": [
         "wb-gep-nygdpmktpkdz",
@@ -11968,10 +11970,10 @@
       "sameTopic": [
         "fred-gdpnow",
         "wb-gep-nygdpmktpkdz",
+        "wb-qpsd-gg-external-creditors-gdp",
         "us-industrial-yoy",
         "bea-gdp",
-        "bundesbank-real-gdp",
-        "chicagofed-nfci"
+        "bundesbank-real-gdp"
       ],
       "compare": [
         "wb-gep-nygdpmktpkdz",
@@ -12533,12 +12535,12 @@
         "wdi-dt-tds-dimf-cd"
       ],
       "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
         "boj-current-account",
         "census-housing-starts",
         "chicagofed-nfci",
-        "clevelandfed-expinf",
-        "fred-gdpnow",
-        "fred-wei"
+        "clevelandfed-expinf"
       ],
       "compare": [
         "imf-bca-ngdpd",
@@ -12596,10 +12598,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -13829,10 +13831,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -14101,9 +14103,9 @@
         "wb-cpi-iq-cpa-debt-xq",
         "wb-cpi-iq-cpa-finq-xq",
         "wb-cpi-iq-cpa-fisp-xq",
-        "us-breakeven-5y",
-        "boj-cgpi",
-        "boj-sppi"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
+        "us-breakeven-5y"
       ],
       "compare": [
         "wb-cpi-iq-cpa-debt-xq",
@@ -14193,9 +14195,9 @@
         "wb-cpi-iq-cpa-debt-xq",
         "wb-cpi-iq-cpa-finq-xq",
         "wb-cpi-iq-cpa-fisp-xq",
-        "us-breakeven-5y",
-        "boj-cgpi",
-        "boj-sppi"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
+        "us-breakeven-5y"
       ],
       "compare": [
         "wb-cpi-iq-cpa-debt-xq",
@@ -14254,9 +14256,9 @@
         "wb-cpi-iq-cpa-debt-xq",
         "wb-cpi-iq-cpa-finq-xq",
         "wb-cpi-iq-cpa-fisp-xq",
-        "us-breakeven-5y",
-        "boj-cgpi",
-        "boj-sppi"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
+        "us-breakeven-5y"
       ],
       "compare": [
         "wb-cpi-iq-cpa-debt-xq",
@@ -14467,8 +14469,8 @@
         "spdj-sp500-return",
         "ukhpi-average-price",
         "ukhpi-house-price-index",
-        "crude-oil",
-        "fredx-csushpinsa"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets"
       ],
       "compare": [
         "wb-fpn-ny-gdp-pcap-pp-cd",
@@ -14555,11 +14557,11 @@
       ],
       "sameTopic": [
         "unctad-commodity-price-indices",
+        "wb-jedh-portfolio-assets",
         "fredx-pallfnfindexq",
         "gold-silver",
         "boj-cgpi",
-        "boj-sppi",
-        "bundesbank-cpi-yoy"
+        "boj-sppi"
       ],
       "compare": [
         "unctad-commodity-price-indices",
@@ -15137,8 +15139,8 @@
         "imf-ggxwdg-ngdp",
         "imf-weo-government-balance",
         "imf-weo-government-debt",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "bea-gdp"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -15198,8 +15200,8 @@
         "imf-ggxwdg-ngdp",
         "imf-weo-government-balance",
         "imf-weo-government-debt",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "bea-gdp"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -15797,10 +15799,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -15828,10 +15830,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -16430,10 +16432,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -16461,10 +16463,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -16583,10 +16585,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -16614,10 +16616,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -16979,10 +16981,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -17040,10 +17042,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -24182,11 +24184,11 @@
       ],
       "sameSource": [
         "owid-carbon-intensity-electricity",
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
         "owid-per-capita-energy-use",
-        "owid-co2-per-capita",
-        "owid-agricultural-land",
-        "owid-annual-deforestation",
-        "owid-cereal-yield"
+        "owid-territorial-co2-per-capita",
+        "owid-co2-per-capita"
       ],
       "sameTopic": [
         "co2-emissions-total",
@@ -24213,10 +24215,10 @@
       "sameSource": [
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-co2-per-capita",
-        "owid-agricultural-land",
-        "owid-annual-deforestation",
-        "owid-cereal-yield"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
+        "owid-territorial-co2-per-capita",
+        "owid-co2-per-capita"
       ],
       "sameTopic": [
         "co2-emissions-total",
@@ -24366,8 +24368,8 @@
         "owid-annual-deforestation",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-fertilizer-use",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "sameTopic": [
         "cereal-yield",
@@ -24456,8 +24458,8 @@
         "owid-annual-deforestation",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-fertilizer-use",
-        "owid-per-capita-energy-use"
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita"
       ],
       "sameTopic": [
         "agricultural-land",
@@ -24483,11 +24485,11 @@
       ],
       "sameSource": [
         "owid-co2-emissions-per-capita",
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
         "owid-per-capita-energy-use",
-        "owid-co2-per-capita",
-        "owid-agricultural-land",
-        "owid-annual-deforestation",
-        "owid-cereal-yield"
+        "owid-territorial-co2-per-capita",
+        "owid-co2-per-capita"
       ],
       "sameTopic": [
         "co2-emissions-total",
@@ -26422,7 +26424,7 @@
         "imf-weo-government-balance",
         "imf-weo-government-debt",
         "wb-esg-eg-egy-prim-pp-kd",
-        "owid-gdp-per-capita"
+        "wb-qpsd-gg-debt-gdp"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -26483,7 +26485,7 @@
         "imf-weo-government-balance",
         "imf-weo-government-debt",
         "wb-esg-eg-egy-prim-pp-kd",
-        "owid-gdp-per-capita"
+        "wb-qpsd-gg-debt-gdp"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -26544,7 +26546,7 @@
         "imf-weo-government-balance",
         "imf-weo-government-debt",
         "wb-esg-eg-egy-prim-pp-kd",
-        "owid-gdp-per-capita"
+        "wb-qpsd-gg-debt-gdp"
       ],
       "compare": [
         "imf-ggxcnl-ngdp",
@@ -33734,8 +33736,8 @@
         "sdg-tourism-gdp",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
-        "wb-sdg-bn-klt-ptxl-cd",
-        "fredx-dcoilbrenteu"
+        "wb-jedh-portfolio-assets",
+        "wb-sdg-bn-klt-ptxl-cd"
       ],
       "compare": [
         "sdg-tourism-gdp",
@@ -33766,8 +33768,8 @@
         "sdg-tourism-gdp",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
-        "wb-sdg-bn-klt-ptxl-cd",
-        "fredx-dcoilbrenteu"
+        "wb-jedh-portfolio-assets",
+        "wb-sdg-bn-klt-ptxl-cd"
       ],
       "compare": [
         "sdg-tourism-gdp",
@@ -34792,10 +34794,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -35093,10 +35095,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -35486,10 +35488,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -35757,10 +35759,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -35878,10 +35880,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -36514,10 +36516,10 @@
       "sameTopic": [
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
+        "wb-jedh-portfolio-assets",
         "wb-sdg-bn-klt-ptxl-cd",
         "boj-current-account",
-        "census-housing-starts",
-        "imf-bca-ngdpd"
+        "census-housing-starts"
       ],
       "compare": [
         "wb-ids-bm-gsr-totl-cd",
@@ -36902,12 +36904,12 @@
         "wb-ids-bx-trf-pwkr-cd-dt"
       ],
       "sameTopic": [
-        "wdi-bm-gsr-gnfs-cd",
-        "wdi-bm-gsr-mrch-cd",
-        "wdi-bm-gsr-nfsv-cd",
-        "wdi-bm-gsr-totl-cd",
-        "wdi-bn-gsr-gnfs-cd",
-        "wdi-bn-gsr-mrch-cd"
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd"
       ],
       "compare": [
         "wdi-bm-gsr-gnfs-cd",
@@ -36930,12 +36932,12 @@
         "wb-ids-bx-trf-pwkr-cd-dt"
       ],
       "sameTopic": [
-        "wdi-dt-dod-dect-cd",
-        "wdi-dt-dod-dimf-cd",
-        "wdi-dt-dod-dlxf-cd",
-        "wdi-dt-dod-dpng-cd",
-        "wdi-dt-dod-dppg-cd",
-        "wdi-dt-dod-dstc-cd"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd"
       ],
       "compare": [
         "wdi-dt-dod-dect-cd",
@@ -36959,12 +36961,12 @@
         "wb-ids-bx-trf-pwkr-cd-dt"
       ],
       "sameTopic": [
-        "wdi-bm-gsr-gnfs-cd",
-        "wdi-bm-gsr-mrch-cd",
-        "wdi-bm-gsr-nfsv-cd",
-        "wdi-bm-gsr-totl-cd",
-        "wdi-bn-gsr-gnfs-cd",
-        "wdi-bn-gsr-mrch-cd"
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd"
       ],
       "compare": [
         "wdi-bm-gsr-gnfs-cd",
@@ -36987,12 +36989,12 @@
         "wb-ids-bx-gsr-totl-cd"
       ],
       "sameTopic": [
-        "wdi-dt-dod-dect-cd",
-        "wdi-dt-dod-dimf-cd",
-        "wdi-dt-dod-dlxf-cd",
-        "wdi-dt-dod-dpng-cd",
-        "wdi-dt-dod-dppg-cd",
-        "wdi-dt-dod-dstc-cd"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd"
       ],
       "compare": [
         "wdi-dt-dod-dect-cd",
@@ -39957,12 +39959,12 @@
         "wb-cpi-iq-cpa-fins-xq"
       ],
       "sameTopic": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-debt-xq",
         "wdi-iq-cpa-finq-xq",
         "wdi-iq-cpa-fisp-xq",
-        "us-breakeven-5y",
-        "boj-cgpi",
-        "boj-sppi"
+        "us-breakeven-5y"
       ],
       "compare": [
         "wdi-iq-cpa-debt-xq",
@@ -40049,12 +40051,12 @@
         "wb-cpi-iq-cpa-fins-xq"
       ],
       "sameTopic": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-debt-xq",
         "wdi-iq-cpa-finq-xq",
         "wdi-iq-cpa-fisp-xq",
-        "us-breakeven-5y",
-        "boj-cgpi",
-        "boj-sppi"
+        "us-breakeven-5y"
       ],
       "compare": [
         "wdi-iq-cpa-debt-xq",
@@ -40110,12 +40112,12 @@
         "wb-cpi-iq-cpa-fins-xq"
       ],
       "sameTopic": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-debt-xq",
         "wdi-iq-cpa-finq-xq",
         "wdi-iq-cpa-fisp-xq",
-        "us-breakeven-5y",
-        "boj-cgpi",
-        "boj-sppi"
+        "us-breakeven-5y"
       ],
       "compare": [
         "wdi-iq-cpa-debt-xq",
@@ -41546,10 +41548,10 @@
       "sameTopic": [
         "government-debt-gdp",
         "imf-weo-government-debt",
-        "imf-weo-government-balance",
-        "statcan-gov-debt",
-        "us-federal-debt-outstanding",
-        "wdi-dt-tds-dppg-xp-zs"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp",
+        "imf-weo-government-balance"
       ],
       "compare": [
         "government-debt-gdp",
@@ -41578,9 +41580,9 @@
         "government-debt-gdp",
         "imf-weo-government-balance",
         "imf-weo-government-debt",
-        "wdi-fm-ast-cgov-zg-m3",
-        "wdi-fs-ast-cgov-gd-zs",
-        "wdi-ne-con-govt-kd-zg"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp"
       ],
       "compare": [
         "government-debt-gdp",
@@ -41846,9 +41848,9 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
+        "noaa-ncei-global-temp-anomaly",
         "openmeteo-city-precipitation",
-        "openmeteo-city-temperature",
-        "prism-monthly-precip"
+        "openmeteo-city-temperature"
       ],
       "compare": [
         "prism-monthly-precip",
@@ -41870,9 +41872,9 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
+        "noaa-ncei-global-temp-anomaly",
         "openmeteo-city-precipitation",
-        "openmeteo-city-temperature",
-        "prism-monthly-precip"
+        "openmeteo-city-temperature"
       ],
       "compare": [
         "prism-monthly-precip",
@@ -42027,7 +42029,9 @@
         "bundesbank-real-gdp",
         "fred-gdpnow",
         "oecd-gdp-growth-qoq",
-        "statcan-real-gdp"
+        "statcan-real-gdp",
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp"
       ]
     },
     "fredx-indpro": {
@@ -42699,14 +42703,17 @@
       "sameTopic": [
         "gold-silver",
         "unctad-commodity-price-indices",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-trad-xq",
         "bis-china-cpi",
-        "bis-cpi-china",
-        "bis-cpi-japan"
+        "bis-cpi-china"
       ],
       "compare": [
+        "wb-jedh-portfolio-assets",
         "bundesbank-real-gdp",
-        "rba-cpi"
+        "rba-cpi",
+        "wb-jedh-debt-securities-nonres",
+        "wb-rpw-recv-cost"
       ]
     },
     "fredx-dcoilbrenteu": {
@@ -45515,7 +45522,7 @@
         "imf-weo-government-debt",
         "statcan-gov-debt",
         "wb-gfd-gfdd-ai-09",
-        "wdi-dt-tds-dppg-xp-zs"
+        "wb-qpsd-gg-debt-gdp"
       ],
       "compare": [
         "portwatch-chokepoint-trade-volume",
@@ -45548,8 +45555,8 @@
         "gcp-global-carbon-budget",
         "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
-        "sdg-water-stress",
-        "wb-se4-clean-cooking"
+        "noaa-ncei-global-temp-anomaly",
+        "sdg-water-stress"
       ]
     },
     "openmeteo-city-hot-days": {
@@ -45956,10 +45963,10 @@
       "sameTopic": [
         "spdj-case-shiller",
         "spdj-sp500-return",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-prop-xq",
-        "wdi-ny-gdp-fcst-cd",
-        "wdi-ny-gdp-fcst-cn",
-        "crude-oil"
+        "wdi-ny-gdp-fcst-cd"
       ],
       "compare": [
         "spdj-case-shiller",
@@ -45982,10 +45989,10 @@
       "sameTopic": [
         "spdj-case-shiller",
         "spdj-sp500-return",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-prop-xq",
-        "wdi-ny-gdp-fcst-cd",
-        "wdi-ny-gdp-fcst-cn",
-        "crude-oil"
+        "wdi-ny-gdp-fcst-cd"
       ],
       "compare": [
         "spdj-case-shiller",
@@ -46336,10 +46343,10 @@
       "sameTopic": [
         "government-debt-gdp",
         "imf-ggxwdg-ngdp",
-        "imf-ggxcnl-ngdp",
-        "statcan-gov-debt",
-        "us-federal-debt-outstanding",
-        "wdi-dt-tds-dppg-xp-zs"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp",
+        "imf-ggxcnl-ngdp"
       ],
       "compare": [
         "government-debt-gdp",
@@ -46368,9 +46375,9 @@
         "government-debt-gdp",
         "imf-ggxcnl-ngdp",
         "imf-ggxwdg-ngdp",
-        "wdi-fm-ast-cgov-zg-m3",
-        "wdi-fs-ast-cgov-gd-zs",
-        "wdi-ne-con-govt-kd-zg"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp"
       ],
       "compare": [
         "government-debt-gdp",
@@ -46428,18 +46435,18 @@
       "sameTopic": [
         "domestic-credit-private",
         "wb-gep-nygdpmktpkdz",
+        "wb-qpsd-gg-external-creditors-gdp",
         "wdi-fd-ast-prvt-gd-zs",
         "wdi-fm-ast-cgov-zg-m3",
-        "wdi-fm-ast-domo-zg-m3",
-        "wdi-fm-ast-prvt-zg-m3"
+        "wdi-fm-ast-domo-zg-m3"
       ],
       "compare": [
+        "wb-qpsd-gg-external-creditors-gdp",
         "bea-gdp",
         "bundesbank-real-gdp",
         "fredx-gdpc1",
         "oecd-gdp-growth-qoq",
-        "rba-cpi",
-        "statcan-real-gdp"
+        "rba-cpi"
       ]
     },
     "fred-wei": {
@@ -46639,7 +46646,8 @@
         "bundesbank-real-gdp",
         "fred-gdpnow",
         "fredx-gdpc1",
-        "statcan-real-gdp"
+        "statcan-real-gdp",
+        "wb-qpsd-gg-debt-gdp"
       ]
     },
     "bundesbank-policy-rates": {
@@ -46870,10 +46878,17 @@
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
         "us-federal-debt-outstanding",
-        "wdi-dt-tds-dppg-xp-zs",
-        "wdi-gc-dod-totl-cn"
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp"
       ],
-      "compare": []
+      "compare": [
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-portfolio-assets"
+      ]
     },
     "statcan-real-gdp": {
       "sourceId": "statcan",
@@ -46899,7 +46914,8 @@
         "bea-gdp",
         "fred-gdpnow",
         "fredx-gdpc1",
-        "oecd-gdp-growth-qoq"
+        "oecd-gdp-growth-qoq",
+        "wb-qpsd-gg-debt-gdp"
       ]
     },
     "statcan-services-trade": {
@@ -46975,7 +46991,10 @@
       "compare": [
         "bundesbank-real-gdp",
         "fred-gdpnow",
-        "fredx-pallfnfindexq"
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd"
       ]
     },
     "rba-unemployment": {
@@ -47044,11 +47063,11 @@
       ],
       "sameTopic": [
         "wb-ccd-ag-lnd-agri-zs",
+        "wb-jedh-portfolio-assets",
         "wdi-iq-cpa-trad-xq",
         "wdi-tm-val-agri-zs-un",
         "wdi-tm-val-food-zs-un",
-        "wdi-tx-val-agri-zs-un",
-        "wdi-tx-val-food-zs-un"
+        "wdi-tx-val-agri-zs-un"
       ],
       "compare": [
         "wb-ccd-ag-lnd-agri-zs",
@@ -48201,20 +48220,20 @@
         "gcp-national-fossil-co2"
       ],
       "sameTopic": [
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
+        "owid-territorial-co2-per-capita",
         "co2-emissions-total",
         "co2-per-capita",
-        "electricity-consumption-per-capita",
-        "energy-imports",
-        "energy-use-per-capita",
-        "nasa-power-beijing-prectotcorr"
+        "electricity-consumption-per-capita"
       ],
       "compare": [
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
+        "owid-territorial-co2-per-capita",
         "co2-emissions-total",
         "co2-per-capita",
-        "electricity-consumption-per-capita",
-        "energy-imports",
-        "energy-use-per-capita",
-        "nasa-temperature-anomaly"
+        "electricity-consumption-per-capita"
       ]
     },
     "gcp-national-fossil-co2": {
@@ -48228,20 +48247,20 @@
         "gcp-global-carbon-budget"
       ],
       "sameTopic": [
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
+        "owid-territorial-co2-per-capita",
         "co2-emissions-total",
         "co2-per-capita",
-        "electricity-consumption-per-capita",
-        "energy-imports",
-        "energy-use-per-capita",
-        "nasa-power-beijing-prectotcorr"
+        "electricity-consumption-per-capita"
       ],
       "compare": [
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
+        "owid-territorial-co2-per-capita",
         "co2-emissions-total",
         "co2-per-capita",
-        "electricity-consumption-per-capita",
-        "energy-imports",
-        "energy-use-per-capita",
-        "nasa-temperature-anomaly"
+        "electricity-consumption-per-capita"
       ]
     },
     "sdg-homicide-rate": {
@@ -48407,6 +48426,476 @@
         "faostat-maize-production",
         "github-ai-repos",
         "internet-users"
+      ]
+    },
+    "wb-qpsd-gg-debt-gdp": {
+      "sourceId": "worldbank-qpsd",
+      "topics": [
+        "growth",
+        "debt",
+        "governance"
+      ],
+      "sameSource": [
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp"
+      ],
+      "sameTopic": [
+        "government-debt-gdp",
+        "imf-ggxwdg-ngdp",
+        "imf-weo-government-debt",
+        "imf-ggxcnl-ngdp",
+        "imf-weo-government-balance",
+        "statcan-gov-debt"
+      ],
+      "compare": [
+        "statcan-gov-debt",
+        "bea-gdp",
+        "bundesbank-real-gdp",
+        "fred-gdpnow",
+        "fredx-gdpc1",
+        "oecd-gdp-growth-qoq"
+      ]
+    },
+    "wb-qpsd-gg-external-creditors-gdp": {
+      "sourceId": "worldbank-qpsd",
+      "topics": [
+        "growth",
+        "debt",
+        "money",
+        "governance"
+      ],
+      "sameSource": [
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp"
+      ],
+      "sameTopic": [
+        "government-debt-gdp",
+        "imf-ggxwdg-ngdp",
+        "imf-weo-government-debt",
+        "wdi-fm-ast-cgov-zg-m3",
+        "domestic-credit-private",
+        "fred-gdpnow"
+      ],
+      "compare": [
+        "fred-gdpnow",
+        "statcan-gov-debt",
+        "wb-jedh-reserves-ex-gold",
+        "wb-qeds-external-debt-fx-usd",
+        "bea-gdp",
+        "bundesbank-real-gdp"
+      ]
+    },
+    "wb-qpsd-gg-domestic-currency-gdp": {
+      "sourceId": "worldbank-qpsd",
+      "topics": [
+        "growth",
+        "debt",
+        "governance"
+      ],
+      "sameSource": [
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-external-creditors-gdp"
+      ],
+      "sameTopic": [
+        "government-debt-gdp",
+        "imf-ggxwdg-ngdp",
+        "imf-weo-government-debt",
+        "imf-ggxcnl-ngdp",
+        "imf-weo-government-balance",
+        "statcan-gov-debt"
+      ],
+      "compare": [
+        "statcan-gov-debt",
+        "bea-gdp",
+        "bundesbank-real-gdp",
+        "fred-gdpnow",
+        "fredx-gdpc1",
+        "oecd-gdp-growth-qoq"
+      ]
+    },
+    "wb-qeds-external-debt-usd": {
+      "sourceId": "worldbank-qeds",
+      "topics": [
+        "debt",
+        "housing"
+      ],
+      "sameSource": [
+        "wb-qeds-external-debt-fx-usd"
+      ],
+      "sameTopic": [
+        "wb-ids-bm-gsr-totl-cd",
+        "wb-ids-bn-cab-xoka-cd",
+        "wb-ids-bx-gsr-totl-cd",
+        "wb-ids-bx-trf-pwkr-cd-dt",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities"
+      ],
+      "compare": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-reserves-ex-gold",
+        "statcan-gov-debt",
+        "wb-qpsd-gg-debt-gdp"
+      ]
+    },
+    "wb-qeds-external-debt-fx-usd": {
+      "sourceId": "worldbank-qeds",
+      "topics": [
+        "debt",
+        "money",
+        "housing"
+      ],
+      "sameSource": [
+        "wb-qeds-external-debt-usd"
+      ],
+      "sameTopic": [
+        "wb-jedh-reserves-ex-gold",
+        "wdi-dt-dod-dimf-cd",
+        "wb-ids-bm-gsr-totl-cd",
+        "wb-ids-bn-cab-xoka-cd",
+        "wb-ids-bx-gsr-totl-cd",
+        "wb-ids-bx-trf-pwkr-cd-dt"
+      ],
+      "compare": [
+        "wb-jedh-reserves-ex-gold",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-portfolio-assets",
+        "wb-qpsd-gg-external-creditors-gdp",
+        "fred-gdpnow"
+      ]
+    },
+    "wb-jedh-debt-securities-nonres": {
+      "sourceId": "worldbank-jedh",
+      "topics": [
+        "inflation",
+        "debt",
+        "housing"
+      ],
+      "sameSource": [
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-reserves-ex-gold"
+      ],
+      "sameTopic": [
+        "spdj-case-shiller",
+        "spdj-sp500-return",
+        "ukhpi-average-price",
+        "ukhpi-house-price-index",
+        "wb-cpi-iq-cpa-debt-xq",
+        "wb-cpi-iq-cpa-finq-xq"
+      ],
+      "compare": [
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd",
+        "bundesbank-real-gdp",
+        "rba-cpi",
+        "statcan-gov-debt",
+        "wb-qpsd-gg-debt-gdp"
+      ]
+    },
+    "wb-jedh-intl-debt-securities": {
+      "sourceId": "worldbank-jedh",
+      "topics": [
+        "debt",
+        "housing"
+      ],
+      "sameSource": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
+        "wb-jedh-reserves-ex-gold"
+      ],
+      "sameTopic": [
+        "wb-ids-bm-gsr-totl-cd",
+        "wb-ids-bn-cab-xoka-cd",
+        "wb-ids-bx-gsr-totl-cd",
+        "wb-ids-bx-trf-pwkr-cd-dt",
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd"
+      ],
+      "compare": [
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd",
+        "statcan-gov-debt",
+        "wb-qpsd-gg-debt-gdp",
+        "wb-qpsd-gg-domestic-currency-gdp",
+        "wb-qpsd-gg-external-creditors-gdp"
+      ]
+    },
+    "wb-jedh-portfolio-assets": {
+      "sourceId": "worldbank-jedh",
+      "topics": [
+        "inflation",
+        "trade",
+        "debt",
+        "housing"
+      ],
+      "sameSource": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-reserves-ex-gold"
+      ],
+      "sameTopic": [
+        "wb-ids-bm-gsr-totl-cd",
+        "wb-ids-bx-gsr-totl-cd",
+        "spdj-case-shiller",
+        "spdj-sp500-return",
+        "ukhpi-average-price",
+        "ukhpi-house-price-index"
+      ],
+      "compare": [
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd",
+        "fredx-pallfnfindexq",
+        "bundesbank-real-gdp",
+        "rba-cpi",
+        "statcan-gov-debt"
+      ]
+    },
+    "wb-jedh-reserves-ex-gold": {
+      "sourceId": "worldbank-jedh",
+      "topics": [
+        "debt",
+        "money",
+        "housing"
+      ],
+      "sameSource": [
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-intl-debt-securities",
+        "wb-jedh-portfolio-assets"
+      ],
+      "sameTopic": [
+        "wb-qeds-external-debt-fx-usd",
+        "wdi-dt-dod-dimf-cd",
+        "wb-ids-bm-gsr-totl-cd",
+        "wb-ids-bn-cab-xoka-cd",
+        "wb-ids-bx-gsr-totl-cd",
+        "wb-ids-bx-trf-pwkr-cd-dt"
+      ],
+      "compare": [
+        "wb-qeds-external-debt-fx-usd",
+        "wb-qeds-external-debt-usd",
+        "wb-qpsd-gg-external-creditors-gdp",
+        "fred-gdpnow",
+        "rba-cpi",
+        "statcan-gov-debt"
+      ]
+    },
+    "wb-edb-exporters": {
+      "sourceId": "worldbank-edb",
+      "topics": [
+        "trade"
+      ],
+      "sameSource": [
+        "wb-edb-entrants",
+        "wb-edb-exiters"
+      ],
+      "sameTopic": [
+        "air-transport",
+        "exports-gdp",
+        "high-tech-exports",
+        "imports-gdp",
+        "oppins-job-postings-us",
+        "portwatch-chokepoint-trade-volume"
+      ],
+      "compare": [
+        "air-transport",
+        "exports-gdp",
+        "high-tech-exports",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "stocks-turnover"
+      ]
+    },
+    "wb-edb-entrants": {
+      "sourceId": "worldbank-edb",
+      "topics": [
+        "trade"
+      ],
+      "sameSource": [
+        "wb-edb-exiters",
+        "wb-edb-exporters"
+      ],
+      "sameTopic": [
+        "air-transport",
+        "exports-gdp",
+        "high-tech-exports",
+        "imports-gdp",
+        "oppins-job-postings-us",
+        "portwatch-chokepoint-trade-volume"
+      ],
+      "compare": [
+        "air-transport",
+        "exports-gdp",
+        "high-tech-exports",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "stocks-turnover"
+      ]
+    },
+    "wb-edb-exiters": {
+      "sourceId": "worldbank-edb",
+      "topics": [
+        "trade"
+      ],
+      "sameSource": [
+        "wb-edb-entrants",
+        "wb-edb-exporters"
+      ],
+      "sameTopic": [
+        "air-transport",
+        "exports-gdp",
+        "high-tech-exports",
+        "imports-gdp",
+        "oppins-job-postings-us",
+        "portwatch-chokepoint-trade-volume"
+      ],
+      "compare": [
+        "air-transport",
+        "exports-gdp",
+        "high-tech-exports",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "stocks-turnover"
+      ]
+    },
+    "wb-rpw-recv-cost": {
+      "sourceId": "worldbank-rpwrecv",
+      "topics": [
+        "inflation"
+      ],
+      "sameSource": [],
+      "sameTopic": [
+        "boj-cgpi",
+        "boj-sppi",
+        "bundesbank-cpi-yoy",
+        "bundesbank-real-gdp",
+        "clevelandfed-expinf",
+        "imf-inflation"
+      ],
+      "compare": [
+        "bundesbank-real-gdp",
+        "rba-cpi",
+        "wb-jedh-debt-securities-nonres",
+        "wb-jedh-portfolio-assets",
+        "fredx-pallfnfindexq"
+      ]
+    },
+    "noaa-ncei-global-temp-anomaly": {
+      "sourceId": "noaa-ncei",
+      "topics": [
+        "climate"
+      ],
+      "sameSource": [],
+      "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "nasa-power-beijing-prectotcorr",
+        "nasa-power-beijing-t2m",
+        "nasa-power-shanghai-prectotcorr",
+        "nasa-power-shanghai-t2m"
+      ],
+      "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "nasa-temperature-anomaly",
+        "openmeteo-city-precipitation",
+        "openmeteo-city-temperature",
+        "wdi-ag-lnd-prcp-mm"
+      ]
+    },
+    "owid-consumption-co2-per-capita": {
+      "sourceId": "owid",
+      "topics": [
+        "debt",
+        "energy"
+      ],
+      "sameSource": [
+        "owid-consumption-co2",
+        "owid-territorial-co2-per-capita",
+        "owid-carbon-intensity-electricity",
+        "owid-co2-emissions-per-capita",
+        "owid-per-capita-energy-use",
+        "owid-co2-per-capita"
+      ],
+      "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports"
+      ],
+      "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports"
+      ]
+    },
+    "owid-consumption-co2": {
+      "sourceId": "owid",
+      "topics": [
+        "debt",
+        "energy"
+      ],
+      "sameSource": [
+        "owid-consumption-co2-per-capita",
+        "owid-territorial-co2-per-capita",
+        "owid-carbon-intensity-electricity",
+        "owid-co2-emissions-per-capita",
+        "owid-per-capita-energy-use",
+        "owid-co2-per-capita"
+      ],
+      "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports"
+      ],
+      "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports"
+      ]
+    },
+    "owid-territorial-co2-per-capita": {
+      "sourceId": "owid",
+      "topics": [
+        "debt",
+        "energy"
+      ],
+      "sameSource": [
+        "owid-consumption-co2",
+        "owid-consumption-co2-per-capita",
+        "owid-carbon-intensity-electricity",
+        "owid-co2-emissions-per-capita",
+        "owid-per-capita-energy-use",
+        "owid-co2-per-capita"
+      ],
+      "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports"
+      ],
+      "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports"
       ]
     }
   }

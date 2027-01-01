@@ -107,7 +107,9 @@ const UNUSED = {
   'harvard-atlas-economic-complexity': ['download-path-unclear', 'unclear-or-unverified', '下载路径受限：仅网页应用/无稳定开放 API，条款与可复现下载待核', 'Download path unclear: web app only / no stable open API; terms and reproducible download need verification'],
   'euklems': ['download-path-unclear', 'unclear-or-unverified', '下载路径受限：文件经公共 Dropbox 分发，自动化与许可条款未清', 'Download path unclear: files via public Dropbox; automation and licence terms unverified'],
   'transparency-cpi': ['access-restricted', 'unclear-or-unverified', '访问受阻：主页 fetch failed、数据 XLSX 返回 403，许可与可复用性未核清', 'Access blocked: homepage fetch failed and data XLSX returned 403; licence and reusability unverified'],
-  'wid-world': ['license-unclear', 'unclear-or-unverified', '许可未核清：未找到明确开放再分发条款，不接入、不绕过', 'Licence unclear: no explicit open redistribution terms found; not ingested or bypassed']
+  'wid-world': ['license-unclear', 'unclear-or-unverified', '许可未核清：未找到明确开放再分发条款，不接入、不绕过', 'Licence unclear: no explicit open redistribution terms found; not ingested or bypassed'],
+  'unicef-data': ['license-incompatible', 'sharealike-or-nc-incompatible', '许可不兼容：UNICEF Data Warehouse 为 CC BY-NC 3.0 IGO（非商业），与内容仓 CC BY 4.0 开放再分发不兼容', 'Licence incompatible: UNICEF Data Warehouse is CC BY-NC 3.0 IGO (NonCommercial), incompatible with CC BY 4.0 open redistribution'],
+  'berkeley-earth': ['access-restricted', 'unclear-or-unverified', '访问受阻：官方数据端点经本机代理 TLS 握手失败（HTTP 000），未绕过；许可未独立核清', 'Access restricted: official data endpoint TLS handshake failed via local proxy (HTTP 000), not bypassed; licence not independently verified']
 };
 const REASON_GROUPS = {
   integrated: ['已接入使用', 'Integrated & used'],

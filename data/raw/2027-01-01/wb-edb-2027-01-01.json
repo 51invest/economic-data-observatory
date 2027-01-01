@@ -1,0 +1,659 @@
+{
+  "sourceId": "worldbank-edb",
+  "source": 30,
+  "sourceUrl": "https://databank.worldbank.org/source/exporter-dynamics-database",
+  "fetchedAt": "2027-01-01T13:01:38.385Z",
+  "indicators": {
+    "A1": {
+      "totalPagesMeta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 1000,
+        "total": 72,
+        "sourceid": "30",
+        "lastupdated": "2016-03-31"
+      },
+      "rows": [
+        {
+          "iso": "BRA",
+          "date": "2014",
+          "value": 19024
+        },
+        {
+          "iso": "BRA",
+          "date": "2013",
+          "value": 18615
+        },
+        {
+          "iso": "BRA",
+          "date": "2012",
+          "value": 18433
+        },
+        {
+          "iso": "BRA",
+          "date": "2011",
+          "value": 18980
+        },
+        {
+          "iso": "BRA",
+          "date": "2010",
+          "value": 19062
+        },
+        {
+          "iso": "BRA",
+          "date": "2009",
+          "value": 19586
+        },
+        {
+          "iso": "BRA",
+          "date": "2008",
+          "value": 20179
+        },
+        {
+          "iso": "BRA",
+          "date": "2007",
+          "value": 20669
+        },
+        {
+          "iso": "BRA",
+          "date": "2006",
+          "value": 20382
+        },
+        {
+          "iso": "BRA",
+          "date": "2005",
+          "value": 21039
+        },
+        {
+          "iso": "BRA",
+          "date": "2004",
+          "value": 21691
+        },
+        {
+          "iso": "BRA",
+          "date": "2003",
+          "value": 19502
+        },
+        {
+          "iso": "BRA",
+          "date": "2002",
+          "value": 18558
+        },
+        {
+          "iso": "BRA",
+          "date": "2001",
+          "value": 18010
+        },
+        {
+          "iso": "BRA",
+          "date": "2000",
+          "value": 16493
+        },
+        {
+          "iso": "BRA",
+          "date": "1999",
+          "value": 15168
+        },
+        {
+          "iso": "BRA",
+          "date": "1998",
+          "value": 13904
+        },
+        {
+          "iso": "BRA",
+          "date": "1997",
+          "value": 13632
+        },
+        {
+          "iso": "DEU",
+          "date": "2012",
+          "value": 119399
+        },
+        {
+          "iso": "DEU",
+          "date": "2011",
+          "value": 118473
+        },
+        {
+          "iso": "DEU",
+          "date": "2010",
+          "value": 108136
+        },
+        {
+          "iso": "DEU",
+          "date": "2009",
+          "value": 95454
+        },
+        {
+          "iso": "ESP",
+          "date": "2014",
+          "value": 111606
+        },
+        {
+          "iso": "ESP",
+          "date": "2013",
+          "value": 114872
+        },
+        {
+          "iso": "ESP",
+          "date": "2012",
+          "value": 106731
+        },
+        {
+          "iso": "ESP",
+          "date": "2011",
+          "value": 97153
+        },
+        {
+          "iso": "ESP",
+          "date": "2010",
+          "value": 94990
+        },
+        {
+          "iso": "ESP",
+          "date": "2009",
+          "value": 95454
+        },
+        {
+          "iso": "ESP",
+          "date": "2008",
+          "value": 91856
+        },
+        {
+          "iso": "ESP",
+          "date": "2007",
+          "value": 88163
+        },
+        {
+          "iso": "ESP",
+          "date": "2006",
+          "value": 89217
+        },
+        {
+          "iso": "ESP",
+          "date": "2005",
+          "value": 87945
+        },
+        {
+          "iso": "MEX",
+          "date": "2012",
+          "value": 32669
+        },
+        {
+          "iso": "MEX",
+          "date": "2011",
+          "value": 33416
+        },
+        {
+          "iso": "MEX",
+          "date": "2010",
+          "value": 33104
+        },
+        {
+          "iso": "MEX",
+          "date": "2009",
+          "value": 32656
+        },
+        {
+          "iso": "MEX",
+          "date": "2008",
+          "value": 33801
+        },
+        {
+          "iso": "MEX",
+          "date": "2007",
+          "value": 34629
+        },
+        {
+          "iso": "MEX",
+          "date": "2006",
+          "value": 34716
+        },
+        {
+          "iso": "MEX",
+          "date": "2005",
+          "value": 35889
+        },
+        {
+          "iso": "MEX",
+          "date": "2004",
+          "value": 33874
+        },
+        {
+          "iso": "MEX",
+          "date": "2003",
+          "value": 30402
+        },
+        {
+          "iso": "MEX",
+          "date": "2002",
+          "value": 31579
+        },
+        {
+          "iso": "MEX",
+          "date": "2001",
+          "value": 34125
+        },
+        {
+          "iso": "MEX",
+          "date": "2000",
+          "value": 35489
+        }
+      ]
+    },
+    "A2": {
+      "totalPagesMeta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 1000,
+        "total": 72,
+        "sourceid": "30",
+        "lastupdated": "2016-03-31"
+      },
+      "rows": [
+        {
+          "iso": "BRA",
+          "date": "2014",
+          "value": 4634
+        },
+        {
+          "iso": "BRA",
+          "date": "2013",
+          "value": 4491
+        },
+        {
+          "iso": "BRA",
+          "date": "2012",
+          "value": 4146
+        },
+        {
+          "iso": "BRA",
+          "date": "2011",
+          "value": 4537
+        },
+        {
+          "iso": "BRA",
+          "date": "2010",
+          "value": 4471
+        },
+        {
+          "iso": "BRA",
+          "date": "2009",
+          "value": 4609
+        },
+        {
+          "iso": "BRA",
+          "date": "2008",
+          "value": 4622
+        },
+        {
+          "iso": "BRA",
+          "date": "2007",
+          "value": 5063
+        },
+        {
+          "iso": "BRA",
+          "date": "2006",
+          "value": 4823
+        },
+        {
+          "iso": "BRA",
+          "date": "2005",
+          "value": 4983
+        },
+        {
+          "iso": "BRA",
+          "date": "2004",
+          "value": 6483
+        },
+        {
+          "iso": "BRA",
+          "date": "2003",
+          "value": 5716
+        },
+        {
+          "iso": "BRA",
+          "date": "2002",
+          "value": 5564
+        },
+        {
+          "iso": "BRA",
+          "date": "2001",
+          "value": 5822
+        },
+        {
+          "iso": "BRA",
+          "date": "2000",
+          "value": 5265
+        },
+        {
+          "iso": "BRA",
+          "date": "1999",
+          "value": 5068
+        },
+        {
+          "iso": "BRA",
+          "date": "1998",
+          "value": 4143
+        },
+        {
+          "iso": "DEU",
+          "date": "2012",
+          "value": 23478
+        },
+        {
+          "iso": "DEU",
+          "date": "2011",
+          "value": 28081
+        },
+        {
+          "iso": "DEU",
+          "date": "2010",
+          "value": 26884
+        },
+        {
+          "iso": "ESP",
+          "date": "2014",
+          "value": 49056
+        },
+        {
+          "iso": "ESP",
+          "date": "2013",
+          "value": 54224
+        },
+        {
+          "iso": "ESP",
+          "date": "2012",
+          "value": 49568
+        },
+        {
+          "iso": "ESP",
+          "date": "2011",
+          "value": 44245
+        },
+        {
+          "iso": "ESP",
+          "date": "2010",
+          "value": 41055
+        },
+        {
+          "iso": "ESP",
+          "date": "2009",
+          "value": 40925
+        },
+        {
+          "iso": "ESP",
+          "date": "2008",
+          "value": 36629
+        },
+        {
+          "iso": "ESP",
+          "date": "2007",
+          "value": 33332
+        },
+        {
+          "iso": "ESP",
+          "date": "2006",
+          "value": 35121
+        },
+        {
+          "iso": "MEX",
+          "date": "2011",
+          "value": 10722
+        },
+        {
+          "iso": "MEX",
+          "date": "2009",
+          "value": 11115
+        },
+        {
+          "iso": "MEX",
+          "date": "2008",
+          "value": 11579
+        },
+        {
+          "iso": "MEX",
+          "date": "2007",
+          "value": 12219
+        },
+        {
+          "iso": "MEX",
+          "date": "2006",
+          "value": 11997
+        },
+        {
+          "iso": "MEX",
+          "date": "2005",
+          "value": 13593
+        },
+        {
+          "iso": "MEX",
+          "date": "2004",
+          "value": 13932
+        },
+        {
+          "iso": "MEX",
+          "date": "2003",
+          "value": 10842
+        },
+        {
+          "iso": "MEX",
+          "date": "2002",
+          "value": 11389
+        },
+        {
+          "iso": "MEX",
+          "date": "2001",
+          "value": 12695
+        }
+      ]
+    },
+    "A3": {
+      "totalPagesMeta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 1000,
+        "total": 72,
+        "sourceid": "30",
+        "lastupdated": "2016-03-31"
+      },
+      "rows": [
+        {
+          "iso": "BRA",
+          "date": "2014",
+          "value": 4225
+        },
+        {
+          "iso": "BRA",
+          "date": "2013",
+          "value": 4309
+        },
+        {
+          "iso": "BRA",
+          "date": "2012",
+          "value": 4693
+        },
+        {
+          "iso": "BRA",
+          "date": "2011",
+          "value": 4619
+        },
+        {
+          "iso": "BRA",
+          "date": "2010",
+          "value": 4995
+        },
+        {
+          "iso": "BRA",
+          "date": "2009",
+          "value": 5202
+        },
+        {
+          "iso": "BRA",
+          "date": "2008",
+          "value": 5112
+        },
+        {
+          "iso": "BRA",
+          "date": "2007",
+          "value": 4776
+        },
+        {
+          "iso": "BRA",
+          "date": "2006",
+          "value": 5480
+        },
+        {
+          "iso": "BRA",
+          "date": "2005",
+          "value": 5635
+        },
+        {
+          "iso": "BRA",
+          "date": "2004",
+          "value": 4294
+        },
+        {
+          "iso": "BRA",
+          "date": "2003",
+          "value": 4772
+        },
+        {
+          "iso": "BRA",
+          "date": "2002",
+          "value": 5016
+        },
+        {
+          "iso": "BRA",
+          "date": "2001",
+          "value": 4305
+        },
+        {
+          "iso": "BRA",
+          "date": "2000",
+          "value": 3940
+        },
+        {
+          "iso": "BRA",
+          "date": "1999",
+          "value": 3804
+        },
+        {
+          "iso": "BRA",
+          "date": "1998",
+          "value": 3871
+        },
+        {
+          "iso": "DEU",
+          "date": "2012",
+          "value": 22552
+        },
+        {
+          "iso": "DEU",
+          "date": "2011",
+          "value": 17744
+        },
+        {
+          "iso": "DEU",
+          "date": "2010",
+          "value": 14202
+        },
+        {
+          "iso": "ESP",
+          "date": "2014",
+          "value": 52322
+        },
+        {
+          "iso": "ESP",
+          "date": "2013",
+          "value": 46083
+        },
+        {
+          "iso": "ESP",
+          "date": "2012",
+          "value": 39990
+        },
+        {
+          "iso": "ESP",
+          "date": "2011",
+          "value": 42082
+        },
+        {
+          "iso": "ESP",
+          "date": "2010",
+          "value": 41519
+        },
+        {
+          "iso": "ESP",
+          "date": "2009",
+          "value": 37327
+        },
+        {
+          "iso": "ESP",
+          "date": "2008",
+          "value": 32936
+        },
+        {
+          "iso": "ESP",
+          "date": "2007",
+          "value": 34386
+        },
+        {
+          "iso": "ESP",
+          "date": "2006",
+          "value": 33849
+        },
+        {
+          "iso": "MEX",
+          "date": "2011",
+          "value": 10410
+        },
+        {
+          "iso": "MEX",
+          "date": "2009",
+          "value": 12260
+        },
+        {
+          "iso": "MEX",
+          "date": "2008",
+          "value": 12407
+        },
+        {
+          "iso": "MEX",
+          "date": "2007",
+          "value": 12306
+        },
+        {
+          "iso": "MEX",
+          "date": "2006",
+          "value": 13170
+        },
+        {
+          "iso": "MEX",
+          "date": "2005",
+          "value": 11578
+        },
+        {
+          "iso": "MEX",
+          "date": "2004",
+          "value": 10460
+        },
+        {
+          "iso": "MEX",
+          "date": "2003",
+          "value": 12019
+        },
+        {
+          "iso": "MEX",
+          "date": "2002",
+          "value": 13935
+        },
+        {
+          "iso": "MEX",
+          "date": "2001",
+          "value": 14059
+        }
+      ]
+    }
+  }
+}

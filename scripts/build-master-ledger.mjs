@@ -199,14 +199,15 @@ const META = {
   'harvard-atlas': ['global', 'academic', 'trade'],
   'gcp-carbon-budget': ['global', 'academic', 'energy'],
   'un-sdg': ['global', 'intl', 'sdg'],
-  fdic: ['us', 'gov', 'money']
+  fdic: ['us', 'gov', 'money'],
+  'noaa-ncei': ['global', 'gov', 'energy']
 };
 const WB_THEME = {
   wdi: 'macro', pink: 'prices', wgi: 'governance', ids: 'trade', eds: 'society', gds: 'society', hnp: 'society',
   job: 'macro', gep: 'macro', fdx: 'money', gfd: 'money', uhc: 'society', wac: 'macro', hci: 'society', lpi: 'trade',
   esg: 'energy', fpn: 'agri', id4d: 'society', snp: 'poverty', snt: 'society', wbi: 'governance', hpi: 'society',
   hpp: 'society', ccd: 'energy', cpi: 'governance', sdg: 'sdg', ef2: 'tech', eft: 'tech', wat: 'sdg', adi: 'agri',
-  wda: 'agri', rws: 'money', gem: 'macro', se4: 'energy', spi: 'governance', join: 'society', hed: 'society', gsp: 'poverty'
+  wda: 'agri', rws: 'money', rpwrecv: 'money', gem: 'macro', se4: 'energy', spi: 'governance', join: 'society', hed: 'society', gsp: 'poverty', qpsd: 'money', qeds: 'money', jedh: 'money', edb: 'trade'
 };
 for (const [k, theme] of Object.entries(WB_THEME)) META[`worldbank-${k}`] = ['global', 'intl', theme];
 

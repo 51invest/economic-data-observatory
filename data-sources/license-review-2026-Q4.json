@@ -12,7 +12,7 @@
     "messageEn": "Next quarterly licence review is due 2027-03-31 (89 days away)",
     "termsReviewOlderThan365Days": [],
     "termsCheckedAtDistribution": {
-      "2026-12-29": 95,
+      "2026-12-29": 101,
       "2026-12-30": 7,
       "2027-01-01": 9
     }
@@ -24,28 +24,28 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 111,
-    "indicators": 1626,
+    "sources": 117,
+    "indicators": 1643,
     "reviewStatus": {
-      "verified-standard": 82,
+      "verified-standard": 88,
       "watch": 22,
       "restricted-display": 7
     },
     "statusStatistics": [
       {
         "status": "verified-standard",
-        "count": 82,
-        "sharePct": 73.9
+        "count": 88,
+        "sharePct": 75.2
       },
       {
         "status": "watch",
         "count": 22,
-        "sharePct": 19.8
+        "sharePct": 18.8
       },
       {
         "status": "restricted-display",
         "count": 7,
-        "sharePct": 6.3
+        "sharePct": 6
       }
     ]
   },
@@ -799,7 +799,7 @@
       "modification": "yes (indicate changes)",
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
-      "indicatorCount": 27,
+      "indicatorCount": 30,
       "reviewStatus": "verified-standard"
     },
     {
@@ -1628,6 +1628,21 @@
       "reviewStatus": "verified-standard"
     },
     {
+      "sourceId": "worldbank-rpwrecv",
+      "publisher": "World Bank",
+      "datasetName": "Remittance Prices Worldwide (Receiving Countries)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Remittance Prices Worldwide (Receiving Countries) (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
+    },
+    {
       "sourceId": "worldbank-hed",
       "publisher": "World Bank",
       "datasetName": "Education Policy",
@@ -1640,6 +1655,66 @@
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-qpsd",
+      "publisher": "World Bank",
+      "datasetName": "Quarterly Public Sector Debt",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Quarterly Public Sector Debt (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 3,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-qeds",
+      "publisher": "World Bank",
+      "datasetName": "Quarterly External Debt Statistics (SDDS)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Quarterly External Debt Statistics (SDDS) (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 2,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-jedh",
+      "publisher": "World Bank",
+      "datasetName": "Joint External Debt Hub",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Joint External Debt Hub (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 4,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-edb",
+      "publisher": "World Bank",
+      "datasetName": "Exporter Dynamics Database",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Exporter Dynamics Database (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 3,
       "reviewStatus": "verified-standard"
     },
     {
@@ -2149,6 +2224,21 @@
       "modification": "yes (indicate changes)",
       "shareAlike": "no",
       "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "noaa-ncei",
+      "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+      "datasetName": "Climate at a Glance — Global Time Series (annual land/ocean temperature anomalies)",
+      "licenseName": "U.S. Government Work (public domain)",
+      "licenseUrl": "https://www.noaa.gov/information-technology/foia",
+      "attribution": "NOAA National Centers for Environmental Information (NCEI), Climate at a Glance",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
       "indicatorCount": 1,
       "reviewStatus": "verified-standard"
     }

@@ -1,6 +1,6 @@
 {
   "schema": "51invest-attempted-sources-ledger@1",
-  "generatedAt": "2027-01-01T12:05:29.480Z",
+  "generatedAt": "2027-01-01T13:06:49.686Z",
   "asOf": "2027-01-01",
   "snapshotId": "2027-01-01",
   "scope": "全部尝试过的数据来源：已接入 101 源 + 评估但未接入候选（不重复计入 cleared 27 源）；每条同时按使用状态/未接入原因、授权分类、更新节律、领域分类；数字与 master-ledger / refresh-cadence 同源。",
@@ -145,34 +145,34 @@
     }
   },
   "totals": {
-    "attempted": 143,
-    "used": 111,
-    "notUsed": 32,
-    "candidatePool": 71,
+    "attempted": 151,
+    "used": 117,
+    "notUsed": 34,
+    "candidatePool": 79,
     "candidatePoolStatus": {
-      "cleared": 39,
-      "rejected": 15,
+      "cleared": 45,
+      "rejected": 17,
       "link-only": 15,
       "review-needed": 2
     },
-    "usedIndicators": 1626,
-    "usedSeries": 6599,
-    "usedPoints": 490342,
-    "usedSources": 111
+    "usedIndicators": 1643,
+    "usedSeries": 6803,
+    "usedPoints": 506747,
+    "usedSources": 117
   },
   "licenseCounts": {
-    "open-permitted": 84,
+    "open-permitted": 90,
     "conditional-restricted": 22,
     "display-only": 7,
-    "sharealike-or-nc-incompatible": 7,
+    "sharealike-or-nc-incompatible": 8,
     "proprietary-no-redistribution": 11,
-    "unclear-or-unverified": 12
+    "unclear-or-unverified": 13
   },
   "licenseByStatus": {
     "open-permitted": {
-      "used": 82,
+      "used": 88,
       "notUsed": 2,
-      "total": 84
+      "total": 90
     },
     "conditional-restricted": {
       "used": 22,
@@ -186,8 +186,8 @@
     },
     "sharealike-or-nc-incompatible": {
       "used": 0,
-      "notUsed": 7,
-      "total": 7
+      "notUsed": 8,
+      "total": 8
     },
     "proprietary-no-redistribution": {
       "used": 0,
@@ -196,17 +196,17 @@
     },
     "unclear-or-unverified": {
       "used": 0,
-      "notUsed": 12,
-      "total": 12
+      "notUsed": 13,
+      "total": 13
     }
   },
   "cadenceCounts": {
     "daily": 14,
     "weekly": 6,
     "monthly": 29,
-    "quarterly": 0,
-    "annual": 62,
-    "not-ingested": 32
+    "quarterly": 4,
+    "annual": 64,
+    "not-ingested": 34
   },
   "cadenceByLicense": {
     "daily": {
@@ -234,7 +234,7 @@
       "unclear-or-unverified": 0
     },
     "quarterly": {
-      "open-permitted": 0,
+      "open-permitted": 4,
       "conditional-restricted": 0,
       "display-only": 0,
       "sharealike-or-nc-incompatible": 0,
@@ -242,7 +242,7 @@
       "unclear-or-unverified": 0
     },
     "annual": {
-      "open-permitted": 57,
+      "open-permitted": 59,
       "conditional-restricted": 3,
       "display-only": 2,
       "sharealike-or-nc-incompatible": 0,
@@ -253,31 +253,31 @@
       "open-permitted": 2,
       "conditional-restricted": 0,
       "display-only": 0,
-      "sharealike-or-nc-incompatible": 7,
+      "sharealike-or-nc-incompatible": 8,
       "proprietary-no-redistribution": 11,
-      "unclear-or-unverified": 12
+      "unclear-or-unverified": 13
     }
   },
   "domainByStatus": {
     "macro-finance": {
-      "used": 45,
+      "used": 49,
       "notUsed": 11,
-      "total": 56
+      "total": 60
     },
     "labor-demography": {
       "used": 21,
-      "notUsed": 4,
-      "total": 25
+      "notUsed": 5,
+      "total": 26
     },
     "trade-industry": {
-      "used": 7,
+      "used": 8,
       "notUsed": 4,
-      "total": 11
+      "total": 12
     },
     "energy-climate": {
-      "used": 13,
+      "used": 14,
       "notUsed": 4,
-      "total": 17
+      "total": 18
     },
     "agri-food": {
       "used": 5,
@@ -301,13 +301,13 @@
     },
     "other": {
       "used": 0,
-      "notUsed": 2,
-      "total": 2
+      "notUsed": 3,
+      "total": 3
     }
   },
   "reasonCounts": {
-    "access-restricted": 7,
-    "license-incompatible": 7,
+    "access-restricted": 8,
+    "license-incompatible": 8,
     "not-timeseries-static": 1,
     "proprietary-restricted": 11,
     "product-boundary": 1,
@@ -1524,6 +1524,49 @@
       "candidateCategory": null
     },
     {
+      "id": "worldbank-jedh",
+      "sourceId": "worldbank-jedh",
+      "candidateId": "worldbank-jedh",
+      "name": "World Bank",
+      "datasetName": "Joint External Debt Hub",
+      "used": true,
+      "status": "used",
+      "reasonCode": "integrated",
+      "reasonZh": "已接入使用：许可复核通过，原始值进入公开快照、终端与图表站",
+      "reasonEn": "Integrated & used: licence review passed; raw values enter public snapshots, Terminal and Charts",
+      "domainKey": "macro-finance",
+      "licenseCategory": "open-permitted",
+      "licenseName": "CC BY 4.0",
+      "licenseVerdict": "符合许可条款：CC BY 4.0 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "cadenceKey": "quarterly",
+      "nativeFrequencies": [
+        "quarterly"
+      ],
+      "indicatorCount": 4,
+      "seriesCount": 64,
+      "pointsCount": 5405,
+      "latestObservation": "2026-01-01",
+      "coverage": "1990-01-01–2026-01-01",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "typeZh": "国际组织与多边机构",
+      "typeEn": "International & multilateral organisations",
+      "themeZh": "货币、利率与金融市场",
+      "themeEn": "Money, rates & financial markets",
+      "notesZh": "可展示与再分发，须署名 World Bank 并注明是否修改",
+      "notesEn": "Display and redistribution with World Bank attribution and modification notice",
+      "useZh": "纳入全球国别面板（WDI 与专题库），用于指标页、主题/图室、奇趣对照与 Terminal 数据画板；原始值展示，署名 World Bank 并注明修改。",
+      "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
+      "priority": "P1",
+      "candidateCategory": "macro"
+    },
+    {
       "id": "faostat",
       "sourceId": "faostat",
       "candidateId": "faostat",
@@ -1696,6 +1739,49 @@
       "candidateCategory": null
     },
     {
+      "id": "worldbank-edb",
+      "sourceId": "worldbank-edb",
+      "candidateId": "worldbank-edb",
+      "name": "World Bank",
+      "datasetName": "Exporter Dynamics Database",
+      "used": true,
+      "status": "used",
+      "reasonCode": "integrated",
+      "reasonZh": "已接入使用：许可复核通过，原始值进入公开快照、终端与图表站",
+      "reasonEn": "Integrated & used: licence review passed; raw values enter public snapshots, Terminal and Charts",
+      "domainKey": "trade-industry",
+      "licenseCategory": "open-permitted",
+      "licenseName": "CC BY 4.0",
+      "licenseVerdict": "符合许可条款：CC BY 4.0 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "cadenceKey": "annual",
+      "nativeFrequencies": [
+        "annual"
+      ],
+      "indicatorCount": 3,
+      "seriesCount": 12,
+      "pointsCount": 123,
+      "latestObservation": "2014",
+      "coverage": "1997–2014",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "typeZh": "国际组织与多边机构",
+      "typeEn": "International & multilateral organisations",
+      "themeZh": "贸易、航运与供应链",
+      "themeEn": "Trade, shipping & supply chains",
+      "notesZh": "可展示与再分发，须署名 World Bank 并注明是否修改",
+      "notesEn": "Display and redistribution with World Bank attribution and modification notice",
+      "useZh": "纳入全球国别面板（WDI 与专题库），用于指标页、主题/图室、奇趣对照与 Terminal 数据画板；原始值展示，署名 World Bank 并注明修改。",
+      "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
+      "priority": "P2",
+      "candidateCategory": "trade"
+    },
+    {
       "id": "worldbank-fdx",
       "sourceId": "worldbank-fdx",
       "candidateId": null,
@@ -1780,6 +1866,49 @@
       "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
       "priority": null,
       "candidateCategory": null
+    },
+    {
+      "id": "worldbank-qpsd",
+      "sourceId": "worldbank-qpsd",
+      "candidateId": "worldbank-qpsd",
+      "name": "World Bank",
+      "datasetName": "Quarterly Public Sector Debt",
+      "used": true,
+      "status": "used",
+      "reasonCode": "integrated",
+      "reasonZh": "已接入使用：许可复核通过，原始值进入公开快照、终端与图表站",
+      "reasonEn": "Integrated & used: licence review passed; raw values enter public snapshots, Terminal and Charts",
+      "domainKey": "macro-finance",
+      "licenseCategory": "open-permitted",
+      "licenseName": "CC BY 4.0",
+      "licenseVerdict": "符合许可条款：CC BY 4.0 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "cadenceKey": "quarterly",
+      "nativeFrequencies": [
+        "quarterly"
+      ],
+      "indicatorCount": 3,
+      "seriesCount": 36,
+      "pointsCount": 3467,
+      "latestObservation": "2026-04-01",
+      "coverage": "1995-01-01–2026-04-01",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "typeZh": "国际组织与多边机构",
+      "typeEn": "International & multilateral organisations",
+      "themeZh": "货币、利率与金融市场",
+      "themeEn": "Money, rates & financial markets",
+      "notesZh": "可展示与再分发，须署名 World Bank 并注明是否修改",
+      "notesEn": "Display and redistribution with World Bank attribution and modification notice",
+      "useZh": "纳入全球国别面板（WDI 与专题库），用于指标页、主题/图室、奇趣对照与 Terminal 数据画板；原始值展示，署名 World Bank 并注明修改。",
+      "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
+      "priority": "P1",
+      "candidateCategory": "macro"
     },
     {
       "id": "worldbank-se4",
@@ -2255,6 +2384,49 @@
       "candidateCategory": "labor-and-wages"
     },
     {
+      "id": "worldbank-qeds",
+      "sourceId": "worldbank-qeds",
+      "candidateId": "worldbank-qeds",
+      "name": "World Bank",
+      "datasetName": "Quarterly External Debt Statistics (SDDS)",
+      "used": true,
+      "status": "used",
+      "reasonCode": "integrated",
+      "reasonZh": "已接入使用：许可复核通过，原始值进入公开快照、终端与图表站",
+      "reasonEn": "Integrated & used: licence review passed; raw values enter public snapshots, Terminal and Charts",
+      "domainKey": "macro-finance",
+      "licenseCategory": "open-permitted",
+      "licenseName": "CC BY 4.0",
+      "licenseVerdict": "符合许可条款：CC BY 4.0 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "cadenceKey": "quarterly",
+      "nativeFrequencies": [
+        "quarterly"
+      ],
+      "indicatorCount": 2,
+      "seriesCount": 32,
+      "pointsCount": 2277,
+      "latestObservation": "2026-04-01",
+      "coverage": "1998-01-01–2026-04-01",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "typeZh": "国际组织与多边机构",
+      "typeEn": "International & multilateral organisations",
+      "themeZh": "货币、利率与金融市场",
+      "themeEn": "Money, rates & financial markets",
+      "notesZh": "可展示与再分发，须署名 World Bank 并注明是否修改",
+      "notesEn": "Display and redistribution with World Bank attribution and modification notice",
+      "useZh": "纳入全球国别面板（WDI 与专题库），用于指标页、主题/图室、奇趣对照与 Terminal 数据画板；原始值展示，署名 World Bank 并注明修改。",
+      "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
+      "priority": "P1",
+      "candidateCategory": "macro"
+    },
+    {
       "id": "worldbank-spi",
       "sourceId": "worldbank-spi",
       "candidateId": "worldbank-spi",
@@ -2468,6 +2640,49 @@
       "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
       "priority": null,
       "candidateCategory": null
+    },
+    {
+      "id": "worldbank-rpwrecv",
+      "sourceId": "worldbank-rpwrecv",
+      "candidateId": "worldbank-rpwrecv",
+      "name": "World Bank",
+      "datasetName": "Remittance Prices Worldwide (Receiving Countries)",
+      "used": true,
+      "status": "used",
+      "reasonCode": "integrated",
+      "reasonZh": "已接入使用：许可复核通过，原始值进入公开快照、终端与图表站",
+      "reasonEn": "Integrated & used: licence review passed; raw values enter public snapshots, Terminal and Charts",
+      "domainKey": "macro-finance",
+      "licenseCategory": "open-permitted",
+      "licenseName": "CC BY 4.0",
+      "licenseVerdict": "符合许可条款：CC BY 4.0 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "cadenceKey": "quarterly",
+      "nativeFrequencies": [
+        "quarterly"
+      ],
+      "indicatorCount": 1,
+      "seriesCount": 6,
+      "pointsCount": 179,
+      "latestObservation": "2020-07-01",
+      "coverage": "2011-01-01–2020-07-01",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "typeZh": "国际组织与多边机构",
+      "typeEn": "International & multilateral organisations",
+      "themeZh": "货币、利率与金融市场",
+      "themeEn": "Money, rates & financial markets",
+      "notesZh": "可展示与再分发，须署名 World Bank 并注明是否修改",
+      "notesEn": "Display and redistribution with World Bank attribution and modification notice",
+      "useZh": "纳入全球国别面板（WDI 与专题库），用于指标页、主题/图室、奇趣对照与 Terminal 数据画板；原始值展示，署名 World Bank 并注明修改。",
+      "useEn": "Part of the global country panel (WDI and thematic databases) used on indicator pages, themes/rooms, curiosity pairs and Terminal data studio; raw values with World Bank attribution and modification notice.",
+      "priority": "P2",
+      "candidateCategory": "macro"
     },
     {
       "id": "worldbank-rws",
@@ -2726,6 +2941,49 @@
       "useEn": "Used on charts indicator pages, theme rooms, curiosity pairs and Terminal data studio; raw values with source, method, limits, attribution and modification notice.",
       "priority": null,
       "candidateCategory": null
+    },
+    {
+      "id": "noaa-ncei",
+      "sourceId": "noaa-ncei",
+      "candidateId": "noaa-ncei",
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "datasetName": "Climate at a Glance — Global Time Series (annual land/ocean temperature anomalies)",
+      "used": true,
+      "status": "used",
+      "reasonCode": "integrated",
+      "reasonZh": "已接入使用：许可复核通过，原始值进入公开快照、终端与图表站",
+      "reasonEn": "Integrated & used: licence review passed; raw values enter public snapshots, Terminal and Charts",
+      "domainKey": "energy-climate",
+      "licenseCategory": "open-permitted",
+      "licenseName": "U.S. Government Work (public domain)",
+      "licenseVerdict": "符合许可条款：U.S. Government Work (public domain) 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "licenseUrl": "https://www.noaa.gov/information-technology/foia",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "cadenceKey": "annual",
+      "nativeFrequencies": [
+        "annual"
+      ],
+      "indicatorCount": 1,
+      "seriesCount": 3,
+      "pointsCount": 528,
+      "latestObservation": "2025",
+      "coverage": "1850–2025",
+      "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+      "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "typeZh": "政府统计与公共机构",
+      "typeEn": "Government statistics & public bodies",
+      "themeZh": "能源、气候与环境",
+      "themeEn": "Energy, climate & environment",
+      "notesZh": "可展示与再分发，署名 NOAA NCEI",
+      "notesEn": "Display and redistribution with NOAA NCEI attribution",
+      "useZh": "用于图表站指标页、主题图室、奇趣对照与 Terminal 数据画板；展示原始值、来源与方法/限制，署名并注明修改。",
+      "useEn": "Used on charts indicator pages, theme rooms, curiosity pairs and Terminal data studio; raw values with source, method, limits, attribution and modification notice.",
+      "priority": "P1",
+      "candidateCategory": "climate"
     },
     {
       "id": "bls",
@@ -4098,9 +4356,9 @@
       "nativeFrequencies": [
         "annual"
       ],
-      "indicatorCount": 27,
-      "seriesCount": 130,
-      "pointsCount": 9374,
+      "indicatorCount": 30,
+      "seriesCount": 181,
+      "pointsCount": 13800,
       "latestObservation": "2025",
       "coverage": "1000–2025",
       "publisher": "Our World in Data",
@@ -6455,6 +6713,90 @@
       "useEn": "",
       "priority": "P1",
       "candidateCategory": "inequality"
+    },
+    {
+      "id": "unicef-data",
+      "sourceId": null,
+      "candidateId": "unicef-data",
+      "name": "UNICEF Data Warehouse (child mortality, nutrition, immunization, education)",
+      "datasetName": "",
+      "used": false,
+      "status": "not-used",
+      "candidateStatus": "rejected",
+      "reasonCode": "license-incompatible",
+      "reasonZh": "许可不兼容：UNICEF Data Warehouse 为 CC BY-NC 3.0 IGO（非商业），与内容仓 CC BY 4.0 开放再分发不兼容",
+      "reasonEn": "Licence incompatible: UNICEF Data Warehouse is CC BY-NC 3.0 IGO (NonCommercial), incompatible with CC BY 4.0 open redistribution",
+      "domainKey": "labor-demography",
+      "licenseCategory": "sharealike-or-nc-incompatible",
+      "licenseName": "CC BY-NC 3.0 IGO",
+      "licenseVerdict": "CC BY-NC 3.0 IGO (UNICEF Data Warehouse metadata: Attribution-NonCommercial 3.0 IGO; NonCommercial incompatible with 51invest CC BY 4.0 redistribution)",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/3.0/igo/",
+      "termsCheckedAt": "2027-01-01",
+      "licenseReview": null,
+      "usePermitted": null,
+      "cadenceKey": "not-ingested",
+      "nativeFrequencies": [],
+      "indicatorCount": null,
+      "seriesCount": null,
+      "pointsCount": null,
+      "latestObservation": null,
+      "coverage": null,
+      "publisher": "UNICEF Data Warehouse (child mortality, nutrition, immunization, education)",
+      "url": "https://data.unicef.org/",
+      "regionZh": "",
+      "regionEn": "",
+      "typeZh": "未接入候选",
+      "typeEn": "Not-ingested candidate",
+      "themeZh": "就业、人口与社会",
+      "themeEn": "Labour, population & society",
+      "notesZh": "2027-01-01 R110 评估：UNICEF SDMX API 可访问（HTTP 200），但 UNICEF Data Warehouse 许可为 CC BY-NC 3.0 IGO（非商业），与内容仓 CC BY 4.0 的开放再分发口径不兼容；不接入、不绕过。",
+      "notesEn": "",
+      "useZh": "",
+      "useEn": "",
+      "priority": "P2",
+      "candidateCategory": "society"
+    },
+    {
+      "id": "berkeley-earth",
+      "sourceId": null,
+      "candidateId": "berkeley-earth",
+      "name": "Berkeley Earth — global land/ocean temperature record",
+      "datasetName": "",
+      "used": false,
+      "status": "not-used",
+      "candidateStatus": "rejected",
+      "reasonCode": "access-restricted",
+      "reasonZh": "访问受阻：官方数据端点经本机代理 TLS 握手失败（HTTP 000），未绕过；许可未独立核清",
+      "reasonEn": "Access restricted: official data endpoint TLS handshake failed via local proxy (HTTP 000), not bypassed; licence not independently verified",
+      "domainKey": "other",
+      "licenseCategory": "unclear-or-unverified",
+      "licenseName": "CC BY 4.0 (reported, unverified)",
+      "licenseVerdict": "Reported CC BY 4.0; not independently verified because endpoint TLS handshake failed through local proxy (2027-01-01); no access-control bypass",
+      "licenseUrl": "https://berkeleyearth.org/data/",
+      "termsCheckedAt": "2027-01-01",
+      "licenseReview": null,
+      "usePermitted": null,
+      "cadenceKey": "not-ingested",
+      "nativeFrequencies": [],
+      "indicatorCount": null,
+      "seriesCount": null,
+      "pointsCount": null,
+      "latestObservation": null,
+      "coverage": null,
+      "publisher": "Berkeley Earth — global land/ocean temperature record",
+      "url": "https://berkeleyearth.org/data/",
+      "regionZh": "",
+      "regionEn": "",
+      "typeZh": "未接入候选",
+      "typeEn": "Not-ingested candidate",
+      "themeZh": "其他 / 综合",
+      "themeEn": "Other / general",
+      "notesZh": "2027-01-01 R110 评估：官方数据地址 berkeleyearth.lbl.gov/auto/Global/*.txt 经本机代理 TLS 握手失败（HTTP 000），未绕过网络限制；暂不接入，NOAA NCEI / NASA GISTEMP 已覆盖全球温度记录。",
+      "notesEn": "",
+      "useZh": "",
+      "useEn": "",
+      "priority": "P2",
+      "candidateCategory": "climate"
     }
   ]
 }

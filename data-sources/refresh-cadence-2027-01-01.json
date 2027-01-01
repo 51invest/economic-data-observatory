@@ -1,21 +1,21 @@
 {
   "schema": "refresh-cadence/v1",
-  "generatedAt": "2027-01-01T12:05:29.322Z",
+  "generatedAt": "2027-01-01T13:06:49.546Z",
   "snapshotId": "2027-01-01",
   "note": "建议更新节律按每个来源所含指标的最高原始频率（daily > weekly > monthly > quarterly > annual）推导，用于安排日常手动批次、避免对年频来源反复抓取；不改变任何数据值。",
   "basis": {
-    "sourceCount": 111,
-    "indicatorCount": 1626,
-    "seriesCount": 6599,
-    "pointsCount": 490342,
+    "sourceCount": 117,
+    "indicatorCount": 1643,
+    "seriesCount": 6803,
+    "pointsCount": 506747,
     "rule": "highest native frequency of indicators in the source"
   },
   "nativeFrequencyTotals": {
     "daily": 26,
     "weekly": 9,
     "monthly": 153,
-    "annual": 1428,
-    "quarterly": 10
+    "annual": 1435,
+    "quarterly": 20
   },
   "quarterlyIndicators": [
     {
@@ -77,6 +77,66 @@
       "titleZh": "澳大利亚 CPI 通胀：指数、同比、季调季率与截尾均值同比（季度，1922–2026）",
       "titleEn": "Australia CPI inflation: index, YoY, quarterly SA rate and trimmed-mean YoY (quarterly, 1922–2026)",
       "sourceId": "rba"
+    },
+    {
+      "id": "wb-qpsd-gg-debt-gdp",
+      "titleZh": "一般政府 gross debt：全部期限与工具（% of GDP，季度，14 国）",
+      "titleEn": "General government gross debt, all maturities and instruments (% of GDP, quarterly, 14 economies)",
+      "sourceId": "worldbank-qpsd"
+    },
+    {
+      "id": "wb-qpsd-gg-external-creditors-gdp",
+      "titleZh": "一般政府债务：外部债权人持有（% of GDP，季度，12 国）",
+      "titleEn": "General government debt held by external creditors (% of GDP, quarterly, 12 economies)",
+      "sourceId": "worldbank-qpsd"
+    },
+    {
+      "id": "wb-qpsd-gg-domestic-currency-gdp",
+      "titleZh": "一般政府债务：本币计价（% of GDP，季度，10 国）",
+      "titleEn": "General government debt denominated in domestic currency (% of GDP, quarterly, 10 economies)",
+      "sourceId": "worldbank-qpsd"
+    },
+    {
+      "id": "wb-qeds-external-debt-usd",
+      "titleZh": "对外总债务余额：所有部门、所有期限（季度，当期美元，16 国）",
+      "titleEn": "Gross external debt position, all sectors, all maturities (quarterly, current USD, 16 economies)",
+      "sourceId": "worldbank-qeds"
+    },
+    {
+      "id": "wb-qeds-external-debt-fx-usd",
+      "titleZh": "外币计价的对外总债务余额（季度，当期美元，16 国）",
+      "titleEn": "Gross external debt position in foreign currency (quarterly, current USD, 16 economies)",
+      "sourceId": "worldbank-qeds"
+    },
+    {
+      "id": "wb-jedh-debt-securities-nonres",
+      "titleZh": "非居民持有的债务证券余额（JEDH / IMF CPIS，季度，当期美元，16 国）",
+      "titleEn": "Debt securities held by non-residents (JEDH / IMF CPIS, quarterly, current USD, 16 economies)",
+      "sourceId": "worldbank-jedh"
+    },
+    {
+      "id": "wb-jedh-intl-debt-securities",
+      "titleZh": "国际债务证券余额：所有期限（JEDH / BIS，季度，当期美元，7 国）",
+      "titleEn": "International debt securities outstanding, all maturities (JEDH / BIS, quarterly, current USD, 7 economies)",
+      "sourceId": "worldbank-jedh"
+    },
+    {
+      "id": "wb-jedh-portfolio-assets",
+      "titleZh": "证券投资资产：居民持有的境外证券（JEDH / IMF CPIS，季度，当期美元，7 国）",
+      "titleEn": "Portfolio investment assets held abroad (JEDH / IMF CPIS, quarterly, current USD, 7 economies)",
+      "sourceId": "worldbank-jedh"
+    },
+    {
+      "id": "wb-jedh-reserves-ex-gold",
+      "titleZh": "国际储备：不含黄金（JEDH / IMF IFS，季度，当期美元，7 国）",
+      "titleEn": "International reserves excluding gold (JEDH / IMF IFS, quarterly, current USD, 7 economies)",
+      "sourceId": "worldbank-jedh"
+    },
+    {
+      "id": "wb-rpw-recv-cost",
+      "titleZh": "向该国汇款的交易成本：接收端平均（RPW，季度，%，6 国）",
+      "titleEn": "Average transaction cost of sending remittances to a country (RPW, quarterly, %, 6 economies)",
+      "sourceId": "worldbank-rpwrecv"
     }
   ],
   "buckets": [
@@ -232,21 +292,26 @@
       "zh": "每季度（约 3 个月）",
       "en": "Quarterly (~3 months)",
       "order": 4,
-      "sources": 0,
-      "indicators": 0,
-      "series": 0,
-      "points": 0,
-      "sourceIds": []
+      "sources": 4,
+      "indicators": 10,
+      "series": 138,
+      "points": 11328,
+      "sourceIds": [
+        "worldbank-jedh",
+        "worldbank-qpsd",
+        "worldbank-qeds",
+        "worldbank-rpwrecv"
+      ]
     },
     {
       "key": "annual",
       "zh": "每年（部分半年复核）",
       "en": "Annual (semi-annual review)",
       "order": 5,
-      "sources": 62,
-      "indicators": 1382,
-      "series": 6101,
-      "points": 234317,
+      "sources": 64,
+      "indicators": 1389,
+      "series": 6167,
+      "points": 239394,
       "sourceIds": [
         "worldbank-wdi",
         "owid",
@@ -282,6 +347,7 @@
         "unctadstat",
         "unhcr",
         "worldbank-ccd",
+        "worldbank-edb",
         "worldbank-fdx",
         "worldbank-gds",
         "worldbank-se4",
@@ -303,6 +369,7 @@
         "github",
         "maddison",
         "nasa",
+        "noaa-ncei",
         "ons",
         "usgs",
         "worldbank-gep",
@@ -1465,6 +1532,98 @@
       "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
     },
     {
+      "sourceId": "worldbank-jedh",
+      "publisher": "World Bank",
+      "datasetName": "Joint External Debt Hub",
+      "indicatorCount": 4,
+      "seriesCount": 64,
+      "pointsCount": 5405,
+      "frequencies": [
+        "quarterly"
+      ],
+      "latestObservation": "2026-01-01",
+      "licenseName": "CC BY 4.0",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "quarterly",
+      "recommendedCadenceZh": "每季度（约 3 个月）",
+      "recommendedCadenceEn": "Quarterly (~3 months)",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每季度（约 3 个月）指标（季度）",
+      "reasonEn": "All indicators are quarterly (~3 months) (quarterly)",
+      "suggestedActionZh": "放入每季度批次；季度中月份可只检查不抓取",
+      "suggestedActionEn": "Run in the quarterly batch; mid-quarter months can be check-only"
+    },
+    {
+      "sourceId": "worldbank-qpsd",
+      "publisher": "World Bank",
+      "datasetName": "Quarterly Public Sector Debt",
+      "indicatorCount": 3,
+      "seriesCount": 36,
+      "pointsCount": 3467,
+      "frequencies": [
+        "quarterly"
+      ],
+      "latestObservation": "2026-04-01",
+      "licenseName": "CC BY 4.0",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "quarterly",
+      "recommendedCadenceZh": "每季度（约 3 个月）",
+      "recommendedCadenceEn": "Quarterly (~3 months)",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每季度（约 3 个月）指标（季度）",
+      "reasonEn": "All indicators are quarterly (~3 months) (quarterly)",
+      "suggestedActionZh": "放入每季度批次；季度中月份可只检查不抓取",
+      "suggestedActionEn": "Run in the quarterly batch; mid-quarter months can be check-only"
+    },
+    {
+      "sourceId": "worldbank-qeds",
+      "publisher": "World Bank",
+      "datasetName": "Quarterly External Debt Statistics (SDDS)",
+      "indicatorCount": 2,
+      "seriesCount": 32,
+      "pointsCount": 2277,
+      "frequencies": [
+        "quarterly"
+      ],
+      "latestObservation": "2026-04-01",
+      "licenseName": "CC BY 4.0",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "quarterly",
+      "recommendedCadenceZh": "每季度（约 3 个月）",
+      "recommendedCadenceEn": "Quarterly (~3 months)",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每季度（约 3 个月）指标（季度）",
+      "reasonEn": "All indicators are quarterly (~3 months) (quarterly)",
+      "suggestedActionZh": "放入每季度批次；季度中月份可只检查不抓取",
+      "suggestedActionEn": "Run in the quarterly batch; mid-quarter months can be check-only"
+    },
+    {
+      "sourceId": "worldbank-rpwrecv",
+      "publisher": "World Bank",
+      "datasetName": "Remittance Prices Worldwide (Receiving Countries)",
+      "indicatorCount": 1,
+      "seriesCount": 6,
+      "pointsCount": 179,
+      "frequencies": [
+        "quarterly"
+      ],
+      "latestObservation": "2020-07-01",
+      "licenseName": "CC BY 4.0",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "quarterly",
+      "recommendedCadenceZh": "每季度（约 3 个月）",
+      "recommendedCadenceEn": "Quarterly (~3 months)",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每季度（约 3 个月）指标（季度）",
+      "reasonEn": "All indicators are quarterly (~3 months) (quarterly)",
+      "suggestedActionZh": "放入每季度批次；季度中月份可只检查不抓取",
+      "suggestedActionEn": "Run in the quarterly batch; mid-quarter months can be check-only"
+    },
+    {
       "sourceId": "worldbank-wdi",
       "publisher": "World Bank",
       "datasetName": "World Development Indicators (WDI)",
@@ -1491,9 +1650,9 @@
       "sourceId": "owid",
       "publisher": "Our World in Data",
       "datasetName": "OWID grapher datasets",
-      "indicatorCount": 27,
-      "seriesCount": 130,
-      "pointsCount": 9374,
+      "indicatorCount": 30,
+      "seriesCount": 181,
+      "pointsCount": 13800,
       "frequencies": [
         "annual"
       ],
@@ -2247,6 +2406,29 @@
       "suggestedActionEn": "Run in release seasons (Jan–Apr and autumn IMF/UNDP/OECD releases); do not repeatedly fetch in between"
     },
     {
+      "sourceId": "worldbank-edb",
+      "publisher": "World Bank",
+      "datasetName": "Exporter Dynamics Database",
+      "indicatorCount": 3,
+      "seriesCount": 12,
+      "pointsCount": 123,
+      "frequencies": [
+        "annual"
+      ],
+      "latestObservation": "2014",
+      "licenseName": "CC BY 4.0",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "annual",
+      "recommendedCadenceZh": "每年（部分半年复核）",
+      "recommendedCadenceEn": "Annual (semi-annual review)",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每年（部分半年复核）指标（年度）",
+      "reasonEn": "All indicators are annual (semi-annual review) (annual)",
+      "suggestedActionZh": "年度更新季（1–4 月及秋季 IMF/UNDP/OECD 发布期）集中跑；平时不反复抓取",
+      "suggestedActionEn": "Run in release seasons (Jan–Apr and autumn IMF/UNDP/OECD releases); do not repeatedly fetch in between"
+    },
+    {
       "sourceId": "worldbank-fdx",
       "publisher": "World Bank",
       "datasetName": "Global Findex database",
@@ -2713,6 +2895,29 @@
       "indicatorCount": 1,
       "seriesCount": 1,
       "pointsCount": 146,
+      "frequencies": [
+        "annual"
+      ],
+      "latestObservation": "2025",
+      "licenseName": "U.S. Government Work (public domain)",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "annual",
+      "recommendedCadenceZh": "每年（部分半年复核）",
+      "recommendedCadenceEn": "Annual (semi-annual review)",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每年（部分半年复核）指标（年度）",
+      "reasonEn": "All indicators are annual (semi-annual review) (annual)",
+      "suggestedActionZh": "年度更新季（1–4 月及秋季 IMF/UNDP/OECD 发布期）集中跑；平时不反复抓取",
+      "suggestedActionEn": "Run in release seasons (Jan–Apr and autumn IMF/UNDP/OECD releases); do not repeatedly fetch in between"
+    },
+    {
+      "sourceId": "noaa-ncei",
+      "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+      "datasetName": "Climate at a Glance — Global Time Series (annual land/ocean temperature anomalies)",
+      "indicatorCount": 1,
+      "seriesCount": 3,
+      "pointsCount": 528,
       "frequencies": [
         "annual"
       ],

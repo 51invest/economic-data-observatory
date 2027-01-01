@@ -1,11 +1,11 @@
 {
   "summary": {
-    "checkedAt": "2027-01-01T12:08:56.219Z",
+    "checkedAt": "2027-01-01T13:11:53.751Z",
     "snapshotDate": "2026-12-30",
-    "indicators": 1626,
-    "sources": 111,
-    "series": 6599,
-    "points": 490342,
+    "indicators": 1643,
+    "sources": 117,
+    "series": 6803,
+    "points": 506747,
     "emptySeries": 0,
     "nullValues": 38,
     "nonFiniteValues": 0,
@@ -13,28 +13,28 @@
     "duplicateDates": 0,
     "legacySnapshotOnly": 0,
     "legacyDateSeries": 0,
-    "staleVintageIndicators": 588,
+    "staleVintageIndicators": 593,
     "errors": 0,
     "warnings": 0,
     "byFrequency": {
       "daily": 26,
       "weekly": 9,
       "monthly": 153,
-      "annual": 1428,
-      "quarterly": 10
+      "annual": 1435,
+      "quarterly": 20
     },
     "bySnapshot": {
       "data/snapshots/2026-12-22/indicators.json": 8,
       "data/snapshots/2026-12-31/indicators.json": 79,
       "data/snapshots/2026-12-29/indicators.json": 1425,
       "data/snapshots/2026-12-30/indicators.json": 66,
-      "data/snapshots/2027-01-01/indicators.json": 48
+      "data/snapshots/2027-01-01/indicators.json": 65
     },
     "topSources": {
       "worldbank-wdi": 1113,
       "bls": 35,
       "eurostat": 34,
-      "owid": 27,
+      "owid": 30,
       "fed": 22,
       "treasury": 20,
       "imf": 16,
@@ -45,11 +45,11 @@
       "worldbank-job": 8
     },
     "candidatePool": {
-      "total": 71,
-      "cleared": 39,
+      "total": 79,
+      "cleared": 45,
       "review-needed": 2,
       "link-only": 15,
-      "rejected": 15
+      "rejected": 17
     },
     "reviewNeeded": [
       {
@@ -62,36 +62,36 @@
       }
     ],
     "licenseReview": {
-      "sources": 111,
-      "indicators": 1626,
+      "sources": 117,
+      "indicators": 1643,
       "reviewStatus": {
-        "verified-standard": 82,
+        "verified-standard": 88,
         "watch": 22,
         "restricted-display": 7
       },
       "statusStatistics": [
         {
           "status": "verified-standard",
-          "count": 82,
-          "sharePct": 73.9
+          "count": 88,
+          "sharePct": 75.2
         },
         {
           "status": "watch",
           "count": 22,
-          "sharePct": 19.8
+          "sharePct": 18.8
         },
         {
           "status": "restricted-display",
           "count": 7,
-          "sharePct": 6.3
+          "sharePct": 6
         }
       ]
     },
     "ledgerCrossCheck": {
-      "indicators": 1626,
-      "sources": 111,
-      "series": 6599,
-      "points": 490342
+      "indicators": 1643,
+      "sources": 117,
+      "series": 6803,
+      "points": 506747
     }
   },
   "errors": [],
@@ -3036,6 +3036,31 @@
       "id": "sdg-tourism-gdp",
       "latest": "2023",
       "sourceId": "un-sdg"
+    },
+    {
+      "id": "wb-qeds-external-debt-fx-usd",
+      "latest": "2016-10-01",
+      "sourceId": "worldbank-qeds"
+    },
+    {
+      "id": "wb-edb-exporters",
+      "latest": "2012",
+      "sourceId": "worldbank-edb"
+    },
+    {
+      "id": "wb-edb-entrants",
+      "latest": "2012",
+      "sourceId": "worldbank-edb"
+    },
+    {
+      "id": "wb-edb-exiters",
+      "latest": "2012",
+      "sourceId": "worldbank-edb"
+    },
+    {
+      "id": "wb-rpw-recv-cost",
+      "latest": "2020-07-01",
+      "sourceId": "worldbank-rpwrecv"
     }
   ],
   "indicators": {
@@ -12794,6 +12819,108 @@
       "series": 2,
       "points": 175,
       "latest": "2026"
+    },
+    "wb-qpsd-gg-debt-gdp": {
+      "ok": true,
+      "series": 14,
+      "points": 1412,
+      "latest": "2026-04-01"
+    },
+    "wb-qpsd-gg-external-creditors-gdp": {
+      "ok": true,
+      "series": 12,
+      "points": 1142,
+      "latest": "2026-04-01"
+    },
+    "wb-qpsd-gg-domestic-currency-gdp": {
+      "ok": true,
+      "series": 10,
+      "points": 913,
+      "latest": "2026-04-01"
+    },
+    "wb-qeds-external-debt-usd": {
+      "ok": true,
+      "series": 16,
+      "points": 1500,
+      "latest": "2025-10-01"
+    },
+    "wb-qeds-external-debt-fx-usd": {
+      "ok": true,
+      "series": 16,
+      "points": 777,
+      "latest": "2016-10-01"
+    },
+    "wb-jedh-debt-securities-nonres": {
+      "ok": true,
+      "series": 16,
+      "points": 592,
+      "latest": "2025-04-01"
+    },
+    "wb-jedh-intl-debt-securities": {
+      "ok": true,
+      "series": 16,
+      "points": 1936,
+      "latest": "2026-01-01"
+    },
+    "wb-jedh-portfolio-assets": {
+      "ok": true,
+      "series": 16,
+      "points": 557,
+      "latest": "2025-04-01"
+    },
+    "wb-jedh-reserves-ex-gold": {
+      "ok": true,
+      "series": 16,
+      "points": 2320,
+      "latest": "2026-01-01"
+    },
+    "wb-edb-exporters": {
+      "ok": true,
+      "series": 4,
+      "points": 45,
+      "latest": "2012"
+    },
+    "wb-edb-entrants": {
+      "ok": true,
+      "series": 4,
+      "points": 39,
+      "latest": "2012"
+    },
+    "wb-edb-exiters": {
+      "ok": true,
+      "series": 4,
+      "points": 39,
+      "latest": "2012"
+    },
+    "wb-rpw-recv-cost": {
+      "ok": true,
+      "series": 6,
+      "points": 179,
+      "latest": "2020-07-01"
+    },
+    "noaa-ncei-global-temp-anomaly": {
+      "ok": true,
+      "series": 3,
+      "points": 528,
+      "latest": "2025"
+    },
+    "owid-consumption-co2-per-capita": {
+      "ok": true,
+      "series": 17,
+      "points": 596,
+      "latest": "2025"
+    },
+    "owid-consumption-co2": {
+      "ok": true,
+      "series": 17,
+      "points": 596,
+      "latest": "2025"
+    },
+    "owid-territorial-co2-per-capita": {
+      "ok": true,
+      "series": 17,
+      "points": 3234,
+      "latest": "2025"
     }
   }
 }

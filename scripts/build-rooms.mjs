@@ -1870,6 +1870,298 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   }
 }
 
+// ---------- 58–62: R110 rooms — quarterly sovereign debt, NOAA/NASAD temperature, consumption CO2, exporter churn, remittance costs ----------
+{
+  const parseT = (d) => { const s = String(d); if (/^\d{4}$/.test(s)) return Date.UTC(Number(s), 0, 1); const m = s.match(/^(\d{4})-(\d{2})/); return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, 1) : NaN; };
+  const fmtLabel = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? String(d).slice(0, 7) : String(d);
+  const samplePts = (pts, max = 150) => { if (pts.length <= max) return pts; const step = (pts.length - 1) / (max - 1); const out = []; for (let i = 0; i < max; i++) out.push(pts[Math.round(i * step)]); return [...new Map(out.map((p) => [p[0], p])).values()]; };
+  const renderLines = (titleZh, titleEn, rawIn, indicatorIds, opts = {}) => {
+    const raw = rawIn.filter((s) => s.pts.length >= 2).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    if (!raw.length) return null;
+    const allT = raw.flatMap((s) => s.pts.map((p) => p[0])); const tmin = Math.min(...allT), tmax = Math.max(...allT);
+    const allV = raw.flatMap((s) => s.pts.map((p) => p[2])); const ticks = nice(Math.min(...allV), Math.max(...allV), 4);
+    const W = 560, H = 312, L = 58, R = 128, T = 40, B = 36, pw = W - L - R, ph = H - T - B;
+    const x = (t) => L + ((t - tmin) / Math.max(1, tmax - tmin)) * pw;
+    const y = (v) => T + ph - ((v - ticks[0]) / Math.max(1e-9, ticks.at(-1) - ticks[0])) * ph;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    for (const tv of ticks) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    const showMonth = (tmax - tmin) / (365.25 * 86400000) <= 3.2;
+    for (let k = 0; k < 4; k++) { const t = tmin + ((tmax - tmin) * k) / 3; body += line(x(t), T, x(t), T + ph, 'currentColor', 1, 0.06) + text(x(t), T + ph + 18, showMonth ? fmtLabel(new Date(t).toISOString().slice(0, 10)) : String(new Date(t).getUTCFullYear()), 9.5, 'currentColor', k === 0 ? 'start' : k === 3 ? 'end' : 'middle', 400, 0.55); }
+    const endLabels = [];
+    raw.forEach((s) => {
+      const pts = samplePts(s.pts, 160).map((p) => [x(p[0]), y(p[2])]); if (pts.length < 2) return;
+      const dPath = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+      if (opts.area && raw.length === 1) body += `<path d="${dPath}L${pts.at(-1)[0].toFixed(1)} ${(T + ph).toFixed(1)}L${pts[0][0].toFixed(1)} ${(T + ph).toFixed(1)}Z" fill="${s.color}" opacity="0.12"/>`;
+      body += `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="${raw.length === 1 ? 2.5 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (raw.length === 1) { const last = s.pts.at(-1); body += `<circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[2]).toFixed(1)}" r="3.4" fill="${s.color}" stroke="var(--surface, #fff)" stroke-width="1.4"/>`; }
+      endLabels.push({ y: y(s.pts.at(-1)[2]), text: `${short(s.labelZh, 8)} ${f1(s.pts.at(-1)[2])}`, color: s.color });
+    });
+    endLabels.sort((a, b) => a.y - b.y); for (let i = 1; i < endLabels.length; i++) endLabels[i].y = Math.max(endLabels[i].y, endLabels[i - 1].y + 12);
+    if (endLabels.length) { const over = endLabels.at(-1).y - (T + ph); if (over > 0) for (const l of endLabels) l.y -= over; for (let i = endLabels.length - 2; i >= 0; i--) endLabels[i].y = Math.min(endLabels[i].y, endLabels[i + 1].y - 12); }
+    for (const l of endLabels) body += text(L + pw + 7, Math.max(T + 8, l.y + 3), l.text, 9.2, l.color, 'start', 650);
+    const srcNames = [...new Set(indicatorIds.map((id) => (get(id)?.sourceZh || '').split('（')[0].split(' / ')[0].trim()).filter(Boolean))].join(' / ').slice(0, 86);
+    body += text(14, H - 9, `数据：${srcNames || '见指标页'} · ${opts.note || '见指标页口径；不插值、不外推'}`, 8.6, 'currentColor', 'start', 400, 0.5);
+    const partsZh = raw.map((s) => { const p = s.pts.at(-1); return `${s.labelZh} ${f1(p[2])}（${fmtLabel(p[1])}）`; });
+    const partsEn = raw.map((s) => { const p = s.pts.at(-1); return `${s.labelEn || s.labelZh} ${f1(p[2])} (${fmtLabel(p[1])})`; });
+    return { svg: svg(W, H, body, titleZh), labelZh: titleZh, labelEn: titleEn, captionZh: `最新读数：${partsZh.join('；')}${opts.unit ? `（${opts.unit}）` : ''}`, captionEn: `Latest: ${partsEn.join('; ')}${opts.unit ? ` (${opts.unit})` : ''}`, indicatorIds: [...new Set(indicatorIds)] };
+  };
+  const multiLine = (titleZh, titleEn, specs, opts = {}) => {
+    const raw = specs.map((sp, i) => {
+      const ind = get(sp.id); if (!ind) return null;
+      const s = (sp.key && (ind.series || []).find((x) => x.key === sp.key)) || (ind.series || [])[0]; if (!s) return null;
+      let pts = (s.points || []).map((p) => [parseT(p[0]), String(p[0]), Number(p[1])]).filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[2]));
+      if (opts.from) pts = pts.filter((p) => p[0] >= parseT(opts.from));
+      if (opts.to) pts = pts.filter((p) => p[0] <= parseT(opts.to));
+      pts.sort((a, b) => a[0] - b[0]);
+      return { ...sp, ind, pts, order: i, labelZh: sp.labelZh || s.nameZh || s.key, labelEn: sp.labelEn || s.nameEn || s.key, color: sp.color || PALETTE[i % PALETTE.length] };
+    }).filter((x) => x && x.pts.length >= 2);
+    if (!raw.length) return null;
+    return renderLines(titleZh, titleEn, raw, specs.map((s) => s.id), opts);
+  };
+  const derivedLines = (titleZh, titleEn, specs, fn, opts = {}) => {
+    const raw = specs.map((sp, i) => {
+      const a = get(sp.idA)?.series?.find((x) => x.key === sp.keyA); const b = get(sp.idB)?.series?.find((x) => x.key === sp.keyB); if (!a || !b) return null;
+      const bm = new Map((b.points || []).map((p) => [String(p[0]), Number(p[1])]));
+      let pts = (a.points || []).map((p) => { const d = String(p[0]); const bv = bm.get(d); if (bv == null) return null; const v = fn(Number(p[1]), bv, d); return Number.isFinite(v) ? [parseT(d), d, v] : null; }).filter(Boolean);
+      if (opts.from) pts = pts.filter((p) => p[0] >= parseT(opts.from));
+      if (opts.to) pts = pts.filter((p) => p[0] <= parseT(opts.to));
+      pts.sort((p, q) => p[0] - q[0]); if (pts.length < 2) return null;
+      return { ...sp, pts, order: i, labelZh: sp.labelZh || a.nameZh || sp.keyA, labelEn: sp.labelEn || a.nameEn || sp.keyA, color: sp.color || PALETTE[i % PALETTE.length] };
+    }).filter(Boolean);
+    if (!raw.length) return null;
+    return renderLines(titleZh, titleEn, raw, specs.flatMap((s) => [s.idA, s.idB]), opts);
+  };
+  const barVariant = (titleZh, titleEn, rowsIn, opts = {}) => {
+    const rows = rowsIn.filter((r) => Number.isFinite(Number(r.value))).slice().sort((a, b) => b.value - a.value); if (rows.length < 2) return null;
+    const W = 560, L = 116, R = 96, T = 44, rowH = 26, H = T + rows.length * rowH + 28, pw = W - L - R, mx = Math.max(...rows.map((r) => Math.abs(r.value))) || 1;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    rows.forEach((r, i) => { const yy = T + i * rowH, w = Math.max(2, (Math.abs(r.value) / mx) * pw), col = r.color || PALETTE[i % PALETTE.length]; body += text(L - 8, yy + 14, short(r.labelZh, 8), 10.5, 'currentColor', 'end', 550, 0.86) + rect(L, yy + 2, w, 17, col, 0.86, 4) + text(W - 12, yy + 15, f1(r.value), 10, col, 'end', 650); });
+    body += text(14, H - 9, opts.footer || '数据：见指标页；按最新可得值直接排序，不插值', 8.6, 'currentColor', 'start', 400, 0.5);
+    return { svg: svg(W, H, body, titleZh), labelZh: titleZh, labelEn: titleEn, captionZh: `${opts.period || ''}最高：${rows[0].labelZh} ${f1(rows[0].value)}，最低：${rows.at(-1).labelZh} ${f1(rows.at(-1).value)}${opts.unit ? `（${opts.unit}）` : ''}`, captionEn: `${opts.period || ''}highest: ${rows[0].labelEn || rows[0].labelZh} ${f1(rows[0].value)}, lowest: ${rows.at(-1).labelEn || rows.at(-1).labelZh} ${f1(rows.at(-1).value)}${opts.unit ? ` (${opts.unit})` : ''}`, indicatorIds: opts.indicatorIds || [] };
+  };
+  const latestRows = (id) => (get(id)?.series || []).map((s) => { const p = s.points?.filter((q) => Number.isFinite(Number(q[1]))).at(-1); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]), date: String(p[0]) } : null; }).filter(Boolean);
+  const rowsAt = (id, year) => (get(id)?.series || []).map((s) => { const p = s.points?.find((q) => String(q[0]) === String(year)); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]) } : null; }).filter(Boolean);
+  const C6 = { chn: ['中国', 'China'], usa: ['美国', 'US'], jpn: ['日本', 'Japan'], deu: ['德国', 'Germany'], gbr: ['英国', 'UK'], fra: ['法国', 'France'], ita: ['意大利', 'Italy'], ind: ['印度', 'India'], bra: ['巴西', 'Brazil'], can: ['加拿大', 'Canada'], aus: ['澳大利亚', 'Australia'], esp: ['西班牙', 'Spain'], kor: ['韩国', 'Korea'], mex: ['墨西哥', 'Mexico'], idn: ['印度尼西亚', 'Indonesia'], nld: ['荷兰', 'Netherlands'] };
+
+  // 58 Sovereign debt anatomy
+  {
+    const variants = [];
+    const v1 = multiLine('一般政府总债务：六国（1995Q1–2026Q2，% of GDP）', 'General government gross debt: six economies (1995Q1–2026Q2, % of GDP)', [
+      { id: 'wb-qpsd-gg-debt-gdp', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'wb-qpsd-gg-debt-gdp', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'wb-qpsd-gg-debt-gdp', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'wb-qpsd-gg-debt-gdp', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[0] },
+      { id: 'wb-qpsd-gg-debt-gdp', key: 'ita', labelZh: '意大利', labelEn: 'Italy', color: PALETTE[6] },
+      { id: 'wb-qpsd-gg-debt-gdp', key: 'fra', labelZh: '法国', labelEn: 'France', color: PALETTE[2] }
+    ], { unit: '% of GDP' });
+    if (v1) variants.push({ key: 'gross-debt-six', ...v1 });
+    const v2 = derivedLines('外部债权人持有的一般政府债务占比（派生：外债 %GDP ÷ 总债务 %GDP，六国，%）', 'Share of general government debt held by external creditors (derived: external-creditor debt %GDP ÷ gross debt %GDP, six economies, %)', [
+      { idA: 'wb-qpsd-gg-external-creditors-gdp', idB: 'wb-qpsd-gg-debt-gdp', keyA: 'usa', keyB: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { idA: 'wb-qpsd-gg-external-creditors-gdp', idB: 'wb-qpsd-gg-debt-gdp', keyA: 'jpn', keyB: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { idA: 'wb-qpsd-gg-external-creditors-gdp', idB: 'wb-qpsd-gg-debt-gdp', keyA: 'gbr', keyB: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[0] },
+      { idA: 'wb-qpsd-gg-external-creditors-gdp', idB: 'wb-qpsd-gg-debt-gdp', keyA: 'ita', keyB: 'ita', labelZh: '意大利', labelEn: 'Italy', color: PALETTE[6] },
+      { idA: 'wb-qpsd-gg-external-creditors-gdp', idB: 'wb-qpsd-gg-debt-gdp', keyA: 'can', keyB: 'can', labelZh: '加拿大', labelEn: 'Canada', color: PALETTE[1] },
+      { idA: 'wb-qpsd-gg-external-creditors-gdp', idB: 'wb-qpsd-gg-debt-gdp', keyA: 'aus', keyB: 'aus', labelZh: '澳大利亚', labelEn: 'Australia', color: PALETTE[2] }
+    ], (ext, tot) => tot > 0 ? (ext / tot) * 100 : NaN, { unit: '%', note: '派生比率：仅共同季度、无插值' });
+    if (v2) variants.push({ key: 'external-share-six', ...v2 });
+    const v3 = multiLine('本币计价的一般政府债务：六国（% of GDP，季度）', 'General government debt in domestic currency: six economies (% of GDP, quarterly)', [
+      { id: 'wb-qpsd-gg-domestic-currency-gdp', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'wb-qpsd-gg-domestic-currency-gdp', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[0] },
+      { id: 'wb-qpsd-gg-domestic-currency-gdp', key: 'ita', labelZh: '意大利', labelEn: 'Italy', color: PALETTE[6] },
+      { id: 'wb-qpsd-gg-domestic-currency-gdp', key: 'esp', labelZh: '西班牙', labelEn: 'Spain', color: PALETTE[2] },
+      { id: 'wb-qpsd-gg-domestic-currency-gdp', key: 'bra', labelZh: '巴西', labelEn: 'Brazil', color: PALETTE[1] },
+      { id: 'wb-qpsd-gg-domestic-currency-gdp', key: 'mex', labelZh: '墨西哥', labelEn: 'Mexico', color: PALETTE[5] }
+    ], { unit: '% of GDP' });
+    if (v3) variants.push({ key: 'domestic-currency-six', ...v3 });
+    const v4 = multiLine('对外总债务余额：六国（QEDS，当期美元，季度）', 'Gross external debt position: six economies (QEDS, current USD, quarterly)', [
+      { id: 'wb-qeds-external-debt-usd', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'wb-qeds-external-debt-usd', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[0] },
+      { id: 'wb-qeds-external-debt-usd', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'wb-qeds-external-debt-usd', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'wb-qeds-external-debt-usd', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[1] },
+      { id: 'wb-qeds-external-debt-usd', key: 'ind', labelZh: '印度', labelEn: 'India', color: PALETTE[2] }
+    ], { unit: '美元', note: 'QEDS 16 国；中国序列 2014Q4 起' });
+    if (v4) variants.push({ key: 'external-debt-six', ...v4 });
+    const v5 = multiLine('国际债务证券余额：六国（JEDH/BIS，当期美元，季度，1996Q1–2026Q1）', 'International debt securities outstanding: six economies (JEDH/BIS, current USD, quarterly, 1996Q1–2026Q1)', [
+      { id: 'wb-jedh-intl-debt-securities', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'wb-jedh-intl-debt-securities', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[0] },
+      { id: 'wb-jedh-intl-debt-securities', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'wb-jedh-intl-debt-securities', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'wb-jedh-intl-debt-securities', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[1] },
+      { id: 'wb-jedh-intl-debt-securities', key: 'fra', labelZh: '法国', labelEn: 'France', color: PALETTE[2] }
+    ], { unit: '美元', note: 'JEDH 16 国；BIS 国际债务证券统计' });
+    if (v5) variants.push({ key: 'intl-securities-six', ...v5 });
+    // derived reserves coverage: reserves excl. gold / gross external debt, latest common quarter per country
+    const resRows = []; const resDates = [];
+    for (const s of get('wb-jedh-reserves-ex-gold')?.series || []) {
+      const q = (get('wb-qeds-external-debt-usd')?.series || []).find((x) => x.key === s.key); if (!q) continue;
+      const qm = new Map((q.points || []).map((p) => [String(p[0]), Number(p[1])]));
+      const common = (s.points || []).filter((p) => qm.has(String(p[0])) && qm.get(String(p[0])) > 0);
+      if (!common.length) continue; const p = common.at(-1); const ratio = Number(p[1]) / qm.get(String(p[0])) * 100;
+      if (Number.isFinite(ratio)) { resRows.push({ labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: ratio }); resDates.push(String(p[0])); }
+    }
+    const rs = [...resDates].sort();
+    const v6 = barVariant('国际储备 / 对外总债务：16 国最新共同季度（派生，%）', 'International reserves / gross external debt: 16 economies, latest common quarter (derived, %)', resRows, { period: '最新共同季度 ', unit: '%', indicatorIds: ['wb-jedh-reserves-ex-gold', 'wb-qeds-external-debt-usd'], footer: `派生比率 = 储备（不含黄金）÷ 对外总债务；各国共同季度 ${rs[0] || ''}–${rs.at(-1) || ''}；不插值，见指标页` });
+    if (v6) variants.push({ key: 'reserves-cover-16', ...v6 });
+    const debtRows = latestRows('wb-qpsd-gg-debt-gdp').filter((r) => r.value >= 1);
+    const v7 = barVariant('一般政府总债务最新可得季度：14 国（% of GDP）', 'Latest available general government gross debt: 14 economies (% of GDP)', debtRows, { period: '最新季度 ', unit: '% of GDP', indicatorIds: ['wb-qpsd-gg-debt-gdp'], footer: 'QPSD 13 国（韩国 2024Q4 原始值 0.05 疑为源数据异常，未纳入排行）；各国最新可得季度不同，多数至 2026Q2' });
+    if (v7) variants.push({ key: 'gross-debt-latest-bars', ...v7 });
+    addRoom({
+      slug: 'sovereign-debt-anatomy', titleZh: '主权债务的解剖', titleEn: 'Anatomy of Sovereign Debt',
+      subtitleZh: '一般政府欠了谁、用什么货币、对外欠了多少、手里有多少储备：把 QPSD、QEDS 与 JEDH 三套季度报表放在同一张桌面。',
+      subtitleEn: 'Who holds government debt, in which currency, how much is owed abroad and how large are reserves: QPSD, QEDS and JEDH quarterly tables side by side.',
+      howZh: '图 1：六国一般政府总债务占 GDP（1995Q1–2026Q2）；图 2：外部债权人持有占比（派生比率，六国）；图 3：六国本币计价债务占 GDP；图 4：六国对外总债务余额（QEDS，美元）；图 5：六国国际债务证券余额（JEDH/BIS，美元）；图 6：16 国国际储备/对外总债务最新共同季度（派生，%）；图 7：14 国一般政府总债务最新季度排行。',
+      howEn: 'Chart 1: gross general government debt %GDP for six economies (1995Q1–2026Q2); chart 2: external-creditor share (derived, six economies); chart 3: domestic-currency debt %GDP; chart 4: gross external debt (QEDS, USD); chart 5: international debt securities (JEDH/BIS, USD); chart 6: reserves/gross external debt latest common quarter (derived, 16 economies); chart 7: latest gross debt ranking (14 economies).',
+      methodZh: '原始值来自 World Bank API：QPSD（source 20，DP.DOD.*）、QEDS SDDS（source 22，DT.DOD.*）、JEDH（source 54，Q.*）；季度标签 YYYYQn 转为季度首日（YYYY-01-01/-04-01/-07-01/-10-01）后直接绘制，不插值、不平滑。派生比率：外部债权人占比 = 外部债权人持有的一般政府债务 %GDP ÷ 一般政府总债务 %GDP；储备覆盖率 = 国际储备（不含黄金，JEDH/IMF IFS）÷ 对外总债务（QEDS），按每国两序列最新共同季度对齐后计算；原始 API 响应归档并记 sha256。',
+      methodEn: 'Raw values from World Bank API: QPSD (source 20, DP.DOD.*), QEDS SDDS (source 22, DT.DOD.*), JEDH (source 54, Q.*); quarterly labels YYYYQn mapped to quarter-start dates and plotted directly without interpolation or smoothing. Derived ratios: external-creditor share = external-creditor general government debt %GDP ÷ gross general government debt %GDP; reserve cover = international reserves excl. gold (JEDH/IMF IFS) ÷ gross external debt (QEDS) at each country’s latest common quarter; raw API responses archived with sha256.',
+      limitsZh: ['QPSD 由各国财政部/央行报送，14 国中韩国止于 2024Q4、部分国家 2008 年后才有数据；QEDS 为对外债务总额（不扣对外资产）且按当期美元，汇率重估会影响存量；JEDH 为债权人/市场口径（BIS/IMF CPIS），与 QEDS 债务人口径不可直接视为同一口径；“外部债权人”按债权人居住地，“本币计价”按货币，两者不是同一维度；储备覆盖率只说明缓冲，不是偿债能力结论。', '派生比率基于两套原始序列共同季度对齐，若某国某季缺失则不计算、不插值；本图不是投资或主权风险评估建议。'],
+      limitsEn: ['QPSD is reported by national treasuries/central banks with uneven coverage (Korea ends 2024Q4; several countries start after 2008); QEDS is gross debt (not net of external assets) in current USD and moves with FX valuation; JEDH is creditor/market-based (BIS/IMF CPIS), not identical to debtor-reported QEDS; “external creditors” is by creditor residence while “domestic currency” is by denomination—different dimensions; reserve cover is a buffer indicator, not a solvency verdict.', 'Derived ratios use only common quarters of both raw series; missing quarters are not interpolated; charts are not investment or sovereign-risk advice.'],
+      tags: ['debt', 'quarterly', 'derived', 'lines'], indicatorIds: ['wb-qpsd-gg-debt-gdp', 'wb-qpsd-gg-external-creditors-gdp', 'wb-qpsd-gg-domestic-currency-gdp', 'wb-qeds-external-debt-usd', 'wb-jedh-intl-debt-securities', 'wb-jedh-reserves-ex-gold'], variants
+    });
+  }
+
+  // 59 Climate thermometers
+  {
+    const variants = [];
+    const v1 = multiLine('NOAA NCEI 全球年度温度距平：陆地、海洋与陆地+海洋（1850–2025，°C）', 'NOAA NCEI global annual temperature anomalies: land, ocean and land+ocean (1850–2025, °C)', [
+      { id: 'noaa-ncei-global-temp-anomaly', key: 'land_ocean', labelZh: '陆地+海洋', labelEn: 'Land+ocean', color: PALETTE[0] },
+      { id: 'noaa-ncei-global-temp-anomaly', key: 'land', labelZh: '陆地', labelEn: 'Land', color: PALETTE[6] },
+      { id: 'noaa-ncei-global-temp-anomaly', key: 'ocean', labelZh: '海洋', labelEn: 'Ocean', color: PALETTE[3] }
+    ], { unit: '°C', note: '基准 1901–2000；NOAA NCEI' });
+    if (v1) variants.push({ key: 'noaa-three-series', ...v1 });
+    // baseline-rebased NOAA vs NASA GISTEMP (1880–2025, common 1901–2000 baseline derived)
+    {
+      const noaa = (get('noaa-ncei-global-temp-anomaly')?.series || []).find((x) => x.key === 'land_ocean');
+      const nasa = (get('nasa-temperature-anomaly')?.series || []).find((x) => x.key === 'world') || get('nasa-temperature-anomaly')?.series?.[0];
+      if (noaa && nasa) {
+        const nasaMap = new Map(nasa.points.map((p) => [String(p[0]), Number(p[1])]));
+        const base = []; for (let y = 1901; y <= 2000; y++) { const v = nasaMap.get(String(y)); if (Number.isFinite(v)) base.push(v); }
+        const nasaMean = base.reduce((a, b) => a + b, 0) / Math.max(1, base.length);
+        const noaaMap = new Map(noaa.points.map((p) => [String(p[0]), Number(p[1])]));
+        const raw = [
+          { labelZh: 'NOAA NCEI', labelEn: 'NOAA NCEI', color: PALETTE[0], pts: [] },
+          { labelZh: 'NASA GISTEMP（重基准）', labelEn: 'NASA GISTEMP (rebased)', color: PALETTE[3], pts: [] }
+        ];
+        for (let y = 1880; y <= 2025; y++) {
+          const ny = noaaMap.get(String(y)); const gy = nasaMap.get(String(y));
+          if (Number.isFinite(ny)) raw[0].pts.push([Date.UTC(y, 0, 1), String(y), ny]);
+          if (Number.isFinite(gy)) raw[1].pts.push([Date.UTC(y, 0, 1), String(y), gy - nasaMean]);
+        }
+        const vv = renderLines('NOAA NCEI vs NASA GISTEMP：统一到 1901–2000 基准的全球温度距平（1880–2025，°C，派生）', 'NOAA NCEI vs NASA GISTEMP: global temperature anomalies on a common 1901–2000 baseline (1880–2025, °C, derived)', raw, ['noaa-ncei-global-temp-anomaly', 'nasa-temperature-anomaly'], { unit: '°C', note: 'NASA 值减去其 1901–2000 均值以对齐 NOAA 基准' });
+        if (vv) variants.push({ key: 'noaa-vs-nasa-rebased', ...vv });
+      }
+    }
+    const v3 = barVariant('2025 年温度距平：陆地、全球（陆地+海洋）与海洋（NOAA NCEI，°C）', '2025 temperature anomalies: land, global (land+ocean) and ocean (NOAA NCEI, °C)', (get('noaa-ncei-global-temp-anomaly')?.series || []).map((s) => { const p = s.points.find((q) => String(q[0]) === '2025'); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]) } : null; }).filter(Boolean), { period: '2025 ', unit: '°C', indicatorIds: ['noaa-ncei-global-temp-anomaly'], footer: '数据：NOAA NCEI Climate at a Glance；基准 1901–2000；2025 为当前发布版年度值' });
+    if (v3) variants.push({ key: 'anomaly-2025-bars', ...v3 });
+    {
+      const s = (get('noaa-ncei-global-temp-anomaly')?.series || []).find((x) => x.key === 'land_ocean');
+      if (s) {
+        const pts = s.points.map((p) => [Number(p[0]), Number(p[1])]).filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]);
+        const raw = { labelZh: '十年滑动平均', labelEn: '10-year trailing mean', color: PALETTE[0], pts: [] };
+        for (let i = 9; i < pts.length; i++) { const win = pts.slice(i - 9, i + 1); if (win.every((p) => Number.isFinite(p[1]))) { const avg = win.reduce((a, p) => a + p[1], 0) / 10; raw.pts.push([Date.UTC(win.at(-1)[0], 0, 1), String(win.at(-1)[0]), avg]); } }
+        const v4 = renderLines('全球陆地+海洋温度距平：十年滑动平均（NOAA NCEI，1859–2025，°C，派生）', 'Global land+ocean temperature anomaly: 10-year trailing mean (NOAA NCEI, 1859–2025, °C, derived)', [raw], ['noaa-ncei-global-temp-anomaly'], { unit: '°C', note: '派生：每点为截至该年的 10 个年度值算术平均；不插值' });
+        if (v4) variants.push({ key: 'ten-year-mean', ...v4 });
+      }
+    }
+    addRoom({
+      slug: 'climate-thermometers', titleZh: '地球的三种体温', titleEn: 'Three Thermometers for One Planet',
+      subtitleZh: '陆地、海洋与全球的年度温度距平，以及把 NOAA NCEI 与 NASA GISTEMP 对齐到同一 1901–2000 基准后的对照。',
+      subtitleEn: 'Annual land, ocean and global temperature anomalies—and NOAA NCEI compared with NASA GISTEMP after rebasing both to the 1901–2000 baseline.',
+      howZh: '图 1：NOAA NCEI 全球陆地+海洋、陆地、海洋年度温度距平（1850–2025）；图 2：NOAA NCEI 与 NASA GISTEMP 统一到 1901–2000 基准后的对照（1880–2025，派生）；图 3：2025 年陆地、全球、海洋温度距平；图 4：全球陆地+海洋温度距平的十年滑动平均（派生）。',
+      howEn: 'Chart 1: NOAA NCEI annual land+ocean, land and ocean anomalies (1850–2025); chart 2: NOAA NCEI vs NASA GISTEMP on a common 1901–2000 baseline (1880–2025, derived); chart 3: 2025 land, global and ocean anomalies; chart 4: 10-year trailing mean of the global land+ocean anomaly (derived).',
+      methodZh: '图 1/3：NOAA NCEI Climate at a Glance 三组年度 CSV 原始距平值（基准 1901–2000，°C），不插值；图 2（派生）：NASA GISTEMP 原序列基准为 1951–1980，本图计算其 1901–2000 年均值并从每个年度值中减去，使两序列同为 1901–2000 基准后按共同年份叠加；图 4（派生）：对 NOAA 陆地+海洋年度距平取截至该年的 10 个年度值简单算术平均（首个完整十年为 1859）。所有原始 CSV 归档并记 sha256。',
+      methodEn: 'Charts 1/3: raw annual anomalies from three NOAA NCEI Climate at a Glance CSV endpoints (1901–2000 baseline, °C), no interpolation; chart 2 (derived): NASA GISTEMP is originally on a 1951–1980 baseline, so its 1901–2000 mean is computed and subtracted from each annual value to put both series on the 1901–2000 baseline before overlaying common years; chart 4 (derived): simple arithmetic mean of the latest 10 annual NOAA land+ocean values ending in each year (first complete window ends 1859). Raw CSVs archived with sha256.',
+      limitsZh: ['NOAA NCEI 与 NASA GISTEMP 使用不同陆地台站处理、海洋再分析（ERSST）与插值方法，基准对齐只便于同图比较，不消除方法差异；19 世纪海洋观测稀疏、早期不确定性大；2025 为当前发布版年度值，后续会修订；十年滑动平均滞后于拐点；陆地升温快于海洋主要反映热容量差异；不用于局地气候或单年事件归因。'],
+      limitsEn: ['NOAA NCEI and NASA GISTEMP use different land-station processing, ocean reanalyses (ERSST) and interpolation methods; baseline rebasing only aids visual comparison and does not remove method differences; 19th-century ocean observations are sparse with larger early uncertainty; 2025 annual values are current-release and subject to revision; the 10-year mean lags turning points; faster land warming mainly reflects heat capacity; not for local climate or single-event attribution.'],
+      tags: ['climate', 'temperature', 'derived', 'lines'], indicatorIds: ['noaa-ncei-global-temp-anomaly', 'nasa-temperature-anomaly'], variants
+    });
+  }
+
+  // 60 Consumption carbon bill
+  {
+    const variants = [];
+    const six = [['chn', '中国', 'China'], ['usa', '美国', 'US'], ['ind', '印度', 'India'], ['deu', '德国', 'Germany'], ['gbr', '英国', 'UK'], ['jpn', '日本', 'Japan']];
+    const v1 = multiLine('人均消费端 CO₂ 排放：六国（1990–2024，吨/人/年）', 'Per capita consumption-based CO₂ emissions: six economies (1990–2024, tonnes/person/yr)', six.map(([key, zh, en], i) => ({ id: 'owid-consumption-co2-per-capita', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { from: '1990', to: '2024', unit: '吨/人/年', note: 'OWID/GCP 消费端；1990–2024 共同年份' });
+    if (v1) variants.push({ key: 'consumption-six', ...v1 });
+    const v2 = multiLine('人均生产端（领土）CO₂ 排放：六国（1990–2024，吨/人/年）', 'Per capita territorial CO₂ emissions: six economies (1990–2024, tonnes/person/yr)', six.map(([key, zh, en], i) => ({ id: 'owid-territorial-co2-per-capita', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { from: '1990', to: '2024', unit: '吨/人/年', note: 'OWID/GCP 领土端；与消费端同源同口径' });
+    if (v2) variants.push({ key: 'territorial-six', ...v2 });
+    const v3 = derivedLines('净进口碳：人均消费端 − 人均领土端 CO₂（六国，1990–2024，吨/人/年，派生）', 'Net imported carbon: consumption-based minus territorial CO₂ per capita (six economies, 1990–2024, tonnes/person/yr, derived)', six.map(([key, zh, en], i) => ({ idA: 'owid-consumption-co2-per-capita', idB: 'owid-territorial-co2-per-capita', keyA: key, keyB: key, labelZh: zh, labelEn: en, color: PALETTE[i] })), (cons, terr) => cons - terr, { from: '1990', to: '2024', unit: '吨/人/年', note: '派生：共同年份；正=净进口碳，负=净出口碳' });
+    if (v3) variants.push({ key: 'net-imported-carbon-six', ...v3 });
+    const v4 = barVariant('2024 年人均消费端 CO₂ 排放：16 国（吨/人/年）', 'Consumption-based CO₂ emissions per capita in 2024: 16 economies (tonnes/person/yr)', rowsAt('owid-consumption-co2-per-capita', 2024), { period: '2024 ', unit: '吨/人/年', indicatorIds: ['owid-consumption-co2-per-capita'], footer: '数据：OWID / Global Carbon Budget 2026；化石燃料与工业 CO₂，不含土地利用变化' });
+    if (v4) variants.push({ key: 'consumption-2024-bars', ...v4 });
+    addRoom({
+      slug: 'consumption-carbon-bill', titleZh: '消费的碳账单', titleEn: 'The Consumption Carbon Bill',
+      subtitleZh: '生产地排的碳 vs 最终消费的碳：16 国消费端与领土端人均 CO₂，以及两者之差所代表的净进口碳。',
+      subtitleEn: 'Carbon emitted where goods are made vs where they are consumed: consumption-based and territorial CO₂ per capita for 16 economies, and the net-imported carbon gap.',
+      howZh: '图 1：六国人均消费端 CO₂（1990–2024）；图 2：六国人均生产端（领土）CO₂（1990–2024）；图 3：净进口碳 = 人均消费端 − 人均领土端（六国，派生）；图 4：2024 年 16 国人均消费端 CO₂ 排行。',
+      howEn: 'Chart 1: consumption-based CO₂ per capita for six economies (1990–2024); chart 2: territorial CO₂ per capita for six economies (1990–2024); chart 3: net imported carbon = consumption-based minus territorial per capita (six economies, derived); chart 4: 2024 consumption-based CO₂ per capita ranking for 16 economies.',
+      methodZh: '原始 CSV：OWID grapher consumption-co2-per-capita.csv、co2-emissions-per-capita.csv（Global Carbon Budget 2026；均仅化石燃料与工业 CO₂，不含土地利用变化；国际航空与航运仅计入全球总量）；取 16 国序列 1990–2024 共同年份，不插值。派生：净进口碳 = 消费端人均 − 领土端人均（同年同国直接相减；正值表示净进口碳、负值表示净出口碳）。原始 CSV 归档并记 sha256。',
+      methodEn: 'Raw CSVs: OWID grapher consumption-co2-per-capita.csv and co2-emissions-per-capita.csv (Global Carbon Budget 2026; both fossil-fuel and industry CO₂ only, excluding land-use change; international aviation and shipping only in the global total); 16 economies over common 1990–2024 years, no interpolation. Derived net imported carbon = consumption-based minus territorial per capita for the same country-year (positive = net importer, negative = net exporter). Raw CSVs archived with sha256.',
+      limitsZh: ['消费端排放通过多区域投入产出模型把贸易隐含排放重新分配到消费地，模型、贸易数据与年度版本修订会改变历史值；领土端为统计核算值；两者之差是“净进口碳”的近似，不等同于碳泄漏因果归因；均不含土地利用变化；2024 为当前最新年，后续可能修订；人均分母为多来源人口估计。'],
+      limitsEn: ['Consumption-based emissions reallocate trade-embodied emissions to consumers via multi-regional input-output models; model, trade data and annual revisions change history; territorial values are statistical accounts; the gap approximates net imported carbon, not causal carbon-leakage attribution; both exclude land-use change; 2024 is the latest year and may be revised; per-capita denominators use multi-source population estimates.'],
+      tags: ['carbon', 'trade', 'derived', 'lines'], indicatorIds: ['owid-consumption-co2-per-capita', 'owid-territorial-co2-per-capita', 'owid-consumption-co2'], variants
+    });
+  }
+
+  // 61 Exporter churn
+  {
+    const variants = [];
+    const v1 = multiLine('出口商数量：四个有数据的国家（EDB，家）', 'Number of exporters: four economies with data (EDB, firms)', [
+      { id: 'wb-edb-exporters', key: 'bra', labelZh: '巴西', labelEn: 'Brazil', color: PALETTE[1] },
+      { id: 'wb-edb-exporters', key: 'mex', labelZh: '墨西哥', labelEn: 'Mexico', color: PALETTE[5] },
+      { id: 'wb-edb-exporters', key: 'esp', labelZh: '西班牙', labelEn: 'Spain', color: PALETTE[2] },
+      { id: 'wb-edb-exporters', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] }
+    ], { unit: '家', note: 'EDB 4 国；年份覆盖不一（1997–2014）' });
+    if (v1) variants.push({ key: 'exporters-four', ...v1 });
+    const v2 = multiLine('巴西出口企业的进入与退出（EDB，1998–2014，家）', 'Brazilian exporter entrants and exiters (EDB, 1998–2014, firms)', [
+      { id: 'wb-edb-entrants', key: 'bra', labelZh: '新进入', labelEn: 'Entrants', color: PALETTE[0] },
+      { id: 'wb-edb-exiters', key: 'bra', labelZh: '退出', labelEn: 'Exiters', color: PALETTE[6] }
+    ], { unit: '家', note: 'EDB；巴西为覆盖最长国家' });
+    if (v2) variants.push({ key: 'brazil-entry-exit', ...v2 });
+    const v3 = derivedLines('净进入出口商：新进入 − 退出（四国，家，派生）', 'Net exporter entry: entrants minus exiters (four economies, firms, derived)', [
+      { idA: 'wb-edb-entrants', idB: 'wb-edb-exiters', keyA: 'bra', keyB: 'bra', labelZh: '巴西', labelEn: 'Brazil', color: PALETTE[1] },
+      { idA: 'wb-edb-entrants', idB: 'wb-edb-exiters', keyA: 'mex', keyB: 'mex', labelZh: '墨西哥', labelEn: 'Mexico', color: PALETTE[5] },
+      { idA: 'wb-edb-entrants', idB: 'wb-edb-exiters', keyA: 'esp', keyB: 'esp', labelZh: '西班牙', labelEn: 'Spain', color: PALETTE[2] },
+      { idA: 'wb-edb-entrants', idB: 'wb-edb-exiters', keyA: 'deu', keyB: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] }
+    ], (ent, exit) => ent - exit, { unit: '家', note: '派生：同年份进入 − 退出；不插值' });
+    if (v3) variants.push({ key: 'net-entry-four', ...v3 });
+    addRoom({
+      slug: 'exporter-dynamics', titleZh: '出口商的进退', titleEn: 'Exporter Turnover',
+      subtitleZh: '谁在走向世界市场，谁在退出：世界银行 EDB 的海关级出口企业进入、退出与存量（仅 4 个有数据国家，1997–2014）。',
+      subtitleEn: 'Who enters world markets and who leaves: World Bank EDB customs-based exporter entry, exit and stocks for the four economies with data (1997–2014).',
+      howZh: '图 1：巴西、墨西哥、西班牙、德国出口商数量（EDB，家）；图 2：巴西新进入与退出出口商数量（1998–2014）；图 3：净进入 = 新进入 − 退出（四国，派生）。',
+      howEn: 'Chart 1: exporter counts for Brazil, Mexico, Spain and Germany (EDB, firms); chart 2: Brazilian entrant and exiter counts (1998–2014); chart 3: net entry = entrants minus exiters (four economies, derived).',
+      methodZh: 'World Bank Exporter Dynamics Database（API source 30）：A1 出口商数量、A2 新进入、A3 退出，原始年度值，按国家序列直接绘制、不插值；派生净进入 = A2 − A3（同年同国）。每个指标原始 API 响应归档并记 sha256。',
+      methodEn: 'World Bank Exporter Dynamics Database (API source 30): A1 exporters, A2 entrants, A3 exiters, raw annual values plotted by country without interpolation; derived net entry = A2 − A3 for the same country-year. Raw API responses archived with sha256.',
+      limitsZh: ['本快照 16 国中仅 4 国返回数据（巴西 1997–2014、墨西哥 2000–2012、西班牙 2005–2014、德国 2009–2012 仅 4 年）；出口企业识别依赖海关数据库与统计门槛，跨国水平不可直接比较；“退出”不等于企业倒闭，可能只是当年无出口记录；EDB 不再更新至近年。'],
+      limitsEn: ['Only 4 of 16 economies return data (Brazil 1997–2014; Mexico 2000–2012; Spain 2005–2014; Germany 2009–2012, 4 years); exporter identification depends on customs databases and thresholds so cross-country levels are not directly comparable; “exit” is not firm closure—it may just mean no exports that year; EDB is not updated to recent years.'],
+      tags: ['trade', 'firms', 'derived', 'lines'], indicatorIds: ['wb-edb-exporters', 'wb-edb-entrants', 'wb-edb-exiters'], variants
+    });
+  }
+
+  // 62 Remittance cost (receiving side)
+  {
+    const variants = [];
+    const six = [['chn', '中国', 'China'], ['ind', '印度', 'India'], ['bra', '巴西', 'Brazil'], ['mex', '墨西哥', 'Mexico'], ['idn', '印度尼西亚', 'Indonesia'], ['kor', '韩国', 'Korea']];
+    const v1 = multiLine('向该国汇款的交易成本：六国接收端平均（RPW，2011Q1–2020Q3，%）', 'Average cost of sending remittances to a country: six receiving economies (RPW, 2011Q1–2020Q3, %)', six.map(([key, zh, en], i) => ({ id: 'wb-rpw-recv-cost', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '%', note: 'World Bank RPW 接收端；韩国仅 2011–2012' });
+    if (v1) variants.push({ key: 'reception-cost-six', ...v1 });
+    const v2 = barVariant('向该国汇款的交易成本最新值：六个接收国（RPW，%）', 'Latest remittance cost to country: six receiving economies (RPW, %)', latestRows('wb-rpw-recv-cost'), { period: '最新值 ', unit: '%', indicatorIds: ['wb-rpw-recv-cost'], footer: 'World Bank RPW 接收端；多数国家 2020Q3，韩国为 2012Q3；序列已止于 2020' });
+    if (v2) variants.push({ key: 'reception-cost-latest-bars', ...v2 });
+    addRoom({
+      slug: 'remittance-price-receiving', titleZh: '汇款的价格：接收端', titleEn: 'The Price of Sending Money Home',
+      subtitleZh: '把 100 美元汇到一个国家平均要花多少比例？World Bank Remittance Prices Worldwide 接收端口径的六国季度序列。',
+      subtitleEn: 'What share of a remittance is eaten by fees on the receiving-country side? World Bank RPW receiving-side quarterly series for six economies.',
+      howZh: '图 1：六国接收端平均汇款成本（2011Q1–2020Q3，%）；图 2：六国最新可得成本排行（多数 2020Q3，韩国 2012Q3）。',
+      howEn: 'Chart 1: average remittance cost to six receiving economies (2011Q1–2020Q3, %); chart 2: latest available cost ranking (2020Q3 for most; Korea 2012Q3).',
+      methodZh: 'World Bank Remittance Prices Worldwide 指标 SI.RMT.COST.IB.ZS（API source 77）原始季度值，季度标签转为季度首日；按国家序列直接绘制，不插值；接收端成本为各汇款走廊与渠道的简单平均（占汇款金额 %），未按汇款量加权。原始 API 响应归档并记 sha256。',
+      methodEn: 'Raw quarterly values of World Bank Remittance Prices Worldwide indicator SI.RMT.COST.IB.ZS (API source 77), quarter labels mapped to quarter-start dates; plotted by country without interpolation; receiving-side cost is a simple average across corridors/providers (% of amount sent), not volume-weighted. Raw API response archived with sha256.',
+      limitsZh: ['16 国中仅 6 国返回数据，序列止于 2020Q3（韩国仅 4 个季度到 2012Q3），是旧版汇总而非当前汇款成本；简单平均不反映各走廊汇款量权重，也不含非正规渠道；与“发送端”成本（worldbank-rws）方向不同；不能用于当前汇款成本判断。'],
+      limitsEn: ['Only 6 of 16 economies have data and the series ends in 2020Q3 (Korea only 4 quarters to 2012Q3); it is the legacy aggregate, not current remittance costs; the simple average ignores corridor volumes and excludes informal channels; differs in direction from the sending-side indicator (worldbank-rws); not for current cost judgments.'],
+      tags: ['remittances', 'money', 'quarterly', 'lines'], indicatorIds: ['wb-rpw-recv-cost'], variants
+    });
+  }
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };
