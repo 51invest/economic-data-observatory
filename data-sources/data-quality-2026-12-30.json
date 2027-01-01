@@ -1,11 +1,11 @@
 {
   "summary": {
-    "checkedAt": "2027-01-01T09:13:46.906Z",
+    "checkedAt": "2027-01-01T09:47:58.577Z",
     "snapshotDate": "2026-12-30",
-    "indicators": 1601,
+    "indicators": 1603,
     "sources": 101,
-    "series": 6284,
-    "points": 479432,
+    "series": 6296,
+    "points": 481076,
     "emptySeries": 0,
     "nullValues": 38,
     "nonFiniteValues": 0,
@@ -19,7 +19,7 @@
     "byFrequency": {
       "daily": 26,
       "weekly": 9,
-      "monthly": 151,
+      "monthly": 153,
       "annual": 1405,
       "quarterly": 10
     },
@@ -28,7 +28,7 @@
       "data/snapshots/2026-12-31/indicators.json": 79,
       "data/snapshots/2026-12-29/indicators.json": 1425,
       "data/snapshots/2026-12-30/indicators.json": 68,
-      "data/snapshots/2027-01-01/indicators.json": 21
+      "data/snapshots/2027-01-01/indicators.json": 23
     },
     "topSources": {
       "worldbank-wdi": 1113,
@@ -63,7 +63,7 @@
     ],
     "licenseReview": {
       "sources": 101,
-      "indicators": 1601,
+      "indicators": 1603,
       "reviewStatus": {
         "verified-standard": 73,
         "watch": 21,
@@ -88,10 +88,10 @@
       ]
     },
     "ledgerCrossCheck": {
-      "indicators": 1601,
+      "indicators": 1603,
       "sources": 101,
-      "series": 6284,
-      "points": 479432
+      "series": 6296,
+      "points": 481076
     }
   },
   "errors": [],
@@ -12574,6 +12574,18 @@
       "series": 10,
       "points": 4572,
       "latest": "2026-10"
+    },
+    "wikimedia-econ-attention-en-2": {
+      "ok": true,
+      "series": 6,
+      "points": 822,
+      "latest": "2026-11"
+    },
+    "wikimedia-econ-attention-zh-2": {
+      "ok": true,
+      "series": 6,
+      "points": 822,
+      "latest": "2026-11"
     }
   }
 }

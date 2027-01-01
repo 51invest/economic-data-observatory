@@ -1,19 +1,19 @@
 {
   "schema": "refresh-cadence/v1",
-  "generatedAt": "2027-01-01T09:07:54.641Z",
+  "generatedAt": "2027-01-01T09:44:45.440Z",
   "snapshotId": "2027-01-01",
   "note": "建议更新节律按每个来源所含指标的最高原始频率（daily > weekly > monthly > quarterly > annual）推导，用于安排日常手动批次、避免对年频来源反复抓取；不改变任何数据值。",
   "basis": {
     "sourceCount": 101,
-    "indicatorCount": 1601,
-    "seriesCount": 6284,
-    "pointsCount": 479432,
+    "indicatorCount": 1603,
+    "seriesCount": 6296,
+    "pointsCount": 481076,
     "rule": "highest native frequency of indicators in the source"
   },
   "nativeFrequencyTotals": {
     "daily": 26,
     "weekly": 9,
-    "monthly": 151,
+    "monthly": 153,
     "annual": 1405,
     "quarterly": 10
   },
@@ -192,9 +192,9 @@
       "en": "Monthly",
       "order": 3,
       "sources": 29,
-      "indicators": 159,
-      "series": 379,
-      "points": 106757,
+      "indicators": 161,
+      "series": 391,
+      "points": 108401,
       "sourceIds": [
         "bls",
         "eurostat",
@@ -206,6 +206,7 @@
         "bundesbank",
         "nasa-power",
         "statcan",
+        "wikimedia",
         "boj",
         "census",
         "rba",
@@ -216,7 +217,6 @@
         "oecd",
         "prism",
         "umich",
-        "wikimedia",
         "boe",
         "cbs-nl",
         "fao-fpi",
@@ -1017,6 +1017,29 @@
       "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
     },
     {
+      "sourceId": "wikimedia",
+      "publisher": "Wikimedia Foundation",
+      "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
+      "indicatorCount": 4,
+      "seriesCount": 24,
+      "pointsCount": 3288,
+      "frequencies": [
+        "monthly"
+      ],
+      "latestObservation": "2026-11",
+      "licenseName": "CC0 1.0 Public Domain Dedication",
+      "licenseReview": "verified-standard",
+      "usePermitted": "yes",
+      "recommendedCadence": "monthly",
+      "recommendedCadenceZh": "每月",
+      "recommendedCadenceEn": "Monthly",
+      "mixedFrequency": false,
+      "reasonZh": "全部为每月指标（月度）",
+      "reasonEn": "All indicators are monthly (monthly)",
+      "suggestedActionZh": "放入每月批次；等官方月报发布后再跑，避免月初空跑",
+      "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
+    },
+    {
       "sourceId": "boj",
       "publisher": "Bank of Japan",
       "datasetName": "Bank of Japan Time-Series Data Search API (v1): Corporate Goods Price Index (PR01), Services Producer Price Index (PR02), Balance of Payments (BP01)",
@@ -1238,29 +1261,6 @@
       "licenseName": "FRED citation terms (third-party series)",
       "licenseReview": "watch",
       "usePermitted": "conditional",
-      "recommendedCadence": "monthly",
-      "recommendedCadenceZh": "每月",
-      "recommendedCadenceEn": "Monthly",
-      "mixedFrequency": false,
-      "reasonZh": "全部为每月指标（月度）",
-      "reasonEn": "All indicators are monthly (monthly)",
-      "suggestedActionZh": "放入每月批次；等官方月报发布后再跑，避免月初空跑",
-      "suggestedActionEn": "Run in the monthly batch after official monthly releases to avoid empty early-month runs"
-    },
-    {
-      "sourceId": "wikimedia",
-      "publisher": "Wikimedia Foundation",
-      "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
-      "indicatorCount": 2,
-      "seriesCount": 12,
-      "pointsCount": 1644,
-      "frequencies": [
-        "monthly"
-      ],
-      "latestObservation": "2026-11",
-      "licenseName": "CC0 1.0 Public Domain Dedication",
-      "licenseReview": "verified-standard",
-      "usePermitted": "yes",
       "recommendedCadence": "monthly",
       "recommendedCadenceZh": "每月",
       "recommendedCadenceEn": "Monthly",

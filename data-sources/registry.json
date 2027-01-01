@@ -26,7 +26,7 @@
     {
       "date": "2027-01-01",
       "file": "data/snapshots/2027-01-01/indicators.json",
-      "sha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5"
+      "sha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646"
     }
   ],
   "sourceReadme": "data-sources/README.md",
@@ -1794,7 +1794,7 @@
       "apiEndpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/",
       "termsCheckedAt": "2026-12-29",
       "licenseStatus": "cleared",
-      "indicatorCount": 2
+      "indicatorCount": 4
     },
     {
       "sourceId": "hm-land-registry",
@@ -77220,7 +77220,7 @@
         "From 2024 values are UN medium-variant projections, not facts; sensitive to fertility, mortality, migration assumptions and revisions; national averages hide subnational variation."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
       "rawSha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
       "provenanceFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
@@ -77266,7 +77266,7 @@
         "Post-2023 is projected; period life expectancy is not an individual forecast; pandemics, wars and health shifts can deviate from projections."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
       "rawSha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
       "provenanceFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
@@ -77312,7 +77312,7 @@
         "Post-2023 projected; some low-income countries rely on models/surveys; registration completeness and definition differences affect comparability."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
       "rawSha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
       "provenanceFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
@@ -77358,7 +77358,7 @@
         "Migration is one of the weakest demographic components; border definitions, refugee classification and year-to-year swings create large uncertainty; post-2023 is an assumption."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
       "rawSha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
       "provenanceFile": "data/raw/2026-12-30/unwpp-WPP2024_Demographic_Indicators_Medium.csv.gz",
@@ -77404,7 +77404,7 @@
         "Capacity is year-end nameplate, not capacity factor or availability; World/EU are aggregate regions; some values are estimates or revised; Ember data are CC BY 4.0 with attribution."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2026-12-30/ember-yearly-electricity-2026.csv",
       "rawSha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
       "provenanceFile": "data/raw/2026-12-30/ember-yearly-electricity-2026.csv",
@@ -77450,7 +77450,7 @@
         "Direct power-generation CO2e only; excludes lifecycle, methane and upstream emissions; Clean = renewables + nuclear, Fossil = fossil fuels; World/EU aggregates; 2025 is latest-year estimate subject to revision; CC BY 4.0."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2026-12-30/ember-yearly-electricity-2026.csv",
       "rawSha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
       "provenanceFile": "data/raw/2026-12-30/ember-yearly-electricity-2026.csv",
@@ -77496,7 +77496,7 @@
         "HDI is UNDP’s composite with its own weights and cap/floor; averages hide within-country inequality (see IHDI); 2025 values remain subject to revision; no World aggregate row."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
       "rawSha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
       "provenanceFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
@@ -77542,7 +77542,7 @@
         "Period indicator, not an individual forecast; historical values revise across editions; national averages hide regional and group gaps."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
       "rawSha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
       "provenanceFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
@@ -77588,7 +77588,7 @@
         "A mechanical projection of current enrolment/grade patterns, not a forecast; affected by school-system structure, repetition and definitions; high years can coexist with quality mismatch."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
       "rawSha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
       "provenanceFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
@@ -77634,7 +77634,7 @@
         "Converts qualifications into years and does not measure learning quality/skills; ageing and mortality affect the 25+ average; some countries rely on survey estimates."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
       "rawSha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
       "provenanceFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
@@ -77680,7 +77680,7 @@
         "PPP conversions and GNI measurement carry errors and frequent revisions; per-capita values hide inequality; dollars are 2017 prices."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
       "rawSha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
       "provenanceFile": "data/raw/2027-01-01/undp-hdr-composite-indices-time-series.csv",
@@ -77726,7 +77726,7 @@
         "Nominal index, not inflation-adjusted; based on international quotations and trade weights, not domestic retail prices; weights/base period are FAO-set; latest months are provisional and revised; 2026-11 is the latest full month at retrieval."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/fao-food-price-index-monthly.csv",
       "rawSha256": "9e18f4614b8fc917264809c0a2f697b7758d96de78105d8642d1faf0964fcd81",
       "provenanceFile": "data/raw/2027-01-01/fao-food-price-index-monthly.csv",
@@ -77772,7 +77772,7 @@
         "Annual series: UNHCR publishes end-year data in June and mid-year data in December; history is revised; IDP figures include partner (IDMC) estimates; some countries missing or non-reporting; global totals are the official API aggregate, not our sum."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/unhcr-world.json",
       "rawSha256": "3f6bf9fdd85492e9f829fd2ae48e97beec5f269a3f68b15c044b7f12464fd2ac",
       "provenanceFile": "data/raw/2027-01-01/unhcr-world.json",
@@ -77818,7 +77818,7 @@
         "Asylum-country definitions and registration completeness differ; Türkiye’s temporary protection population is included in UNHCR figures; 2025 is latest available; revised each June/December; excludes IDPs."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/unhcr-refugees-hosted.json",
       "rawSha256": "ad69cfbf25aa78f77f349af7bcd7314aa6c1a8eef27cb2016c962fed8629ff40",
       "provenanceFile": "data/raw/2027-01-01/unhcr-refugees-hosted.json",
@@ -77864,7 +77864,7 @@
         "Only registered refugees who crossed borders; excludes IDPs; some origins missing or non-reporting in some years; 2025 is latest available; history is revised."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/unhcr-refugees-origin.json",
       "rawSha256": "30d966be08113454830677b49c4c32b30a72cd89088a1ccbc23dbcc8fdd84bf2",
       "provenanceFile": "data/raw/2027-01-01/unhcr-refugees-origin.json",
@@ -77910,7 +77910,7 @@
         "Keyword search matches title/abstract, not a strict field classification; OpenAlex backfills and deduplicates over time, revising history; cross-year comparability affected by coverage growth; CC0."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/openalex-economics-papers.json",
       "rawSha256": "99c3800e0250962c5ce4a76a7eb5bda91b75f66b1725a3342726dc9d86e336b7",
       "provenanceFile": "data/raw/2027-01-01/openalex-economics-papers.json",
@@ -77956,7 +77956,7 @@
         "Keyword search matches title/abstract, not a strict field classification; OpenAlex backfills and deduplicates over time, revising history; cross-year comparability affected by coverage growth; CC0."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/openalex-climate-papers.json",
       "rawSha256": "5450648800a5945e5c50552ada7aac22af9039b00047b5562eea2752fb0bd30c",
       "provenanceFile": "data/raw/2027-01-01/openalex-climate-papers.json",
@@ -78002,7 +78002,7 @@
         "Keyword search matches title/abstract, not a strict field classification; OpenAlex backfills and deduplicates over time, revising history; cross-year comparability affected by coverage growth; CC0."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/openalex-inequality-papers.json",
       "rawSha256": "439e2470e67abc3cdfb4a60a05c0a75847cd15a6e1ecb6541936310472be248f",
       "provenanceFile": "data/raw/2027-01-01/openalex-inequality-papers.json",
@@ -78048,7 +78048,7 @@
         "Netherlands only; survey balance values, not actual spending; annual revisions cover the latest two years; historical vs provisional vintages differ (see CBS table notes)."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/cbs-83693NED-consumer-confidence.json",
       "rawSha256": "3f41a24a543491a264c0d6823e193cf02686b071de2e36b9078465e8f1cef6fc",
       "provenanceFile": "data/raw/2027-01-01/cbs-83693NED-consumer-confidence.json",
@@ -78094,7 +78094,7 @@
         "Monthly frequency may smooth intra-month moves; SNB policy rate and Libor target range definitions differ and are not spliced; Fed range bounds and three ECB rates are shown separately; SNB compiles the series, official central-bank announcements prevail."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/snb-key-interest-rates.json",
       "rawSha256": "6a99c7e5055b568a683a8d56a3607fbadf0ab64229833729ccd0765ea00750dc",
       "provenanceFile": "data/raw/2027-01-01/snb-key-interest-rates.json",
@@ -78140,11 +78140,103 @@
         "Start years differ (EU27 from Jan 2000; France/Italy/Sweden/Netherlands from Jan 1983; Germany from Jan 1991; latest months differ across countries, mostly Oct/Nov 2026); Eurostat harmonises SA but monthly estimates are revised; cross-country comparability still depends on definitions and policies."
       ],
       "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
-      "snapshotSha256": "34cbf7be59039c053b559337caa4b9e815adf0efa9793983b8c0551ee07ec0c5",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
       "rawFile": "data/raw/2027-01-01/eurostat-une_rt_m-monthly-unemployment.json",
       "rawSha256": "bcc062ca208f8b2a817a4a07ef204389c7a8938f125dfbeea6489bfcd337dccf",
       "provenanceFile": "data/raw/2027-01-01/eurostat-une_rt_m-monthly-unemployment.json",
       "provenanceSha256": "bcc062ca208f8b2a817a4a07ef204389c7a8938f125dfbeea6489bfcd337dccf",
+      "derivedFrom": null,
+      "formula": null,
+      "version": "v1"
+    },
+    {
+      "id": "wikimedia-econ-attention-en-2",
+      "snapshot": "data/snapshots/2027-01-01/indicators.json",
+      "group": "society",
+      "frequency": "monthly",
+      "titleZh": "维基百科经济金融词条月浏览量 II（英文维基：利率、国内生产总值（GDP）、股票市场、中央银行、经济增长、金融危机，2015-07–2026-11）",
+      "titleEn": "Wikipedia monthly pageviews for economic & financial topics II (English Wikipedia: Interest rate, Gross domestic product, Stock market, Central bank, Economic growth, Financial crisis; Jul 2015–Nov 2026)",
+      "unitZh": "月浏览量（次）",
+      "unitEn": "monthly pageviews",
+      "sourceId": "wikimedia",
+      "publisher": "Wikimedia Foundation",
+      "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
+      "sourceZh": "Wikimedia Foundation — Pageviews API (per-article monthly pageviews, en.wikipedia, user access)",
+      "sourceEn": "Wikimedia Foundation — Pageviews API (per-article monthly pageviews, en.wikipedia, user access)",
+      "sourceUrl": "https://api.wikimedia.org/wiki/API:Pageviews",
+      "licenseName": "CC0 1.0 Public Domain Dedication",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "termsCheckedAt": "2026-12-30",
+      "attribution": "Wikimedia Foundation, Pageviews API (CC0 1.0; courtesy attribution)",
+      "licenseStatus": "cleared",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes",
+      "shareAlike": "no",
+      "licenseZh": "CC0 1.0 公共领域贡献（Wikimedia Pageviews API 数据）；署名 Wikimedia Foundation 为礼貌性来源标注；原始 JSON 归档并记录 sha256。",
+      "licenseEn": "CC0 1.0 public domain dedication (Wikimedia Pageviews API data); Wikimedia Foundation credited as a courtesy; raw JSON archived with sha256.",
+      "displayBoundaryZh": "可自由展示、再分发与修改",
+      "displayBoundaryEn": "Free to display, redistribute and modify",
+      "methodZh": "Wikimedia REST API per-article monthly pageviews 原始值：en.wikipedia，all-access，user，6 个经济金融词条；2015-07 至 2026-11（137 个完整月）；保留整数，不插值、不滚动平均。",
+      "methodEn": "Raw per-article monthly pageviews from the Wikimedia REST API: en.wikipedia, all-access, user, 6 economic/financial articles; 2015-07 to 2026-11 (137 complete months); integers preserved, no interpolation or smoothing.",
+      "limitsZh": [
+        "只统计维基百科桌面与移动网页的用户访问，不含 API 与爬虫；词条标题固定，重定向、拆分或改名会造成口径断点；关注度受新闻事件、搜索排名与机器人/批量访问影响，不能单独作为因果证据；2015-07 前无本序列。"
+      ],
+      "limitsEn": [
+        "Covers Wikipedia user pageviews only (no API or crawler traffic); fixed article titles mean redirects, splits or renames can create breaks; attention is driven by news, search ranking and automated/bulk traffic and is not causal on its own; no data before Jul 2015 in this series."
+      ],
+      "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
+      "rawFile": "data/raw/2027-01-01/wikimedia-pageviews-extended.json",
+      "rawSha256": "a93fbb89e50a41804ba814ab68d7d2d5026ef42073255d76fc69823a671f0c0a",
+      "provenanceFile": "data/raw/2027-01-01/wikimedia-pageviews-extended.json",
+      "provenanceSha256": "a93fbb89e50a41804ba814ab68d7d2d5026ef42073255d76fc69823a671f0c0a",
+      "derivedFrom": null,
+      "formula": null,
+      "version": "v1"
+    },
+    {
+      "id": "wikimedia-econ-attention-zh-2",
+      "snapshot": "data/snapshots/2027-01-01/indicators.json",
+      "group": "society",
+      "frequency": "monthly",
+      "titleZh": "维基百科经济金融词条月浏览量 II（中文维基：利率、国内生产总值（GDP）、股市、中央银行、经济增长、金融危机，2015-07–2026-11）",
+      "titleEn": "Wikipedia monthly pageviews for economic & financial topics II (Chinese Wikipedia: Interest rate, Gross domestic product, Stock market, Central bank, Economic growth, Financial crisis; Jul 2015–Nov 2026)",
+      "unitZh": "月浏览量（次）",
+      "unitEn": "monthly pageviews",
+      "sourceId": "wikimedia",
+      "publisher": "Wikimedia Foundation",
+      "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
+      "sourceZh": "Wikimedia Foundation — Pageviews API (per-article monthly pageviews, zh.wikipedia, user access)",
+      "sourceEn": "Wikimedia Foundation — Pageviews API (per-article monthly pageviews, zh.wikipedia, user access)",
+      "sourceUrl": "https://api.wikimedia.org/wiki/API:Pageviews",
+      "licenseName": "CC0 1.0 Public Domain Dedication",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "termsCheckedAt": "2026-12-30",
+      "attribution": "Wikimedia Foundation, Pageviews API (CC0 1.0; courtesy attribution)",
+      "licenseStatus": "cleared",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes",
+      "shareAlike": "no",
+      "licenseZh": "CC0 1.0 公共领域贡献（Wikimedia Pageviews API 数据）；署名 Wikimedia Foundation 为礼貌性来源标注；原始 JSON 归档并记录 sha256。",
+      "licenseEn": "CC0 1.0 public domain dedication (Wikimedia Pageviews API data); Wikimedia Foundation credited as a courtesy; raw JSON archived with sha256.",
+      "displayBoundaryZh": "可自由展示、再分发与修改",
+      "displayBoundaryEn": "Free to display, redistribute and modify",
+      "methodZh": "Wikimedia REST API per-article monthly pageviews 原始值：zh.wikipedia，all-access，user，6 个经济金融词条；2015-07 至 2026-11（137 个完整月）；保留整数，不插值、不滚动平均。",
+      "methodEn": "Raw per-article monthly pageviews from the Wikimedia REST API: zh.wikipedia, all-access, user, 6 economic/financial articles; 2015-07 to 2026-11 (137 complete months); integers preserved, no interpolation or smoothing.",
+      "limitsZh": [
+        "只统计维基百科桌面与移动网页的用户访问，不含 API 与爬虫；词条标题固定，重定向、拆分或改名会造成口径断点；关注度受新闻事件、搜索排名与机器人/批量访问影响，不能单独作为因果证据；2015-07 前无本序列。"
+      ],
+      "limitsEn": [
+        "Covers Wikipedia user pageviews only (no API or crawler traffic); fixed article titles mean redirects, splits or renames can create breaks; attention is driven by news, search ranking and automated/bulk traffic and is not causal on its own; no data before Jul 2015 in this series."
+      ],
+      "snapshotFile": "data/snapshots/2027-01-01/indicators.json",
+      "snapshotSha256": "89d87fb702e51783ac44ccc5d3a5881cde7284c2d19416042f1112e3732e7646",
+      "rawFile": "data/raw/2027-01-01/wikimedia-pageviews-extended.json",
+      "rawSha256": "a93fbb89e50a41804ba814ab68d7d2d5026ef42073255d76fc69823a671f0c0a",
+      "provenanceFile": "data/raw/2027-01-01/wikimedia-pageviews-extended.json",
+      "provenanceSha256": "a93fbb89e50a41804ba814ab68d7d2d5026ef42073255d76fc69823a671f0c0a",
       "derivedFrom": null,
       "formula": null,
       "version": "v1"

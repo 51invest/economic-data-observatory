@@ -1,13 +1,13 @@
 {
   "schema": "master-source-ledger/v1",
-  "generatedAt": "2027-01-01T09:07:54.444Z",
+  "generatedAt": "2027-01-01T09:44:45.245Z",
   "asOf": "2026-12-30",
   "scope": "公开数据来源总台账：101 个 cleared 来源；候选池 61 条（含未接入原因）。全部指标为原始公开指标，无派生或合成。",
   "totals": {
     "sources": 101,
-    "indicators": 1601,
-    "series": 6284,
-    "points": 479432
+    "indicators": 1603,
+    "series": 6296,
+    "points": 481076
   },
   "byType": [
     {
@@ -165,14 +165,14 @@
       "zh": "开放平台与社区",
       "en": "Open platforms & communities",
       "sources": 6,
-      "indicators": 16,
-      "series": 114,
-      "points": 4454,
+      "indicators": 18,
+      "series": 126,
+      "points": 6098,
       "names": [
         "ember-electricity",
         "openalex",
-        "openmeteo",
         "wikimedia",
+        "openmeteo",
         "arxiv",
         "github"
       ]
@@ -184,9 +184,9 @@
       "zh": "全球 / 多国",
       "en": "Global / multi-country",
       "sources": 60,
-      "indicators": 1398,
-      "series": 5991,
-      "points": 311634,
+      "indicators": 1400,
+      "series": 6003,
+      "points": 313278,
       "names": [
         "worldbank-wdi",
         "imf",
@@ -244,8 +244,8 @@
         "altme",
         "ember-electricity",
         "openalex",
-        "openmeteo",
         "wikimedia",
+        "openmeteo",
         "arxiv",
         "github"
       ]
@@ -631,6 +631,18 @@
       ]
     },
     {
+      "key": "attention",
+      "zh": "公众注意力与文化",
+      "en": "Public attention & culture",
+      "sources": 1,
+      "indicators": 4,
+      "series": 24,
+      "points": 3288,
+      "names": [
+        "wikimedia"
+      ]
+    },
+    {
       "key": "disaster",
       "zh": "灾害与基础设施",
       "en": "Disasters & infrastructure",
@@ -653,18 +665,6 @@
       "points": 1359,
       "names": [
         "census-bfs"
-      ]
-    },
-    {
-      "key": "attention",
-      "zh": "公众注意力与文化",
-      "en": "Public attention & culture",
-      "sources": 1,
-      "indicators": 2,
-      "series": 12,
-      "points": 1644,
-      "names": [
-        "wikimedia"
       ]
     },
     {
@@ -862,8 +862,8 @@
   },
   "freshness": {
     "snapshotId": "2027-01-01",
-    "retrievedAt": "2027-01-01T09:07:02.949Z",
-    "indicatorCount": 1601,
+    "retrievedAt": "2027-01-01T09:44:33.670Z",
+    "indicatorCount": 1603,
     "sourceCount": 101,
     "frequencies": [
       {
@@ -882,7 +882,7 @@
         "key": "monthly",
         "zh": "月度",
         "en": "monthly",
-        "count": 151
+        "count": 153
       },
       {
         "key": "quarterly",
@@ -938,10 +938,10 @@
       {
         "date": "2027-01-01",
         "snapshotId": "2027-01-01",
-        "retrievedAt": "2027-01-01T09:07:02.949Z",
-        "updated": 21,
-        "added": 21,
-        "total": 1601
+        "retrievedAt": "2027-01-01T09:44:33.670Z",
+        "updated": 23,
+        "added": 23,
+        "total": 1603
       }
     ]
   },
@@ -5626,6 +5626,54 @@
       "useEn": "Used on charts indicator pages, theme rooms, curiosity pairs and Terminal data studio; raw values with source, method, limits, attribution and modification notice."
     },
     {
+      "sourceId": "wikimedia",
+      "publisher": "Wikimedia Foundation",
+      "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
+      "region": "global",
+      "regionZh": "全球 / 多国",
+      "regionEn": "Global / multi-country",
+      "type": "open",
+      "typeZh": "开放平台与社区",
+      "typeEn": "Open platforms & communities",
+      "theme": "attention",
+      "themeZh": "公众注意力与文化",
+      "themeEn": "Public attention & culture",
+      "indicatorCount": 4,
+      "seriesCount": 24,
+      "pointsCount": 3288,
+      "coverage": "2015-07–2026-11",
+      "latestObservation": "2026-11",
+      "latestObservationMin": "2026-11",
+      "latestObservationMedian": "2026-11",
+      "frequencies": [
+        "monthly"
+      ],
+      "frequencyZh": "月度",
+      "frequencyEn": "monthly",
+      "sourceUrl": "https://api.wikimedia.org/wiki/API:Pageviews",
+      "apiEndpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/",
+      "licenseName": "CC0 1.0 Public Domain Dedication",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseZh": "CC0 1.0 公有领域（Wikimedia Pageviews API 数据；无强制署名，本站仍署名 Wikimedia Foundation）。",
+      "licenseEn": "CC0 1.0 public domain (Wikimedia Pageviews API data; attribution not required, Wikimedia Foundation credited).",
+      "attribution": "Wikimedia Foundation, Pageviews API (CC0 1.0; courtesy attribution)",
+      "boundaryZh": "可自由展示、再分发与修改",
+      "boundaryEn": "Free to display, redistribute and modify",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "licenseReview": "verified-standard",
+      "licenseReviewZh": "标准",
+      "licenseReviewEn": "Standard",
+      "usePermitted": "yes",
+      "useVerdictZh": "符合许可条款：CC0 1.0 Public Domain Dedication 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
+      "useVerdictEn": "Compliant: CC0 1.0 Public Domain Dedication permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.",
+      "useZh": "用于图表站指标页、主题图室、奇趣对照与 Terminal 数据画板；展示原始值、来源与方法/限制，署名并注明修改。",
+      "useEn": "Used on charts indicator pages, theme rooms, curiosity pairs and Terminal data studio; raw values with source, method, limits, attribution and modification notice."
+    },
+    {
       "sourceId": "openmeteo",
       "publisher": "Open-Meteo",
       "datasetName": "Historical Weather API (ERA5 reanalysis)",
@@ -5672,54 +5720,6 @@
       "useVerdictEn": "Compliant: CC BY 4.0 (Open-Meteo; ERA5/Copernicus attribution) permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.",
       "useZh": "用于天气/气候指标页与主题图室；署名 Open-Meteo 与 ERA5/Copernicus（CC BY 4.0）。",
       "useEn": "Weather/climate pages and theme rooms; attribute Open-Meteo and ERA5/Copernicus (CC BY 4.0)."
-    },
-    {
-      "sourceId": "wikimedia",
-      "publisher": "Wikimedia Foundation",
-      "datasetName": "Wikimedia Pageviews REST API — per-article monthly views",
-      "region": "global",
-      "regionZh": "全球 / 多国",
-      "regionEn": "Global / multi-country",
-      "type": "open",
-      "typeZh": "开放平台与社区",
-      "typeEn": "Open platforms & communities",
-      "theme": "attention",
-      "themeZh": "公众注意力与文化",
-      "themeEn": "Public attention & culture",
-      "indicatorCount": 2,
-      "seriesCount": 12,
-      "pointsCount": 1644,
-      "coverage": "2015-07–2026-11",
-      "latestObservation": "2026-11",
-      "latestObservationMin": "2026-11",
-      "latestObservationMedian": "2026-11",
-      "frequencies": [
-        "monthly"
-      ],
-      "frequencyZh": "月度",
-      "frequencyEn": "monthly",
-      "sourceUrl": "https://api.wikimedia.org/wiki/API:Pageviews",
-      "apiEndpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/",
-      "licenseName": "CC0 1.0 Public Domain Dedication",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "licenseZh": "CC0 1.0 公有领域（Wikimedia Pageviews API 数据；无强制署名，本站仍署名 Wikimedia Foundation）。",
-      "licenseEn": "CC0 1.0 public domain (Wikimedia Pageviews API data; attribution not required, Wikimedia Foundation credited).",
-      "attribution": "Wikimedia Foundation, Pageviews API (CC0 1.0; courtesy attribution)",
-      "boundaryZh": "可自由展示、再分发与修改",
-      "boundaryEn": "Free to display, redistribute and modify",
-      "commercialUse": "yes",
-      "redistribution": "yes",
-      "modification": "yes",
-      "shareAlike": "no",
-      "termsCheckedAt": "2026-12-29",
-      "licenseReview": "verified-standard",
-      "licenseReviewZh": "标准",
-      "licenseReviewEn": "Standard",
-      "usePermitted": "yes",
-      "useVerdictZh": "符合许可条款：CC0 1.0 Public Domain Dedication 允许本站展示、再分发与改编原始值；已署名并注明修改，未附加额外限制。",
-      "useVerdictEn": "Compliant: CC0 1.0 Public Domain Dedication permits display, redistribution and adaptation of raw values; attributed with a modification notice and no additional restrictions.",
-      "useZh": "用于图表站指标页、主题图室、奇趣对照与 Terminal 数据画板；展示原始值、来源与方法/限制，署名并注明修改。",
-      "useEn": "Used on charts indicator pages, theme rooms, curiosity pairs and Terminal data studio; raw values with source, method, limits, attribution and modification notice."
     },
     {
       "sourceId": "arxiv",
@@ -5907,7 +5907,7 @@
       "licenseVerdict": "CC0 1.0 (Wikimedia Pageviews API data)",
       "licenseName": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "notes": "6 个经济金融词条（通胀、衰退、失业、关税、比特币、黄金）英文/中文维基月浏览量 2015-07–2026-11，各 137 个月；通过官方 per-article API 经 127.0.0.1:7890 获取（aggregate 路由返回 404）。"
+      "notes": "6 个经济金融词条（通胀、衰退、失业、关税、比特币、黄金）英文/中文维基月浏览量 2015-07–2026-11，各 137 个月；通过官方 per-article API 经 127.0.0.1:7890 获取（aggregate 路由返回 404）。 R107（2027-01-01）：经本机代理 127.0.0.1:7890 打通 Wikimedia REST API，新增 6 个经济主题 × 中英文维基（利率、GDP、股市、中央银行、经济增长、金融危机；2015-07–2026-11，各 137 个完整月），+2 指标 / +12 系列 / +1,644 点；合计 4 指标 / 24 系列 / 3,288 点。"
     },
     {
       "id": "ercot-load",

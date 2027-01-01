@@ -133,13 +133,14 @@
       "url": "https://api.wikimedia.org/wiki/API:Pageviews",
       "category": "attention-and-culture",
       "discoveredFrom": [
-        "R70 GitHub research"
+        "R70 GitHub research",
+        "R107 Wikimedia expansion via local proxy (2027-01-01)"
       ],
       "licenseVerdict": "CC0 1.0 (Wikimedia Pageviews API data)",
       "status": "cleared",
       "priority": "P1",
       "integrated": true,
-      "notes": "6 个经济金融词条（通胀、衰退、失业、关税、比特币、黄金）英文/中文维基月浏览量 2015-07–2026-11，各 137 个月；通过官方 per-article API 经 127.0.0.1:7890 获取（aggregate 路由返回 404）。",
+      "notes": "6 个经济金融词条（通胀、衰退、失业、关税、比特币、黄金）英文/中文维基月浏览量 2015-07–2026-11，各 137 个月；通过官方 per-article API 经 127.0.0.1:7890 获取（aggregate 路由返回 404）。 R107（2027-01-01）：经本机代理 127.0.0.1:7890 打通 Wikimedia REST API，新增 6 个经济主题 × 中英文维基（利率、GDP、股市、中央银行、经济增长、金融危机；2015-07–2026-11，各 137 个完整月），+2 指标 / +12 系列 / +1,644 点；合计 4 指标 / 24 系列 / 3,288 点。",
       "sourceId": "wikimedia",
       "licenseName": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
