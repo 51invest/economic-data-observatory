@@ -1628,6 +1628,248 @@ const addRoom = (r) => rooms.push({ schema: 'room/v1', ...r });
   }
 }
 
+// ---------- 52–57: R109 rooms from newly added sources (real snapshot data only) ----------
+{
+  const parseT = (d) => { const s = String(d); if (/^\d{4}$/.test(s)) return Date.UTC(Number(s), 0, 1); const m = s.match(/^(\d{4})-(\d{2})/); return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, 1) : NaN; };
+  const fmtYM = (t) => { const dt = new Date(t); return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}`; };
+  const samplePts = (pts, max = 150) => { if (pts.length <= max) return pts; const step = (pts.length - 1) / (max - 1); const out = []; for (let i = 0; i < max; i++) out.push(pts[Math.round(i * step)]); return [...new Map(out.map((p) => [p[0], p])).values()]; };
+  const multiLine = (titleZh, titleEn, specs, opts = {}) => {
+    const raw = specs.map((sp, i) => {
+      const ind = get(sp.id); if (!ind) return null;
+      const s = (sp.key && (ind.series || []).find((x) => x.key === sp.key)) || (ind.series || [])[0]; if (!s) return null;
+      let pts = (s.points || []).map((p) => [parseT(p[0]), String(p[0]), Number(p[1])]).filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[2]));
+      if (opts.from) pts = pts.filter((p) => p[0] >= parseT(opts.from));
+      if (opts.to) pts = pts.filter((p) => p[0] <= parseT(opts.to));
+      pts.sort((a, b) => a[0] - b[0]);
+      return { ...sp, ind, pts, labelZh: sp.labelZh || s.nameZh || s.key, labelEn: sp.labelEn || s.nameEn || s.key, color: sp.color || PALETTE[i % PALETTE.length] };
+    }).filter((x) => x && x.pts.length >= 2);
+    if (!raw.length) return null;
+    const allT = raw.flatMap((s) => s.pts.map((p) => p[0])); const tmin = Math.min(...allT), tmax = Math.max(...allT);
+    const allV = raw.flatMap((s) => s.pts.map((p) => p[2])); const ticks = nice(Math.min(...allV), Math.max(...allV), 4);
+    const W = 560, H = 312, L = 58, R = 128, T = 40, B = 36, pw = W - L - R, ph = H - T - B;
+    const x = (t) => L + ((t - tmin) / Math.max(1, tmax - tmin)) * pw;
+    const y = (v) => T + ph - ((v - ticks[0]) / Math.max(1e-9, ticks.at(-1) - ticks[0])) * ph;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    for (const tv of ticks) body += line(L, y(tv), L + pw, y(tv), 'currentColor', 1, 0.1) + text(L - 7, y(tv) + 4, f1(tv), 9.5, 'currentColor', 'end', 400, 0.6);
+    const showMonth = (tmax - tmin) / (365.25 * 86400000) <= 3.2;
+    for (let k = 0; k < 4; k++) { const t = tmin + ((tmax - tmin) * k) / 3; body += line(x(t), T, x(t), T + ph, 'currentColor', 1, 0.06) + text(x(t), T + ph + 18, showMonth ? fmtYM(t) : String(new Date(t).getUTCFullYear()), 9.5, 'currentColor', k === 0 ? 'start' : k === 3 ? 'end' : 'middle', 400, 0.55); }
+    const endLabels = [];
+    raw.forEach((s) => {
+      const pts = samplePts(s.pts, 150).map((p) => [x(p[0]), y(p[2])]); if (pts.length < 2) return;
+      const dPath = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+      if (opts.area && raw.length === 1) body += `<path d="${dPath}L${pts.at(-1)[0].toFixed(1)} ${(T + ph).toFixed(1)}L${pts[0][0].toFixed(1)} ${(T + ph).toFixed(1)}Z" fill="${s.color}" opacity="0.12"/>`;
+      body += `<path d="${dPath}" fill="none" stroke="${s.color}" stroke-width="${raw.length === 1 ? 2.5 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (raw.length === 1) { const last = s.pts.at(-1); body += `<circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[2]).toFixed(1)}" r="3.4" fill="${s.color}" stroke="var(--surface, #fff)" stroke-width="1.4"/>`; }
+      endLabels.push({ y: y(s.pts.at(-1)[2]), text: `${short(s.labelZh, 8)} ${f1(s.pts.at(-1)[2])}`, color: s.color });
+    });
+    endLabels.sort((a, b) => a.y - b.y); for (let i = 1; i < endLabels.length; i++) endLabels[i].y = Math.max(endLabels[i].y, endLabels[i - 1].y + 12);
+    if (endLabels.length) { const over = endLabels.at(-1).y - (T + ph); if (over > 0) for (const l of endLabels) l.y -= over; for (let i = endLabels.length - 2; i >= 0; i--) endLabels[i].y = Math.min(endLabels[i].y, endLabels[i + 1].y - 12); }
+    for (const l of endLabels) body += text(L + pw + 7, Math.max(T + 8, l.y + 3), l.text, 9.2, l.color, 'start', 650);
+    const sources = [...new Set(raw.map((s) => (s.ind.sourceZh || '').split(' — ')[0].split('（')[0].split(' (')[0].trim()))].join(' / ').slice(0, 86);
+    body += text(14, H - 9, `数据：${sources} · 见指标页口径；不插值、不外推`, 8.6, 'currentColor', 'start', 400, 0.5);
+    const partsZh = raw.map((s) => { const p = s.pts.at(-1); return `${s.labelZh} ${f1(p[2])}（${p[1].length === 4 ? p[1] : p[1].slice(0, 7)}）`; });
+    const partsEn = raw.map((s) => { const p = s.pts.at(-1); return `${s.labelEn} ${f1(p[2])} (${p[1].length === 4 ? p[1] : p[1].slice(0, 7)})`; });
+    return { svg: svg(W, H, body, titleZh), labelZh: titleZh, labelEn: titleEn, captionZh: `最新读数：${partsZh.join('；')}${opts.unit ? `（${opts.unit}）` : ''}`, captionEn: `Latest: ${partsEn.join('; ')}${opts.unit ? ` (${opts.unit})` : ''}`, indicatorIds: [...new Set(raw.map((s) => s.id))] };
+  };
+  const barVariant = (titleZh, titleEn, rowsIn, opts = {}) => {
+    const rows = rowsIn.filter((r) => Number.isFinite(Number(r.value))).slice().sort((a, b) => b.value - a.value); if (rows.length < 2) return null;
+    const W = 560, L = 116, R = 92, T = 44, rowH = 26, H = T + rows.length * rowH + 28, pw = W - L - R, mx = Math.max(...rows.map((r) => Math.abs(r.value))) || 1;
+    let body = text(14, 20, titleZh, 13, 'currentColor', 'start', 700);
+    rows.forEach((r, i) => { const yy = T + i * rowH, w = Math.max(2, (Math.abs(r.value) / mx) * pw), col = r.color || PALETTE[i % PALETTE.length]; body += text(L - 8, yy + 14, short(r.labelZh, 8), 10.5, 'currentColor', 'end', 550, 0.86) + rect(L, yy + 2, w, 17, col, 0.86, 4) + text(W - 12, yy + 15, f1(r.value), 10, col, 'end', 650); });
+    body += text(14, H - 9, opts.footer || '数据：见指标页；按最新可得年份直接排序，不插值', 8.6, 'currentColor', 'start', 400, 0.5);
+    return { svg: svg(W, H, body, titleZh), labelZh: titleZh, labelEn: titleEn, captionZh: `${opts.period || ''}最高：${rows[0].labelZh} ${f1(rows[0].value)}，最低：${rows.at(-1).labelZh} ${f1(rows.at(-1).value)}${opts.unit ? `（${opts.unit}）` : ''}`, captionEn: `${opts.period || ''}highest: ${rows[0].labelEn || rows[0].labelZh} ${f1(rows[0].value)}, lowest: ${rows.at(-1).labelEn || rows.at(-1).labelZh} ${f1(rows.at(-1).value)}${opts.unit ? ` (${opts.unit})` : ''}`, indicatorIds: opts.indicatorIds || [] };
+  };
+  const latestOf = (id, key) => { const ind = get(id); const s = (key && (ind?.series || []).find((x) => x.key === key)) || (ind?.series || [])[0]; const p = s?.points?.filter((q) => Number.isFinite(Number(q[1]))).at(-1); return p ? { v: Number(p[1]), d: String(p[0]), nameZh: s.nameZh || s.key, nameEn: s.nameEn || s.key } : null; };
+  const barRows = (id, year) => (get(id)?.series || []).map((s) => { const p = (year ? s.points?.find((q) => String(q[0]) === String(year)) : null) || s.points?.filter((q) => Number.isFinite(Number(q[1]))).at(-1); return p ? { labelZh: s.nameZh || s.key, labelEn: s.nameEn || s.key, value: Number(p[1]) } : null; }).filter(Boolean);
+
+  // 52 Economic complexity atlas
+  {
+    const variants = [];
+    const vEci = multiLine('经济复杂度指数 ECI：六国（1980–2024）', 'Economic Complexity Index: six economies (1980–2024)', [
+      { id: 'atlas-economic-complexity', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[0] },
+      { id: 'atlas-economic-complexity', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'atlas-economic-complexity', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'atlas-economic-complexity', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'atlas-economic-complexity', key: 'kor', labelZh: '韩国', labelEn: 'Korea', color: PALETTE[1] },
+      { id: 'atlas-economic-complexity', key: 'ind', labelZh: '印度', labelEn: 'India', color: PALETTE[2] }
+    ], { unit: 'ECI' });
+    if (vEci) variants.push({ key: 'eci-six', ...vEci });
+    const vExp = multiLine('商品出口额：六国（1980–2024，当期美元）', 'Merchandise exports: six economies (1980–2024, current USD)', [
+      { id: 'atlas-exports', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[0] },
+      { id: 'atlas-exports', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'atlas-exports', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'atlas-exports', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'atlas-exports', key: 'kor', labelZh: '韩国', labelEn: 'Korea', color: PALETTE[1] },
+      { id: 'atlas-exports', key: 'ind', labelZh: '印度', labelEn: 'India', color: PALETTE[2] }
+    ], { unit: '美元' });
+    if (vExp) variants.push({ key: 'exports-six', ...vExp });
+    const vBar = barVariant('2024 年经济复杂度指数 ECI：16 国', 'Economic Complexity Index 2024: 16 economies', barRows('atlas-economic-complexity', 2024), { period: '2024 ', unit: 'ECI', indicatorIds: ['atlas-economic-complexity'], footer: '数据：Harvard Growth Lab Atlas of Economic Complexity（GraphQL API）；2024 为最新年份' });
+    if (vBar) variants.push({ key: 'eci-2024-bars', ...vBar });
+    addRoom({
+      slug: 'economic-complexity-atlas', titleZh: '经济复杂度图谱', titleEn: 'Economic Complexity Atlas',
+      subtitleZh: '出口多不等于产品复杂：用 Harvard Growth Lab 的 ECI 看 16 个经济体 1980–2024 年的生产结构升级。',
+      subtitleEn: 'Large exports are not the same as complex products: Harvard Growth Lab ECI for 16 economies, 1980–2024.',
+      howZh: '图 1：中、美、德、日、韩、印六国经济复杂度指数 ECI（1980–2024）；图 2：六国商品出口额（当期美元）；图 3：2024 年 16 国 ECI 排行。',
+      howEn: 'Chart 1: ECI for China, US, Germany, Japan, Korea and India (1980–2024); chart 2: merchandise exports in current USD; chart 3: 2024 ECI ranking for 16 economies.',
+      methodZh: 'Harvard Growth Lab Atlas GraphQL countryYear 字段 eci / exportValue 原始值；年度直接绘制，不插值、不平减；2024 为快照最新年；原始响应归档并记 sha256。',
+      methodEn: 'Raw eci / exportValue values from the Harvard Growth Lab Atlas GraphQL countryYear endpoint; annual values plotted directly without interpolation; 2024 is the latest year in the snapshot; raw response archived with sha256.',
+      limitsZh: ['ECI 基于 UN Comtrade 贸易数据与复杂度算法，每年修订，历史值会随版本变化；出口额按当期美元、未平减通胀，受汇率与价格影响；复杂度不等于增长率或投资回报。', 'Atlas 官方 FAQ 鼓励复用与改编但须引用 Atlas 及底层数据来源；未发现明确 CC 许可标识，再分发/商用前需核对官方指南。'],
+      limitsEn: ['ECI relies on UN Comtrade data and complexity algorithms, revised annually so history changes across releases; exports are in current USD, not inflation-adjusted, and sensitive to FX and prices; complexity is not growth or investment return.', 'The official Atlas FAQ encourages reuse with citation but no explicit CC licence was found; verify official guidelines before redistribution or commercial use.'],
+      tags: ['trade', 'complexity', 'exports', 'lines'], indicatorIds: ['atlas-economic-complexity', 'atlas-exports'], variants
+    });
+  }
+
+  // 53 Carbon budget ledger
+  {
+    const variants = [];
+    const vGlobal = multiLine('全球碳预算：排放源与碳汇（1959–2024，GtC/年）', 'Global Carbon Budget: sources and sinks (1959–2024, GtC/yr)', [
+      { id: 'gcp-global-carbon-budget', key: 'fossil', labelZh: '化石排放', labelEn: 'Fossil', color: PALETTE[0] },
+      { id: 'gcp-global-carbon-budget', key: 'land-use', labelZh: '土地利用', labelEn: 'Land-use', color: PALETTE[6] },
+      { id: 'gcp-global-carbon-budget', key: 'atmospheric-growth', labelZh: '大气增长', labelEn: 'Atmosphere', color: PALETTE[4] },
+      { id: 'gcp-global-carbon-budget', key: 'ocean-sink', labelZh: '海洋汇', labelEn: 'Ocean sink', color: PALETTE[3] },
+      { id: 'gcp-global-carbon-budget', key: 'land-sink', labelZh: '陆地汇', labelEn: 'Land sink', color: PALETTE[1] },
+      { id: 'gcp-global-carbon-budget', key: 'cement-carbonation', labelZh: '水泥碳化', labelEn: 'Cement carbonation', color: PALETTE[2] }
+    ], { unit: 'GtC/年' });
+    if (vGlobal) variants.push({ key: 'global-budget', ...vGlobal });
+    const vNat = multiLine('领土口径化石 CO₂ 排放：六国（1850–2024，MtC/年）', 'Territorial fossil CO₂ emissions: six economies (1850–2024, MtC/yr)', [
+      { id: 'gcp-national-fossil-co2', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[0] },
+      { id: 'gcp-national-fossil-co2', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'gcp-national-fossil-co2', key: 'ind', labelZh: '印度', labelEn: 'India', color: PALETTE[2] },
+      { id: 'gcp-national-fossil-co2', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'gcp-national-fossil-co2', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[5] },
+      { id: 'gcp-national-fossil-co2', key: 'bra', labelZh: '巴西', labelEn: 'Brazil', color: PALETTE[1] }
+    ], { unit: 'MtC/年' });
+    if (vNat) variants.push({ key: 'national-six', ...vNat });
+    const vBar = barVariant('2024 年领土口径化石 CO₂ 排放：16 国（MtC/年）', 'Territorial fossil CO₂ emissions 2024: 16 economies (MtC/yr)', barRows('gcp-national-fossil-co2', 2024), { period: '2024 ', unit: 'MtC/年', indicatorIds: ['gcp-national-fossil-co2'], footer: '数据：Global Carbon Budget 2025（领土口径）；×3.664 可得 MtCO₂/年' });
+    if (vBar) variants.push({ key: 'national-2024-bars', ...vBar });
+    addRoom({
+      slug: 'carbon-budget-ledger', titleZh: '碳预算的账本', titleEn: 'The Carbon Budget Ledger',
+      subtitleZh: '全球每年排入大气的碳去了哪里？1959–2024 的源与汇，以及 1850 年以来六国的领土排放。',
+      subtitleEn: 'Where does the carbon go? Global sources and sinks since 1959, and territorial emissions for six economies since 1850.',
+      howZh: '图 1：全球碳预算六项（化石排放、土地利用变化、大气增长、海洋汇、陆地汇、水泥碳化，1959–2024）；图 2：中、美、印、德、英、巴六国领土口径化石 CO₂ 排放（1850–2024）；图 3：2024 年 16 国排放排行。',
+      howEn: 'Chart 1: six global budget components (fossil, land-use, atmospheric growth, ocean sink, land sink, cement carbonation; 1959–2024); chart 2: territorial fossil CO₂ for China, US, India, Germany, UK, Brazil (1850–2024); chart 3: 2024 ranking for 16 economies.',
+      methodZh: 'Global Carbon Budget 2025 CSV 原始值，单位 GtC/年（全球）与 MtC/年（国别领土口径）；不插值、不合成；乘以 3.664 可换算为 CO₂ 当量；原始 CSV 归档并记 sha256。',
+      methodEn: 'Raw Global Carbon Budget 2025 CSV values in GtC/yr (global) and MtC/yr (national territorial); no interpolation or synthesis; multiply by 3.664 for CO₂; raw CSV archived with sha256.',
+      limitsZh: ['全球碳预算为估算值，各分量有 ±1σ 不确定性与模型差异；预算不平衡项未绘出；国别为领土口径，不含进口隐含碳；1850–1950 早期估算不确定性高，早期 0 值可能为缺报。', 'CC-BY 许可（ICOS 数据仓库；仓库未标注版本号），须署名 Global Carbon Project 并引用原始来源。'],
+      limitsEn: ['The global budget is an estimate with ±1σ uncertainties and model differences; the budget imbalance is omitted; national figures are territorial and exclude embodied imports; early 1850–1950 estimates are uncertain and early zeros may reflect missing reporting.', 'CC-BY licence (ICOS repository; version not stated); credit Global Carbon Project and cite original sources.'],
+      tags: ['carbon', 'climate', 'history', 'lines'], indicatorIds: ['gcp-global-carbon-budget', 'gcp-national-fossil-co2'], variants
+    });
+  }
+
+  // 54 Five faces of development (UN SDG)
+  {
+    const variants = [];
+    const c6 = [['chn', '中国', 'China'], ['usa', '美国', 'US'], ['ind', '印度', 'India'], ['bra', '巴西', 'Brazil'], ['deu', '德国', 'Germany'], ['mex', '墨西哥', 'Mexico']];
+    const vHom = multiLine('故意杀人受害率：六国（2000–2024，每 10 万人）', 'Intentional homicide rate: six economies (2000–2024, per 100,000)', c6.map(([key, zh, en], i) => ({ id: 'sdg-homicide-rate', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '每 10 万人' });
+    if (vHom) variants.push({ key: 'homicide-six', ...vHom });
+    const vMgr = multiLine('女性管理者比例：六国（2014–2025，%）', 'Women in managerial positions: six economies (2014–2025, %)', c6.map(([key, zh, en], i) => ({ id: 'sdg-women-managers', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '%' });
+    if (vMgr) variants.push({ key: 'women-managers-six', ...vMgr });
+    const vWater = multiLine('淡水压力（取水量占可再生淡水资源比例）：六国（2000–2023，%）', 'Water stress (withdrawal as % of renewable freshwater): six economies (2000–2023, %)', c6.map(([key, zh, en], i) => ({ id: 'sdg-water-stress', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '%' });
+    if (vWater) variants.push({ key: 'water-stress-six', ...vWater });
+    const vWaste = barVariant('人均食物浪费量：13 国（2019–2022 年最新值，千克/人/年）', 'Food waste per capita: 13 economies (latest 2019–2022, kg/person/yr)', barRows('sdg-food-waste-per-capita'), { period: '最新 ', unit: '千克/人/年', indicatorIds: ['sdg-food-waste-per-capita'], footer: '数据：UNSD SDG API（12.3.1，家庭+零售+餐饮，Food Waste Sector=ALL）' });
+    if (vWaste) variants.push({ key: 'food-waste-bars', ...vWaste });
+    const vTour = barVariant('旅游业直接 GDP 占 GDP 比例：13 国（2024 年最新值，%）', 'Tourism direct GDP share: 13 economies (latest 2024, %)', barRows('sdg-tourism-gdp', 2024), { period: '2024 ', unit: '% GDP', indicatorIds: ['sdg-tourism-gdp'], footer: '数据：UNSD SDG API（8.9.1，旅游业直接增加值口径）；无 2024 值的国家取不到则不显示' });
+    if (vTour) variants.push({ key: 'tourism-gdp-bars', ...vTour });
+    addRoom({
+      slug: 'five-faces-of-development', titleZh: '发展的五个侧面', titleEn: 'Five Faces of Development',
+      subtitleZh: '治安、职场性别、淡水压力、餐桌浪费与旅游依赖：五个不那么“GDP”的发展切面。',
+      subtitleEn: 'Violence, women in management, water stress, food waste and tourism dependence: five development lenses beyond GDP.',
+      howZh: '图 1：六国故意杀人受害率（2000–2024）；图 2：六国女性管理者比例（2014–2025）；图 3：六国淡水压力（2000–2023）；图 4：13 国人均食物浪费量最新值；图 5：13 国旅游业直接 GDP 占比 2024。',
+      howEn: 'Charts 1–3: homicide rate, women managers and water stress for six economies; chart 4: latest food waste per capita for 13 economies; chart 5: tourism direct GDP share in 2024 for 13 economies.',
+      methodZh: 'UNSD SDG API 原始年度值（指标 16.1.1 / 5.5.2 / 6.4.2 / 12.3.1 / 8.9.1）；按性别、年龄、活动与浪费环节维度筛选；同一年份多报告类型优先全球监测（G）；不插值；覆盖 12–16 个有数据经济体，缺值不补。',
+      methodEn: 'Raw annual values from the UNSD SDG API (indicators 16.1.1 / 5.5.2 / 6.4.2 / 12.3.1 / 8.9.1); filtered by sex, age, activity and waste sector; global monitoring (G) preferred when multiple reporting types exist; no interpolation; 12–16 economies with data, gaps left blank.',
+      limitsZh: ['五个指标定义、年份与覆盖差异大：凶杀率受报案与法医统计影响，淡水压力不含水质与季节，食物浪费不含农业损耗，旅游 GDP 仅直接效应；不能合成一个“发展总分”。', 'UNdata 使用条款允许免费复制与再分发，须注明 UNdata 为参考来源。'],
+      limitsEn: ['Definitions and coverage differ widely: homicide statistics depend on reporting and forensics, water stress excludes quality and seasonality, food waste excludes farm losses, tourism GDP covers direct effects only; do not combine into a single “development score”.', 'UNdata Terms allow free copying and redistribution with UNdata cited as the reference.'],
+      tags: ['sdg', 'society', 'everyday', 'lines'], indicatorIds: ['sdg-homicide-rate', 'sdg-women-managers', 'sdg-water-stress', 'sdg-food-waste-per-capita', 'sdg-tourism-gdp'], variants
+    });
+  }
+
+  // 55 Bank failures century (FDIC)
+  {
+    const variants = [];
+    const vCount = multiLine('FDIC 银行倒闭与救助记录数（1934–2026，家/年）', 'FDIC bank failure & assistance records (1934–2026, institutions/yr)', [{ id: 'fdic-bank-failures', key: 'failures-count', labelZh: '记录数', labelEn: 'Records', color: PALETTE[0] }], { area: true, unit: '家/年' });
+    if (vCount) variants.push({ key: 'failures-count', ...vCount });
+    const vAssets = multiLine('FDIC 倒闭/救助机构涉及资产总额（1934–2026，千美元/年）', 'FDIC failed/assisted institutions assets (1934–2026, thousand USD/yr)', [{ id: 'fdic-bank-failures', key: 'failed-assets-thousands-usd', labelZh: '涉及资产', labelEn: 'Assets', color: PALETTE[3] }], { area: true, unit: '千美元/年' });
+    if (vAssets) variants.push({ key: 'failed-assets', ...vAssets });
+    addRoom({
+      slug: 'bank-failures-century', titleZh: '倒闭的银行', titleEn: 'A Century of Bank Failures',
+      subtitleZh: '1934–2026 年美国联邦存款保险公司记录的银行倒闭与救助交易：大萧条、储贷危机、2008 与 2023–2026 的浪潮。',
+      subtitleEn: 'FDIC bank failures and assistance records, 1934–2026: the Depression, S&L crisis, 2008 and the 2023–2026 wave.',
+      howZh: '图 1：每年银行倒闭与救助记录数（家/年，1934–2026）；图 2：当年涉及机构 QBFASSET 估计资产合计（千美元/年）；2026 年为截至 11 月 27 日的年内数据。',
+      howEn: 'Chart 1: annual failure & assistance record count (institutions/yr, 1934–2026); chart 2: sum of QBFASSET estimated assets (thousand USD/yr); 2026 is partial-year through 27 Nov.',
+      methodZh: 'FDIC BankFind failures API 全部 4,120 条官方记录按 FAILDATE 日历年分组：记录数直接计数；资产为 QBFASSET（千美元）非空记录求和（不估算缺失、不插值）；2026 为部分年；原始 JSON 响应归档并记 sha256。',
+      methodEn: 'All 4,120 official FDIC BankFind failure/assistance records grouped by FAILDATE calendar year: counts are direct tallies; assets sum QBFASSET (thousand USD) over non-null records with no imputation; 2026 is partial; raw JSON archived with sha256.',
+      limitsZh: ['数据集同时包含银行倒闭与救助交易，记录数不等于纯粹倒闭家数；QBFASSET 为估计资产且部分记录缺失；1934 年以来报告制度变化大；2026 为不完整年份；年度汇总为本站派生，不代表对整个银行体系稳健性的评估。'],
+      limitsEn: ['The dataset includes both failures and assistance transactions, so record counts are not pure failure counts; QBFASSET is estimated and sometimes missing; reporting changed since 1934; 2026 is partial; annual aggregation is derived by this site and is not a full banking-system stability assessment.'],
+      tags: ['banking', 'crisis', 'history', 'area'], indicatorIds: ['fdic-bank-failures'], variants
+    });
+  }
+
+  // 56 Statistical capacity (SPI)
+  {
+    const variants = [];
+    const c6 = [['chn', '中国', 'China'], ['usa', '美国', 'US'], ['deu', '德国', 'Germany'], ['gbr', '英国', 'UK'], ['ind', '印度', 'India'], ['bra', '巴西', 'Brazil']];
+    const vSpi = multiLine('统计绩效指数 SPI 总分：六国（2016–2023，0–100）', 'SPI overall score: six economies (2016–2023, 0–100)', c6.map(([key, zh, en], i) => ({ id: 'wb-spi-overall', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '分' });
+    if (vSpi) variants.push({ key: 'spi-six', ...vSpi });
+    const vPil = multiLine('SPI 支柱 4 数据来源得分：六国（2015–2023，0–100）', 'SPI Pillar 4 Data Sources score: six economies (2015–2023, 0–100)', c6.map(([key, zh, en], i) => ({ id: 'wb-spi-data-sources', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '分' });
+    if (vPil) variants.push({ key: 'spi-pillar4-six', ...vPil });
+    const vBar = barVariant('2023 年统计绩效指数 SPI 总分：16 国（0–100）', 'SPI overall score 2023: 16 economies (0–100)', barRows('wb-spi-overall', 2023), { period: '2023 ', unit: '分', indicatorIds: ['wb-spi-overall'], footer: '数据：World Bank Statistical Performance Indicators（SPI.INDEX）；2023 为最新年' });
+    if (vBar) variants.push({ key: 'spi-2023-bars', ...vBar });
+    addRoom({
+      slug: 'statistical-capacity', titleZh: '统计的能力', titleEn: 'Statistical Capacity',
+      subtitleZh: '我们用来判断世界的数字本身可靠吗？世界银行 SPI 衡量 16 个国家官方统计系统的能力与数据来源基础。',
+      subtitleEn: 'Are the numbers we use to judge the world reliable? The World Bank SPI scores statistical capacity and data sources across 16 economies.',
+      howZh: '图 1：六国 SPI 总分（2016–2023，0–100）；图 2：SPI 支柱 4“数据来源”得分（2015–2023）；图 3：2023 年 16 国 SPI 总分排行。',
+      howEn: 'Chart 1: overall SPI for six economies (2016–2023, 0–100); chart 2: Pillar 4 Data Sources score (2015–2023); chart 3: 2023 SPI overall ranking for 16 economies.',
+      methodZh: 'World Bank Statistical Performance Indicators（source 83）：SPI.INDEX 与 SPI.INDEX.PIL4 原始年度值；年度直接绘制，不插值；2023 为最新年；原始 API 响应归档并记 sha256。',
+      methodEn: 'Raw annual values from World Bank Statistical Performance Indicators (source 83): SPI.INDEX and SPI.INDEX.PIL4; plotted directly without interpolation; 2023 latest; raw API responses archived with sha256.',
+      limitsZh: ['SPI 为综合评估指数，年度修订较大；高分不保证每个统计数字准确，也不衡量数据开放下载程度（另见开放数据子项）；不能替代对单项指标的来源核查。'],
+      limitsEn: ['SPI is a composite index with material annual revisions; a high score does not guarantee every statistic is accurate and does not fully measure open downloadability; not a substitute for series-level source checks.'],
+      tags: ['governance', 'statistics', 'capacity', 'lines'], indicatorIds: ['wb-spi-overall', 'wb-spi-data-sources'], variants
+    });
+  }
+
+  // 57 Learning and work (HED + JOIN)
+  {
+    const variants = [];
+    const c6 = [['chn', '中国', 'China'], ['usa', '美国', 'US'], ['bra', '巴西', 'Brazil'], ['mex', '墨西哥', 'Mexico'], ['idn', '印度尼西亚', 'Indonesia'], ['ind', '印度', 'India']];
+    const vLp = multiLine('学习贫困率：六国（2001–2021，%）', 'Learning poverty: six economies (2001–2021, %)', c6.map(([key, zh, en], i) => ({ id: 'wb-hed-learning-poverty', key, labelZh: zh, labelEn: en, color: PALETTE[i] })), { unit: '%' });
+    if (vLp) variants.push({ key: 'learning-poverty-six', ...vLp });
+    const vLpBar = barVariant('学习贫困率最新值：13 个有数据经济体（%）', 'Latest learning poverty: 13 economies with data (%)', barRows('wb-hed-learning-poverty'), { period: '最新 ', unit: '%', indicatorIds: ['wb-hed-learning-poverty'], footer: '数据：World Bank Education Policy / Learning Poverty（SE.LPV.PRIM）' });
+    if (vLpBar) variants.push({ key: 'learning-poverty-bars', ...vLpBar });
+    const vEmp = multiLine('就业率 15–64 岁：六国（1970–2021，%）', 'Employment rate 15–64: six economies (1970–2021, %)', [
+      { id: 'wb-join-employment-rate', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'wb-join-employment-rate', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'wb-join-employment-rate', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'wb-join-employment-rate', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[0] },
+      { id: 'wb-join-employment-rate', key: 'bra', labelZh: '巴西', labelEn: 'Brazil', color: PALETTE[1] },
+      { id: 'wb-join-employment-rate', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[2] }
+    ], { unit: '%' });
+    if (vEmp) variants.push({ key: 'employment-six', ...vEmp });
+    const vYouth = multiLine('青年就业率 15–24 岁：六国（1970–2021，%）', 'Youth employment rate 15–24: six economies (1970–2021, %)', [
+      { id: 'wb-join-youth-employment-rate', key: 'usa', labelZh: '美国', labelEn: 'US', color: PALETTE[3] },
+      { id: 'wb-join-youth-employment-rate', key: 'deu', labelZh: '德国', labelEn: 'Germany', color: PALETTE[4] },
+      { id: 'wb-join-youth-employment-rate', key: 'jpn', labelZh: '日本', labelEn: 'Japan', color: PALETTE[5] },
+      { id: 'wb-join-youth-employment-rate', key: 'gbr', labelZh: '英国', labelEn: 'UK', color: PALETTE[0] },
+      { id: 'wb-join-youth-employment-rate', key: 'bra', labelZh: '巴西', labelEn: 'Brazil', color: PALETTE[1] },
+      { id: 'wb-join-youth-employment-rate', key: 'chn', labelZh: '中国', labelEn: 'China', color: PALETTE[2] }
+    ], { unit: '%' });
+    if (vYouth) variants.push({ key: 'youth-employment-six', ...vYouth });
+    addRoom({
+      slug: 'learning-and-work', titleZh: '学习与工作', titleEn: 'Learning and Work',
+      subtitleZh: '孩子有没有学会阅读，成年人有没有工作：把 World Bank 的学习贫困率与 JOIN 就业率放在同一张桌面。',
+      subtitleEn: 'Whether children learn to read and whether adults work: World Bank learning poverty and JOIN employment rates side by side.',
+      howZh: '图 1：六国学习贫困率（2001–2021）；图 2：13 个有数据经济体学习贫困率最新值排行；图 3：六国 15–64 岁就业率（1970–2021）；图 4：六国 15–24 岁青年就业率（1970–2021）。',
+      howEn: 'Chart 1: learning poverty for six economies (2001–2021); chart 2: latest learning poverty for 13 economies; charts 3–4: employment rate 15–64 and youth employment rate 15–24 for six economies (1970–2021).',
+      methodZh: 'World Bank Education Policy 指标 SE.LPV.PRIM 与 JOIN 指标 JI.EMP.1564.ZS / JI.EMP.1524.ZS 原始年度值；空值剔除、不插值；JOIN 年份不连续（15 国）；原始 API 响应归档并记 sha256。',
+      methodEn: 'Raw annual values from World Bank Education Policy SE.LPV.PRIM and JOIN JI.EMP.1564.ZS / JI.EMP.1524.ZS; nulls dropped, no interpolation; JOIN years are irregular (15 economies); raw API responses archived with sha256.',
+      limitsZh: ['学习贫困率依赖各国学习评估工具与年份，13 个有数据经济体覆盖 2001–2021；JOIN 汇总各国劳动力调查，年份不连续且多数国家最新完整年份早于 2021；就业率与劳动参与率不同，不能与失业率简单互推。'],
+      limitsEn: ['Learning poverty depends on national assessment tools and years (13 economies, 2001–2021); JOIN harmonises labour-force surveys with irregular years and most countries’ latest complete year before 2021; employment rate is not participation rate and cannot be mechanically combined with unemployment.'],
+      tags: ['education', 'labor', 'work', 'lines'], indicatorIds: ['wb-hed-learning-poverty', 'wb-join-employment-rate', 'wb-join-youth-employment-rate'], variants
+    });
+  }
+}
+
 // write outputs
 const generatedAt = new Date().toISOString();
 const payload = { schema: 'rooms/v1', generatedAt, count: rooms.length, rooms };

@@ -1,0 +1,7687 @@
+{
+  "fetchedAt": "2027-01-01T11:55:30.654Z",
+  "api": "https://atlas.hks.harvard.edu/api/graphql",
+  "locationQuery": "{ locationCountry { countryId iso3Code nameEn } }",
+  "dataQuery": "{ c0: countryYear(countryId: 156, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c1: countryYear(countryId: 840, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c2: countryYear(countryId: 356, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c3: countryYear(countryId: 392, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c4: countryYear(countryId: 276, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c5: countryYear(countryId: 826, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c6: countryYear(countryId: 250, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c7: countryYear(countryId: 380, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c8: countryYear(countryId: 76, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c9: countryYear(countryId: 124, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c10: countryYear(countryId: 410, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c11: countryYear(countryId: 36, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c12: countryYear(countryId: 724, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c13: countryYear(countryId: 484, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c14: countryYear(countryId: 360, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } c15: countryYear(countryId: 528, yearMin: 1980, yearMax: 2024) { year eci exportValue importValue gdp gdppc population } }",
+  "locationCountry": [
+    {
+      "countryId": "country-533",
+      "iso3Code": "ABW",
+      "nameEn": "Aruba"
+    },
+    {
+      "countryId": "country-4",
+      "iso3Code": "AFG",
+      "nameEn": "Afghanistan"
+    },
+    {
+      "countryId": "country-24",
+      "iso3Code": "AGO",
+      "nameEn": "Angola"
+    },
+    {
+      "countryId": "country-660",
+      "iso3Code": "AIA",
+      "nameEn": "Anguilla"
+    },
+    {
+      "countryId": "country-8",
+      "iso3Code": "ALB",
+      "nameEn": "Albania"
+    },
+    {
+      "countryId": "country-20",
+      "iso3Code": "AND",
+      "nameEn": "Andorra"
+    },
+    {
+      "countryId": "country-530",
+      "iso3Code": "ANT",
+      "nameEn": "Netherlands Antilles"
+    },
+    {
+      "countryId": "country-784",
+      "iso3Code": "ARE",
+      "nameEn": "United Arab Emirates"
+    },
+    {
+      "countryId": "country-32",
+      "iso3Code": "ARG",
+      "nameEn": "Argentina"
+    },
+    {
+      "countryId": "country-51",
+      "iso3Code": "ARM",
+      "nameEn": "Armenia"
+    },
+    {
+      "countryId": "country-16",
+      "iso3Code": "ASM",
+      "nameEn": "American Samoa"
+    },
+    {
+      "countryId": "country-10",
+      "iso3Code": "ATA",
+      "nameEn": "Antarctica"
+    },
+    {
+      "countryId": "country-260",
+      "iso3Code": "ATF",
+      "nameEn": "French Southern and Antarctic Lands"
+    },
+    {
+      "countryId": "country-28",
+      "iso3Code": "ATG",
+      "nameEn": "Antigua and Barbuda"
+    },
+    {
+      "countryId": "country-36",
+      "iso3Code": "AUS",
+      "nameEn": "Australia"
+    },
+    {
+      "countryId": "country-40",
+      "iso3Code": "AUT",
+      "nameEn": "Austria"
+    },
+    {
+      "countryId": "country-31",
+      "iso3Code": "AZE",
+      "nameEn": "Azerbaijan"
+    },
+    {
+      "countryId": "country-108",
+      "iso3Code": "BDI",
+      "nameEn": "Burundi"
+    },
+    {
+      "countryId": "country-56",
+      "iso3Code": "BEL",
+      "nameEn": "Belgium"
+    },
+    {
+      "countryId": "country-204",
+      "iso3Code": "BEN",
+      "nameEn": "Benin"
+    },
+    {
+      "countryId": "country-535",
+      "iso3Code": "BES",
+      "nameEn": "Bonaire"
+    },
+    {
+      "countryId": "country-854",
+      "iso3Code": "BFA",
+      "nameEn": "Burkina Faso"
+    },
+    {
+      "countryId": "country-50",
+      "iso3Code": "BGD",
+      "nameEn": "Bangladesh"
+    },
+    {
+      "countryId": "country-100",
+      "iso3Code": "BGR",
+      "nameEn": "Bulgaria"
+    },
+    {
+      "countryId": "country-48",
+      "iso3Code": "BHR",
+      "nameEn": "Bahrain"
+    },
+    {
+      "countryId": "country-44",
+      "iso3Code": "BHS",
+      "nameEn": "The Bahamas"
+    },
+    {
+      "countryId": "country-70",
+      "iso3Code": "BIH",
+      "nameEn": "Bosnia and Herzegovina"
+    },
+    {
+      "countryId": "country-652",
+      "iso3Code": "BLM",
+      "nameEn": "Saint Barthélemy"
+    },
+    {
+      "countryId": "country-112",
+      "iso3Code": "BLR",
+      "nameEn": "Belarus"
+    },
+    {
+      "countryId": "country-84",
+      "iso3Code": "BLZ",
+      "nameEn": "Belize"
+    },
+    {
+      "countryId": "country-60",
+      "iso3Code": "BMU",
+      "nameEn": "Bermuda"
+    },
+    {
+      "countryId": "country-68",
+      "iso3Code": "BOL",
+      "nameEn": "Bolivia"
+    },
+    {
+      "countryId": "country-76",
+      "iso3Code": "BRA",
+      "nameEn": "Brazil"
+    },
+    {
+      "countryId": "country-52",
+      "iso3Code": "BRB",
+      "nameEn": "Barbados"
+    },
+    {
+      "countryId": "country-96",
+      "iso3Code": "BRN",
+      "nameEn": "Brunei"
+    },
+    {
+      "countryId": "country-64",
+      "iso3Code": "BTN",
+      "nameEn": "Bhutan"
+    },
+    {
+      "countryId": "country-74",
+      "iso3Code": "BVT",
+      "nameEn": "Bouvet Island"
+    },
+    {
+      "countryId": "country-72",
+      "iso3Code": "BWA",
+      "nameEn": "Botswana"
+    },
+    {
+      "countryId": "country-140",
+      "iso3Code": "CAF",
+      "nameEn": "Central African Republic"
+    },
+    {
+      "countryId": "country-124",
+      "iso3Code": "CAN",
+      "nameEn": "Canada"
+    },
+    {
+      "countryId": "country-166",
+      "iso3Code": "CCK",
+      "nameEn": "Cocos (Keeling) Islands"
+    },
+    {
+      "countryId": "country-756",
+      "iso3Code": "CHE",
+      "nameEn": "Switzerland"
+    },
+    {
+      "countryId": "country-152",
+      "iso3Code": "CHL",
+      "nameEn": "Chile"
+    },
+    {
+      "countryId": "country-156",
+      "iso3Code": "CHN",
+      "nameEn": "China"
+    },
+    {
+      "countryId": "country-384",
+      "iso3Code": "CIV",
+      "nameEn": "Côte d'Ivoire"
+    },
+    {
+      "countryId": "country-120",
+      "iso3Code": "CMR",
+      "nameEn": "Cameroon"
+    },
+    {
+      "countryId": "country-180",
+      "iso3Code": "COD",
+      "nameEn": "Democratic Republic of the Congo"
+    },
+    {
+      "countryId": "country-178",
+      "iso3Code": "COG",
+      "nameEn": "Republic of the Congo"
+    },
+    {
+      "countryId": "country-184",
+      "iso3Code": "COK",
+      "nameEn": "Cook Islands"
+    },
+    {
+      "countryId": "country-170",
+      "iso3Code": "COL",
+      "nameEn": "Colombia"
+    },
+    {
+      "countryId": "country-174",
+      "iso3Code": "COM",
+      "nameEn": "Comoros"
+    },
+    {
+      "countryId": "country-132",
+      "iso3Code": "CPV",
+      "nameEn": "Cabo Verde"
+    },
+    {
+      "countryId": "country-188",
+      "iso3Code": "CRI",
+      "nameEn": "Costa Rica"
+    },
+    {
+      "countryId": "country-192",
+      "iso3Code": "CUB",
+      "nameEn": "Cuba"
+    },
+    {
+      "countryId": "country-531",
+      "iso3Code": "CUW",
+      "nameEn": "Curaçao"
+    },
+    {
+      "countryId": "country-162",
+      "iso3Code": "CXR",
+      "nameEn": "Christmas Island"
+    },
+    {
+      "countryId": "country-136",
+      "iso3Code": "CYM",
+      "nameEn": "Cayman Islands"
+    },
+    {
+      "countryId": "country-196",
+      "iso3Code": "CYP",
+      "nameEn": "Cyprus"
+    },
+    {
+      "countryId": "country-203",
+      "iso3Code": "CZE",
+      "nameEn": "Czech Republic"
+    },
+    {
+      "countryId": "country-276",
+      "iso3Code": "DEU",
+      "nameEn": "Germany"
+    },
+    {
+      "countryId": "country-262",
+      "iso3Code": "DJI",
+      "nameEn": "Djibouti"
+    },
+    {
+      "countryId": "country-212",
+      "iso3Code": "DMA",
+      "nameEn": "Dominica"
+    },
+    {
+      "countryId": "country-208",
+      "iso3Code": "DNK",
+      "nameEn": "Denmark"
+    },
+    {
+      "countryId": "country-214",
+      "iso3Code": "DOM",
+      "nameEn": "Dominican Republic"
+    },
+    {
+      "countryId": "country-12",
+      "iso3Code": "DZA",
+      "nameEn": "Algeria"
+    },
+    {
+      "countryId": "country-218",
+      "iso3Code": "ECU",
+      "nameEn": "Ecuador"
+    },
+    {
+      "countryId": "country-818",
+      "iso3Code": "EGY",
+      "nameEn": "Egypt"
+    },
+    {
+      "countryId": "country-232",
+      "iso3Code": "ERI",
+      "nameEn": "Eritrea"
+    },
+    {
+      "countryId": "country-724",
+      "iso3Code": "ESP",
+      "nameEn": "Spain"
+    },
+    {
+      "countryId": "country-233",
+      "iso3Code": "EST",
+      "nameEn": "Estonia"
+    },
+    {
+      "countryId": "country-231",
+      "iso3Code": "ETH",
+      "nameEn": "Ethiopia"
+    },
+    {
+      "countryId": "country-246",
+      "iso3Code": "FIN",
+      "nameEn": "Finland"
+    },
+    {
+      "countryId": "country-242",
+      "iso3Code": "FJI",
+      "nameEn": "Fiji"
+    },
+    {
+      "countryId": "country-238",
+      "iso3Code": "FLK",
+      "nameEn": "Falkland Islands"
+    },
+    {
+      "countryId": "country-250",
+      "iso3Code": "FRA",
+      "nameEn": "France"
+    },
+    {
+      "countryId": "country-234",
+      "iso3Code": "FRO",
+      "nameEn": "Faroe Islands"
+    },
+    {
+      "countryId": "country-583",
+      "iso3Code": "FSM",
+      "nameEn": "Micronesia"
+    },
+    {
+      "countryId": "country-266",
+      "iso3Code": "GAB",
+      "nameEn": "Gabon"
+    },
+    {
+      "countryId": "country-826",
+      "iso3Code": "GBR",
+      "nameEn": "United Kingdom of Great Britain and Northern Ireland"
+    },
+    {
+      "countryId": "country-268",
+      "iso3Code": "GEO",
+      "nameEn": "Georgia"
+    },
+    {
+      "countryId": "country-288",
+      "iso3Code": "GHA",
+      "nameEn": "Ghana"
+    },
+    {
+      "countryId": "country-292",
+      "iso3Code": "GIB",
+      "nameEn": "Gibraltar"
+    },
+    {
+      "countryId": "country-324",
+      "iso3Code": "GIN",
+      "nameEn": "Guinea"
+    },
+    {
+      "countryId": "country-270",
+      "iso3Code": "GMB",
+      "nameEn": "The Gambia"
+    },
+    {
+      "countryId": "country-624",
+      "iso3Code": "GNB",
+      "nameEn": "Guinea-Bissau"
+    },
+    {
+      "countryId": "country-226",
+      "iso3Code": "GNQ",
+      "nameEn": "Equatorial Guinea"
+    },
+    {
+      "countryId": "country-300",
+      "iso3Code": "GRC",
+      "nameEn": "Greece"
+    },
+    {
+      "countryId": "country-308",
+      "iso3Code": "GRD",
+      "nameEn": "Grenada"
+    },
+    {
+      "countryId": "country-304",
+      "iso3Code": "GRL",
+      "nameEn": "Greenland"
+    },
+    {
+      "countryId": "country-320",
+      "iso3Code": "GTM",
+      "nameEn": "Guatemala"
+    },
+    {
+      "countryId": "country-316",
+      "iso3Code": "GUM",
+      "nameEn": "Guam"
+    },
+    {
+      "countryId": "country-328",
+      "iso3Code": "GUY",
+      "nameEn": "Guyana"
+    },
+    {
+      "countryId": "country-344",
+      "iso3Code": "HKG",
+      "nameEn": "Hong Kong"
+    },
+    {
+      "countryId": "country-334",
+      "iso3Code": "HMD",
+      "nameEn": "Heard Island and McDonald Islands"
+    },
+    {
+      "countryId": "country-340",
+      "iso3Code": "HND",
+      "nameEn": "Honduras"
+    },
+    {
+      "countryId": "country-191",
+      "iso3Code": "HRV",
+      "nameEn": "Croatia"
+    },
+    {
+      "countryId": "country-332",
+      "iso3Code": "HTI",
+      "nameEn": "Haiti"
+    },
+    {
+      "countryId": "country-348",
+      "iso3Code": "HUN",
+      "nameEn": "Hungary"
+    },
+    {
+      "countryId": "country-360",
+      "iso3Code": "IDN",
+      "nameEn": "Indonesia"
+    },
+    {
+      "countryId": "country-356",
+      "iso3Code": "IND",
+      "nameEn": "India"
+    },
+    {
+      "countryId": "country-372",
+      "iso3Code": "IRL",
+      "nameEn": "Ireland"
+    },
+    {
+      "countryId": "country-364",
+      "iso3Code": "IRN",
+      "nameEn": "Iran"
+    },
+    {
+      "countryId": "country-368",
+      "iso3Code": "IRQ",
+      "nameEn": "Iraq"
+    },
+    {
+      "countryId": "country-352",
+      "iso3Code": "ISL",
+      "nameEn": "Iceland"
+    },
+    {
+      "countryId": "country-376",
+      "iso3Code": "ISR",
+      "nameEn": "Israel"
+    },
+    {
+      "countryId": "country-380",
+      "iso3Code": "ITA",
+      "nameEn": "Italy"
+    },
+    {
+      "countryId": "country-388",
+      "iso3Code": "JAM",
+      "nameEn": "Jamaica"
+    },
+    {
+      "countryId": "country-400",
+      "iso3Code": "JOR",
+      "nameEn": "Jordan"
+    },
+    {
+      "countryId": "country-392",
+      "iso3Code": "JPN",
+      "nameEn": "Japan"
+    },
+    {
+      "countryId": "country-398",
+      "iso3Code": "KAZ",
+      "nameEn": "Kazakhstan"
+    },
+    {
+      "countryId": "country-404",
+      "iso3Code": "KEN",
+      "nameEn": "Kenya"
+    },
+    {
+      "countryId": "country-417",
+      "iso3Code": "KGZ",
+      "nameEn": "Kyrgyzstan"
+    },
+    {
+      "countryId": "country-116",
+      "iso3Code": "KHM",
+      "nameEn": "Cambodia"
+    },
+    {
+      "countryId": "country-296",
+      "iso3Code": "KIR",
+      "nameEn": "Kiribati"
+    },
+    {
+      "countryId": "country-659",
+      "iso3Code": "KNA",
+      "nameEn": "Saint Kitts and Nevis"
+    },
+    {
+      "countryId": "country-410",
+      "iso3Code": "KOR",
+      "nameEn": "South Korea"
+    },
+    {
+      "countryId": "country-414",
+      "iso3Code": "KWT",
+      "nameEn": "Kuwait"
+    },
+    {
+      "countryId": "country-418",
+      "iso3Code": "LAO",
+      "nameEn": "Laos"
+    },
+    {
+      "countryId": "country-422",
+      "iso3Code": "LBN",
+      "nameEn": "Lebanon"
+    },
+    {
+      "countryId": "country-430",
+      "iso3Code": "LBR",
+      "nameEn": "Liberia"
+    },
+    {
+      "countryId": "country-434",
+      "iso3Code": "LBY",
+      "nameEn": "Libya"
+    },
+    {
+      "countryId": "country-662",
+      "iso3Code": "LCA",
+      "nameEn": "Saint Lucia"
+    },
+    {
+      "countryId": "country-144",
+      "iso3Code": "LKA",
+      "nameEn": "Sri Lanka"
+    },
+    {
+      "countryId": "country-426",
+      "iso3Code": "LSO",
+      "nameEn": "Lesotho"
+    },
+    {
+      "countryId": "country-440",
+      "iso3Code": "LTU",
+      "nameEn": "Lithuania"
+    },
+    {
+      "countryId": "country-442",
+      "iso3Code": "LUX",
+      "nameEn": "Luxembourg"
+    },
+    {
+      "countryId": "country-428",
+      "iso3Code": "LVA",
+      "nameEn": "Latvia"
+    },
+    {
+      "countryId": "country-446",
+      "iso3Code": "MAC",
+      "nameEn": "Macao"
+    },
+    {
+      "countryId": "country-504",
+      "iso3Code": "MAR",
+      "nameEn": "Morocco"
+    },
+    {
+      "countryId": "country-498",
+      "iso3Code": "MDA",
+      "nameEn": "Moldova"
+    },
+    {
+      "countryId": "country-450",
+      "iso3Code": "MDG",
+      "nameEn": "Madagascar"
+    },
+    {
+      "countryId": "country-462",
+      "iso3Code": "MDV",
+      "nameEn": "Maldives"
+    },
+    {
+      "countryId": "country-484",
+      "iso3Code": "MEX",
+      "nameEn": "Mexico"
+    },
+    {
+      "countryId": "country-584",
+      "iso3Code": "MHL",
+      "nameEn": "Marshall Islands"
+    },
+    {
+      "countryId": "country-807",
+      "iso3Code": "MKD",
+      "nameEn": "North Macedonia"
+    },
+    {
+      "countryId": "country-466",
+      "iso3Code": "MLI",
+      "nameEn": "Mali"
+    },
+    {
+      "countryId": "country-470",
+      "iso3Code": "MLT",
+      "nameEn": "Malta"
+    },
+    {
+      "countryId": "country-104",
+      "iso3Code": "MMR",
+      "nameEn": "Myanmar"
+    },
+    {
+      "countryId": "country-499",
+      "iso3Code": "MNE",
+      "nameEn": "Montenegro"
+    },
+    {
+      "countryId": "country-496",
+      "iso3Code": "MNG",
+      "nameEn": "Mongolia"
+    },
+    {
+      "countryId": "country-580",
+      "iso3Code": "MNP",
+      "nameEn": "Northern Mariana Islands"
+    },
+    {
+      "countryId": "country-508",
+      "iso3Code": "MOZ",
+      "nameEn": "Mozambique"
+    },
+    {
+      "countryId": "country-478",
+      "iso3Code": "MRT",
+      "nameEn": "Mauritania"
+    },
+    {
+      "countryId": "country-500",
+      "iso3Code": "MSR",
+      "nameEn": "Montserrat"
+    },
+    {
+      "countryId": "country-480",
+      "iso3Code": "MUS",
+      "nameEn": "Mauritius"
+    },
+    {
+      "countryId": "country-454",
+      "iso3Code": "MWI",
+      "nameEn": "Malawi"
+    },
+    {
+      "countryId": "country-458",
+      "iso3Code": "MYS",
+      "nameEn": "Malaysia"
+    },
+    {
+      "countryId": "country-516",
+      "iso3Code": "NAM",
+      "nameEn": "Namibia"
+    },
+    {
+      "countryId": "country-540",
+      "iso3Code": "NCL",
+      "nameEn": "New Caledonia"
+    },
+    {
+      "countryId": "country-562",
+      "iso3Code": "NER",
+      "nameEn": "Niger"
+    },
+    {
+      "countryId": "country-574",
+      "iso3Code": "NFK",
+      "nameEn": "Norfolk Island"
+    },
+    {
+      "countryId": "country-566",
+      "iso3Code": "NGA",
+      "nameEn": "Nigeria"
+    },
+    {
+      "countryId": "country-558",
+      "iso3Code": "NIC",
+      "nameEn": "Nicaragua"
+    },
+    {
+      "countryId": "country-570",
+      "iso3Code": "NIU",
+      "nameEn": "Niue"
+    },
+    {
+      "countryId": "country-528",
+      "iso3Code": "NLD",
+      "nameEn": "Netherlands"
+    },
+    {
+      "countryId": "country-578",
+      "iso3Code": "NOR",
+      "nameEn": "Norway"
+    },
+    {
+      "countryId": "country-524",
+      "iso3Code": "NPL",
+      "nameEn": "Nepal"
+    },
+    {
+      "countryId": "country-520",
+      "iso3Code": "NRU",
+      "nameEn": "Nauru"
+    },
+    {
+      "countryId": "country-554",
+      "iso3Code": "NZL",
+      "nameEn": "New Zealand"
+    },
+    {
+      "countryId": "country-512",
+      "iso3Code": "OMN",
+      "nameEn": "Oman"
+    },
+    {
+      "countryId": "country-586",
+      "iso3Code": "PAK",
+      "nameEn": "Pakistan"
+    },
+    {
+      "countryId": "country-591",
+      "iso3Code": "PAN",
+      "nameEn": "Panama"
+    },
+    {
+      "countryId": "country-612",
+      "iso3Code": "PCN",
+      "nameEn": "Pitcairn"
+    },
+    {
+      "countryId": "country-604",
+      "iso3Code": "PER",
+      "nameEn": "Peru"
+    },
+    {
+      "countryId": "country-608",
+      "iso3Code": "PHL",
+      "nameEn": "Philippines"
+    },
+    {
+      "countryId": "country-585",
+      "iso3Code": "PLW",
+      "nameEn": "Palau"
+    },
+    {
+      "countryId": "country-598",
+      "iso3Code": "PNG",
+      "nameEn": "Papua New Guinea"
+    },
+    {
+      "countryId": "country-616",
+      "iso3Code": "POL",
+      "nameEn": "Poland"
+    },
+    {
+      "countryId": "country-408",
+      "iso3Code": "PRK",
+      "nameEn": "North Korea"
+    },
+    {
+      "countryId": "country-620",
+      "iso3Code": "PRT",
+      "nameEn": "Portugal"
+    },
+    {
+      "countryId": "country-600",
+      "iso3Code": "PRY",
+      "nameEn": "Paraguay"
+    },
+    {
+      "countryId": "country-275",
+      "iso3Code": "PSE",
+      "nameEn": "Palestine, State of"
+    },
+    {
+      "countryId": "country-258",
+      "iso3Code": "PYF",
+      "nameEn": "French Polynesia"
+    },
+    {
+      "countryId": "country-634",
+      "iso3Code": "QAT",
+      "nameEn": "Qatar"
+    },
+    {
+      "countryId": "country-642",
+      "iso3Code": "ROU",
+      "nameEn": "Romania"
+    },
+    {
+      "countryId": "country-643",
+      "iso3Code": "RUS",
+      "nameEn": "Russian Federation"
+    },
+    {
+      "countryId": "country-646",
+      "iso3Code": "RWA",
+      "nameEn": "Rwanda"
+    },
+    {
+      "countryId": "country-682",
+      "iso3Code": "SAU",
+      "nameEn": "Saudi Arabia"
+    },
+    {
+      "countryId": "country-729",
+      "iso3Code": "SDN",
+      "nameEn": "Sudan"
+    },
+    {
+      "countryId": "country-686",
+      "iso3Code": "SEN",
+      "nameEn": "Senegal"
+    },
+    {
+      "countryId": "country-702",
+      "iso3Code": "SGP",
+      "nameEn": "Singapore"
+    },
+    {
+      "countryId": "country-239",
+      "iso3Code": "SGS",
+      "nameEn": "South Georgia and the South Sandwich Islands"
+    },
+    {
+      "countryId": "country-654",
+      "iso3Code": "SHN",
+      "nameEn": "Saint Helena, Ascension and Tristan da Cunha"
+    },
+    {
+      "countryId": "country-90",
+      "iso3Code": "SLB",
+      "nameEn": "Solomon Islands"
+    },
+    {
+      "countryId": "country-694",
+      "iso3Code": "SLE",
+      "nameEn": "Sierra Leone"
+    },
+    {
+      "countryId": "country-222",
+      "iso3Code": "SLV",
+      "nameEn": "El Salvador"
+    },
+    {
+      "countryId": "country-674",
+      "iso3Code": "SMR",
+      "nameEn": "San Marino"
+    },
+    {
+      "countryId": "country-706",
+      "iso3Code": "SOM",
+      "nameEn": "Somalia"
+    },
+    {
+      "countryId": "country-666",
+      "iso3Code": "SPM",
+      "nameEn": "Saint Pierre and Miquelon"
+    },
+    {
+      "countryId": "country-688",
+      "iso3Code": "SRB",
+      "nameEn": "Serbia"
+    },
+    {
+      "countryId": "country-728",
+      "iso3Code": "SSD",
+      "nameEn": "South Sudan"
+    },
+    {
+      "countryId": "country-678",
+      "iso3Code": "STP",
+      "nameEn": "Sao Tome and Principe"
+    },
+    {
+      "countryId": "country-740",
+      "iso3Code": "SUR",
+      "nameEn": "Suriname"
+    },
+    {
+      "countryId": "country-703",
+      "iso3Code": "SVK",
+      "nameEn": "Slovakia"
+    },
+    {
+      "countryId": "country-705",
+      "iso3Code": "SVN",
+      "nameEn": "Slovenia"
+    },
+    {
+      "countryId": "country-752",
+      "iso3Code": "SWE",
+      "nameEn": "Sweden"
+    },
+    {
+      "countryId": "country-748",
+      "iso3Code": "SWZ",
+      "nameEn": "Eswatini"
+    },
+    {
+      "countryId": "country-534",
+      "iso3Code": "SXM",
+      "nameEn": "Sint Maarten"
+    },
+    {
+      "countryId": "country-690",
+      "iso3Code": "SYC",
+      "nameEn": "Seychelles"
+    },
+    {
+      "countryId": "country-760",
+      "iso3Code": "SYR",
+      "nameEn": "Syria"
+    },
+    {
+      "countryId": "country-796",
+      "iso3Code": "TCA",
+      "nameEn": "Turks and Caicos Islands"
+    },
+    {
+      "countryId": "country-148",
+      "iso3Code": "TCD",
+      "nameEn": "Chad"
+    },
+    {
+      "countryId": "country-768",
+      "iso3Code": "TGO",
+      "nameEn": "Togo"
+    },
+    {
+      "countryId": "country-764",
+      "iso3Code": "THA",
+      "nameEn": "Thailand"
+    },
+    {
+      "countryId": "country-762",
+      "iso3Code": "TJK",
+      "nameEn": "Tajikistan"
+    },
+    {
+      "countryId": "country-772",
+      "iso3Code": "TKL",
+      "nameEn": "Tokelau"
+    },
+    {
+      "countryId": "country-795",
+      "iso3Code": "TKM",
+      "nameEn": "Turkmenistan"
+    },
+    {
+      "countryId": "country-626",
+      "iso3Code": "TLS",
+      "nameEn": "Timor-Leste"
+    },
+    {
+      "countryId": "country-776",
+      "iso3Code": "TON",
+      "nameEn": "Tonga"
+    },
+    {
+      "countryId": "country-780",
+      "iso3Code": "TTO",
+      "nameEn": "Trinidad and Tobago"
+    },
+    {
+      "countryId": "country-788",
+      "iso3Code": "TUN",
+      "nameEn": "Tunisia"
+    },
+    {
+      "countryId": "country-792",
+      "iso3Code": "TUR",
+      "nameEn": "Turkiye"
+    },
+    {
+      "countryId": "country-798",
+      "iso3Code": "TUV",
+      "nameEn": "Tuvalu"
+    },
+    {
+      "countryId": "country-834",
+      "iso3Code": "TZA",
+      "nameEn": "Tanzania"
+    },
+    {
+      "countryId": "country-800",
+      "iso3Code": "UGA",
+      "nameEn": "Uganda"
+    },
+    {
+      "countryId": "country-804",
+      "iso3Code": "UKR",
+      "nameEn": "Ukraine"
+    },
+    {
+      "countryId": "country-858",
+      "iso3Code": "URY",
+      "nameEn": "Uruguay"
+    },
+    {
+      "countryId": "country-840",
+      "iso3Code": "USA",
+      "nameEn": "United States of America"
+    },
+    {
+      "countryId": "country-860",
+      "iso3Code": "UZB",
+      "nameEn": "Uzbekistan"
+    },
+    {
+      "countryId": "country-336",
+      "iso3Code": "VAT",
+      "nameEn": "Vatican City"
+    },
+    {
+      "countryId": "country-670",
+      "iso3Code": "VCT",
+      "nameEn": "Saint Vincent and the Grenadines"
+    },
+    {
+      "countryId": "country-862",
+      "iso3Code": "VEN",
+      "nameEn": "Venezuela"
+    },
+    {
+      "countryId": "country-92",
+      "iso3Code": "VGB",
+      "nameEn": "British Virgin Islands"
+    },
+    {
+      "countryId": "country-704",
+      "iso3Code": "VNM",
+      "nameEn": "Vietnam"
+    },
+    {
+      "countryId": "country-548",
+      "iso3Code": "VUT",
+      "nameEn": "Vanuatu"
+    },
+    {
+      "countryId": "country-882",
+      "iso3Code": "WSM",
+      "nameEn": "Samoa"
+    },
+    {
+      "countryId": "country-887",
+      "iso3Code": "YEM",
+      "nameEn": "Yemen"
+    },
+    {
+      "countryId": "country-710",
+      "iso3Code": "ZAF",
+      "nameEn": "South Africa"
+    },
+    {
+      "countryId": "country-894",
+      "iso3Code": "ZMB",
+      "nameEn": "Zambia"
+    },
+    {
+      "countryId": "country-716",
+      "iso3Code": "ZWE",
+      "nameEn": "Zimbabwe"
+    },
+    {
+      "countryId": "country-158",
+      "iso3Code": "TWN",
+      "nameEn": "Taiwan"
+    },
+    {
+      "countryId": "country-914",
+      "iso3Code": "USP",
+      "nameEn": "Unknown Services Partners"
+    },
+    {
+      "countryId": "country-999",
+      "iso3Code": "ANS",
+      "nameEn": "Undeclared Countries"
+    }
+  ],
+  "data": {
+    "c0": [
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 303550000000,
+        "gdppc": 307,
+        "importValue": 0,
+        "population": 987050000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 289215000000,
+        "gdppc": 289,
+        "importValue": 0,
+        "population": 1000720000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 2512000000,
+        "gdp": 285139000000,
+        "gdppc": 280,
+        "importValue": 2024000000,
+        "population": 1016540000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 2479000000,
+        "gdp": 306013000000,
+        "gdppc": 297,
+        "importValue": 1994000000,
+        "population": 1030079999,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 2811000000,
+        "gdp": 314832000000,
+        "gdppc": 301,
+        "importValue": 2856999999,
+        "population": 1043569999,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 3055000000,
+        "gdp": 310709000000,
+        "gdppc": 293,
+        "importValue": 2524000000,
+        "population": 1058510000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 3827000000,
+        "gdp": 301471000000,
+        "gdppc": 280,
+        "importValue": 2276000000,
+        "population": 1075070000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 4437000000,
+        "gdp": 328305000000,
+        "gdppc": 300,
+        "importValue": 2485000000,
+        "population": 1093000000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 4858000000,
+        "gdp": 409363000000,
+        "gdppc": 368,
+        "importValue": 3603000000,
+        "population": 1110260000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 4603000000,
+        "gdp": 458985000000,
+        "gdppc": 407,
+        "importValue": 3910000000,
+        "population": 1127040000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 5855000000,
+        "gdp": 397359000000,
+        "gdppc": 347,
+        "importValue": 4352000000,
+        "population": 1143330000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 6979000000,
+        "gdp": 415946000000,
+        "gdppc": 359,
+        "importValue": 4121000000,
+        "population": 1158230000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 9249000000,
+        "gdp": 495515000000,
+        "gdppc": 422,
+        "importValue": 9434000000,
+        "population": 1171710000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 11193000000,
+        "gdp": 621918000000,
+        "gdppc": 524,
+        "importValue": 12036000000,
+        "population": 1185170000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 16620000000,
+        "gdp": 566382000000,
+        "gdppc": 472,
+        "importValue": 16299000000,
+        "population": 1198500000,
+        "year": 1994
+      },
+      {
+        "eci": 0.6119081,
+        "exportValue": 205208224667,
+        "gdp": 737894000000,
+        "gdppc": 609,
+        "importValue": 158562824126,
+        "population": 1211210000,
+        "year": 1995
+      },
+      {
+        "eci": 0.62279177,
+        "exportValue": 214804246477,
+        "gdp": 868768000000,
+        "gdppc": 709,
+        "importValue": 170237009044,
+        "population": 1223890000,
+        "year": 1996
+      },
+      {
+        "eci": 0.6337588,
+        "exportValue": 286396684370,
+        "gdp": 967890000000,
+        "gdppc": 782,
+        "importValue": 169963155053,
+        "population": 1236260000,
+        "year": 1997
+      },
+      {
+        "eci": 0.66048723,
+        "exportValue": 291980715287,
+        "gdp": 1035515000000.0001,
+        "gdppc": 829,
+        "importValue": 160744373983,
+        "population": 1247610000,
+        "year": 1998
+      },
+      {
+        "eci": 0.6903884,
+        "exportValue": 316447761753,
+        "gdp": 1101119000000,
+        "gdppc": 875,
+        "importValue": 183180853328,
+        "population": 1257860000,
+        "year": 1999
+      },
+      {
+        "eci": 0.7902113,
+        "exportValue": 391070628093,
+        "gdp": 1220346000000,
+        "gdppc": 962,
+        "importValue": 223616564140,
+        "population": 1267430000,
+        "year": 2000
+      },
+      {
+        "eci": 0.82279557,
+        "exportValue": 413329247659,
+        "gdp": 1351395000000,
+        "gdppc": 1058,
+        "importValue": 241158602260,
+        "population": 1276270000,
+        "year": 2001
+      },
+      {
+        "eci": 0.8466813,
+        "exportValue": 498281289163,
+        "gdp": 1486628000000,
+        "gdppc": 1157,
+        "importValue": 290797300683,
+        "population": 1284530000,
+        "year": 2002
+      },
+      {
+        "eci": 0.875418,
+        "exportValue": 571581778981,
+        "gdp": 1680932000000,
+        "gdppc": 1300,
+        "importValue": 394823346855,
+        "population": 1292270000,
+        "year": 2003
+      },
+      {
+        "eci": 0.9320008,
+        "exportValue": 768015423759,
+        "gdp": 1978988000000,
+        "gdppc": 1522,
+        "importValue": 532807446834,
+        "population": 1299880000,
+        "year": 2004
+      },
+      {
+        "eci": 0.9543333,
+        "exportValue": 946528971944,
+        "gdp": 2326577000000,
+        "gdppc": 1779,
+        "importValue": 612551115858,
+        "population": 1307560000,
+        "year": 2005
+      },
+      {
+        "eci": 0.98279077,
+        "exportValue": 1157637245807,
+        "gdp": 2798780000000,
+        "gdppc": 2129,
+        "importValue": 728951543149,
+        "population": 1314480000,
+        "year": 2006
+      },
+      {
+        "eci": 1.0500433,
+        "exportValue": 1459990275634,
+        "gdp": 3613610000000,
+        "gdppc": 2734,
+        "importValue": 900406043275,
+        "population": 1321290000,
+        "year": 2007
+      },
+      {
+        "eci": 1.1009716,
+        "exportValue": 1679589985590,
+        "gdp": 4655583000000,
+        "gdppc": 3505,
+        "importValue": 1035330546866,
+        "population": 1328020000,
+        "year": 2008
+      },
+      {
+        "eci": 1.0954264,
+        "exportValue": 1421676901687,
+        "gdp": 5176499000000,
+        "gdppc": 3878,
+        "importValue": 950991996032,
+        "population": 1334500000,
+        "year": 2009
+      },
+      {
+        "eci": 1.1497817,
+        "exportValue": 1827528612267,
+        "gdp": 6138878000000,
+        "gdppc": 4578,
+        "importValue": 1316736552651,
+        "population": 1340910000,
+        "year": 2010
+      },
+      {
+        "eci": 1.175573,
+        "exportValue": 2147839361274,
+        "gdp": 7628383000000,
+        "gdppc": 5654,
+        "importValue": 1643625155424,
+        "population": 1349160000,
+        "year": 2011
+      },
+      {
+        "eci": 1.2102643,
+        "exportValue": 2267493362610,
+        "gdp": 8682534000000,
+        "gdppc": 6387,
+        "importValue": 1694474062194,
+        "population": 1359220000,
+        "year": 2012
+      },
+      {
+        "eci": 1.2087547,
+        "exportValue": 2414142080307,
+        "gdp": 9787510000000,
+        "gdppc": 7158,
+        "importValue": 1851879277788,
+        "population": 1367260000,
+        "year": 2013
+      },
+      {
+        "eci": 1.2612526,
+        "exportValue": 2546443886663,
+        "gdp": 10702458000000,
+        "gdppc": 7775,
+        "importValue": 1960801184576,
+        "population": 1376460000,
+        "year": 2014
+      },
+      {
+        "eci": 1.2849718,
+        "exportValue": 2456067234260,
+        "gdp": 11305640000000,
+        "gdppc": 8173,
+        "importValue": 1731080601866,
+        "population": 1383260000,
+        "year": 2015
+      },
+      {
+        "eci": 1.2944651,
+        "exportValue": 2314892390915,
+        "gdp": 11452000000000,
+        "gdppc": 8225,
+        "importValue": 1685745028697,
+        "population": 1392320000,
+        "year": 2016
+      },
+      {
+        "eci": 1.2948617,
+        "exportValue": 2486757273885,
+        "gdp": 12516152000000,
+        "gdppc": 8939,
+        "importValue": 1917491165400,
+        "population": 1400110000,
+        "year": 2017
+      },
+      {
+        "eci": 1.3120666,
+        "exportValue": 2699765825553,
+        "gdp": 14107927000000,
+        "gdppc": 10038,
+        "importValue": 2194419769307,
+        "population": 1405410000,
+        "year": 2018
+      },
+      {
+        "eci": 1.3003764,
+        "exportValue": 2689416194847,
+        "gdp": 14593450000000,
+        "gdppc": 10349,
+        "importValue": 2132268869615,
+        "population": 1410080000,
+        "year": 2019
+      },
+      {
+        "eci": 1.3404809,
+        "exportValue": 2786473503786,
+        "gdp": 15110191000000,
+        "gdppc": 10700,
+        "importValue": 2025771595941,
+        "population": 1412120000,
+        "year": 2020
+      },
+      {
+        "eci": 1.3822064,
+        "exportValue": 3500325074579,
+        "gdp": 18183505000000,
+        "gdppc": 12872,
+        "importValue": 2533923668053,
+        "population": 1412600000,
+        "year": 2021
+      },
+      {
+        "eci": 1.3638333,
+        "exportValue": 3839995003098,
+        "gdp": 18337777000000,
+        "gdppc": 12989,
+        "importValue": 2576910746354,
+        "population": 1411750000,
+        "year": 2022
+      },
+      {
+        "eci": 1.345698,
+        "exportValue": 3599343446243,
+        "gdp": 18366936000000,
+        "gdppc": 13029,
+        "importValue": 2582190946631,
+        "population": 1409670000,
+        "year": 2023
+      },
+      {
+        "eci": 1.2649734,
+        "exportValue": 3804712405508,
+        "gdp": 18945112000000,
+        "gdppc": 13452,
+        "importValue": 2677786875728,
+        "population": 1408280000,
+        "year": 2024
+      }
+    ],
+    "c1": [
+      {
+        "eci": null,
+        "exportValue": 47550000000,
+        "gdp": 2857325000000,
+        "gdppc": 12552,
+        "importValue": 40969999999,
+        "population": 227622000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 57250000000,
+        "gdp": 3207025000000,
+        "gdppc": 13948,
+        "importValue": 44880000000,
+        "population": 229916000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 63990000000,
+        "gdp": 3343800000000,
+        "gdppc": 14404,
+        "importValue": 51040000000,
+        "population": 232128000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 64220000000,
+        "gdp": 3634025000000,
+        "gdppc": 15513,
+        "importValue": 54260000000,
+        "population": 234246000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 71114000000,
+        "gdp": 4037650000000,
+        "gdppc": 17086,
+        "importValue": 66910000000,
+        "population": 236307000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 73093000000,
+        "gdp": 4339000000000,
+        "gdppc": 18199,
+        "importValue": 72029999999,
+        "population": 238416000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 86699000000,
+        "gdp": 4579625000000,
+        "gdppc": 19034,
+        "importValue": 80158000000,
+        "population": 240593000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 98662000000,
+        "gdp": 4855250000000,
+        "gdppc": 20000,
+        "importValue": 90785999999,
+        "population": 242751000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 110914999999,
+        "gdp": 5236425000000,
+        "gdppc": 21375,
+        "importValue": 98615000000,
+        "population": 244968000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 127140000000,
+        "gdp": 5641600000000,
+        "gdppc": 22814,
+        "importValue": 102510000000,
+        "population": 247286000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 147860000000,
+        "gdp": 5963125000000,
+        "gdppc": 23847,
+        "importValue": 117669999999,
+        "population": 250047000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 164260000000,
+        "gdp": 6158125000000,
+        "gdppc": 24302,
+        "importValue": 118500000000,
+        "population": 253392000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 177241900000,
+        "gdp": 6520325000000,
+        "gdppc": 25392,
+        "importValue": 119552000000,
+        "population": 256777000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 185911000000,
+        "gdp": 6858550000000,
+        "gdppc": 26364,
+        "importValue": 123771000000,
+        "population": 260146000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 200395000000,
+        "gdp": 7287250000000,
+        "gdppc": 27674,
+        "importValue": 133075000000,
+        "population": 263325000,
+        "year": 1994
+      },
+      {
+        "eci": 1.2420794,
+        "exportValue": 800938906126,
+        "gdp": 7639750000000,
+        "gdppc": 28671,
+        "importValue": 878722484449,
+        "population": 266458000,
+        "year": 1995
+      },
+      {
+        "eci": 1.2507867,
+        "exportValue": 847834862298,
+        "gdp": 8073125000000,
+        "gdppc": 29946,
+        "importValue": 927368031962,
+        "population": 269581000,
+        "year": 1996
+      },
+      {
+        "eci": 1.2646368,
+        "exportValue": 933270006432,
+        "gdp": 8577549999999.999,
+        "gdppc": 31440,
+        "importValue": 1011315429428,
+        "population": 272822000,
+        "year": 1997
+      },
+      {
+        "eci": 1.2282457,
+        "exportValue": 935271710968,
+        "gdp": 9062825000000,
+        "gdppc": 32833,
+        "importValue": 1052733945995,
+        "population": 276022000,
+        "year": 1998
+      },
+      {
+        "eci": 1.2700624,
+        "exportValue": 964563492526,
+        "gdp": 9631175000000,
+        "gdppc": 34496,
+        "importValue": 1172606372024,
+        "population": 279195000,
+        "year": 1999
+      },
+      {
+        "eci": 1.3315071,
+        "exportValue": 1066991269010,
+        "gdp": 10250950000000,
+        "gdppc": 36312,
+        "importValue": 1352322942339,
+        "population": 282296000,
+        "year": 2000
+      },
+      {
+        "eci": 1.3165196,
+        "exportValue": 1001199135529,
+        "gdp": 10581925000000,
+        "gdppc": 37101,
+        "importValue": 1278306983187,
+        "population": 285216000,
+        "year": 2001
+      },
+      {
+        "eci": 1.3361744,
+        "exportValue": 975666812633,
+        "gdp": 10929100000000,
+        "gdppc": 37945,
+        "importValue": 1338013402505,
+        "population": 288019000,
+        "year": 2002
+      },
+      {
+        "eci": 1.3180503,
+        "exportValue": 1010914011277,
+        "gdp": 11456450000000,
+        "gdppc": 39405,
+        "importValue": 1448022864043,
+        "population": 290733000,
+        "year": 2003
+      },
+      {
+        "eci": 1.2939814,
+        "exportValue": 1149006891064,
+        "gdp": 12217175000000,
+        "gdppc": 41641,
+        "importValue": 1697946014155,
+        "population": 293389000,
+        "year": 2004
+      },
+      {
+        "eci": 1.2221779,
+        "exportValue": 1253696642519,
+        "gdp": 13039200000000,
+        "gdppc": 44034,
+        "importValue": 1894876748400,
+        "population": 296115000,
+        "year": 2005
+      },
+      {
+        "eci": 1.224759,
+        "exportValue": 1424504405459,
+        "gdp": 13815600000000,
+        "gdppc": 46216,
+        "importValue": 2081121475349,
+        "population": 298930000,
+        "year": 2006
+      },
+      {
+        "eci": 1.2609999,
+        "exportValue": 1612411269715,
+        "gdp": 14474250000000,
+        "gdppc": 47943,
+        "importValue": 2222059128609,
+        "population": 301903000,
+        "year": 2007
+      },
+      {
+        "eci": 1.2436527,
+        "exportValue": 1785178286422,
+        "gdp": 14769850000000,
+        "gdppc": 48470,
+        "importValue": 2353706160040,
+        "population": 304718000,
+        "year": 2008
+      },
+      {
+        "eci": 1.2880648,
+        "exportValue": 1542338086551,
+        "gdp": 14478050000000,
+        "gdppc": 47102,
+        "importValue": 1843007862371,
+        "population": 307374000,
+        "year": 2009
+      },
+      {
+        "eci": 1.3160349,
+        "exportValue": 1803551720778,
+        "gdp": 15048975000000,
+        "gdppc": 48586,
+        "importValue": 2203144196079,
+        "population": 309737000,
+        "year": 2010
+      },
+      {
+        "eci": 1.363185,
+        "exportValue": 2086536113259,
+        "gdp": 15599725000000,
+        "gdppc": 50008,
+        "importValue": 2492349179278,
+        "population": 311944000,
+        "year": 2011
+      },
+      {
+        "eci": 1.295876,
+        "exportValue": 2191210686745,
+        "gdp": 16253950000000,
+        "gdppc": 51736,
+        "importValue": 2541507192463,
+        "population": 314167000,
+        "year": 2012
+      },
+      {
+        "eci": 1.2949336,
+        "exportValue": 2280212402492,
+        "gdp": 16880675000000,
+        "gdppc": 53363,
+        "importValue": 2534100115490,
+        "population": 316331000,
+        "year": 2013
+      },
+      {
+        "eci": 1.3053612,
+        "exportValue": 2333789024935,
+        "gdp": 17608125000000,
+        "gdppc": 55263,
+        "importValue": 2638912369075,
+        "population": 318619000,
+        "year": 2014
+      },
+      {
+        "eci": 1.3441975,
+        "exportValue": 2234298675495,
+        "gdp": 18295000000000,
+        "gdppc": 57006,
+        "importValue": 2536225801583,
+        "population": 320926000,
+        "year": 2015
+      },
+      {
+        "eci": 1.3250993,
+        "exportValue": 2185208435932,
+        "gdp": 18804900000000,
+        "gdppc": 58179,
+        "importValue": 2520043852298,
+        "population": 323221000,
+        "year": 2016
+      },
+      {
+        "eci": 1.267355,
+        "exportValue": 2313035586459,
+        "gdp": 19612100000000,
+        "gdppc": 60292,
+        "importValue": 2699442939912,
+        "population": 325280000,
+        "year": 2017
+      },
+      {
+        "eci": 1.2819898,
+        "exportValue": 2466674956555,
+        "gdp": 20656525000000,
+        "gdppc": 63165,
+        "importValue": 2910854425736,
+        "population": 327023000,
+        "year": 2018
+      },
+      {
+        "eci": 1.2939643,
+        "exportValue": 2464444993389,
+        "gdp": 21539975000000,
+        "gdppc": 65561,
+        "importValue": 2904738052728,
+        "population": 328547000,
+        "year": 2019
+      },
+      {
+        "eci": 1.3234649,
+        "exportValue": 2109777553528,
+        "gdp": 21375275000000,
+        "gdppc": 64517,
+        "importValue": 2715795547481,
+        "population": 331307000,
+        "year": 2020
+      },
+      {
+        "eci": 1.274771,
+        "exportValue": 2520964010796,
+        "gdp": 23725650000000,
+        "gdppc": 71365,
+        "importValue": 3312901854397,
+        "population": 332452000,
+        "year": 2021
+      },
+      {
+        "eci": 1.3144436,
+        "exportValue": 2974086562467,
+        "gdp": 26054600000000,
+        "gdppc": 77948,
+        "importValue": 3802507587431,
+        "population": 334252000,
+        "year": 2022
+      },
+      {
+        "eci": 1.2317017,
+        "exportValue": 3006291423135,
+        "gdp": 27811500000000,
+        "gdppc": 82536,
+        "importValue": 3721023033333,
+        "population": 336962000,
+        "year": 2023
+      },
+      {
+        "eci": 1.1228778,
+        "exportValue": 3181450171970,
+        "gdp": 29298025000000,
+        "gdppc": 86173,
+        "importValue": 3912218419401,
+        "population": 339989000,
+        "year": 2024
+      }
+    ],
+    "c10": [
+      {
+        "eci": null,
+        "exportValue": 5026200000,
+        "gdp": 66516999999.99999,
+        "gdppc": 1744,
+        "importValue": 3739900000,
+        "population": 38124000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 6147300000,
+        "gdp": 74287000000,
+        "gdppc": 1918,
+        "importValue": 4110000000,
+        "population": 38723000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 7174699999,
+        "gdp": 79912000000,
+        "gdppc": 2032,
+        "importValue": 3990000000,
+        "population": 39326000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 6862200000,
+        "gdp": 89621000000,
+        "gdppc": 2245,
+        "importValue": 3991500000,
+        "population": 39910000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 6952199999,
+        "gdp": 99750000000,
+        "gdppc": 2468,
+        "importValue": 4037500000,
+        "population": 40406000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 5948300000,
+        "gdp": 103764000000,
+        "gdppc": 2542,
+        "importValue": 3618500000,
+        "population": 40806000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 6399800000,
+        "gdp": 119966000000,
+        "gdppc": 2910,
+        "importValue": 4094099999,
+        "population": 41214000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 8559600000,
+        "gdp": 152241000000,
+        "gdppc": 3657,
+        "importValue": 4792200000,
+        "population": 41622000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 9339600000,
+        "gdp": 205479000000,
+        "gdppc": 4888,
+        "importValue": 6179700000,
+        "population": 42031000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 9848100000,
+        "gdp": 254236000000,
+        "gdppc": 5989,
+        "importValue": 8534400000,
+        "population": 42449000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 10792200000,
+        "gdp": 292064000000,
+        "gdppc": 6812,
+        "importValue": 10291200000,
+        "population": 42869000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 11197200000,
+        "gdp": 340863000000,
+        "gdppc": 7872,
+        "importValue": 12210500000,
+        "population": 43296000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 11772300000,
+        "gdp": 366912000000,
+        "gdppc": 8386,
+        "importValue": 13604300000,
+        "population": 43748000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 14078900000,
+        "gdp": 405772000000,
+        "gdppc": 9181,
+        "importValue": 15097900000,
+        "population": 44195000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 18038500000,
+        "gdp": 478988000000,
+        "gdppc": 10729,
+        "importValue": 18610800000,
+        "population": 44642000,
+        "year": 1994
+      },
+      {
+        "eci": 1.085257,
+        "exportValue": 146852243740,
+        "gdp": 586301000000,
+        "gdppc": 13002,
+        "importValue": 147604903975,
+        "population": 45093000,
+        "year": 1995
+      },
+      {
+        "eci": 1.1378086,
+        "exportValue": 148786279132,
+        "gdp": 631194000000,
+        "gdppc": 13864,
+        "importValue": 157950611189,
+        "population": 45525000,
+        "year": 1996
+      },
+      {
+        "eci": 1.153776,
+        "exportValue": 156151339425,
+        "gdp": 590070000000,
+        "gdppc": 12840,
+        "importValue": 155094805732,
+        "population": 45954000,
+        "year": 1997
+      },
+      {
+        "eci": 1.1384238,
+        "exportValue": 147228131954,
+        "gdp": 396803000000,
+        "gdppc": 8572,
+        "importValue": 101718304389,
+        "population": 46287000,
+        "year": 1998
+      },
+      {
+        "eci": 1.1488031,
+        "exportValue": 166248080286,
+        "gdp": 515427000000,
+        "gdppc": 11056,
+        "importValue": 132400527164,
+        "population": 46617000,
+        "year": 1999
+      },
+      {
+        "eci": 1.2874837,
+        "exportValue": 197774309647,
+        "gdp": 597802000000,
+        "gdppc": 12716,
+        "importValue": 175820644068,
+        "population": 47008000,
+        "year": 2000
+      },
+      {
+        "eci": 1.3397646,
+        "exportValue": 177550784531,
+        "gdp": 567655000000,
+        "gdppc": 11983,
+        "importValue": 155057002579,
+        "population": 47370000,
+        "year": 2001
+      },
+      {
+        "eci": 1.3966097,
+        "exportValue": 188704650974,
+        "gdp": 649747000000,
+        "gdppc": 13637,
+        "importValue": 174755714318,
+        "population": 47645000,
+        "year": 2002
+      },
+      {
+        "eci": 1.4376733,
+        "exportValue": 225286078457,
+        "gdp": 728497000000,
+        "gdppc": 15211,
+        "importValue": 200863613379,
+        "population": 47892000,
+        "year": 2003
+      },
+      {
+        "eci": 1.4616513,
+        "exportValue": 293563911501,
+        "gdp": 822583000000,
+        "gdppc": 17107,
+        "importValue": 249269942674,
+        "population": 48083000,
+        "year": 2004
+      },
+      {
+        "eci": 1.4483163,
+        "exportValue": 331609117491,
+        "gdp": 971540000000,
+        "gdppc": 20162,
+        "importValue": 289265948747,
+        "population": 48185000,
+        "year": 2005
+      },
+      {
+        "eci": 1.5142186,
+        "exportValue": 382406323815,
+        "gdp": 1094545000000.0001,
+        "gdppc": 22596,
+        "importValue": 344210797884,
+        "population": 48438000,
+        "year": 2006
+      },
+      {
+        "eci": 1.5562035,
+        "exportValue": 439733884189,
+        "gdp": 1220756000000,
+        "gdppc": 25075,
+        "importValue": 399289124332,
+        "population": 48684000,
+        "year": 2007
+      },
+      {
+        "eci": 1.5232948,
+        "exportValue": 502188891665,
+        "gdp": 1093487000000.0001,
+        "gdppc": 22291,
+        "importValue": 478321957904,
+        "population": 49055000,
+        "year": 2008
+      },
+      {
+        "eci": 1.5621946,
+        "exportValue": 426984404113,
+        "gdp": 982854000000,
+        "gdppc": 19933,
+        "importValue": 371788485191,
+        "population": 49308000,
+        "year": 2009
+      },
+      {
+        "eci": 1.6211791,
+        "exportValue": 545869790285,
+        "gdp": 1192722000000,
+        "gdppc": 24069,
+        "importValue": 483609579123,
+        "population": 49554000,
+        "year": 2010
+      },
+      {
+        "eci": 1.6880535,
+        "exportValue": 641686039847,
+        "gdp": 1307239000000,
+        "gdppc": 26177,
+        "importValue": 578279511566,
+        "population": 49937000,
+        "year": 2011
+      },
+      {
+        "eci": 1.6245494,
+        "exportValue": 654393655409,
+        "gdp": 1335344000000,
+        "gdppc": 26600,
+        "importValue": 584536010806,
+        "population": 50200000,
+        "year": 2012
+      },
+      {
+        "eci": 1.659364,
+        "exportValue": 667883182378,
+        "gdp": 1434670000000,
+        "gdppc": 28449,
+        "importValue": 565432722872,
+        "population": 50429000,
+        "year": 2013
+      },
+      {
+        "eci": 1.6960468,
+        "exportValue": 697453918686,
+        "gdp": 1556252000000,
+        "gdppc": 30667,
+        "importValue": 593601256721,
+        "population": 50747000,
+        "year": 2014
+      },
+      {
+        "eci": 1.7487648,
+        "exportValue": 611369656263,
+        "gdp": 1539212000000,
+        "gdppc": 30171,
+        "importValue": 506349419299,
+        "population": 51015000,
+        "year": 2015
+      },
+      {
+        "eci": 1.787494,
+        "exportValue": 581065359444,
+        "gdp": 1578816000000,
+        "gdppc": 30825,
+        "importValue": 483555635349,
+        "population": 51218000,
+        "year": 2016
+      },
+      {
+        "eci": 1.7554941,
+        "exportValue": 646383513813,
+        "gdp": 1710197000000,
+        "gdppc": 33296,
+        "importValue": 558396947769,
+        "population": 51362000,
+        "year": 2017
+      },
+      {
+        "eci": 1.7984608,
+        "exportValue": 704412024914,
+        "gdp": 1824251000000,
+        "gdppc": 35363,
+        "importValue": 619983526260,
+        "population": 51585000,
+        "year": 2018
+      },
+      {
+        "eci": 1.8066105,
+        "exportValue": 635621456996,
+        "gdp": 1751046000000,
+        "gdppc": 33826,
+        "importValue": 583381919754,
+        "population": 51765000,
+        "year": 2019
+      },
+      {
+        "eci": 1.7816476,
+        "exportValue": 597356708449,
+        "gdp": 1744455000000,
+        "gdppc": 33653,
+        "importValue": 523115871201,
+        "population": 51836000,
+        "year": 2020
+      },
+      {
+        "eci": 1.7721653,
+        "exportValue": 766928345078,
+        "gdp": 1942314000000,
+        "gdppc": 37518,
+        "importValue": 676863822148,
+        "population": 51770000,
+        "year": 2021
+      },
+      {
+        "eci": 1.7910988,
+        "exportValue": 806022974155,
+        "gdp": 1799363000000,
+        "gdppc": 34822,
+        "importValue": 774307179510,
+        "population": 51673000,
+        "year": 2022
+      },
+      {
+        "eci": 1.7195234,
+        "exportValue": 773008057800,
+        "gdp": 1844801000000,
+        "gdppc": 35674,
+        "importValue": 716830765946,
+        "population": 51713000,
+        "year": 2023
+      },
+      {
+        "eci": 1.6094015,
+        "exportValue": 821698331270,
+        "gdp": 1875388000000,
+        "gdppc": 36238,
+        "importValue": 724564287880,
+        "population": 51751000,
+        "year": 2024
+      }
+    ],
+    "c11": [
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 163135000000,
+        "gdppc": 11021,
+        "importValue": 0,
+        "population": 14802000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 188653000000,
+        "gdppc": 12544,
+        "importValue": 0,
+        "population": 15039000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 187291000000,
+        "gdppc": 12250,
+        "importValue": 0,
+        "population": 15289000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 179709000000,
+        "gdppc": 11606,
+        "importValue": 0,
+        "population": 15483000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 197390000000,
+        "gdppc": 12590,
+        "importValue": 0,
+        "population": 15677000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 174610000000,
+        "gdppc": 10981,
+        "importValue": 0,
+        "population": 15901000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 181712000000,
+        "gdppc": 11259,
+        "importValue": 0,
+        "population": 16139000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 213375000000,
+        "gdppc": 13014,
+        "importValue": 0,
+        "population": 16395000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 271438000000,
+        "gdppc": 16266,
+        "importValue": 0,
+        "population": 16687000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 9101138891,
+        "gdp": 308794000000,
+        "gdppc": 18232,
+        "importValue": 13530709784,
+        "population": 16937000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 10379231509,
+        "gdp": 324567000000,
+        "gdppc": 18903,
+        "importValue": 14135111844,
+        "population": 17170000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 11188489167,
+        "gdp": 324897000000,
+        "gdppc": 18694,
+        "importValue": 13896989829,
+        "population": 17379000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 11657325373,
+        "gdp": 318448000000,
+        "gdppc": 18137,
+        "importValue": 14068073707,
+        "population": 17557000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 12574272322,
+        "gdp": 309740000000,
+        "gdppc": 17480,
+        "importValue": 13961197851,
+        "population": 17719000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 14599961679,
+        "gdp": 353899000000,
+        "gdppc": 19778,
+        "importValue": 16125554418,
+        "population": 17893000,
+        "year": 1994
+      },
+      {
+        "eci": 0.779192,
+        "exportValue": 64741360994,
+        "gdp": 379794000000,
+        "gdppc": 20960,
+        "importValue": 70358459545,
+        "population": 18120000,
+        "year": 1995
+      },
+      {
+        "eci": 0.7735729,
+        "exportValue": 71022447293,
+        "gdp": 425321000000,
+        "gdppc": 23203,
+        "importValue": 74654829997,
+        "population": 18330000,
+        "year": 1996
+      },
+      {
+        "eci": 0.7174442,
+        "exportValue": 74299591275,
+        "gdp": 427113000000,
+        "gdppc": 23074,
+        "importValue": 77065402189,
+        "population": 18510000,
+        "year": 1997
+      },
+      {
+        "eci": 0.67584974,
+        "exportValue": 65263305757,
+        "gdp": 382157000000,
+        "gdppc": 20430,
+        "importValue": 74567307707,
+        "population": 18706000,
+        "year": 1998
+      },
+      {
+        "eci": 0.6889577,
+        "exportValue": 67442153027,
+        "gdp": 412701000000,
+        "gdppc": 21813,
+        "importValue": 79108292926,
+        "population": 18919000,
+        "year": 1999
+      },
+      {
+        "eci": 0.6543833,
+        "exportValue": 77273837216,
+        "gdp": 401043000000,
+        "gdppc": 20951,
+        "importValue": 82341627890,
+        "population": 19141000,
+        "year": 2000
+      },
+      {
+        "eci": 0.6514452,
+        "exportValue": 73089492788,
+        "gdp": 378776000000,
+        "gdppc": 19538,
+        "importValue": 74981748102,
+        "population": 19386000,
+        "year": 2001
+      },
+      {
+        "eci": 0.6444386,
+        "exportValue": 75629889374,
+        "gdp": 426227000000,
+        "gdppc": 21740,
+        "importValue": 84026557667,
+        "population": 19605000,
+        "year": 2002
+      },
+      {
+        "eci": 0.6571677,
+        "exportValue": 85318887967,
+        "gdp": 542024000000,
+        "gdppc": 27337,
+        "importValue": 99860957406,
+        "population": 19827000,
+        "year": 2003
+      },
+      {
+        "eci": 0.5954921,
+        "exportValue": 104775614665,
+        "gdp": 659797000000,
+        "gdppc": 32914,
+        "importValue": 124369518806,
+        "population": 20046000,
+        "year": 2004
+      },
+      {
+        "eci": 0.5674959,
+        "exportValue": 124672009105,
+        "gdp": 737709000000,
+        "gdppc": 36319,
+        "importValue": 139506619265,
+        "population": 20312000,
+        "year": 2005
+      },
+      {
+        "eci": 0.56416905,
+        "exportValue": 145394865113,
+        "gdp": 784874000000,
+        "gdppc": 38049,
+        "importValue": 155787760513,
+        "population": 20628000,
+        "year": 2006
+      },
+      {
+        "eci": 0.5559024,
+        "exportValue": 173795569564,
+        "gdp": 951942000000,
+        "gdppc": 45295,
+        "importValue": 189363581700,
+        "population": 21016000,
+        "year": 2007
+      },
+      {
+        "eci": 0.46923202,
+        "exportValue": 215568400365,
+        "gdp": 1059505000000.0001,
+        "gdppc": 49335,
+        "importValue": 227462849327,
+        "population": 21476000,
+        "year": 2008
+      },
+      {
+        "eci": 0.44754413,
+        "exportValue": 183196904784,
+        "gdp": 1004220000000,
+        "gdppc": 45926,
+        "importValue": 187708833613,
+        "population": 21866000,
+        "year": 2009
+      },
+      {
+        "eci": 0.32845163,
+        "exportValue": 238109110535,
+        "gdp": 1258450000000,
+        "gdppc": 56757,
+        "importValue": 227204162603,
+        "population": 22172000,
+        "year": 2010
+      },
+      {
+        "eci": 0.37111232,
+        "exportValue": 293799672558,
+        "gdp": 1520441000000,
+        "gdppc": 67508,
+        "importValue": 276378764965,
+        "population": 22522000,
+        "year": 2011
+      },
+      {
+        "eci": 0.35045937,
+        "exportValue": 283200020142,
+        "gdp": 1575930000000,
+        "gdppc": 68733,
+        "importValue": 293895957696,
+        "population": 22928000,
+        "year": 2012
+      },
+      {
+        "eci": 0.29214182,
+        "exportValue": 278102286406,
+        "gdp": 1526608000000,
+        "gdppc": 65525,
+        "importValue": 282769944603,
+        "population": 23298000,
+        "year": 2013
+      },
+      {
+        "eci": 0.25189403,
+        "exportValue": 271098429426,
+        "gdp": 1463091000000,
+        "gdppc": 61889,
+        "importValue": 273251065329,
+        "population": 23640000,
+        "year": 2014
+      },
+      {
+        "eci": 0.26219442,
+        "exportValue": 220418652573,
+        "gdp": 1238863000000,
+        "gdppc": 51652,
+        "importValue": 246339302082,
+        "population": 23985000,
+        "year": 2015
+      },
+      {
+        "eci": 0.2407401,
+        "exportValue": 224837672325,
+        "gdp": 1267660000000,
+        "gdppc": 51985,
+        "importValue": 236971385853,
+        "population": 24385000,
+        "year": 2016
+      },
+      {
+        "eci": 0.14358525,
+        "exportValue": 274685526313,
+        "gdp": 1386367000000,
+        "gdppc": 55994,
+        "importValue": 269339949851,
+        "population": 24759000,
+        "year": 2017
+      },
+      {
+        "eci": 0.14946328,
+        "exportValue": 294057559930,
+        "gdp": 1422597000000,
+        "gdppc": 56573,
+        "importValue": 287292635856,
+        "population": 25146000,
+        "year": 2018
+      },
+      {
+        "eci": 0.2036187,
+        "exportValue": 307732122704,
+        "gdp": 1391987000000,
+        "gdppc": 54543,
+        "importValue": 273344276689,
+        "population": 25520000,
+        "year": 2019
+      },
+      {
+        "eci": 0.20958588,
+        "exportValue": 273081740015,
+        "gdp": 1366669000000,
+        "gdppc": 53321,
+        "importValue": 235793106532,
+        "population": 25631000,
+        "year": 2020
+      },
+      {
+        "eci": 0.08174644,
+        "exportValue": 337939763776,
+        "gdp": 1660123000000,
+        "gdppc": 64411,
+        "importValue": 283083175079,
+        "population": 25774000,
+        "year": 2021
+      },
+      {
+        "eci": 0.15460148,
+        "exportValue": 399463911998,
+        "gdp": 1731233000000,
+        "gdppc": 65775,
+        "importValue": 353056936354,
+        "population": 26320000,
+        "year": 2022
+      },
+      {
+        "eci": 0.0892062,
+        "exportValue": 393177865828,
+        "gdp": 1748175000000,
+        "gdppc": 64851,
+        "importValue": 371186367883,
+        "population": 26957000,
+        "year": 2023
+      },
+      {
+        "eci": 0.09973,
+        "exportValue": 377528264863,
+        "gdp": 1799418000000,
+        "gdppc": 65700,
+        "importValue": 368170863339,
+        "population": 27388000,
+        "year": 2024
+      }
+    ],
+    "c12": [
+      {
+        "eci": null,
+        "exportValue": 11593348447,
+        "gdp": 231048000000,
+        "gdppc": 6118,
+        "importValue": 5732459333,
+        "population": 37760000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 11330920901,
+        "gdp": 204843000000,
+        "gdppc": 5373,
+        "importValue": 5714393175,
+        "population": 38118000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 11541515968,
+        "gdp": 197890000000,
+        "gdppc": 5163,
+        "importValue": 5952980316,
+        "population": 38322000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 11365066188,
+        "gdp": 173072000000,
+        "gdppc": 4495,
+        "importValue": 5386547709,
+        "population": 38502000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 12338801111,
+        "gdp": 172597000000,
+        "gdppc": 4465,
+        "importValue": 5138878539,
+        "population": 38655000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 12723146517,
+        "gdp": 181847000000,
+        "gdppc": 4687,
+        "importValue": 5434605913,
+        "population": 38792000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 17835669125,
+        "gdp": 251618000000,
+        "gdppc": 6467,
+        "importValue": 6778072943,
+        "population": 38904000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 21705339605,
+        "gdp": 318787000000,
+        "gdppc": 8175,
+        "importValue": 9310683793,
+        "population": 38995000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 24456612401,
+        "gdp": 374535000000,
+        "gdppc": 9584,
+        "importValue": 11730692209,
+        "population": 39078000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 24617674457,
+        "gdp": 413106000000,
+        "gdppc": 10550,
+        "importValue": 13375720603,
+        "population": 39155000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 27936975048,
+        "gdp": 536322000000,
+        "gdppc": 13673,
+        "importValue": 16054481639,
+        "population": 39224000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 29170874541,
+        "gdp": 577166000000,
+        "gdppc": 14675,
+        "importValue": 17262512989,
+        "population": 39328000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 33490003618,
+        "gdp": 630910000000,
+        "gdppc": 15989,
+        "importValue": 20903180488,
+        "population": 39458000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 30449125666,
+        "gdp": 529980000000,
+        "gdppc": 13389,
+        "importValue": 18902208344,
+        "population": 39581000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 33815815244,
+        "gdp": 531801000000.00006,
+        "gdppc": 13399,
+        "importValue": 18864944504,
+        "population": 39688000,
+        "year": 1994
+      },
+      {
+        "eci": 1.0382404,
+        "exportValue": 127442127559,
+        "gdp": 614713000000,
+        "gdppc": 15452,
+        "importValue": 131173815599,
+        "population": 39781000,
+        "year": 1995
+      },
+      {
+        "eci": 1.0076685,
+        "exportValue": 140681845897,
+        "gdp": 642480000000,
+        "gdppc": 16113,
+        "importValue": 140869882987,
+        "population": 39873000,
+        "year": 1996
+      },
+      {
+        "eci": 0.9882664,
+        "exportValue": 143676540143,
+        "gdp": 590500000000,
+        "gdppc": 14770,
+        "importValue": 144132269452,
+        "population": 39978000,
+        "year": 1997
+      },
+      {
+        "eci": 0.99257946,
+        "exportValue": 152862268211,
+        "gdp": 619541000000,
+        "gdppc": 15442,
+        "importValue": 156202875377,
+        "population": 40118000,
+        "year": 1998
+      },
+      {
+        "eci": 1.0029659,
+        "exportValue": 156905150010,
+        "gdp": 635025000000,
+        "gdppc": 15747,
+        "importValue": 170788433703,
+        "population": 40325000,
+        "year": 1999
+      },
+      {
+        "eci": 1.0215185,
+        "exportValue": 160588174880,
+        "gdp": 598367000000,
+        "gdppc": 14714,
+        "importValue": 178429474167,
+        "population": 40666000,
+        "year": 2000
+      },
+      {
+        "eci": 1.0110532,
+        "exportValue": 164394384736,
+        "gdp": 627803000000,
+        "gdppc": 15299,
+        "importValue": 179931693838,
+        "population": 41035000,
+        "year": 2001
+      },
+      {
+        "eci": 1.0087684,
+        "exportValue": 179355828352,
+        "gdp": 708437000000,
+        "gdppc": 16936,
+        "importValue": 193744439603,
+        "population": 41828000,
+        "year": 2002
+      },
+      {
+        "eci": 0.9811078,
+        "exportValue": 221467479444,
+        "gdp": 907736000000,
+        "gdppc": 21334,
+        "importValue": 246619778541,
+        "population": 42547000,
+        "year": 2003
+      },
+      {
+        "eci": 0.9743986,
+        "exportValue": 257602249029,
+        "gdp": 1069344000000,
+        "gdppc": 24698,
+        "importValue": 297805042816,
+        "population": 43296000,
+        "year": 2004
+      },
+      {
+        "eci": 0.93642324,
+        "exportValue": 275910112477,
+        "gdp": 1155306000000,
+        "gdppc": 26251,
+        "importValue": 331905030863,
+        "population": 44010000,
+        "year": 2005
+      },
+      {
+        "eci": 0.9330424,
+        "exportValue": 306248042899,
+        "gdp": 1261914000000,
+        "gdppc": 28177,
+        "importValue": 376750363943,
+        "population": 44785000,
+        "year": 2006
+      },
+      {
+        "eci": 0.9432266,
+        "exportValue": 357109719375,
+        "gdp": 1476920000000,
+        "gdppc": 32339,
+        "importValue": 443764434835,
+        "population": 45669000,
+        "year": 2007
+      },
+      {
+        "eci": 0.9077219,
+        "exportValue": 398109005110,
+        "gdp": 1635936000000,
+        "gdppc": 35379,
+        "importValue": 465935897059,
+        "population": 46239000,
+        "year": 2008
+      },
+      {
+        "eci": 0.88908356,
+        "exportValue": 320988422476,
+        "gdp": 1494963000000,
+        "gdppc": 32158,
+        "importValue": 334633539487,
+        "population": 46487000,
+        "year": 2009
+      },
+      {
+        "eci": 0.9020445,
+        "exportValue": 346575330433,
+        "gdp": 1429155000000,
+        "gdppc": 30624,
+        "importValue": 358279365112,
+        "population": 46667000,
+        "year": 2010
+      },
+      {
+        "eci": 0.8847174,
+        "exportValue": 413942981587,
+        "gdp": 1487307000000,
+        "gdppc": 31767,
+        "importValue": 400049382030,
+        "population": 46818000,
+        "year": 2011
+      },
+      {
+        "eci": 0.86472404,
+        "exportValue": 393630420340,
+        "gdp": 1331838000000,
+        "gdppc": 28511,
+        "importValue": 360449610075,
+        "population": 46713000,
+        "year": 2012
+      },
+      {
+        "eci": 0.8907215,
+        "exportValue": 417763531443,
+        "gdp": 1362207000000,
+        "gdppc": 29297,
+        "importValue": 364143002075,
+        "population": 46496000,
+        "year": 2013
+      },
+      {
+        "eci": 0.88801503,
+        "exportValue": 430130737724,
+        "gdp": 1380600000000,
+        "gdppc": 29737,
+        "importValue": 389861549941,
+        "population": 46426000,
+        "year": 2014
+      },
+      {
+        "eci": 0.86473566,
+        "exportValue": 377996013323,
+        "gdp": 1206287000000,
+        "gdppc": 25986,
+        "importValue": 338417674519,
+        "population": 46419000,
+        "year": 2015
+      },
+      {
+        "eci": 0.8673208,
+        "exportValue": 393050577135,
+        "gdp": 1242673000000,
+        "gdppc": 26725,
+        "importValue": 341423396495,
+        "population": 46497000,
+        "year": 2016
+      },
+      {
+        "eci": 0.84842855,
+        "exportValue": 433276462386,
+        "gdp": 1321288000000,
+        "gdppc": 28326,
+        "importValue": 380247082904,
+        "population": 46645000,
+        "year": 2017
+      },
+      {
+        "eci": 0.8452207,
+        "exportValue": 460936532204,
+        "gdp": 1432292000000,
+        "gdppc": 30526,
+        "importValue": 425293660000,
+        "population": 46919000,
+        "year": 2018
+      },
+      {
+        "eci": 0.8333449,
+        "exportValue": 453298979445,
+        "gdp": 1403651000000,
+        "gdppc": 29664,
+        "importValue": 412547830407,
+        "population": 47318000,
+        "year": 2019
+      },
+      {
+        "eci": 0.8238696,
+        "exportValue": 366117889733,
+        "gdp": 1288751000000,
+        "gdppc": 27188,
+        "importValue": 345250721174,
+        "population": 47401000,
+        "year": 2020
+      },
+      {
+        "eci": 0.8184524,
+        "exportValue": 456859341383,
+        "gdp": 1462216000000,
+        "gdppc": 30792,
+        "importValue": 443833585651,
+        "population": 47487000,
+        "year": 2021
+      },
+      {
+        "eci": 0.8137277,
+        "exportValue": 536635874960,
+        "gdp": 1449990000000,
+        "gdppc": 30154,
+        "importValue": 516412873070,
+        "population": 48085000,
+        "year": 2022
+      },
+      {
+        "eci": 0.81293046,
+        "exportValue": 574821302027,
+        "gdp": 1619949000000,
+        "gdppc": 33312,
+        "importValue": 504640201010,
+        "population": 48628000,
+        "year": 2023
+      },
+      {
+        "eci": 0.80217266,
+        "exportValue": 589815190729,
+        "gdp": 1725152000000,
+        "gdppc": 35151,
+        "importValue": 509612199663,
+        "population": 49078000,
+        "year": 2024
+      }
+    ],
+    "c13": [
+      {
+        "eci": null,
+        "exportValue": 5364000000,
+        "gdp": 242153000000,
+        "gdppc": 3557,
+        "importValue": 6514000000,
+        "population": 68072000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 5960000000,
+        "gdp": 311012000000,
+        "gdppc": 4461,
+        "importValue": 8488999999,
+        "population": 69715000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 4987999999,
+        "gdp": 225706000000,
+        "gdppc": 3162,
+        "importValue": 6066000000,
+        "population": 71370000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 4905000000,
+        "gdp": 184010000000,
+        "gdppc": 2519,
+        "importValue": 4477000000,
+        "population": 73035000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 5996000000,
+        "gdp": 217001000000,
+        "gdppc": 2904,
+        "importValue": 5235000000,
+        "population": 74707000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 6077000000,
+        "gdp": 230272000000,
+        "gdppc": 3015,
+        "importValue": 5524000000,
+        "population": 76375000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 5884999999,
+        "gdp": 159434000000,
+        "gdppc": 2043,
+        "importValue": 5194000000,
+        "population": 78029000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 7034000000,
+        "gdp": 174840000000,
+        "gdppc": 2194,
+        "importValue": 5310000000,
+        "population": 79665000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 8421000000,
+        "gdp": 213893000000,
+        "gdppc": 2631,
+        "importValue": 6281000000,
+        "population": 81282000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 10209000000,
+        "gdp": 260663000000,
+        "gdppc": 3144,
+        "importValue": 7880000000,
+        "population": 82890000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 11646000000,
+        "gdp": 307613000000,
+        "gdppc": 3640,
+        "importValue": 10323000000,
+        "population": 84503000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 12919000000,
+        "gdp": 368772000000,
+        "gdppc": 4281,
+        "importValue": 10959000000,
+        "population": 86127000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 14018000000,
+        "gdp": 427661000000,
+        "gdppc": 4873,
+        "importValue": 11959000000,
+        "population": 87753000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 14929000000,
+        "gdp": 530226000000,
+        "gdppc": 5933,
+        "importValue": 12046000000,
+        "population": 89365000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 16124310000,
+        "gdp": 553618000000,
+        "gdppc": 6086,
+        "importValue": 13042610000,
+        "population": 90954000,
+        "year": 1994
+      },
+      {
+        "eci": 0.78384185,
+        "exportValue": 92811373625,
+        "gdp": 380182000000,
+        "gdppc": 4109,
+        "importValue": 71374434808,
+        "population": 92507000,
+        "year": 1995
+      },
+      {
+        "eci": 0.7873099,
+        "exportValue": 108373770114,
+        "gdp": 432158000000,
+        "gdppc": 4597,
+        "importValue": 85018211820,
+        "population": 94006000,
+        "year": 1996
+      },
+      {
+        "eci": 0.7799269,
+        "exportValue": 126163933994,
+        "gdp": 523450000000.00006,
+        "gdppc": 5484,
+        "importValue": 105771598194,
+        "population": 95438000,
+        "year": 1997
+      },
+      {
+        "eci": 0.77360433,
+        "exportValue": 125698030188,
+        "gdp": 557485000000,
+        "gdppc": 5759,
+        "importValue": 118656068200,
+        "population": 96799000,
+        "year": 1998
+      },
+      {
+        "eci": 0.8040308,
+        "exportValue": 142122061747,
+        "gdp": 631240000000,
+        "gdppc": 6435,
+        "importValue": 129636165306,
+        "population": 98085000,
+        "year": 1999
+      },
+      {
+        "eci": 0.89905214,
+        "exportValue": 173843313207,
+        "gdp": 742061000000,
+        "gdppc": 7467,
+        "importValue": 164521747130,
+        "population": 99369000,
+        "year": 2000
+      },
+      {
+        "eci": 0.93182194,
+        "exportValue": 167260997118,
+        "gdp": 796055000000,
+        "gdppc": 7902,
+        "importValue": 156462263537,
+        "population": 100739000,
+        "year": 2001
+      },
+      {
+        "eci": 0.9495033,
+        "exportValue": 174442953873,
+        "gdp": 810666000000,
+        "gdppc": 7934,
+        "importValue": 158825292561,
+        "population": 102167000,
+        "year": 2002
+      },
+      {
+        "eci": 0.96160614,
+        "exportValue": 181012284653,
+        "gdp": 765550000000,
+        "gdppc": 7390,
+        "importValue": 161814961103,
+        "population": 103588000,
+        "year": 2003
+      },
+      {
+        "eci": 0.9363977,
+        "exportValue": 206259298278,
+        "gdp": 819459000000,
+        "gdppc": 7806,
+        "importValue": 187067251937,
+        "population": 104971000,
+        "year": 2004
+      },
+      {
+        "eci": 0.926545,
+        "exportValue": 230040605453,
+        "gdp": 917572000000,
+        "gdppc": 8626,
+        "importValue": 211692695539,
+        "population": 106371000,
+        "year": 2005
+      },
+      {
+        "eci": 0.9302909,
+        "exportValue": 267654131068,
+        "gdp": 1020265000000,
+        "gdppc": 9456,
+        "importValue": 243789955734,
+        "population": 107886000,
+        "year": 2006
+      },
+      {
+        "eci": 0.9023014,
+        "exportValue": 294379575490,
+        "gdp": 1102356000000,
+        "gdppc": 10063,
+        "importValue": 264186108554,
+        "population": 109539000,
+        "year": 2007
+      },
+      {
+        "eci": 0.9053428,
+        "exportValue": 310227269443,
+        "gdp": 1161553000000,
+        "gdppc": 10438,
+        "importValue": 289613633300,
+        "population": 111276000,
+        "year": 2008
+      },
+      {
+        "eci": 0.92328554,
+        "exportValue": 250177585694,
+        "gdp": 943437000000,
+        "gdppc": 8346,
+        "importValue": 237003644111,
+        "population": 113030000,
+        "year": 2009
+      },
+      {
+        "eci": 0.9690901,
+        "exportValue": 325148421060,
+        "gdp": 1105424000000,
+        "gdppc": 9632,
+        "importValue": 296593975922,
+        "population": 114756000,
+        "year": 2010
+      },
+      {
+        "eci": 0.93776363,
+        "exportValue": 376539925943,
+        "gdp": 1229014000000,
+        "gdppc": 10554,
+        "importValue": 355167297327,
+        "population": 116446000,
+        "year": 2011
+      },
+      {
+        "eci": 0.9658166,
+        "exportValue": 400594489002,
+        "gdp": 1255110000000,
+        "gdppc": 10631,
+        "importValue": 380564538471,
+        "population": 118061000,
+        "year": 2012
+      },
+      {
+        "eci": 0.9339334,
+        "exportValue": 406918743045,
+        "gdp": 1327436000000,
+        "gdppc": 11099,
+        "importValue": 396908665486,
+        "population": 119598000,
+        "year": 2013
+      },
+      {
+        "eci": 0.95743287,
+        "exportValue": 422047367753,
+        "gdp": 1364508000000,
+        "gdppc": 11272,
+        "importValue": 418628654119,
+        "population": 121049000,
+        "year": 2014
+      },
+      {
+        "eci": 0.9828083,
+        "exportValue": 418068572188,
+        "gdp": 1213294000000,
+        "gdppc": 9915,
+        "importValue": 414763171300,
+        "population": 122368000,
+        "year": 2015
+      },
+      {
+        "eci": 0.93633515,
+        "exportValue": 416302629948,
+        "gdp": 1112233000000,
+        "gdppc": 8999,
+        "importValue": 407526004451,
+        "population": 123587000,
+        "year": 2016
+      },
+      {
+        "eci": 0.9324109,
+        "exportValue": 451830318923,
+        "gdp": 1190721000000,
+        "gdppc": 9542,
+        "importValue": 439710893212,
+        "population": 124777000,
+        "year": 2017
+      },
+      {
+        "eci": 0.9259549,
+        "exportValue": 495914934582,
+        "gdp": 1256300000000,
+        "gdppc": 9970,
+        "importValue": 482925085503,
+        "population": 125996000,
+        "year": 2018
+      },
+      {
+        "eci": 0.9527339,
+        "exportValue": 511073447445,
+        "gdp": 1304106000000,
+        "gdppc": 10251,
+        "importValue": 472307717645,
+        "population": 127216000,
+        "year": 2019
+      },
+      {
+        "eci": 0.89770323,
+        "exportValue": 452637899921,
+        "gdp": 1121065000000,
+        "gdppc": 8744,
+        "importValue": 394547890943,
+        "population": 128209000,
+        "year": 2020
+      },
+      {
+        "eci": 0.9347849,
+        "exportValue": 544676606098,
+        "gdp": 1316569000000,
+        "gdppc": 10207,
+        "importValue": 524922885446,
+        "population": 128983000,
+        "year": 2021
+      },
+      {
+        "eci": 0.89776653,
+        "exportValue": 635118933364,
+        "gdp": 1466935000000,
+        "gdppc": 11287,
+        "importValue": 615848823334,
+        "population": 129961000,
+        "year": 2022
+      },
+      {
+        "eci": 0.9554484,
+        "exportValue": 661890917301,
+        "gdp": 1794410000000,
+        "gdppc": 13683,
+        "importValue": 636918587106,
+        "population": 131134999,
+        "year": 2023
+      },
+      {
+        "eci": 0.9410665,
+        "exportValue": 700560458010,
+        "gdp": 1830489000000,
+        "gdppc": 13838,
+        "importValue": 662401488433,
+        "population": 132274000,
+        "year": 2024
+      }
+    ],
+    "c14": [
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 99296000000,
+        "gdppc": 673,
+        "importValue": 0,
+        "population": 147490000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 449000000,
+        "gdp": 110848000000,
+        "gdppc": 736,
+        "importValue": 4998000000,
+        "population": 150406000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 504000000,
+        "gdp": 113799000000,
+        "gdppc": 741,
+        "importValue": 4862000000,
+        "population": 153379000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 546000000,
+        "gdp": 103149000000,
+        "gdppc": 659,
+        "importValue": 4311000000,
+        "population": 156410000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 570000000,
+        "gdp": 107218000000,
+        "gdppc": 672,
+        "importValue": 4239000000,
+        "population": 159502000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 844000000,
+        "gdp": 107062000000,
+        "gdppc": 658,
+        "importValue": 5135000000,
+        "population": 162655000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 844000000,
+        "gdp": 101220000000,
+        "gdppc": 610,
+        "importValue": 4256000000,
+        "population": 165870000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 1065000000,
+        "gdp": 95214000000,
+        "gdppc": 562,
+        "importValue": 4440000000,
+        "population": 169149000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 1369000000,
+        "gdp": 107279000000,
+        "gdppc": 621,
+        "importValue": 4606000000,
+        "population": 172492000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 1875000000,
+        "gdp": 122582000000,
+        "gdppc": 696,
+        "importValue": 5439000000,
+        "population": 175902000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 2488000000,
+        "gdp": 138258000000,
+        "gdppc": 770,
+        "importValue": 6056000000,
+        "population": 179379000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 2822000000,
+        "gdp": 154558000000,
+        "gdppc": 847,
+        "importValue": 6564000000,
+        "population": 182354000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 3391000000,
+        "gdp": 168280000000,
+        "gdppc": 907,
+        "importValue": 8100000000,
+        "population": 185378000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 3959000000,
+        "gdp": 190913000000,
+        "gdppc": 1013,
+        "importValue": 9846000000,
+        "population": 188452000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 4796999999,
+        "gdp": 213727000000,
+        "gdppc": 1115,
+        "importValue": 11416000000,
+        "population": 191578000,
+        "year": 1994
+      },
+      {
+        "eci": -0.13456912,
+        "exportValue": 52536400676,
+        "gdp": 244227000000,
+        "gdppc": 1254,
+        "importValue": 51519817548,
+        "population": 194755000,
+        "year": 1995
+      },
+      {
+        "eci": -0.13032486,
+        "exportValue": 57778691782,
+        "gdp": 274721999999.99997,
+        "gdppc": 1394,
+        "importValue": 54604007033,
+        "population": 197004000,
+        "year": 1996
+      },
+      {
+        "eci": -0.10083049,
+        "exportValue": 62582244944,
+        "gdp": 260680000000,
+        "gdppc": 1308,
+        "importValue": 57977492414,
+        "population": 199280000,
+        "year": 1997
+      },
+      {
+        "eci": 0.04380058,
+        "exportValue": 55902588162,
+        "gdp": 115323000000,
+        "gdppc": 572,
+        "importValue": 34326692151,
+        "population": 201581000,
+        "year": 1998
+      },
+      {
+        "eci": 0.13311917,
+        "exportValue": 57753761497,
+        "gdp": 169158000000,
+        "gdppc": 829,
+        "importValue": 36157019265,
+        "population": 203909000,
+        "year": 1999
+      },
+      {
+        "eci": 0.25462022,
+        "exportValue": 67998750170,
+        "gdp": 179482000000,
+        "gdppc": 870,
+        "importValue": 47864823431,
+        "population": 206265000,
+        "year": 2000
+      },
+      {
+        "eci": 0.21869656,
+        "exportValue": 63514054320,
+        "gdp": 174507000000,
+        "gdppc": 834,
+        "importValue": 46477356504,
+        "population": 209206000,
+        "year": 2001
+      },
+      {
+        "eci": 0.2399234,
+        "exportValue": 66753521869,
+        "gdp": 212807000000,
+        "gdppc": 1002,
+        "importValue": 49250493104,
+        "population": 212190000,
+        "year": 2002
+      },
+      {
+        "eci": 0.26433834,
+        "exportValue": 72123836761,
+        "gdp": 255346000000,
+        "gdppc": 1186,
+        "importValue": 57781867800,
+        "population": 215216000,
+        "year": 2003
+      },
+      {
+        "eci": 0.18971518,
+        "exportValue": 91516763696,
+        "gdp": 279344000000,
+        "gdppc": 1279,
+        "importValue": 71406306417,
+        "population": 218285000,
+        "year": 2004
+      },
+      {
+        "eci": 0.16495304,
+        "exportValue": 103453119110,
+        "gdp": 310920000000,
+        "gdppc": 1404,
+        "importValue": 83651007790,
+        "population": 221398000,
+        "year": 2005
+      },
+      {
+        "eci": 0.21431825,
+        "exportValue": 112335036038,
+        "gdp": 396518000000,
+        "gdppc": 1765,
+        "importValue": 85245550095,
+        "population": 224555000,
+        "year": 2006
+      },
+      {
+        "eci": 0.17716725,
+        "exportValue": 131786514116,
+        "gdp": 470092000000,
+        "gdppc": 2064,
+        "importValue": 102063875507,
+        "population": 227758000,
+        "year": 2007
+      },
+      {
+        "eci": 0.14786047,
+        "exportValue": 156483819996,
+        "gdp": 558291000000,
+        "gdppc": 2416,
+        "importValue": 146138653112,
+        "population": 231006000,
+        "year": 2008
+      },
+      {
+        "eci": 0.11930404,
+        "exportValue": 129519470290,
+        "gdp": 578577000000,
+        "gdppc": 2469,
+        "importValue": 114061084285,
+        "population": 234300000,
+        "year": 2009
+      },
+      {
+        "eci": 0.12611848,
+        "exportValue": 170735688481,
+        "gdp": 755094000000,
+        "gdppc": 3177,
+        "importValue": 152822008907,
+        "population": 237641000,
+        "year": 2010
+      },
+      {
+        "eci": 0.11759713,
+        "exportValue": 228029571186,
+        "gdp": 892969000000,
+        "gdppc": 3690,
+        "importValue": 198639595649,
+        "population": 241991000,
+        "year": 2011
+      },
+      {
+        "eci": 0.21358256,
+        "exportValue": 212329037072,
+        "gdp": 917870000000,
+        "gdppc": 3739,
+        "importValue": 215778842562,
+        "population": 245425000,
+        "year": 2012
+      },
+      {
+        "eci": 0.21137822,
+        "exportValue": 202859058133,
+        "gdp": 912524000000,
+        "gdppc": 3667,
+        "importValue": 215385365830,
+        "population": 248818000,
+        "year": 2013
+      },
+      {
+        "eci": 0.27869287,
+        "exportValue": 197309456827,
+        "gdp": 890815000000,
+        "gdppc": 3532,
+        "importValue": 206861192883,
+        "population": 252165000,
+        "year": 2014
+      },
+      {
+        "eci": 0.27598578,
+        "exportValue": 171118559959,
+        "gdp": 860854000000,
+        "gdppc": 3373,
+        "importValue": 165426157450,
+        "population": 255182000,
+        "year": 2015
+      },
+      {
+        "eci": 0.29074284,
+        "exportValue": 166391894811,
+        "gdp": 931877000000,
+        "gdppc": 3604,
+        "importValue": 157701756688,
+        "population": 258497000,
+        "year": 2016
+      },
+      {
+        "eci": 0.28145498,
+        "exportValue": 191163138137,
+        "gdp": 1015619000000,
+        "gdppc": 3885,
+        "importValue": 177612947501,
+        "population": 261356000,
+        "year": 2017
+      },
+      {
+        "eci": 0.2933922,
+        "exportValue": 208401445983,
+        "gdp": 1042271999999.9999,
+        "gdppc": 3945,
+        "importValue": 202666316801,
+        "population": 264161999,
+        "year": 2018
+      },
+      {
+        "eci": 0.31726372,
+        "exportValue": 199015777556,
+        "gdp": 1119100000000,
+        "gdppc": 4192,
+        "importValue": 195879774615,
+        "population": 266911999,
+        "year": 2019
+      },
+      {
+        "eci": 0.2640292,
+        "exportValue": 174164883563,
+        "gdp": 1059055000000.0001,
+        "gdppc": 3919,
+        "importValue": 154577905818,
+        "population": 270204000,
+        "year": 2020
+      },
+      {
+        "eci": 0.2741781,
+        "exportValue": 239783033291,
+        "gdp": 1186510000000,
+        "gdppc": 4351,
+        "importValue": 207971413510,
+        "population": 272679000,
+        "year": 2021
+      },
+      {
+        "eci": 0.24071373,
+        "exportValue": 314420855172,
+        "gdp": 1319101000000,
+        "gdppc": 4784,
+        "importValue": 260396544134,
+        "population": 275720000,
+        "year": 2022
+      },
+      {
+        "eci": 0.27935642,
+        "exportValue": 289979891106,
+        "gdp": 1371167000000,
+        "gdppc": 4919,
+        "importValue": 256799057712,
+        "population": 278696000,
+        "year": 2023
+      },
+      {
+        "eci": 0.20705399,
+        "exportValue": 296404885058,
+        "gdp": 1396302000000,
+        "gdppc": 4958,
+        "importValue": 275467747253,
+        "population": 281604000,
+        "year": 2024
+      }
+    ],
+    "c15": [
+      {
+        "eci": null,
+        "exportValue": 17154948816,
+        "gdp": 194031000000,
+        "gdppc": 13769,
+        "importValue": 18843121476,
+        "population": 14091000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 15588643226,
+        "gdp": 162629000000,
+        "gdppc": 11445,
+        "importValue": 16591562832,
+        "population": 14209000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 15459977013,
+        "gdp": 157560000000,
+        "gdppc": 11029,
+        "importValue": 16164950597,
+        "population": 14286000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 13684814192,
+        "gdp": 153396000000,
+        "gdppc": 10697,
+        "importValue": 14724838999,
+        "population": 14340000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 13414817557,
+        "gdp": 142779000000,
+        "gdppc": 9918,
+        "importValue": 14749725778,
+        "population": 14395000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 13717570920,
+        "gdp": 144859000000,
+        "gdppc": 10022,
+        "importValue": 15705318544,
+        "population": 14454000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 17464055788,
+        "gdp": 201883000000,
+        "gdppc": 13894,
+        "importValue": 19535778775,
+        "population": 14529000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 20655350358,
+        "gdp": 247277000000,
+        "gdppc": 16919,
+        "importValue": 22616233937,
+        "population": 14615000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 23188966397,
+        "gdp": 264596000000,
+        "gdppc": 17981,
+        "importValue": 24817808997,
+        "population": 14715000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 24476253641,
+        "gdp": 260899999999.99997,
+        "gdppc": 17622,
+        "importValue": 25713182120,
+        "population": 14805000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 29964062535,
+        "gdp": 321859000000,
+        "gdppc": 21612,
+        "importValue": 30075003103,
+        "population": 14893000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 33646478861,
+        "gdp": 331565000000,
+        "gdppc": 22088,
+        "importValue": 34222291472,
+        "population": 15010000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 38938812817,
+        "gdp": 366520000000,
+        "gdppc": 24226,
+        "importValue": 38854403653,
+        "population": 15129000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 38408485367,
+        "gdp": 356434000000,
+        "gdppc": 23389,
+        "importValue": 38463422415,
+        "population": 15239000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 42043191676,
+        "gdp": 383091000000,
+        "gdppc": 24970,
+        "importValue": 41887005837,
+        "population": 15342000,
+        "year": 1994
+      },
+      {
+        "eci": 1.0522782,
+        "exportValue": 206341881804,
+        "gdp": 453377000000,
+        "gdppc": 29393,
+        "importValue": 197692301618,
+        "population": 15424000,
+        "year": 1995
+      },
+      {
+        "eci": 1.0501058,
+        "exportValue": 208671730313,
+        "gdp": 451508000000,
+        "gdppc": 29141,
+        "importValue": 200698520826,
+        "population": 15494000,
+        "year": 1996
+      },
+      {
+        "eci": 1.026118,
+        "exportValue": 216942129324,
+        "gdp": 418023000000,
+        "gdppc": 26852,
+        "importValue": 207429310620,
+        "population": 15567000,
+        "year": 1997
+      },
+      {
+        "eci": 1.0094066,
+        "exportValue": 216080978747,
+        "gdp": 439215000000,
+        "gdppc": 28057,
+        "importValue": 198422730946,
+        "population": 15654000,
+        "year": 1998
+      },
+      {
+        "eci": 1.0532516,
+        "exportValue": 217477355130,
+        "gdp": 448223000000,
+        "gdppc": 28440,
+        "importValue": 210564949650,
+        "population": 15760000,
+        "year": 1999
+      },
+      {
+        "eci": 1.0837168,
+        "exportValue": 228399856221,
+        "gdp": 417834000000,
+        "gdppc": 26338,
+        "importValue": 219141233564,
+        "population": 15864000,
+        "year": 2000
+      },
+      {
+        "eci": 1.0899032,
+        "exportValue": 220997886987,
+        "gdp": 432539000000,
+        "gdppc": 27055,
+        "importValue": 215154175392,
+        "population": 15987000,
+        "year": 2001
+      },
+      {
+        "eci": 1.0814829,
+        "exportValue": 235993011474,
+        "gdp": 475194000000,
+        "gdppc": 29505,
+        "importValue": 218963436465,
+        "population": 16105000,
+        "year": 2002
+      },
+      {
+        "eci": 1.0807064,
+        "exportValue": 284729953989,
+        "gdp": 582290000000,
+        "gdppc": 35960,
+        "importValue": 271933042161,
+        "population": 16193000,
+        "year": 2003
+      },
+      {
+        "eci": 1.0355289,
+        "exportValue": 356980144563,
+        "gdp": 660925000000,
+        "gdppc": 40652,
+        "importValue": 360452957222,
+        "population": 16258000,
+        "year": 2004
+      },
+      {
+        "eci": 1.0055078,
+        "exportValue": 394153519233,
+        "gdp": 688514000000,
+        "gdppc": 42225,
+        "importValue": 399274539671,
+        "population": 16306000,
+        "year": 2005
+      },
+      {
+        "eci": 1.0103978,
+        "exportValue": 444040304236,
+        "gdp": 737633000000,
+        "gdppc": 45158,
+        "importValue": 449791962513,
+        "population": 16334000,
+        "year": 2006
+      },
+      {
+        "eci": 1.002041,
+        "exportValue": 530333473182,
+        "gdp": 853600000000,
+        "gdppc": 52182,
+        "importValue": 535999778864,
+        "population": 16358000,
+        "year": 2007
+      },
+      {
+        "eci": 0.9998914,
+        "exportValue": 600452937625,
+        "gdp": 957797000000,
+        "gdppc": 58383,
+        "importValue": 613483851318,
+        "population": 16405000,
+        "year": 2008
+      },
+      {
+        "eci": 1.0037909,
+        "exportValue": 491968336159,
+        "gdp": 878000000000,
+        "gdppc": 53257,
+        "importValue": 498296455492,
+        "population": 16486000,
+        "year": 2009
+      },
+      {
+        "eci": 1.0607564,
+        "exportValue": 551829710366,
+        "gdp": 853161000000,
+        "gdppc": 51472,
+        "importValue": 559912468072,
+        "population": 16575000,
+        "year": 2010
+      },
+      {
+        "eci": 1.0498033,
+        "exportValue": 658887233770,
+        "gdp": 912980000000,
+        "gdppc": 54814,
+        "importValue": 680724844219,
+        "population": 16655999,
+        "year": 2011
+      },
+      {
+        "eci": 1.0224255,
+        "exportValue": 641477501203,
+        "gdp": 846225000000,
+        "gdppc": 50580,
+        "importValue": 663673694022,
+        "population": 16730000,
+        "year": 2012
+      },
+      {
+        "eci": 1.0389457,
+        "exportValue": 672264764587,
+        "gdp": 883964000000,
+        "gdppc": 52680,
+        "importValue": 688456842175,
+        "population": 16780000,
+        "year": 2013
+      },
+      {
+        "eci": 1.0304813,
+        "exportValue": 691168094688,
+        "gdp": 901789000000,
+        "gdppc": 53584,
+        "importValue": 700220925755,
+        "population": 16829000,
+        "year": 2014
+      },
+      {
+        "eci": 1.0472115,
+        "exportValue": 594560827793,
+        "gdp": 775822000000,
+        "gdppc": 45904,
+        "importValue": 623720402677,
+        "population": 16901000,
+        "year": 2015
+      },
+      {
+        "eci": 1.0225257,
+        "exportValue": 581976619753,
+        "gdp": 796944000000,
+        "gdppc": 46936,
+        "importValue": 584876144824,
+        "population": 16979000,
+        "year": 2016
+      },
+      {
+        "eci": 0.9947931,
+        "exportValue": 643698998045,
+        "gdp": 847934000000,
+        "gdppc": 49640,
+        "importValue": 665711782578,
+        "population": 17082000,
+        "year": 2017
+      },
+      {
+        "eci": 1.0114824,
+        "exportValue": 736699810787,
+        "gdp": 930155000000,
+        "gdppc": 54138,
+        "importValue": 763170316170,
+        "population": 17181000,
+        "year": 2018
+      },
+      {
+        "eci": 1.0071971,
+        "exportValue": 731674034800,
+        "gdp": 929006000000,
+        "gdppc": 53755,
+        "importValue": 744232885167,
+        "population": 17282000,
+        "year": 2019
+      },
+      {
+        "eci": 1.0015388,
+        "exportValue": 696140527165,
+        "gdp": 931814000000,
+        "gdppc": 53529,
+        "importValue": 702920850331,
+        "population": 17408000,
+        "year": 2020
+      },
+      {
+        "eci": 1.0093479,
+        "exportValue": 825803111518,
+        "gdp": 1055173000000,
+        "gdppc": 60380,
+        "importValue": 852127117231,
+        "population": 17475000,
+        "year": 2021
+      },
+      {
+        "eci": 1.0015043,
+        "exportValue": 873492381881,
+        "gdp": 1047364000000,
+        "gdppc": 59540,
+        "importValue": 947733565957,
+        "population": 17591000,
+        "year": 2022
+      },
+      {
+        "eci": 0.9954885,
+        "exportValue": 862855021011,
+        "gdp": 1135803000000,
+        "gdppc": 63768,
+        "importValue": 915826295056,
+        "population": 17811000,
+        "year": 2023
+      },
+      {
+        "eci": 0.9444451,
+        "exportValue": 870900847541,
+        "gdp": 1214562000000,
+        "gdppc": 67690,
+        "importValue": 932781795145,
+        "population": 17943000,
+        "year": 2024
+      }
+    ],
+    "c2": [
+      {
+        "eci": null,
+        "exportValue": 2971257228,
+        "gdp": 186170000000,
+        "gdppc": 270,
+        "importValue": 2981250139,
+        "population": 687354000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 2797358479,
+        "gdp": 193153000000,
+        "gdppc": 274,
+        "importValue": 3248934601,
+        "population": 703696000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 2932696123,
+        "gdp": 200035000000,
+        "gdppc": 277,
+        "importValue": 3471435845,
+        "population": 720313000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 3290114665,
+        "gdp": 218218000000,
+        "gdppc": 295,
+        "importValue": 3705025624,
+        "population": 737373000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 3232033318,
+        "gdp": 211843000000,
+        "gdppc": 280,
+        "importValue": 3641498270,
+        "population": 754875000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 3384170907,
+        "gdp": 233520000000,
+        "gdppc": 302,
+        "importValue": 3902932257,
+        "population": 772648000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 3228227514,
+        "gdp": 248398000000,
+        "gdppc": 314,
+        "importValue": 3945325642,
+        "population": 790690000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 3363400778,
+        "gdp": 278864000000,
+        "gdppc": 344,
+        "importValue": 4629176088,
+        "population": 808931000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 3791282738,
+        "gdp": 294479000000,
+        "gdppc": 355,
+        "importValue": 5321401025,
+        "population": 827343000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 4139799056,
+        "gdp": 296043000000,
+        "gdppc": 349,
+        "importValue": 5873652595,
+        "population": 846040000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 4624863458,
+        "gdp": 320979000000,
+        "gdppc": 371,
+        "importValue": 6089548067,
+        "population": 864972000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 4925463516,
+        "gdp": 270105000000.00003,
+        "gdppc": 305,
+        "importValue": 5945075745,
+        "population": 883928000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 4934088263,
+        "gdp": 288210000000,
+        "gdppc": 319,
+        "importValue": 6735101347,
+        "population": 902957000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 5107023139,
+        "gdp": 279295000000,
+        "gdppc": 302,
+        "importValue": 6496558658,
+        "population": 922118000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 6038145747,
+        "gdp": 327275000000,
+        "gdppc": 347,
+        "importValue": 8199772592,
+        "population": 941164000,
+        "year": 1994
+      },
+      {
+        "eci": 0.3666536,
+        "exportValue": 39232718752,
+        "gdp": 360281000000,
+        "gdppc": 375,
+        "importValue": 42297197975,
+        "population": 960301000,
+        "year": 1995
+      },
+      {
+        "eci": 0.38440347,
+        "exportValue": 42180842212,
+        "gdp": 392902000000,
+        "gdppc": 401,
+        "importValue": 44327541021,
+        "population": 979678000,
+        "year": 1996
+      },
+      {
+        "eci": 0.43623394,
+        "exportValue": 45235107293,
+        "gdp": 415895000000,
+        "gdppc": 416,
+        "importValue": 48402755547,
+        "population": 999134000,
+        "year": 1997
+      },
+      {
+        "eci": 0.45768383,
+        "exportValue": 46263600884,
+        "gdp": 421378000000,
+        "gdppc": 413,
+        "importValue": 53120163499,
+        "population": 1018665000,
+        "year": 1998
+      },
+      {
+        "eci": 0.48781204,
+        "exportValue": 51472467380,
+        "gdp": 458821000000,
+        "gdppc": 441,
+        "importValue": 63033069593,
+        "population": 1038226000,
+        "year": 1999
+      },
+      {
+        "eci": 0.56278425,
+        "exportValue": 58401253427,
+        "gdp": 468396000000,
+        "gdppc": 442,
+        "importValue": 58725204048,
+        "population": 1057923000,
+        "year": 2000
+      },
+      {
+        "eci": 0.59706515,
+        "exportValue": 59757461758,
+        "gdp": 485440000000,
+        "gdppc": 450,
+        "importValue": 56639332788,
+        "population": 1077899000,
+        "year": 2001
+      },
+      {
+        "eci": 0.57588136,
+        "exportValue": 69030763131,
+        "gdp": 514938000000,
+        "gdppc": 469,
+        "importValue": 61372679392,
+        "population": 1097600000,
+        "year": 2002
+      },
+      {
+        "eci": 0.58050054,
+        "exportValue": 84939998646,
+        "gdp": 607701000000,
+        "gdppc": 544,
+        "importValue": 76958468227,
+        "population": 1116803000,
+        "year": 2003
+      },
+      {
+        "eci": 0.55488336,
+        "exportValue": 118622223847,
+        "gdp": 709152000000,
+        "gdppc": 624,
+        "importValue": 105629257689,
+        "population": 1135992000,
+        "year": 2004
+      },
+      {
+        "eci": 0.540085,
+        "exportValue": 153132098191,
+        "gdp": 820385000000,
+        "gdppc": 710,
+        "importValue": 144753673286,
+        "population": 1154676000,
+        "year": 2005
+      },
+      {
+        "eci": 0.5486743,
+        "exportValue": 192402844052,
+        "gdp": 940260000000,
+        "gdppc": 801,
+        "importValue": 211554153169,
+        "population": 1172879000,
+        "year": 2006
+      },
+      {
+        "eci": 0.5357682,
+        "exportValue": 239674074361,
+        "gdp": 1216736000000,
+        "gdppc": 1021,
+        "importValue": 280065408354,
+        "population": 1190676000,
+        "year": 2007
+      },
+      {
+        "eci": 0.50707424,
+        "exportValue": 296899802523,
+        "gdp": 1198895000000,
+        "gdppc": 992,
+        "importValue": 338885939936,
+        "population": 1207931000,
+        "year": 2008
+      },
+      {
+        "eci": 0.5032403,
+        "exportValue": 260154100425,
+        "gdp": 1341889000000,
+        "gdppc": 1094,
+        "importValue": 296990290322,
+        "population": 1225525000,
+        "year": 2009
+      },
+      {
+        "eci": 0.47111565,
+        "exportValue": 335260039261,
+        "gdp": 1675615000000,
+        "gdppc": 1347,
+        "importValue": 401064319289,
+        "population": 1243482000,
+        "year": 2010
+      },
+      {
+        "eci": 0.4795395,
+        "exportValue": 419187342100,
+        "gdp": 1823052000000,
+        "gdppc": 1445,
+        "importValue": 495971047886,
+        "population": 1261225000,
+        "year": 2011
+      },
+      {
+        "eci": 0.5304625,
+        "exportValue": 426227949206,
+        "gdp": 1822862000000,
+        "gdppc": 1425,
+        "importValue": 504542744124,
+        "population": 1278675000,
+        "year": 2012
+      },
+      {
+        "eci": 0.5709863,
+        "exportValue": 469302855738,
+        "gdp": 1847019000000,
+        "gdppc": 1425,
+        "importValue": 482607096244,
+        "population": 1295830000,
+        "year": 2013
+      },
+      {
+        "eci": 0.5771765,
+        "exportValue": 458163406054,
+        "gdp": 2023143000000,
+        "gdppc": 1541,
+        "importValue": 485711553918,
+        "population": 1312277000,
+        "year": 2014
+      },
+      {
+        "eci": 0.6182398,
+        "exportValue": 412467142907,
+        "gdp": 2081603999999.9998,
+        "gdppc": 1567,
+        "importValue": 420879986533,
+        "population": 1328024000,
+        "year": 2015
+      },
+      {
+        "eci": 0.6269978,
+        "exportValue": 413527014459,
+        "gdp": 2264818000000,
+        "gdppc": 1685,
+        "importValue": 406781266490,
+        "population": 1343944000,
+        "year": 2016
+      },
+      {
+        "eci": 0.62805194,
+        "exportValue": 467035725494,
+        "gdp": 2609908000000,
+        "gdppc": 1919,
+        "importValue": 498395104697,
+        "population": 1359657000,
+        "year": 2017
+      },
+      {
+        "eci": 0.6816332,
+        "exportValue": 512660799216,
+        "gdp": 2653495000000,
+        "gdppc": 1930,
+        "importValue": 573464937975,
+        "population": 1374659000,
+        "year": 2018
+      },
+      {
+        "eci": 0.6870199,
+        "exportValue": 520325662149,
+        "gdp": 2776336000000,
+        "gdppc": 1998,
+        "importValue": 549064798954,
+        "population": 1389030000,
+        "year": 2019
+      },
+      {
+        "eci": 0.6846238,
+        "exportValue": 466826417699,
+        "gdp": 2611953000000,
+        "gdppc": 1862,
+        "importValue": 441808712076,
+        "population": 1402618000,
+        "year": 2020
+      },
+      {
+        "eci": 0.6871918,
+        "exportValue": 617183605226,
+        "gdp": 3084517000000,
+        "gdppc": 2181,
+        "importValue": 645089115502,
+        "population": 1414204000,
+        "year": 2021
+      },
+      {
+        "eci": 0.72185946,
+        "exportValue": 738368684633,
+        "gdp": 3249939000000,
+        "gdppc": 2279,
+        "importValue": 802140845729,
+        "population": 1425423000,
+        "year": 2022
+      },
+      {
+        "eci": 0.70575166,
+        "exportValue": 747335427330,
+        "gdp": 3500906000000,
+        "gdppc": 2434,
+        "importValue": 755649015411,
+        "population": 1438070000,
+        "year": 2023
+      },
+      {
+        "eci": 0.69117033,
+        "exportValue": 792104911215,
+        "gdp": 3760814000000,
+        "gdppc": 2591,
+        "importValue": 799944447794,
+        "population": 1450936000,
+        "year": 2024
+      }
+    ],
+    "c3": [
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1155182000000,
+        "gdppc": 9892,
+        "importValue": 0,
+        "population": 116769000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1273672000000,
+        "gdppc": 10828,
+        "importValue": 0,
+        "population": 117623000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1185206000000,
+        "gdppc": 10005,
+        "importValue": 0,
+        "population": 118451000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1299897000000,
+        "gdppc": 10898,
+        "importValue": 0,
+        "population": 119271000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1376575000000,
+        "gdppc": 11466,
+        "importValue": 0,
+        "population": 120050000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1459625000000,
+        "gdppc": 12082,
+        "importValue": 0,
+        "population": 120800000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 2168525000000,
+        "gdppc": 17855,
+        "importValue": 0,
+        "population": 121446000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 2639715000000,
+        "gdppc": 21631,
+        "importValue": 0,
+        "population": 122031000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 3197143000000,
+        "gdppc": 26088,
+        "importValue": 0,
+        "population": 122548000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 3180501000000,
+        "gdppc": 25851,
+        "importValue": 0,
+        "population": 123028000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 3258697000000,
+        "gdppc": 26399,
+        "importValue": 0,
+        "population": 123438000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 3731419000000,
+        "gdppc": 30109,
+        "importValue": 0,
+        "population": 123928000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 4071656000000,
+        "gdppc": 32739,
+        "importValue": 0,
+        "population": 124367000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 4640603000000,
+        "gdppc": 37193,
+        "importValue": 0,
+        "population": 124770000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 5104062000000,
+        "gdppc": 40794,
+        "importValue": 0,
+        "population": 125116000,
+        "year": 1994
+      },
+      {
+        "eci": 1.9354423,
+        "exportValue": 448872894782,
+        "gdp": 5639651000000,
+        "gdppc": 44960,
+        "importValue": 297108201635,
+        "population": 125436000,
+        "year": 1995
+      },
+      {
+        "eci": 1.99911,
+        "exportValue": 483275715193,
+        "gdp": 5021444000000,
+        "gdppc": 39944,
+        "importValue": 434635178211,
+        "population": 125711000,
+        "year": 1996
+      },
+      {
+        "eci": 1.9142103,
+        "exportValue": 494782346167,
+        "gdp": 4579783000000,
+        "gdppc": 36344,
+        "importValue": 420993872501,
+        "population": 126011000,
+        "year": 1997
+      },
+      {
+        "eci": 1.902387,
+        "exportValue": 451960106191,
+        "gdp": 4150359999999.9995,
+        "gdppc": 32848,
+        "importValue": 352023309247,
+        "population": 126349000,
+        "year": 1998
+      },
+      {
+        "eci": 1.9409256,
+        "exportValue": 480373875698,
+        "gdp": 4688982000000,
+        "gdppc": 37041,
+        "importValue": 384267000401,
+        "population": 126587000,
+        "year": 1999
+      },
+      {
+        "eci": 2.0887063,
+        "exportValue": 552591835292,
+        "gdp": 5042382000000,
+        "gdppc": 39756,
+        "importValue": 444073908479,
+        "population": 126831000,
+        "year": 2000
+      },
+      {
+        "eci": 2.0091317,
+        "exportValue": 470546590605,
+        "gdp": 4438791000000,
+        "gdppc": 34914,
+        "importValue": 410335786899,
+        "population": 127132000,
+        "year": 2001
+      },
+      {
+        "eci": 2.1024172,
+        "exportValue": 491989293704,
+        "gdp": 4245946000000,
+        "gdppc": 33327,
+        "importValue": 401965448908,
+        "population": 127400000,
+        "year": 2002
+      },
+      {
+        "eci": 2.0588515,
+        "exportValue": 559540557348,
+        "gdp": 4573415000000,
+        "gdppc": 35832,
+        "importValue": 442804517694,
+        "population": 127634000,
+        "year": 2003
+      },
+      {
+        "eci": 2.0445993,
+        "exportValue": 677448169206,
+        "gdp": 4941505000000,
+        "gdppc": 38685,
+        "importValue": 531375182714,
+        "population": 127734000,
+        "year": 2004
+      },
+      {
+        "eci": 1.9139111,
+        "exportValue": 713275617760,
+        "gdp": 4875649000000,
+        "gdppc": 38164,
+        "importValue": 589657658047,
+        "population": 127752000,
+        "year": 2005
+      },
+      {
+        "eci": 1.926189,
+        "exportValue": 768537681435,
+        "gdp": 4648058000000,
+        "gdppc": 36385,
+        "importValue": 636252678569,
+        "population": 127746000,
+        "year": 2006
+      },
+      {
+        "eci": 1.9695685,
+        "exportValue": 850674097037,
+        "gdp": 4624668000000,
+        "gdppc": 36198,
+        "importValue": 699793356860,
+        "population": 127757000,
+        "year": 2007
+      },
+      {
+        "eci": 1.9156346,
+        "exportValue": 929699182736,
+        "gdp": 5160198000000,
+        "gdppc": 40411,
+        "importValue": 809754663762,
+        "population": 127692000,
+        "year": 2008
+      },
+      {
+        "eci": 1.959235,
+        "exportValue": 712704030259,
+        "gdp": 5336766000000,
+        "gdppc": 41840,
+        "importValue": 619830449130,
+        "population": 127551000,
+        "year": 2009
+      },
+      {
+        "eci": 2.04533,
+        "exportValue": 903305041399,
+        "gdp": 5811577000000,
+        "gdppc": 45547,
+        "importValue": 750923880369,
+        "population": 127594000,
+        "year": 2010
+      },
+      {
+        "eci": 2.07985,
+        "exportValue": 969486366656,
+        "gdp": 6279423000000,
+        "gdppc": 49122,
+        "importValue": 902540592798,
+        "population": 127831000,
+        "year": 2011
+      },
+      {
+        "eci": 2.0012414,
+        "exportValue": 918503898848,
+        "gdp": 6333803000000,
+        "gdppc": 49656,
+        "importValue": 919547741827,
+        "population": 127552000,
+        "year": 2012
+      },
+      {
+        "eci": 2.016019,
+        "exportValue": 834525867003,
+        "gdp": 5272297000000,
+        "gdppc": 41405,
+        "importValue": 878964345238,
+        "population": 127333000,
+        "year": 2013
+      },
+      {
+        "eci": 2.014286,
+        "exportValue": 846688997851,
+        "gdp": 4985764000000,
+        "gdppc": 39221,
+        "importValue": 875437173912,
+        "population": 127120000,
+        "year": 2014
+      },
+      {
+        "eci": 2.0913556,
+        "exportValue": 778794483837,
+        "gdp": 4534438000000,
+        "gdppc": 35710,
+        "importValue": 707470050117,
+        "population": 126978000,
+        "year": 2015
+      },
+      {
+        "eci": 2.1002004,
+        "exportValue": 830169081369,
+        "gdp": 5110357000000,
+        "gdppc": 40251,
+        "importValue": 696966678465,
+        "population": 126960000,
+        "year": 2016
+      },
+      {
+        "eci": 2.005802,
+        "exportValue": 892882721823,
+        "gdp": 5038232000000,
+        "gdppc": 39750,
+        "importValue": 755771943281,
+        "population": 126746000,
+        "year": 2017
+      },
+      {
+        "eci": 2.0472786,
+        "exportValue": 940418557595,
+        "gdp": 5154293000000,
+        "gdppc": 40746,
+        "importValue": 821027852714,
+        "population": 126495000,
+        "year": 2018
+      },
+      {
+        "eci": 2.0470076,
+        "exportValue": 924230802151,
+        "gdp": 5245755000000,
+        "gdppc": 41560,
+        "importValue": 822008055895,
+        "population": 126221000,
+        "year": 2019
+      },
+      {
+        "eci": 2.0058932,
+        "exportValue": 811521134356,
+        "gdp": 5189197000000,
+        "gdppc": 41233,
+        "importValue": 727878418211,
+        "population": 125849000,
+        "year": 2020
+      },
+      {
+        "eci": 2.0220344,
+        "exportValue": 931056682412,
+        "gdp": 5225934000000,
+        "gdppc": 41643,
+        "importValue": 841996760499,
+        "population": 125492000,
+        "year": 2021
+      },
+      {
+        "eci": 2.012356,
+        "exportValue": 903164306210,
+        "gdp": 4447976000000,
+        "gdppc": 35565,
+        "importValue": 940929667807,
+        "population": 125063000,
+        "year": 2022
+      },
+      {
+        "eci": 1.9075804,
+        "exportValue": 938773912308,
+        "gdp": 4384854000000.0005,
+        "gdppc": 35224,
+        "importValue": 861954376027,
+        "population": 124482000,
+        "year": 2023
+      },
+      {
+        "eci": 1.7374313,
+        "exportValue": 922262460558,
+        "gdp": 4190008000000,
+        "gdppc": 33820,
+        "importValue": 868237340527,
+        "population": 123890000,
+        "year": 2024
+      }
+    ],
+    "c4": [
+      {
+        "eci": null,
+        "exportValue": 31465144530,
+        "gdp": 856833000000,
+        "gdppc": 11150,
+        "importValue": 46065822967,
+        "population": 76843000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 29497073667,
+        "gdp": 720895000000,
+        "gdppc": 9363,
+        "importValue": 41549965539,
+        "population": 76988000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 30677717690,
+        "gdp": 696088000000,
+        "gdppc": 9048,
+        "importValue": 41418410701,
+        "population": 76933000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 29253321330,
+        "gdp": 694447000000,
+        "gdppc": 9058,
+        "importValue": 39337808554,
+        "population": 76664000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 28327890127,
+        "gdp": 654289000000,
+        "gdppc": 8569,
+        "importValue": 36132110191,
+        "population": 76355000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 30038546006,
+        "gdp": 663459000000,
+        "gdppc": 8710,
+        "importValue": 37031940769,
+        "population": 76166000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 38393586092,
+        "gdp": 947583000000,
+        "gdppc": 12432,
+        "importValue": 49202620544,
+        "population": 76219000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 46131470394,
+        "gdp": 1179165000000,
+        "gdppc": 15467,
+        "importValue": 60811022254,
+        "population": 76233000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 47331790490,
+        "gdp": 1271263000000,
+        "gdppc": 16575,
+        "importValue": 65885395934,
+        "population": 76697000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 50137247467,
+        "gdp": 1262000000000,
+        "gdppc": 16291,
+        "importValue": 67544519181,
+        "population": 77463000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 61330285662,
+        "gdp": 1604497000000,
+        "gdppc": 20323,
+        "importValue": 87423723511,
+        "population": 78949000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 1882489000000,
+        "gdppc": 23538,
+        "importValue": 0,
+        "population": 79973000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 2146139999999.9998,
+        "gdppc": 26660,
+        "importValue": 0,
+        "population": 80500000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 2080092000000,
+        "gdppc": 25697,
+        "importValue": 0,
+        "population": 80947000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 0,
+        "gdp": 2220165000000,
+        "gdppc": 27359,
+        "importValue": 0,
+        "population": 81148000,
+        "year": 1994
+      },
+      {
+        "eci": 1.5496906,
+        "exportValue": 487799331229,
+        "gdp": 2595269000000,
+        "gdppc": 31918,
+        "importValue": 437498362832,
+        "population": 81308000,
+        "year": 1995
+      },
+      {
+        "eci": 1.5824907,
+        "exportValue": 485825428444,
+        "gdp": 2507448000000,
+        "gdppc": 30778,
+        "importValue": 422585993949,
+        "population": 81467000,
+        "year": 1996
+      },
+      {
+        "eci": 1.5299605,
+        "exportValue": 475830287702,
+        "gdp": 2221504000000,
+        "gdppc": 27254,
+        "importValue": 411482651276,
+        "population": 81510000,
+        "year": 1997
+      },
+      {
+        "eci": 1.5191344,
+        "exportValue": 501422647182,
+        "gdp": 2250847000000,
+        "gdppc": 27635,
+        "importValue": 430660926341,
+        "population": 81446000,
+        "year": 1998
+      },
+      {
+        "eci": 1.5222338,
+        "exportValue": 572953936571,
+        "gdp": 2216072000000,
+        "gdppc": 27216,
+        "importValue": 568011651727,
+        "population": 81423000,
+        "year": 1999
+      },
+      {
+        "eci": 1.5883996,
+        "exportValue": 592852239889,
+        "gdp": 1967850000000,
+        "gdppc": 24158,
+        "importValue": 588088705373,
+        "population": 81457000,
+        "year": 2000
+      },
+      {
+        "eci": 1.5699676,
+        "exportValue": 616054394451,
+        "gdp": 1966395000000,
+        "gdppc": 24122,
+        "importValue": 576329058204,
+        "population": 81518000,
+        "year": 2001
+      },
+      {
+        "eci": 1.6301929,
+        "exportValue": 679530783318,
+        "gdp": 2100864999999.9998,
+        "gdppc": 25752,
+        "importValue": 586913025018,
+        "population": 81579000,
+        "year": 2002
+      },
+      {
+        "eci": 1.6116842,
+        "exportValue": 825483220119,
+        "gdp": 2534081000000,
+        "gdppc": 31074,
+        "importValue": 706900766230,
+        "population": 81549000,
+        "year": 2003
+      },
+      {
+        "eci": 1.572423,
+        "exportValue": 1003070376133,
+        "gdp": 2851023000000,
+        "gdppc": 35000,
+        "importValue": 842858491661,
+        "population": 81457000,
+        "year": 2004
+      },
+      {
+        "eci": 1.4865961,
+        "exportValue": 1079250456798,
+        "gdp": 2894992000000,
+        "gdppc": 35592,
+        "importValue": 903244154800,
+        "population": 81338000,
+        "year": 2005
+      },
+      {
+        "eci": 1.483414,
+        "exportValue": 1226522284608,
+        "gdp": 3046470000000,
+        "gdppc": 37530,
+        "importValue": 1037881733382,
+        "population": 81174000,
+        "year": 2006
+      },
+      {
+        "eci": 1.5249524,
+        "exportValue": 1448716100831,
+        "gdp": 3484467000000,
+        "gdppc": 43021,
+        "importValue": 1201887698484,
+        "population": 80993000,
+        "year": 2007
+      },
+      {
+        "eci": 1.4759789,
+        "exportValue": 1606777876292,
+        "gdp": 3807781000000,
+        "gdppc": 47146,
+        "importValue": 1339201831513,
+        "population": 80765000,
+        "year": 2008
+      },
+      {
+        "eci": 1.4872507,
+        "exportValue": 1265506255564,
+        "gdp": 3474768000000,
+        "gdppc": 43173,
+        "importValue": 1065568650610,
+        "population": 80484000,
+        "year": 2009
+      },
+      {
+        "eci": 1.523398,
+        "exportValue": 1423834312051,
+        "gdp": 3469925000000,
+        "gdppc": 43220,
+        "importValue": 1206102937628,
+        "population": 80285000,
+        "year": 2010
+      },
+      {
+        "eci": 1.5717865,
+        "exportValue": 1655309868552,
+        "gdp": 3822903000000,
+        "gdppc": 47621,
+        "importValue": 1415614013475,
+        "population": 80276000,
+        "year": 2011
+      },
+      {
+        "eci": 1.5058233,
+        "exportValue": 1582800681069,
+        "gdp": 3598761000000,
+        "gdppc": 44768,
+        "importValue": 1332013969393,
+        "population": 80386000,
+        "year": 2012
+      },
+      {
+        "eci": 1.5370995,
+        "exportValue": 1647841164482,
+        "gdp": 3807079000000,
+        "gdppc": 47282,
+        "importValue": 1379688373012,
+        "population": 80518000,
+        "year": 2013
+      },
+      {
+        "eci": 1.5453547,
+        "exportValue": 1716424069064,
+        "gdp": 3965893000000,
+        "gdppc": 49108,
+        "importValue": 1430693060524,
+        "population": 80759000,
+        "year": 2014
+      },
+      {
+        "eci": 1.5857214,
+        "exportValue": 1533854012539,
+        "gdp": 3425446000000,
+        "gdppc": 42109,
+        "importValue": 1249216761722,
+        "population": 81347000,
+        "year": 2015
+      },
+      {
+        "eci": 1.5917509,
+        "exportValue": 1551062426910,
+        "gdp": 3535812000000,
+        "gdppc": 43189,
+        "importValue": 1278543404929,
+        "population": 81867000,
+        "year": 2016
+      },
+      {
+        "eci": 1.5375761,
+        "exportValue": 1671503426034,
+        "gdp": 3764023000000,
+        "gdppc": 45881,
+        "importValue": 1367482058363,
+        "population": 82038000,
+        "year": 2017
+      },
+      {
+        "eci": 1.5456822,
+        "exportValue": 1818964809572,
+        "gdp": 4057272000000,
+        "gdppc": 49384,
+        "importValue": 1536324976458,
+        "population": 82157000,
+        "year": 2018
+      },
+      {
+        "eci": 1.5436993,
+        "exportValue": 1752535410228,
+        "gdp": 3960332000000,
+        "gdppc": 48177,
+        "importValue": 1490182331502,
+        "population": 82203000,
+        "year": 2019
+      },
+      {
+        "eci": 1.5098616,
+        "exportValue": 1625837498221,
+        "gdp": 3938244000000,
+        "gdppc": 47953,
+        "importValue": 1379189030404,
+        "population": 82126000,
+        "year": 2020
+      },
+      {
+        "eci": 1.5209839,
+        "exportValue": 1943926935770,
+        "gdp": 4358147000000,
+        "gdppc": 53151,
+        "importValue": 1667117737751,
+        "population": 81995000,
+        "year": 2021
+      },
+      {
+        "eci": 1.5305647,
+        "exportValue": 1990971385780,
+        "gdp": 4204327000000,
+        "gdppc": 50943,
+        "importValue": 1862756923495,
+        "population": 82529000,
+        "year": 2022
+      },
+      {
+        "eci": 1.5004023,
+        "exportValue": 2027327773569,
+        "gdp": 4563523000000,
+        "gdppc": 54793,
+        "importValue": 1859066164200,
+        "population": 83287000,
+        "year": 2023
+      },
+      {
+        "eci": 1.3562418,
+        "exportValue": 1987243726306,
+        "gdp": 4684182000000,
+        "gdppc": 56086,
+        "importValue": 1804076208217,
+        "population": 83517000,
+        "year": 2024
+      }
+    ],
+    "c5": [
+      {
+        "eci": null,
+        "exportValue": 36451798355,
+        "gdp": 604664000000,
+        "gdppc": 10734,
+        "importValue": 27932791345,
+        "population": 56330000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 34009692184,
+        "gdp": 589092000000,
+        "gdppc": 10452,
+        "importValue": 26305792414,
+        "population": 56358000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 30860640692,
+        "gdp": 560122000000,
+        "gdppc": 9950,
+        "importValue": 25553305447,
+        "population": 56291000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 29069860714,
+        "gdp": 533763000000.00006,
+        "gdppc": 9478,
+        "importValue": 23269713518,
+        "population": 56316000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 28429354848,
+        "gdp": 505859000000,
+        "gdppc": 8967,
+        "importValue": 22828432634,
+        "population": 56409000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 31306057100,
+        "gdp": 538269000000,
+        "gdppc": 9517,
+        "importValue": 22956588432,
+        "population": 56554000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 37070801447,
+        "gdp": 656445000000,
+        "gdppc": 11580,
+        "importValue": 27972076398,
+        "population": 56684000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 44256903668,
+        "gdp": 816119000000,
+        "gdppc": 14367,
+        "importValue": 33140709632,
+        "population": 56804000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 47674196560,
+        "gdp": 992545000000,
+        "gdppc": 17438,
+        "importValue": 39731931506,
+        "population": 56916000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 47383388242,
+        "gdp": 1010843000000,
+        "gdppc": 17710,
+        "importValue": 41395146522,
+        "population": 57077000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 56421927973,
+        "gdp": 1200911000000,
+        "gdppc": 20981,
+        "importValue": 48736688986,
+        "population": 57238000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 56277459669,
+        "gdp": 1252495000000,
+        "gdppc": 21805,
+        "importValue": 48999535807,
+        "population": 57439000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 64227090367,
+        "gdp": 1293728000000,
+        "gdppc": 22466,
+        "importValue": 54523019838,
+        "population": 57585000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 62377056550,
+        "gdp": 1158966000000,
+        "gdppc": 20081,
+        "importValue": 52306552791,
+        "population": 57714000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 69925271913,
+        "gdp": 1245905000000,
+        "gdppc": 21532,
+        "importValue": 59958833103,
+        "population": 57862000,
+        "year": 1994
+      },
+      {
+        "eci": 1.3481451,
+        "exportValue": 300704478485,
+        "gdp": 1349359000000,
+        "gdppc": 23254,
+        "importValue": 306352482112,
+        "population": 58025000,
+        "year": 1995
+      },
+      {
+        "eci": 1.3675998,
+        "exportValue": 326655461462,
+        "gdp": 1426746000000,
+        "gdppc": 24529,
+        "importValue": 330769503325,
+        "population": 58164000,
+        "year": 1996
+      },
+      {
+        "eci": 1.3204212,
+        "exportValue": 354057151350,
+        "gdp": 1569646000000,
+        "gdppc": 26917,
+        "importValue": 356275662899,
+        "population": 58314000,
+        "year": 1997
+      },
+      {
+        "eci": 1.3265322,
+        "exportValue": 355815224690,
+        "gdp": 1660979000000,
+        "gdppc": 28404,
+        "importValue": 374688016067,
+        "population": 58475000,
+        "year": 1998
+      },
+      {
+        "eci": 1.3451042,
+        "exportValue": 381282010373,
+        "gdp": 1693878000000,
+        "gdppc": 28864,
+        "importValue": 393353959303,
+        "population": 58684000,
+        "year": 1999
+      },
+      {
+        "eci": 1.4043906,
+        "exportValue": 419689310094,
+        "gdp": 1674765000000,
+        "gdppc": 28440,
+        "importValue": 436073472728,
+        "population": 58886000,
+        "year": 2000
+      },
+      {
+        "eci": 1.424589,
+        "exportValue": 407991585755,
+        "gdp": 1656597000000,
+        "gdppc": 28024,
+        "importValue": 422548609849,
+        "population": 59113000,
+        "year": 2001
+      },
+      {
+        "eci": 1.4306703,
+        "exportValue": 419309510035,
+        "gdp": 1793363000000,
+        "gdppc": 30208,
+        "importValue": 451322876785,
+        "population": 59366000,
+        "year": 2002
+      },
+      {
+        "eci": 1.3953342,
+        "exportValue": 471093165755,
+        "gdp": 2063105000000,
+        "gdppc": 34594,
+        "importValue": 521351851101,
+        "population": 59637000,
+        "year": 2003
+      },
+      {
+        "eci": 1.3669848,
+        "exportValue": 566980845918,
+        "gdp": 2430872000000,
+        "gdppc": 40548,
+        "importValue": 622522148539,
+        "population": 59950000,
+        "year": 2004
+      },
+      {
+        "eci": 1.3053837,
+        "exportValue": 620163163359,
+        "gdp": 2554229000000,
+        "gdppc": 42279,
+        "importValue": 651671402007,
+        "population": 60413000,
+        "year": 2005
+      },
+      {
+        "eci": 1.3148075,
+        "exportValue": 686437250572,
+        "gdp": 2723389000000,
+        "gdppc": 44772,
+        "importValue": 734146886466,
+        "population": 60827000,
+        "year": 2006
+      },
+      {
+        "eci": 1.3109398,
+        "exportValue": 775242444338,
+        "gdp": 3105890000000,
+        "gdppc": 50651,
+        "importValue": 830983764783,
+        "population": 61319000,
+        "year": 2007
+      },
+      {
+        "eci": 1.3014268,
+        "exportValue": 801902102986,
+        "gdp": 2976398000000,
+        "gdppc": 48143,
+        "importValue": 858602735276,
+        "population": 61824000,
+        "year": 2008
+      },
+      {
+        "eci": 1.3088095,
+        "exportValue": 640418721647,
+        "gdp": 2438053000000,
+        "gdppc": 39158,
+        "importValue": 682806733302,
+        "population": 62261000,
+        "year": 2009
+      },
+      {
+        "eci": 1.3316269,
+        "exportValue": 700701815377,
+        "gdp": 2499193000000,
+        "gdppc": 39821,
+        "importValue": 752040582071,
+        "population": 62760000,
+        "year": 2010
+      },
+      {
+        "eci": 1.3823845,
+        "exportValue": 839008146489,
+        "gdp": 2676507000000,
+        "gdppc": 42292,
+        "importValue": 853521980875,
+        "population": 63285000,
+        "year": 2011
+      },
+      {
+        "eci": 1.3227196,
+        "exportValue": 819591951405,
+        "gdp": 2720200000000,
+        "gdppc": 42695,
+        "importValue": 833121539844,
+        "population": 63711000,
+        "year": 2012
+      },
+      {
+        "eci": 1.3215936,
+        "exportValue": 893361221368,
+        "gdp": 2798728000000,
+        "gdppc": 43636,
+        "importValue": 819306814338,
+        "population": 64138000,
+        "year": 2013
+      },
+      {
+        "eci": 1.3100004,
+        "exportValue": 885906989819,
+        "gdp": 3086969000000,
+        "gdppc": 47771,
+        "importValue": 871575694783,
+        "population": 64619000,
+        "year": 2014
+      },
+      {
+        "eci": 1.3453162,
+        "exportValue": 818569918425,
+        "gdp": 2946231000000,
+        "gdppc": 45266,
+        "importValue": 812696543253,
+        "population": 65087000,
+        "year": 2015
+      },
+      {
+        "eci": 1.3179493,
+        "exportValue": 755004533630,
+        "gdp": 2716852000000,
+        "gdppc": 41411,
+        "importValue": 829706562926,
+        "population": 65605999,
+        "year": 2016
+      },
+      {
+        "eci": 1.2786565,
+        "exportValue": 802775296196,
+        "gdp": 2701370000000,
+        "gdppc": 40952,
+        "importValue": 834532080950,
+        "population": 65964000,
+        "year": 2017
+      },
+      {
+        "eci": 1.293341,
+        "exportValue": 880558348664,
+        "gdp": 2900745000000,
+        "gdppc": 43760,
+        "importValue": 900836519876,
+        "population": 66287000,
+        "year": 2018
+      },
+      {
+        "eci": 1.3089405,
+        "exportValue": 859300670171,
+        "gdp": 2877392000000,
+        "gdppc": 43185,
+        "importValue": 931035701805,
+        "population": 66628000,
+        "year": 2019
+      },
+      {
+        "eci": 1.2928741,
+        "exportValue": 763376343532,
+        "gdp": 2725948000000,
+        "gdppc": 40844,
+        "importValue": 815560122529,
+        "population": 66739999,
+        "year": 2020
+      },
+      {
+        "eci": 1.3775357,
+        "exportValue": 883354212498,
+        "gdp": 3195327000000,
+        "gdppc": 47707,
+        "importValue": 888398459653,
+        "population": 66977999,
+        "year": 2021
+      },
+      {
+        "eci": 1.4049615,
+        "exportValue": 1021578070441,
+        "gdp": 3192851000000,
+        "gdppc": 47206,
+        "importValue": 1021279140406,
+        "population": 67636000,
+        "year": 2022
+      },
+      {
+        "eci": 1.37838,
+        "exportValue": 1032086277994,
+        "gdp": 3422072000000,
+        "gdppc": 49938,
+        "importValue": 1039689465758,
+        "population": 68526000,
+        "year": 2023
+      },
+      {
+        "eci": 1.2457278,
+        "exportValue": 1099650727774,
+        "gdp": 3695355000000,
+        "gdppc": 53338,
+        "importValue": 1106085236865,
+        "population": 69281000,
+        "year": 2024
+      }
+    ],
+    "c6": [
+      {
+        "eci": null,
+        "exportValue": 43731255853,
+        "gdp": 695475000000,
+        "gdppc": 12623,
+        "importValue": 33402281210,
+        "population": 55092000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 42281496239,
+        "gdp": 612552000000,
+        "gdppc": 11057,
+        "importValue": 34276101274,
+        "population": 55397000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 36681211087,
+        "gdp": 581254000000,
+        "gdppc": 10433,
+        "importValue": 28781633779,
+        "population": 55711000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 35328977528,
+        "gdp": 555956000000,
+        "gdppc": 9921,
+        "importValue": 26581960704,
+        "population": 56034000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 34749401646,
+        "gdp": 526671000000.00006,
+        "gdppc": 9357,
+        "importValue": 26112182851,
+        "population": 56285000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 36539648673,
+        "gdp": 551596000000,
+        "gdppc": 9753,
+        "importValue": 26453487549,
+        "population": 56554000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 44847023603,
+        "gdp": 766302000000,
+        "gdppc": 13487,
+        "importValue": 33454174884,
+        "population": 56815000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 52321945162,
+        "gdp": 927257000000,
+        "gdppc": 16241,
+        "importValue": 40511666662,
+        "population": 57092000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 55449421826,
+        "gdp": 1012843000000,
+        "gdppc": 17650,
+        "importValue": 43911102736,
+        "population": 57383000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 60472611153,
+        "gdp": 1017702000000,
+        "gdppc": 17639,
+        "importValue": 47037513130,
+        "population": 57695000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 77669037038,
+        "gdp": 1260874000000,
+        "gdppc": 21735,
+        "importValue": 62394860350,
+        "population": 58010000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 80654843522,
+        "gdp": 1263244000000,
+        "gdppc": 21675,
+        "importValue": 64858881048,
+        "population": 58280000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 92337232506,
+        "gdp": 1392563000000,
+        "gdppc": 23775,
+        "importValue": 73727922343,
+        "population": 58571000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 86181288172,
+        "gdp": 1315795000000,
+        "gdppc": 22357,
+        "importValue": 70504668316,
+        "population": 58852000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 81821906803,
+        "gdp": 1388477000000,
+        "gdppc": 23505,
+        "importValue": 63584760158,
+        "population": 59070000,
+        "year": 1994
+      },
+      {
+        "eci": 1.261032,
+        "exportValue": 360241221401,
+        "gdp": 1596250000000,
+        "gdppc": 26927,
+        "importValue": 336177587159,
+        "population": 59281000,
+        "year": 1995
+      },
+      {
+        "eci": 1.2515112,
+        "exportValue": 365604504300,
+        "gdp": 1599248000000,
+        "gdppc": 26883,
+        "importValue": 335759293544,
+        "population": 59487000,
+        "year": 1996
+      },
+      {
+        "eci": 1.2258346,
+        "exportValue": 360972778757,
+        "gdp": 1451058000000,
+        "gdppc": 24309,
+        "importValue": 321344350255,
+        "population": 59691000,
+        "year": 1997
+      },
+      {
+        "eci": 1.2139083,
+        "exportValue": 378156957910,
+        "gdp": 1498974000000,
+        "gdppc": 25024,
+        "importValue": 342268076686,
+        "population": 59899000,
+        "year": 1998
+      },
+      {
+        "eci": 1.2356039,
+        "exportValue": 392515222445,
+        "gdp": 1488392000000,
+        "gdppc": 24755,
+        "importValue": 359643543326,
+        "population": 60123000,
+        "year": 1999
+      },
+      {
+        "eci": 1.274715,
+        "exportValue": 386113926056,
+        "gdp": 1361560000000,
+        "gdppc": 22502,
+        "importValue": 367423982646,
+        "population": 60508000,
+        "year": 2000
+      },
+      {
+        "eci": 1.265852,
+        "exportValue": 387142120803,
+        "gdp": 1370386000000,
+        "gdppc": 22486,
+        "importValue": 358065010836,
+        "population": 60941000,
+        "year": 2001
+      },
+      {
+        "eci": 1.2787814,
+        "exportValue": 410741885483,
+        "gdp": 1491373000000,
+        "gdppc": 24295,
+        "importValue": 377596628472,
+        "population": 61385000,
+        "year": 2002
+      },
+      {
+        "eci": 1.2723341,
+        "exportValue": 480927002061,
+        "gdp": 1834637000000,
+        "gdppc": 29675,
+        "importValue": 447465606446,
+        "population": 61824000,
+        "year": 2003
+      },
+      {
+        "eci": 1.2478393,
+        "exportValue": 551834486997,
+        "gdp": 2108835000000,
+        "gdppc": 33876,
+        "importValue": 530632055433,
+        "population": 62251000,
+        "year": 2004
+      },
+      {
+        "eci": 1.1901551,
+        "exportValue": 582019967173,
+        "gdp": 2193358000000.0002,
+        "gdppc": 34964,
+        "importValue": 579956823074,
+        "population": 62731000,
+        "year": 2005
+      },
+      {
+        "eci": 1.1792591,
+        "exportValue": 638531157263,
+        "gdp": 2317985000000,
+        "gdppc": 36685,
+        "importValue": 640463339375,
+        "population": 63186000,
+        "year": 2006
+      },
+      {
+        "eci": 1.2041757,
+        "exportValue": 740432185997,
+        "gdp": 2656130000000,
+        "gdppc": 41762,
+        "importValue": 742270056624,
+        "population": 63601000,
+        "year": 2007
+      },
+      {
+        "eci": 1.2032486,
+        "exportValue": 814249861858,
+        "gdp": 2926483000000,
+        "gdppc": 45753,
+        "importValue": 836647246246,
+        "population": 63962000,
+        "year": 2008
+      },
+      {
+        "eci": 1.2245144,
+        "exportValue": 656992652499,
+        "gdp": 2697144000000,
+        "gdppc": 41943,
+        "importValue": 675360831854,
+        "population": 64305000,
+        "year": 2009
+      },
+      {
+        "eci": 1.2625413,
+        "exportValue": 700950252136,
+        "gdp": 2648391000000,
+        "gdppc": 40988,
+        "importValue": 734248657219,
+        "population": 64613000,
+        "year": 2010
+      },
+      {
+        "eci": 1.2911888,
+        "exportValue": 807546835048,
+        "gdp": 2869903000000,
+        "gdppc": 44197,
+        "importValue": 860830486957,
+        "population": 64933000,
+        "year": 2011
+      },
+      {
+        "eci": 1.2463799,
+        "exportValue": 774902336367,
+        "gdp": 2684706000000,
+        "gdppc": 41150,
+        "importValue": 814975311909,
+        "population": 65241000,
+        "year": 2012
+      },
+      {
+        "eci": 1.2656037,
+        "exportValue": 821585382333,
+        "gdp": 2816119000000,
+        "gdppc": 42951,
+        "importValue": 847211756107,
+        "population": 65565000,
+        "year": 2013
+      },
+      {
+        "eci": 1.2548785,
+        "exportValue": 841921031235,
+        "gdp": 2861973000000,
+        "gdppc": 43277,
+        "importValue": 862482806683,
+        "population": 66131000,
+        "year": 2014
+      },
+      {
+        "eci": 1.2882737,
+        "exportValue": 735226928361,
+        "gdp": 2442731000000,
+        "gdppc": 36775,
+        "importValue": 750976939128,
+        "population": 66422000,
+        "year": 2015
+      },
+      {
+        "eci": 1.2805816,
+        "exportValue": 739146381126,
+        "gdp": 2469726000000,
+        "gdppc": 37081,
+        "importValue": 751754807085,
+        "population": 66602999,
+        "year": 2016
+      },
+      {
+        "eci": 1.2252488,
+        "exportValue": 783747205577,
+        "gdp": 2587955000000,
+        "gdppc": 38756,
+        "importValue": 811133757592,
+        "population": 66774000,
+        "year": 2017
+      },
+      {
+        "eci": 1.2353985,
+        "exportValue": 850746619316,
+        "gdp": 2782838000000,
+        "gdppc": 41539,
+        "importValue": 878102250389,
+        "population": 66992000,
+        "year": 2018
+      },
+      {
+        "eci": 1.2344507,
+        "exportValue": 842510904969,
+        "gdp": 2723094000000,
+        "gdppc": 40487,
+        "importValue": 852580221548,
+        "population": 67258000,
+        "year": 2019
+      },
+      {
+        "eci": 1.2130713,
+        "exportValue": 717080756553,
+        "gdp": 2645806000000,
+        "gdppc": 39230,
+        "importValue": 764890165557,
+        "population": 67442000,
+        "year": 2020
+      },
+      {
+        "eci": 1.2111912,
+        "exportValue": 871039634005,
+        "gdp": 2968405000000,
+        "gdppc": 43848,
+        "importValue": 924144716892,
+        "population": 67697000,
+        "year": 2021
+      },
+      {
+        "eci": 1.1806666,
+        "exportValue": 954968192270,
+        "gdp": 2796987000000,
+        "gdppc": 41095,
+        "importValue": 1040198880376,
+        "population": 68060000,
+        "year": 2022
+      },
+      {
+        "eci": 1.1755369,
+        "exportValue": 987315294314,
+        "gdp": 3061095000000,
+        "gdppc": 44749,
+        "importValue": 1053963250991,
+        "population": 68405000,
+        "year": 2023
+      },
+      {
+        "eci": 1.0808053,
+        "exportValue": 995091902405,
+        "gdp": 3161042000000,
+        "gdppc": 46053,
+        "importValue": 1032392582578,
+        "population": 68638000,
+        "year": 2024
+      }
+    ],
+    "c7": [
+      {
+        "eci": null,
+        "exportValue": 17709100691,
+        "gdp": 479967000000,
+        "gdppc": 8511,
+        "importValue": 14624777584,
+        "population": 56388000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 15411843640,
+        "gdp": 435267000000,
+        "gdppc": 7706,
+        "importValue": 13425870644,
+        "population": 56479000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 16204356557,
+        "gdp": 430169000000,
+        "gdppc": 7610,
+        "importValue": 13810790931,
+        "population": 56524000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 16908072931,
+        "gdp": 446399000000,
+        "gdppc": 7892,
+        "importValue": 13135909809,
+        "population": 56563000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 17034127902,
+        "gdp": 441048000000,
+        "gdppc": 7797,
+        "importValue": 13718920101,
+        "population": 56565000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 18633636514,
+        "gdp": 455457000000,
+        "gdppc": 8048,
+        "importValue": 15037229478,
+        "population": 56588000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 22656258841,
+        "gdp": 645071000000,
+        "gdppc": 11397,
+        "importValue": 19297583323,
+        "population": 56598000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 28049040446,
+        "gdp": 809632000000,
+        "gdppc": 14305,
+        "importValue": 24794660082,
+        "population": 56594000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 28159769568,
+        "gdp": 897006000000,
+        "gdppc": 15845,
+        "importValue": 27080246154,
+        "population": 56609000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 29576771000,
+        "gdp": 932931000000,
+        "gdppc": 16468,
+        "importValue": 29824524880,
+        "population": 56649000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 46233057807,
+        "gdp": 1164328000000,
+        "gdppc": 20536,
+        "importValue": 43330616215,
+        "population": 56694000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 42782874884,
+        "gdp": 1229898000000,
+        "gdppc": 21674,
+        "importValue": 40691579951,
+        "population": 56744000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 53921887170,
+        "gdp": 1305099000000,
+        "gdppc": 22988,
+        "importValue": 53999095584,
+        "population": 56773000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 48923547569,
+        "gdp": 1049470000000,
+        "gdppc": 18469,
+        "importValue": 45140227536,
+        "population": 56821000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 51013773221,
+        "gdp": 1082454999999.9999,
+        "gdppc": 19043,
+        "importValue": 44880715935,
+        "population": 56842000,
+        "year": 1994
+      },
+      {
+        "eci": 1.2234136,
+        "exportValue": 275891015087,
+        "gdp": 1177987000000,
+        "gdppc": 20723,
+        "importValue": 239147447423,
+        "population": 56844000,
+        "year": 1995
+      },
+      {
+        "eci": 1.2345034,
+        "exportValue": 294846646535,
+        "gdp": 1315135000000,
+        "gdppc": 23135,
+        "importValue": 245787851389,
+        "population": 56844000,
+        "year": 1996
+      },
+      {
+        "eci": 1.1879683,
+        "exportValue": 286963885472,
+        "gdp": 1246342000000,
+        "gdppc": 21913,
+        "importValue": 248783499114,
+        "population": 56876000,
+        "year": 1997
+      },
+      {
+        "eci": 1.1733851,
+        "exportValue": 291126653954,
+        "gdp": 1274382000000,
+        "gdppc": 22395,
+        "importValue": 260312111627,
+        "population": 56904000,
+        "year": 1998
+      },
+      {
+        "eci": 1.1583855,
+        "exportValue": 277428030989,
+        "gdp": 1256250000000,
+        "gdppc": 22074,
+        "importValue": 258045618398,
+        "population": 56909000,
+        "year": 1999
+      },
+      {
+        "eci": 1.2167158,
+        "exportValue": 284179274550,
+        "gdp": 1150169000000,
+        "gdppc": 20205,
+        "importValue": 275302527465,
+        "population": 56924000,
+        "year": 2000
+      },
+      {
+        "eci": 1.2208686,
+        "exportValue": 288153150792,
+        "gdp": 1172050000000,
+        "gdppc": 20576,
+        "importValue": 273675302058,
+        "population": 56961000,
+        "year": 2001
+      },
+      {
+        "eci": 1.2256619,
+        "exportValue": 301579468803,
+        "gdp": 1280840000000,
+        "gdppc": 22473,
+        "importValue": 291561029576,
+        "population": 56993000,
+        "year": 2002
+      },
+      {
+        "eci": 1.2225311,
+        "exportValue": 353154474480,
+        "gdp": 1582534000000,
+        "gdppc": 27673,
+        "importValue": 347589258839,
+        "population": 57186000,
+        "year": 2003
+      },
+      {
+        "eci": 1.213011,
+        "exportValue": 416309165166,
+        "gdp": 1811987000000,
+        "gdppc": 31451,
+        "importValue": 410013103707,
+        "population": 57612000,
+        "year": 2004
+      },
+      {
+        "eci": 1.1462898,
+        "exportValue": 441071355154,
+        "gdp": 1866013000000,
+        "gdppc": 32148,
+        "importValue": 441634149723,
+        "population": 58044000,
+        "year": 2005
+      },
+      {
+        "eci": 1.1288346,
+        "exportValue": 500185558262,
+        "gdp": 1958667000000,
+        "gdppc": 33602,
+        "importValue": 522258389626,
+        "population": 58289000,
+        "year": 2006
+      },
+      {
+        "eci": 1.1811249,
+        "exportValue": 598854279757,
+        "gdp": 2222788000000,
+        "gdppc": 37989,
+        "importValue": 608891104218,
+        "population": 58511000,
+        "year": 2007
+      },
+      {
+        "eci": 1.1875149,
+        "exportValue": 637576661877,
+        "gdp": 2417245000000,
+        "gdppc": 40969,
+        "importValue": 652636316557,
+        "population": 59002000,
+        "year": 2008
+      },
+      {
+        "eci": 1.1828568,
+        "exportValue": 491920019989,
+        "gdp": 2207085000000,
+        "gdppc": 37143,
+        "importValue": 497366887086,
+        "population": 59421000,
+        "year": 2009
+      },
+      {
+        "eci": 1.18795,
+        "exportValue": 523491626424,
+        "gdp": 2146687000000,
+        "gdppc": 35963,
+        "importValue": 570242679301,
+        "population": 59690000,
+        "year": 2010
+      },
+      {
+        "eci": 1.1924368,
+        "exportValue": 608014614236,
+        "gdp": 2306569000000,
+        "gdppc": 38475,
+        "importValue": 632105865851,
+        "population": 59948000,
+        "year": 2011
+      },
+      {
+        "eci": 1.1951065,
+        "exportValue": 584331330327,
+        "gdp": 2099259000000,
+        "gdppc": 34926,
+        "importValue": 565320192539,
+        "population": 60105000,
+        "year": 2012
+      },
+      {
+        "eci": 1.2126081,
+        "exportValue": 602683961613,
+        "gdp": 2153257000000,
+        "gdppc": 35722,
+        "importValue": 564800579400,
+        "population": 60277000,
+        "year": 2013
+      },
+      {
+        "eci": 1.237242,
+        "exportValue": 617573117301,
+        "gdp": 2173815999999.9998,
+        "gdppc": 36022,
+        "importValue": 562353591322,
+        "population": 60346000,
+        "year": 2014
+      },
+      {
+        "eci": 1.2512245,
+        "exportValue": 538203061170,
+        "gdp": 1845615000000,
+        "gdppc": 30609,
+        "importValue": 486326888803,
+        "population": 60295000,
+        "year": 2015
+      },
+      {
+        "eci": 1.2373676,
+        "exportValue": 542584212798,
+        "gdp": 1886590000000,
+        "gdppc": 31357,
+        "importValue": 485760760903,
+        "population": 60164000,
+        "year": 2016
+      },
+      {
+        "eci": 1.1947281,
+        "exportValue": 590978075234,
+        "gdp": 1970025000000,
+        "gdppc": 32797,
+        "importValue": 542622694270,
+        "population": 60067000,
+        "year": 2017
+      },
+      {
+        "eci": 1.2210639,
+        "exportValue": 647350921676,
+        "gdp": 2100387000000.0002,
+        "gdppc": 35042,
+        "importValue": 588006746250,
+        "population": 59938000,
+        "year": 2018
+      },
+      {
+        "eci": 1.1854322,
+        "exportValue": 629929750756,
+        "gdp": 2019829000000,
+        "gdppc": 33766,
+        "importValue": 562131930636,
+        "population": 59817000,
+        "year": 2019
+      },
+      {
+        "eci": 1.1922009,
+        "exportValue": 559019796350,
+        "gdp": 1905956000000,
+        "gdppc": 31956,
+        "importValue": 488287352788,
+        "population": 59641000,
+        "year": 2020
+      },
+      {
+        "eci": 1.2012646,
+        "exportValue": 689283385957,
+        "gdp": 2180657000000.0002,
+        "gdppc": 36812,
+        "importValue": 637229978237,
+        "population": 59236000,
+        "year": 2021
+      },
+      {
+        "eci": 1.2227863,
+        "exportValue": 759172609385,
+        "gdp": 2105723000000,
+        "gdppc": 35672,
+        "importValue": 765952358988,
+        "population": 59030000,
+        "year": 2022
+      },
+      {
+        "eci": 1.2077394,
+        "exportValue": 789925183493,
+        "gdp": 2317550000000,
+        "gdppc": 39282,
+        "importValue": 735679962550,
+        "population": 58997000,
+        "year": 2023
+      },
+      {
+        "eci": 1.1095454,
+        "exportValue": 788227087268,
+        "gdp": 2382718000000,
+        "gdppc": 40404,
+        "importValue": 713687866452,
+        "population": 58971000,
+        "year": 2024
+      }
+    ],
+    "c8": [
+      {
+        "eci": null,
+        "exportValue": 1737000000,
+        "gdp": 145819000000,
+        "gdppc": 1229,
+        "importValue": 4871000000,
+        "population": 118563000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 2265000000,
+        "gdp": 167583000000,
+        "gdppc": 1382,
+        "importValue": 5138000000,
+        "population": 121213000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 1809000000,
+        "gdp": 179166000000,
+        "gdppc": 1446,
+        "importValue": 5397000000,
+        "population": 123885000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 1724000000,
+        "gdp": 143652000000,
+        "gdppc": 1134,
+        "importValue": 4131000000,
+        "population": 126573000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 1947000000,
+        "gdp": 142957000000,
+        "gdppc": 1105,
+        "importValue": 3695999999,
+        "population": 129273000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 2086000000,
+        "gdp": 226938000000,
+        "gdppc": 1719,
+        "importValue": 3790000000,
+        "population": 131978000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 1816000000,
+        "gdp": 263255999999.99997,
+        "gdppc": 1955,
+        "importValue": 4389000000,
+        "population": 134653000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 1952000000,
+        "gdp": 286539000000,
+        "gdppc": 2087,
+        "importValue": 4316000000,
+        "population": 137268000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 2279000000,
+        "gdp": 320105000000,
+        "gdppc": 2289,
+        "importValue": 5302000000,
+        "population": 139819000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 3131999999,
+        "gdp": 439434000000,
+        "gdppc": 3087,
+        "importValue": 5917000000,
+        "population": 142307000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 3762000000,
+        "gdp": 455335000000,
+        "gdppc": 3106,
+        "importValue": 7523000000,
+        "population": 146593000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 3319000000,
+        "gdp": 399249000000,
+        "gdppc": 2677,
+        "importValue": 7210000000,
+        "population": 149094000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 4088000000,
+        "gdp": 382465000000,
+        "gdppc": 2523,
+        "importValue": 7430000000,
+        "population": 151547000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 3970999999,
+        "gdp": 429184000000,
+        "gdppc": 2787,
+        "importValue": 9555000000,
+        "population": 153986000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 4908000000,
+        "gdp": 546764000000,
+        "gdppc": 3495,
+        "importValue": 10254000000,
+        "population": 156431000,
+        "year": 1994
+      },
+      {
+        "eci": 0.8185313,
+        "exportValue": 52431055570,
+        "gdp": 770860000000,
+        "gdppc": 4851,
+        "importValue": 63833228718,
+        "population": 158875000,
+        "year": 1995
+      },
+      {
+        "eci": 0.82597345,
+        "exportValue": 51620413331,
+        "gdp": 851146000000,
+        "gdppc": 5204,
+        "importValue": 65877426784,
+        "population": 163538000,
+        "year": 1996
+      },
+      {
+        "eci": 0.8232435,
+        "exportValue": 57133466078,
+        "gdp": 883862000000,
+        "gdppc": 5321,
+        "importValue": 78964249508,
+        "population": 166104000,
+        "year": 1997
+      },
+      {
+        "eci": 0.86719024,
+        "exportValue": 56165843930,
+        "gdp": 864307000000,
+        "gdppc": 5123,
+        "importValue": 75486096904,
+        "population": 168693000,
+        "year": 1998
+      },
+      {
+        "eci": 0.8624968,
+        "exportValue": 52680429120,
+        "gdp": 599642000000,
+        "gdppc": 3501,
+        "importValue": 62818297967,
+        "population": 171256000,
+        "year": 1999
+      },
+      {
+        "eci": 0.90866816,
+        "exportValue": 62729024512,
+        "gdp": 655454000000,
+        "gdppc": 3751,
+        "importValue": 74182168582,
+        "population": 174696000,
+        "year": 2000
+      },
+      {
+        "eci": 0.8092486,
+        "exportValue": 65831679078,
+        "gdp": 559982000000,
+        "gdppc": 3163,
+        "importValue": 74715579639,
+        "population": 177004000,
+        "year": 2001
+      },
+      {
+        "eci": 0.8468689,
+        "exportValue": 65505066898,
+        "gdp": 509798000000,
+        "gdppc": 2844,
+        "importValue": 63914175824,
+        "population": 179228000,
+        "year": 2002
+      },
+      {
+        "eci": 0.8068098,
+        "exportValue": 80092146514,
+        "gdp": 558232000000,
+        "gdppc": 3077,
+        "importValue": 65032021626,
+        "population": 181378000,
+        "year": 2003
+      },
+      {
+        "eci": 0.74423033,
+        "exportValue": 107138486818,
+        "gdp": 669290000000,
+        "gdppc": 3647,
+        "importValue": 81789853239,
+        "population": 183470000,
+        "year": 2004
+      },
+      {
+        "eci": 0.75246733,
+        "exportValue": 131440198836,
+        "gdp": 891633000000,
+        "gdppc": 4806,
+        "importValue": 99008482544,
+        "population": 185518000,
+        "year": 2005
+      },
+      {
+        "eci": 0.7495886,
+        "exportValue": 153174189887,
+        "gdp": 1107628000000,
+        "gdppc": 5906,
+        "importValue": 120130990470,
+        "population": 187535000,
+        "year": 2006
+      },
+      {
+        "eci": 0.7233756,
+        "exportValue": 181907937107,
+        "gdp": 1397114000000,
+        "gdppc": 7374,
+        "importValue": 159103783089,
+        "population": 189459000,
+        "year": 2007
+      },
+      {
+        "eci": 0.690356,
+        "exportValue": 227376853427,
+        "gdp": 1695855000000,
+        "gdppc": 8863,
+        "importValue": 219425413517,
+        "population": 191335000,
+        "year": 2008
+      },
+      {
+        "eci": 0.6712579,
+        "exportValue": 177263328935,
+        "gdp": 1669204000000,
+        "gdppc": 8640,
+        "importValue": 173582246085,
+        "population": 193174000,
+        "year": 2009
+      },
+      {
+        "eci": 0.7620584,
+        "exportValue": 226285684790,
+        "gdp": 2208704000000,
+        "gdppc": 11341,
+        "importValue": 247571979658,
+        "population": 194749000,
+        "year": 2010
+      },
+      {
+        "eci": 0.7095573,
+        "exportValue": 280809064048,
+        "gdp": 2614027000000,
+        "gdppc": 13326,
+        "importValue": 304407762206,
+        "population": 196159000,
+        "year": 2011
+      },
+      {
+        "eci": 0.6687801,
+        "exportValue": 271577040076,
+        "gdp": 2464053000000,
+        "gdppc": 12465,
+        "importValue": 312347737625,
+        "population": 197671000,
+        "year": 2012
+      },
+      {
+        "eci": 0.6933607,
+        "exportValue": 258385260294,
+        "gdp": 2471718000000,
+        "gdppc": 12406,
+        "importValue": 325090305605,
+        "population": 199227000,
+        "year": 2013
+      },
+      {
+        "eci": 0.6417275,
+        "exportValue": 253121862053,
+        "gdp": 2456055000000,
+        "gdppc": 12230,
+        "importValue": 318979161605,
+        "population": 200811000,
+        "year": 2014
+      },
+      {
+        "eci": 0.65301085,
+        "exportValue": 215644400088,
+        "gdp": 1800046000000,
+        "gdppc": 8893,
+        "importValue": 242346669964,
+        "population": 202404000,
+        "year": 2015
+      },
+      {
+        "eci": 0.64766705,
+        "exportValue": 208466065480,
+        "gdp": 1796622000000,
+        "gdppc": 8812,
+        "importValue": 206583864678,
+        "population": 203872000,
+        "year": 2016
+      },
+      {
+        "eci": 0.6053883,
+        "exportValue": 240065138433,
+        "gdp": 2063518999999.9998,
+        "gdppc": 10055,
+        "importValue": 235737818520,
+        "population": 205212000,
+        "year": 2017
+      },
+      {
+        "eci": 0.53246677,
+        "exportValue": 257378101814,
+        "gdp": 1916934000000,
+        "gdppc": 9281,
+        "importValue": 249968148010,
+        "population": 206529000,
+        "year": 2018
+      },
+      {
+        "eci": 0.48130828,
+        "exportValue": 247248106982,
+        "gdp": 1873286000000,
+        "gdppc": 9010,
+        "importValue": 248493936435,
+        "population": 207900000,
+        "year": 2019
+      },
+      {
+        "eci": 0.38479874,
+        "exportValue": 233050033883,
+        "gdp": 1476092000000,
+        "gdppc": 7057,
+        "importValue": 210365535281,
+        "population": 209165000,
+        "year": 2020
+      },
+      {
+        "eci": 0.35945445,
+        "exportValue": 312816873470,
+        "gdp": 1670650000000,
+        "gdppc": 7951,
+        "importValue": 281461440065,
+        "population": 210104000,
+        "year": 2021
+      },
+      {
+        "eci": 0.4424574,
+        "exportValue": 364784778496,
+        "gdp": 1951849000000,
+        "gdppc": 9256,
+        "importValue": 338265082477,
+        "population": 210863000,
+        "year": 2022
+      },
+      {
+        "eci": 0.37917784,
+        "exportValue": 374262050134,
+        "gdp": 2191137000000.0002,
+        "gdppc": 10350,
+        "importValue": 326280293726,
+        "population": 211695000,
+        "year": 2023
+      },
+      {
+        "eci": 0.32704464,
+        "exportValue": 378751707225,
+        "gdp": 2185822000000,
+        "gdppc": 10282,
+        "importValue": 367729747424,
+        "population": 212584000,
+        "year": 2024
+      }
+    ],
+    "c9": [
+      {
+        "eci": null,
+        "exportValue": 7444802542,
+        "gdp": 276064000000,
+        "gdppc": 11281,
+        "importValue": 10665850857,
+        "population": 24471000,
+        "year": 1980
+      },
+      {
+        "eci": null,
+        "exportValue": 9114481532,
+        "gdp": 307246000000,
+        "gdppc": 12396,
+        "importValue": 14140897493,
+        "population": 24785000,
+        "year": 1981
+      },
+      {
+        "eci": null,
+        "exportValue": 8929790552,
+        "gdp": 314639000000,
+        "gdppc": 12543,
+        "importValue": 13946946543,
+        "population": 25083000,
+        "year": 1982
+      },
+      {
+        "eci": null,
+        "exportValue": 9716985925,
+        "gdp": 341863000000,
+        "gdppc": 13493,
+        "importValue": 15012473259,
+        "population": 25336000,
+        "year": 1983
+      },
+      {
+        "eci": null,
+        "exportValue": 10252504178,
+        "gdp": 356728000000,
+        "gdppc": 13947,
+        "importValue": 15806087744,
+        "population": 25577000,
+        "year": 1984
+      },
+      {
+        "eci": null,
+        "exportValue": 10826730602,
+        "gdp": 366184000000,
+        "gdppc": 14185,
+        "importValue": 16826959287,
+        "population": 25813000,
+        "year": 1985
+      },
+      {
+        "eci": null,
+        "exportValue": 12092593005,
+        "gdp": 379015000000,
+        "gdppc": 14539,
+        "importValue": 18707422786,
+        "population": 26067000,
+        "year": 1986
+      },
+      {
+        "eci": null,
+        "exportValue": 13351330201,
+        "gdp": 433140000000,
+        "gdppc": 16408,
+        "importValue": 20838579509,
+        "population": 26398000,
+        "year": 1987
+      },
+      {
+        "eci": null,
+        "exportValue": 15928386851,
+        "gdp": 509380000000,
+        "gdppc": 19041,
+        "importValue": 24651081747,
+        "population": 26751000,
+        "year": 1988
+      },
+      {
+        "eci": null,
+        "exportValue": 17712920304,
+        "gdp": 567225000000,
+        "gdppc": 20842,
+        "importValue": 28660038877,
+        "population": 27215000,
+        "year": 1989
+      },
+      {
+        "eci": null,
+        "exportValue": 18876609592,
+        "gdp": 596089000000,
+        "gdppc": 21572,
+        "importValue": 32462150108,
+        "population": 27632000,
+        "year": 1990
+      },
+      {
+        "eci": null,
+        "exportValue": 19988983209,
+        "gdp": 612514000000,
+        "gdppc": 21885,
+        "importValue": 35003623816,
+        "population": 27987000,
+        "year": 1991
+      },
+      {
+        "eci": null,
+        "exportValue": 20208362766,
+        "gdp": 594376000000,
+        "gdppc": 20984,
+        "importValue": 35410142622,
+        "population": 28324000,
+        "year": 1992
+      },
+      {
+        "eci": null,
+        "exportValue": 21141890776,
+        "gdp": 579059000000,
+        "gdppc": 20210,
+        "importValue": 37092285294,
+        "population": 28651000,
+        "year": 1993
+      },
+      {
+        "eci": null,
+        "exportValue": 22815615611,
+        "gdp": 579913000000,
+        "gdppc": 20024,
+        "importValue": 37540688856,
+        "population": 28960000,
+        "year": 1994
+      },
+      {
+        "eci": 1.1555413,
+        "exportValue": 215870966863,
+        "gdp": 605941000000,
+        "gdppc": 20706,
+        "importValue": 203971161457,
+        "population": 29263000,
+        "year": 1995
+      },
+      {
+        "eci": 1.1975577,
+        "exportValue": 229086663825,
+        "gdp": 630598000000,
+        "gdppc": 21325,
+        "importValue": 206848157697,
+        "population": 29570000,
+        "year": 1996
+      },
+      {
+        "eci": 1.1884061,
+        "exportValue": 243576947158,
+        "gdp": 655010000000,
+        "gdppc": 21930,
+        "importValue": 226221495876,
+        "population": 29868000,
+        "year": 1997
+      },
+      {
+        "eci": 1.1230642,
+        "exportValue": 247158880517,
+        "gdp": 634004000000,
+        "gdppc": 21046,
+        "importValue": 233929670195,
+        "population": 30124000,
+        "year": 1998
+      },
+      {
+        "eci": 1.0896175,
+        "exportValue": 272932893966,
+        "gdp": 678417000000,
+        "gdppc": 22340,
+        "importValue": 250709807189,
+        "population": 30367000,
+        "year": 1999
+      },
+      {
+        "eci": 1.1194687,
+        "exportValue": 312742208778,
+        "gdp": 744631000000,
+        "gdppc": 24296,
+        "importValue": 279487900394,
+        "population": 30647000,
+        "year": 2000
+      },
+      {
+        "eci": 1.0684475,
+        "exportValue": 293372322582,
+        "gdp": 738968000000,
+        "gdppc": 23859,
+        "importValue": 258484196069,
+        "population": 30971000,
+        "year": 2001
+      },
+      {
+        "eci": 1.0943688,
+        "exportValue": 291098898332,
+        "gdp": 760149000000,
+        "gdppc": 24279,
+        "importValue": 261605715511,
+        "population": 31308000,
+        "year": 2002
+      },
+      {
+        "eci": 1.0991669,
+        "exportValue": 310963377167,
+        "gdp": 895599000000,
+        "gdppc": 28340,
+        "importValue": 279511620702,
+        "population": 31602000,
+        "year": 2003
+      },
+      {
+        "eci": 1.033625,
+        "exportValue": 364619206904,
+        "gdp": 1026473000000,
+        "gdppc": 32178,
+        "importValue": 318956570803,
+        "population": 31899000,
+        "year": 2004
+      },
+      {
+        "eci": 1.005284,
+        "exportValue": 412615411877,
+        "gdp": 1173505000000,
+        "gdppc": 36440,
+        "importValue": 361265466727,
+        "population": 32203000,
+        "year": 2005
+      },
+      {
+        "eci": 0.9667702,
+        "exportValue": 443902862838,
+        "gdp": 1319356000000,
+        "gdppc": 40559,
+        "importValue": 397981960325,
+        "population": 32529000,
+        "year": 2006
+      },
+      {
+        "eci": 0.9438877,
+        "exportValue": 475798420969,
+        "gdp": 1468896000000,
+        "gdppc": 44717,
+        "importValue": 439327678589,
+        "population": 32848999,
+        "year": 2007
+      },
+      {
+        "eci": 0.9521306,
+        "exportValue": 517666493055,
+        "gdp": 1552864000000,
+        "gdppc": 46773,
+        "importValue": 463687400313,
+        "population": 33198999,
+        "year": 2008
+      },
+      {
+        "eci": 0.97099996,
+        "exportValue": 374979559056,
+        "gdp": 1376509000000,
+        "gdppc": 40989,
+        "importValue": 384028897791,
+        "population": 33582000,
+        "year": 2009
+      },
+      {
+        "eci": 1.011995,
+        "exportValue": 452661864609,
+        "gdp": 1617345000000,
+        "gdppc": 47625,
+        "importValue": 467718280401,
+        "population": 33959000,
+        "year": 2010
+      },
+      {
+        "eci": 1.0477705,
+        "exportValue": 520513950865,
+        "gdp": 1793327000000,
+        "gdppc": 52285,
+        "importValue": 540343814268,
+        "population": 34299000,
+        "year": 2011
+      },
+      {
+        "eci": 0.97636896,
+        "exportValue": 534106142095,
+        "gdp": 1828362000000,
+        "gdppc": 52745,
+        "importValue": 564251382073,
+        "population": 34664000,
+        "year": 2012
+      },
+      {
+        "eci": 0.9660557,
+        "exportValue": 541356822364,
+        "gdp": 1846595000000,
+        "gdppc": 52711,
+        "importValue": 579375321295,
+        "population": 35032000,
+        "year": 2013
+      },
+      {
+        "eci": 0.9409603,
+        "exportValue": 559430872735,
+        "gdp": 1805751000000,
+        "gdppc": 51025,
+        "importValue": 565638237617,
+        "population": 35389000,
+        "year": 2014
+      },
+      {
+        "eci": 0.952598,
+        "exportValue": 483554284076,
+        "gdp": 1556508000000,
+        "gdppc": 43628,
+        "importValue": 513370597048,
+        "population": 35676000,
+        "year": 2015
+      },
+      {
+        "eci": 0.942719,
+        "exportValue": 461418801493,
+        "gdp": 1527996000000,
+        "gdppc": 42382,
+        "importValue": 491624758472,
+        "population": 36053000,
+        "year": 2016
+      },
+      {
+        "eci": 0.9379446,
+        "exportValue": 500507857571,
+        "gdp": 1649266000000,
+        "gdppc": 45192,
+        "importValue": 516990779895,
+        "population": 36494000,
+        "year": 2017
+      },
+      {
+        "eci": 0.8936724,
+        "exportValue": 542762819581,
+        "gdp": 1725300000000,
+        "gdppc": 46617,
+        "importValue": 557614754732,
+        "population": 37009000,
+        "year": 2018
+      },
+      {
+        "eci": 0.9160071,
+        "exportValue": 553365720090,
+        "gdp": 1743725000000,
+        "gdppc": 46430,
+        "importValue": 555951611092,
+        "population": 37555000,
+        "year": 2019
+      },
+      {
+        "eci": 0.89393723,
+        "exportValue": 476584120411,
+        "gdp": 1655685000000,
+        "gdppc": 43573,
+        "importValue": 487552403098,
+        "population": 37998000,
+        "year": 2020
+      },
+      {
+        "eci": 0.85934776,
+        "exportValue": 608954866830,
+        "gdp": 2022382000000,
+        "gdppc": 52907,
+        "importValue": 598054888740,
+        "population": 38225000,
+        "year": 2021
+      },
+      {
+        "eci": 0.8759999,
+        "exportValue": 741218720615,
+        "gdp": 2200567000000,
+        "gdppc": 56608,
+        "importValue": 690102430629,
+        "population": 38873000,
+        "year": 2022
+      },
+      {
+        "eci": 0.8271946,
+        "exportValue": 734832916729,
+        "gdp": 2196594000000,
+        "gdppc": 55002,
+        "importValue": 695595958747,
+        "population": 39936000,
+        "year": 2023
+      },
+      {
+        "eci": 0.76638573,
+        "exportValue": 741096246437,
+        "gdp": 2270076000000,
+        "gdppc": 55209,
+        "importValue": 722327414871,
+        "population": 41118000,
+        "year": 2024
+      }
+    ]
+  }
+}

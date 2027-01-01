@@ -195,14 +195,18 @@ const META = {
   wikimedia: ['global', 'open', 'attention'],
   'undp-hdr': ['global', 'intl', 'society'],
   'fao-fpi': ['global', 'intl', 'agri'],
-  unhcr: ['global', 'intl', 'society']
+  unhcr: ['global', 'intl', 'society'],
+  'harvard-atlas': ['global', 'academic', 'trade'],
+  'gcp-carbon-budget': ['global', 'academic', 'energy'],
+  'un-sdg': ['global', 'intl', 'sdg'],
+  fdic: ['us', 'gov', 'money']
 };
 const WB_THEME = {
   wdi: 'macro', pink: 'prices', wgi: 'governance', ids: 'trade', eds: 'society', gds: 'society', hnp: 'society',
   job: 'macro', gep: 'macro', fdx: 'money', gfd: 'money', uhc: 'society', wac: 'macro', hci: 'society', lpi: 'trade',
   esg: 'energy', fpn: 'agri', id4d: 'society', snp: 'poverty', snt: 'society', wbi: 'governance', hpi: 'society',
   hpp: 'society', ccd: 'energy', cpi: 'governance', sdg: 'sdg', ef2: 'tech', eft: 'tech', wat: 'sdg', adi: 'agri',
-  wda: 'agri', rws: 'money'
+  wda: 'agri', rws: 'money', gem: 'macro', se4: 'energy', spi: 'governance', join: 'society', hed: 'society', gsp: 'poverty'
 };
 for (const [k, theme] of Object.entries(WB_THEME)) META[`worldbank-${k}`] = ['global', 'intl', theme];
 

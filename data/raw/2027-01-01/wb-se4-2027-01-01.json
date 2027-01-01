@@ -1,0 +1,5563 @@
+{
+  "sourceId": "worldbank-se4",
+  "source": 35,
+  "fetchedAt": "2027-01-01T11:55:20.601Z",
+  "indicators": {
+    "2.1_ACCESS.CFT.TOT": {
+      "totalPagesMeta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 500,
+        "total": 432,
+        "sourceid": "35",
+        "lastupdated": "2018-06-30"
+      },
+      "rows": [
+        {
+          "iso": "AUS",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "AUS",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "BRA",
+          "date": "2016",
+          "value": 95.59
+        },
+        {
+          "iso": "BRA",
+          "date": "2015",
+          "value": 95.38
+        },
+        {
+          "iso": "BRA",
+          "date": "2014",
+          "value": 95.1
+        },
+        {
+          "iso": "BRA",
+          "date": "2013",
+          "value": 94.77
+        },
+        {
+          "iso": "BRA",
+          "date": "2012",
+          "value": 94.48
+        },
+        {
+          "iso": "BRA",
+          "date": "2011",
+          "value": 94.07
+        },
+        {
+          "iso": "BRA",
+          "date": "2010",
+          "value": 93.66
+        },
+        {
+          "iso": "BRA",
+          "date": "2009",
+          "value": 93.27
+        },
+        {
+          "iso": "BRA",
+          "date": "2008",
+          "value": 92.73
+        },
+        {
+          "iso": "BRA",
+          "date": "2007",
+          "value": 92.17
+        },
+        {
+          "iso": "BRA",
+          "date": "2006",
+          "value": 91.67
+        },
+        {
+          "iso": "BRA",
+          "date": "2005",
+          "value": 91.04
+        },
+        {
+          "iso": "BRA",
+          "date": "2004",
+          "value": 90.3
+        },
+        {
+          "iso": "BRA",
+          "date": "2003",
+          "value": 89.55
+        },
+        {
+          "iso": "BRA",
+          "date": "2002",
+          "value": 88.8
+        },
+        {
+          "iso": "BRA",
+          "date": "2001",
+          "value": 87.89
+        },
+        {
+          "iso": "BRA",
+          "date": "2000",
+          "value": 86.91
+        },
+        {
+          "iso": "CAN",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "CAN",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "CHN",
+          "date": "2016",
+          "value": 59.26
+        },
+        {
+          "iso": "CHN",
+          "date": "2015",
+          "value": 58.54
+        },
+        {
+          "iso": "CHN",
+          "date": "2014",
+          "value": 57.8
+        },
+        {
+          "iso": "CHN",
+          "date": "2013",
+          "value": 57.24
+        },
+        {
+          "iso": "CHN",
+          "date": "2012",
+          "value": 56.4
+        },
+        {
+          "iso": "CHN",
+          "date": "2011",
+          "value": 55.66
+        },
+        {
+          "iso": "CHN",
+          "date": "2010",
+          "value": 54.91
+        },
+        {
+          "iso": "CHN",
+          "date": "2009",
+          "value": 54.07
+        },
+        {
+          "iso": "CHN",
+          "date": "2008",
+          "value": 53.37
+        },
+        {
+          "iso": "CHN",
+          "date": "2007",
+          "value": 52.5
+        },
+        {
+          "iso": "CHN",
+          "date": "2006",
+          "value": 51.8
+        },
+        {
+          "iso": "CHN",
+          "date": "2005",
+          "value": 50.83
+        },
+        {
+          "iso": "CHN",
+          "date": "2004",
+          "value": 50.04
+        },
+        {
+          "iso": "CHN",
+          "date": "2003",
+          "value": 49.52
+        },
+        {
+          "iso": "CHN",
+          "date": "2002",
+          "value": 48.61
+        },
+        {
+          "iso": "CHN",
+          "date": "2001",
+          "value": 47.95
+        },
+        {
+          "iso": "CHN",
+          "date": "2000",
+          "value": 46.78
+        },
+        {
+          "iso": "DEU",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "DEU",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "ESP",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "FRA",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "GBR",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "IDN",
+          "date": "2016",
+          "value": 58.37
+        },
+        {
+          "iso": "IDN",
+          "date": "2015",
+          "value": 56.49
+        },
+        {
+          "iso": "IDN",
+          "date": "2014",
+          "value": 54.17
+        },
+        {
+          "iso": "IDN",
+          "date": "2013",
+          "value": 51.13
+        },
+        {
+          "iso": "IDN",
+          "date": "2012",
+          "value": 47.73
+        },
+        {
+          "iso": "IDN",
+          "date": "2011",
+          "value": 43.93
+        },
+        {
+          "iso": "IDN",
+          "date": "2010",
+          "value": 40.19
+        },
+        {
+          "iso": "IDN",
+          "date": "2009",
+          "value": 35.7
+        },
+        {
+          "iso": "IDN",
+          "date": "2008",
+          "value": 31.03
+        },
+        {
+          "iso": "IDN",
+          "date": "2007",
+          "value": 26.28
+        },
+        {
+          "iso": "IDN",
+          "date": "2006",
+          "value": 21.99
+        },
+        {
+          "iso": "IDN",
+          "date": "2005",
+          "value": 18.1
+        },
+        {
+          "iso": "IDN",
+          "date": "2004",
+          "value": 14.41
+        },
+        {
+          "iso": "IDN",
+          "date": "2003",
+          "value": 11.29
+        },
+        {
+          "iso": "IDN",
+          "date": "2002",
+          "value": 9.05
+        },
+        {
+          "iso": "IDN",
+          "date": "2001",
+          "value": 6.93
+        },
+        {
+          "iso": "IDN",
+          "date": "2000",
+          "value": 5.42
+        },
+        {
+          "iso": "IND",
+          "date": "2016",
+          "value": 41.04
+        },
+        {
+          "iso": "IND",
+          "date": "2015",
+          "value": 39.88
+        },
+        {
+          "iso": "IND",
+          "date": "2014",
+          "value": 38.8
+        },
+        {
+          "iso": "IND",
+          "date": "2013",
+          "value": 37.81
+        },
+        {
+          "iso": "IND",
+          "date": "2012",
+          "value": 36.64
+        },
+        {
+          "iso": "IND",
+          "date": "2011",
+          "value": 35.42
+        },
+        {
+          "iso": "IND",
+          "date": "2010",
+          "value": 34.4
+        },
+        {
+          "iso": "IND",
+          "date": "2009",
+          "value": 32.82
+        },
+        {
+          "iso": "IND",
+          "date": "2008",
+          "value": 32.06
+        },
+        {
+          "iso": "IND",
+          "date": "2007",
+          "value": 30.95
+        },
+        {
+          "iso": "IND",
+          "date": "2006",
+          "value": 29.74
+        },
+        {
+          "iso": "IND",
+          "date": "2005",
+          "value": 28.34
+        },
+        {
+          "iso": "IND",
+          "date": "2004",
+          "value": 27.41
+        },
+        {
+          "iso": "IND",
+          "date": "2003",
+          "value": 25.93
+        },
+        {
+          "iso": "IND",
+          "date": "2002",
+          "value": 25.01
+        },
+        {
+          "iso": "IND",
+          "date": "2001",
+          "value": 23.85
+        },
+        {
+          "iso": "IND",
+          "date": "2000",
+          "value": 22.15
+        },
+        {
+          "iso": "ITA",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "ITA",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "JPN",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "KOR",
+          "date": "2016",
+          "value": 96.68
+        },
+        {
+          "iso": "KOR",
+          "date": "2015",
+          "value": 96.68
+        },
+        {
+          "iso": "KOR",
+          "date": "2014",
+          "value": 96.77
+        },
+        {
+          "iso": "KOR",
+          "date": "2013",
+          "value": 96.8
+        },
+        {
+          "iso": "KOR",
+          "date": "2012",
+          "value": 96.79
+        },
+        {
+          "iso": "KOR",
+          "date": "2011",
+          "value": 96.68
+        },
+        {
+          "iso": "KOR",
+          "date": "2010",
+          "value": 96.8
+        },
+        {
+          "iso": "KOR",
+          "date": "2009",
+          "value": 96.66
+        },
+        {
+          "iso": "KOR",
+          "date": "2008",
+          "value": 96.73
+        },
+        {
+          "iso": "KOR",
+          "date": "2007",
+          "value": 96.57
+        },
+        {
+          "iso": "KOR",
+          "date": "2006",
+          "value": 96.59
+        },
+        {
+          "iso": "KOR",
+          "date": "2005",
+          "value": 96.57
+        },
+        {
+          "iso": "KOR",
+          "date": "2004",
+          "value": 96.6
+        },
+        {
+          "iso": "KOR",
+          "date": "2003",
+          "value": 96.47
+        },
+        {
+          "iso": "KOR",
+          "date": "2002",
+          "value": 96.46
+        },
+        {
+          "iso": "KOR",
+          "date": "2001",
+          "value": 96.36
+        },
+        {
+          "iso": "KOR",
+          "date": "2000",
+          "value": 96.21
+        },
+        {
+          "iso": "MEX",
+          "date": "2016",
+          "value": 85.35
+        },
+        {
+          "iso": "MEX",
+          "date": "2015",
+          "value": 85.15
+        },
+        {
+          "iso": "MEX",
+          "date": "2014",
+          "value": 84.87
+        },
+        {
+          "iso": "MEX",
+          "date": "2013",
+          "value": 84.59
+        },
+        {
+          "iso": "MEX",
+          "date": "2012",
+          "value": 84.24
+        },
+        {
+          "iso": "MEX",
+          "date": "2011",
+          "value": 84
+        },
+        {
+          "iso": "MEX",
+          "date": "2010",
+          "value": 83.74
+        },
+        {
+          "iso": "MEX",
+          "date": "2009",
+          "value": 83.41
+        },
+        {
+          "iso": "MEX",
+          "date": "2008",
+          "value": 83.15
+        },
+        {
+          "iso": "MEX",
+          "date": "2007",
+          "value": 82.83
+        },
+        {
+          "iso": "MEX",
+          "date": "2006",
+          "value": 82.52
+        },
+        {
+          "iso": "MEX",
+          "date": "2005",
+          "value": 82.27
+        },
+        {
+          "iso": "MEX",
+          "date": "2004",
+          "value": 81.96
+        },
+        {
+          "iso": "MEX",
+          "date": "2003",
+          "value": 81.61
+        },
+        {
+          "iso": "MEX",
+          "date": "2002",
+          "value": 81.25
+        },
+        {
+          "iso": "MEX",
+          "date": "2001",
+          "value": 80.97
+        },
+        {
+          "iso": "MEX",
+          "date": "2000",
+          "value": 80.68
+        },
+        {
+          "iso": "NLD",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "NLD",
+          "date": "2000",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2016",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2015",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2014",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2013",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2012",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2011",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2010",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2009",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2008",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2007",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2006",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2005",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2004",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2003",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2002",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2001",
+          "value": 100
+        },
+        {
+          "iso": "USA",
+          "date": "2000",
+          "value": 100
+        }
+      ]
+    },
+    "2.1_SHARE.TOTAL.RE.IN.TFEC": {
+      "totalPagesMeta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 500,
+        "total": 432,
+        "sourceid": "35",
+        "lastupdated": "2018-06-30"
+      },
+      "rows": [
+        {
+          "iso": "AUS",
+          "date": "2015",
+          "value": 9.18050295980786
+        },
+        {
+          "iso": "AUS",
+          "date": "2014",
+          "value": 9.27819845713441
+        },
+        {
+          "iso": "AUS",
+          "date": "2013",
+          "value": 9.08848190986827
+        },
+        {
+          "iso": "AUS",
+          "date": "2012",
+          "value": 8.247109347095
+        },
+        {
+          "iso": "AUS",
+          "date": "2011",
+          "value": 8.25618114983427
+        },
+        {
+          "iso": "AUS",
+          "date": "2010",
+          "value": 8.10902729265093
+        },
+        {
+          "iso": "AUS",
+          "date": "2009",
+          "value": 7.11282715112279
+        },
+        {
+          "iso": "AUS",
+          "date": "2008",
+          "value": 6.78956927368411
+        },
+        {
+          "iso": "AUS",
+          "date": "2007",
+          "value": 6.95158629028628
+        },
+        {
+          "iso": "AUS",
+          "date": "2006",
+          "value": 6.85326682346818
+        },
+        {
+          "iso": "AUS",
+          "date": "2005",
+          "value": 6.71197454696042
+        },
+        {
+          "iso": "AUS",
+          "date": "2004",
+          "value": 6.68042572078818
+        },
+        {
+          "iso": "AUS",
+          "date": "2003",
+          "value": 7.15106567010273
+        },
+        {
+          "iso": "AUS",
+          "date": "2002",
+          "value": 8.73872071261756
+        },
+        {
+          "iso": "AUS",
+          "date": "2001",
+          "value": 8.37028137206551
+        },
+        {
+          "iso": "AUS",
+          "date": "2000",
+          "value": 8.42334065854783
+        },
+        {
+          "iso": "AUS",
+          "date": "1999",
+          "value": 8.50727378721517
+        },
+        {
+          "iso": "AUS",
+          "date": "1998",
+          "value": 8.59507269440585
+        },
+        {
+          "iso": "AUS",
+          "date": "1997",
+          "value": 9.08024283629251
+        },
+        {
+          "iso": "AUS",
+          "date": "1996",
+          "value": 8.86597056035989
+        },
+        {
+          "iso": "AUS",
+          "date": "1995",
+          "value": 8.21780571247124
+        },
+        {
+          "iso": "AUS",
+          "date": "1994",
+          "value": 8.25994677877061
+        },
+        {
+          "iso": "AUS",
+          "date": "1993",
+          "value": 8.61699388238724
+        },
+        {
+          "iso": "AUS",
+          "date": "1992",
+          "value": 7.51647097195474
+        },
+        {
+          "iso": "AUS",
+          "date": "1991",
+          "value": 8.24547226023123
+        },
+        {
+          "iso": "AUS",
+          "date": "1990",
+          "value": 8.0095771593438
+        },
+        {
+          "iso": "BRA",
+          "date": "2015",
+          "value": 43.7903891971588
+        },
+        {
+          "iso": "BRA",
+          "date": "2014",
+          "value": 41.8418787194096
+        },
+        {
+          "iso": "BRA",
+          "date": "2013",
+          "value": 42.4478425401058
+        },
+        {
+          "iso": "BRA",
+          "date": "2012",
+          "value": 43.6207952976118
+        },
+        {
+          "iso": "BRA",
+          "date": "2011",
+          "value": 45.4685505272025
+        },
+        {
+          "iso": "BRA",
+          "date": "2010",
+          "value": 47.0066615686336
+        },
+        {
+          "iso": "BRA",
+          "date": "2009",
+          "value": 49.1137230363207
+        },
+        {
+          "iso": "BRA",
+          "date": "2008",
+          "value": 47.2633074097046
+        },
+        {
+          "iso": "BRA",
+          "date": "2007",
+          "value": 47.4176251865182
+        },
+        {
+          "iso": "BRA",
+          "date": "2006",
+          "value": 46.9050600436371
+        },
+        {
+          "iso": "BRA",
+          "date": "2005",
+          "value": 46.3479405794744
+        },
+        {
+          "iso": "BRA",
+          "date": "2004",
+          "value": 45.3899609661063
+        },
+        {
+          "iso": "BRA",
+          "date": "2003",
+          "value": 45.3086613817766
+        },
+        {
+          "iso": "BRA",
+          "date": "2002",
+          "value": 43.0245620884508
+        },
+        {
+          "iso": "BRA",
+          "date": "2001",
+          "value": 41.4778788144924
+        },
+        {
+          "iso": "BRA",
+          "date": "2000",
+          "value": 42.7987739937361
+        },
+        {
+          "iso": "BRA",
+          "date": "1999",
+          "value": 44.0972758704006
+        },
+        {
+          "iso": "BRA",
+          "date": "1998",
+          "value": 43.8615767414815
+        },
+        {
+          "iso": "BRA",
+          "date": "1997",
+          "value": 43.7251083730704
+        },
+        {
+          "iso": "BRA",
+          "date": "1996",
+          "value": 44.5328823904229
+        },
+        {
+          "iso": "BRA",
+          "date": "1995",
+          "value": 46.1343566508084
+        },
+        {
+          "iso": "BRA",
+          "date": "1994",
+          "value": 48.3500085183815
+        },
+        {
+          "iso": "BRA",
+          "date": "1993",
+          "value": 48.199088014585
+        },
+        {
+          "iso": "BRA",
+          "date": "1992",
+          "value": 48.7011826727019
+        },
+        {
+          "iso": "BRA",
+          "date": "1991",
+          "value": 48.9381684945205
+        },
+        {
+          "iso": "BRA",
+          "date": "1990",
+          "value": 49.8646749269456
+        },
+        {
+          "iso": "CAN",
+          "date": "2015",
+          "value": 22.0253592107108
+        },
+        {
+          "iso": "CAN",
+          "date": "2014",
+          "value": 22.024651539556
+        },
+        {
+          "iso": "CAN",
+          "date": "2013",
+          "value": 22.3796797547872
+        },
+        {
+          "iso": "CAN",
+          "date": "2012",
+          "value": 22.6102584732396
+        },
+        {
+          "iso": "CAN",
+          "date": "2011",
+          "value": 21.9654186137916
+        },
+        {
+          "iso": "CAN",
+          "date": "2010",
+          "value": 22.080989379394
+        },
+        {
+          "iso": "CAN",
+          "date": "2009",
+          "value": 22.7012573605801
+        },
+        {
+          "iso": "CAN",
+          "date": "2008",
+          "value": 22.5253140418622
+        },
+        {
+          "iso": "CAN",
+          "date": "2007",
+          "value": 22.1261917404499
+        },
+        {
+          "iso": "CAN",
+          "date": "2006",
+          "value": 22.0887486127211
+        },
+        {
+          "iso": "CAN",
+          "date": "2005",
+          "value": 22.2485278490404
+        },
+        {
+          "iso": "CAN",
+          "date": "2004",
+          "value": 21.5813966421193
+        },
+        {
+          "iso": "CAN",
+          "date": "2003",
+          "value": 21.1830787334257
+        },
+        {
+          "iso": "CAN",
+          "date": "2002",
+          "value": 21.7698369544841
+        },
+        {
+          "iso": "CAN",
+          "date": "2001",
+          "value": 21.0086786853792
+        },
+        {
+          "iso": "CAN",
+          "date": "2000",
+          "value": 21.5104010616548
+        },
+        {
+          "iso": "CAN",
+          "date": "1999",
+          "value": 21.7050808564312
+        },
+        {
+          "iso": "CAN",
+          "date": "1998",
+          "value": 21.5240367061502
+        },
+        {
+          "iso": "CAN",
+          "date": "1997",
+          "value": 21.3111503833538
+        },
+        {
+          "iso": "CAN",
+          "date": "1996",
+          "value": 21.5792375247257
+        },
+        {
+          "iso": "CAN",
+          "date": "1995",
+          "value": 21.9235763153267
+        },
+        {
+          "iso": "CAN",
+          "date": "1994",
+          "value": 21.6926930236164
+        },
+        {
+          "iso": "CAN",
+          "date": "1993",
+          "value": 21.803058880385
+        },
+        {
+          "iso": "CAN",
+          "date": "1992",
+          "value": 21.9299846278403
+        },
+        {
+          "iso": "CAN",
+          "date": "1991",
+          "value": 22.1978405183297
+        },
+        {
+          "iso": "CAN",
+          "date": "1990",
+          "value": 22.0207536925352
+        },
+        {
+          "iso": "CHN",
+          "date": "2015",
+          "value": 12.4133525698911
+        },
+        {
+          "iso": "CHN",
+          "date": "2014",
+          "value": 12.2238230065824
+        },
+        {
+          "iso": "CHN",
+          "date": "2013",
+          "value": 11.8381669000852
+        },
+        {
+          "iso": "CHN",
+          "date": "2012",
+          "value": 11.9685670286267
+        },
+        {
+          "iso": "CHN",
+          "date": "2011",
+          "value": 11.6957969853632
+        },
+        {
+          "iso": "CHN",
+          "date": "2010",
+          "value": 12.8843103068778
+        },
+        {
+          "iso": "CHN",
+          "date": "2009",
+          "value": 13.9119622748916
+        },
+        {
+          "iso": "CHN",
+          "date": "2008",
+          "value": 14.6019965741267
+        },
+        {
+          "iso": "CHN",
+          "date": "2007",
+          "value": 15.3493711431443
+        },
+        {
+          "iso": "CHN",
+          "date": "2006",
+          "value": 17.0946100836398
+        },
+        {
+          "iso": "CHN",
+          "date": "2005",
+          "value": 18.2038186462091
+        },
+        {
+          "iso": "CHN",
+          "date": "2004",
+          "value": 20.2494792551361
+        },
+        {
+          "iso": "CHN",
+          "date": "2003",
+          "value": 23.9465795861498
+        },
+        {
+          "iso": "CHN",
+          "date": "2002",
+          "value": 27.0982015214674
+        },
+        {
+          "iso": "CHN",
+          "date": "2001",
+          "value": 28.4558153762583
+        },
+        {
+          "iso": "CHN",
+          "date": "2000",
+          "value": 29.7307148369434
+        },
+        {
+          "iso": "CHN",
+          "date": "1999",
+          "value": 30.506048980242
+        },
+        {
+          "iso": "CHN",
+          "date": "1998",
+          "value": 29.7399014806871
+        },
+        {
+          "iso": "CHN",
+          "date": "1997",
+          "value": 30.1834816771978
+        },
+        {
+          "iso": "CHN",
+          "date": "1996",
+          "value": 30.5371754582264
+        },
+        {
+          "iso": "CHN",
+          "date": "1995",
+          "value": 29.4721113943924
+        },
+        {
+          "iso": "CHN",
+          "date": "1994",
+          "value": 31.2494841669185
+        },
+        {
+          "iso": "CHN",
+          "date": "1993",
+          "value": 31.6777918019623
+        },
+        {
+          "iso": "CHN",
+          "date": "1992",
+          "value": 32.9312779040239
+        },
+        {
+          "iso": "CHN",
+          "date": "1991",
+          "value": 33.2584735412724
+        },
+        {
+          "iso": "CHN",
+          "date": "1990",
+          "value": 34.083614045282
+        },
+        {
+          "iso": "DEU",
+          "date": "2015",
+          "value": 14.2062526977772
+        },
+        {
+          "iso": "DEU",
+          "date": "2014",
+          "value": 13.3788782316752
+        },
+        {
+          "iso": "DEU",
+          "date": "2013",
+          "value": 12.0890787546162
+        },
+        {
+          "iso": "DEU",
+          "date": "2012",
+          "value": 12.0151357257952
+        },
+        {
+          "iso": "DEU",
+          "date": "2011",
+          "value": 11.3943559060623
+        },
+        {
+          "iso": "DEU",
+          "date": "2010",
+          "value": 10.2935196369107
+        },
+        {
+          "iso": "DEU",
+          "date": "2009",
+          "value": 9.63006156970857
+        },
+        {
+          "iso": "DEU",
+          "date": "2008",
+          "value": 8.59224825671174
+        },
+        {
+          "iso": "DEU",
+          "date": "2007",
+          "value": 9.40658790331653
+        },
+        {
+          "iso": "DEU",
+          "date": "2006",
+          "value": 7.75322465619858
+        },
+        {
+          "iso": "DEU",
+          "date": "2005",
+          "value": 6.76455100872253
+        },
+        {
+          "iso": "DEU",
+          "date": "2004",
+          "value": 5.82524443326874
+        },
+        {
+          "iso": "DEU",
+          "date": "2003",
+          "value": 5.05846742452957
+        },
+        {
+          "iso": "DEU",
+          "date": "2002",
+          "value": 4.41263678738536
+        },
+        {
+          "iso": "DEU",
+          "date": "2001",
+          "value": 3.89967279049467
+        },
+        {
+          "iso": "DEU",
+          "date": "2000",
+          "value": 3.70043759040219
+        },
+        {
+          "iso": "DEU",
+          "date": "1999",
+          "value": 3.26371214587689
+        },
+        {
+          "iso": "DEU",
+          "date": "1998",
+          "value": 3.04511890616193
+        },
+        {
+          "iso": "DEU",
+          "date": "1997",
+          "value": 2.82442182235482
+        },
+        {
+          "iso": "DEU",
+          "date": "1996",
+          "value": 2.25217383396493
+        },
+        {
+          "iso": "DEU",
+          "date": "1995",
+          "value": 2.31974899616167
+        },
+        {
+          "iso": "DEU",
+          "date": "1994",
+          "value": 2.26620206067894
+        },
+        {
+          "iso": "DEU",
+          "date": "1993",
+          "value": 2.11093108509833
+        },
+        {
+          "iso": "DEU",
+          "date": "1992",
+          "value": 2.06262189491575
+        },
+        {
+          "iso": "DEU",
+          "date": "1991",
+          "value": 1.98863280907619
+        },
+        {
+          "iso": "DEU",
+          "date": "1990",
+          "value": 2.09803377496266
+        },
+        {
+          "iso": "ESP",
+          "date": "2015",
+          "value": 16.254097737239
+        },
+        {
+          "iso": "ESP",
+          "date": "2014",
+          "value": 17.3517358032041
+        },
+        {
+          "iso": "ESP",
+          "date": "2013",
+          "value": 16.9499656957041
+        },
+        {
+          "iso": "ESP",
+          "date": "2012",
+          "value": 15.7709502104472
+        },
+        {
+          "iso": "ESP",
+          "date": "2011",
+          "value": 14.7459265297844
+        },
+        {
+          "iso": "ESP",
+          "date": "2010",
+          "value": 14.3957857926708
+        },
+        {
+          "iso": "ESP",
+          "date": "2009",
+          "value": 12.2179472922962
+        },
+        {
+          "iso": "ESP",
+          "date": "2008",
+          "value": 9.73720293479251
+        },
+        {
+          "iso": "ESP",
+          "date": "2007",
+          "value": 9.00538792948648
+        },
+        {
+          "iso": "ESP",
+          "date": "2006",
+          "value": 8.47220721044921
+        },
+        {
+          "iso": "ESP",
+          "date": "2005",
+          "value": 7.28981647261528
+        },
+        {
+          "iso": "ESP",
+          "date": "2004",
+          "value": 8.03208762592941
+        },
+        {
+          "iso": "ESP",
+          "date": "2003",
+          "value": 8.89992392860025
+        },
+        {
+          "iso": "ESP",
+          "date": "2002",
+          "value": 7.41510487096102
+        },
+        {
+          "iso": "ESP",
+          "date": "2001",
+          "value": 8.93344859904414
+        },
+        {
+          "iso": "ESP",
+          "date": "2000",
+          "value": 7.88433462529383
+        },
+        {
+          "iso": "ESP",
+          "date": "1999",
+          "value": 7.68165509154123
+        },
+        {
+          "iso": "ESP",
+          "date": "1998",
+          "value": 8.94141224858348
+        },
+        {
+          "iso": "ESP",
+          "date": "1997",
+          "value": 9.15429586161334
+        },
+        {
+          "iso": "ESP",
+          "date": "1996",
+          "value": 10.0619918052583
+        },
+        {
+          "iso": "ESP",
+          "date": "1995",
+          "value": 8.26456706820941
+        },
+        {
+          "iso": "ESP",
+          "date": "1994",
+          "value": 9.24137567908629
+        },
+        {
+          "iso": "ESP",
+          "date": "1993",
+          "value": 9.07981006627066
+        },
+        {
+          "iso": "ESP",
+          "date": "1992",
+          "value": 8.22090838342327
+        },
+        {
+          "iso": "ESP",
+          "date": "1991",
+          "value": 9.92129346773473
+        },
+        {
+          "iso": "ESP",
+          "date": "1990",
+          "value": 10.5444311831995
+        },
+        {
+          "iso": "FRA",
+          "date": "2015",
+          "value": 13.4992623166677
+        },
+        {
+          "iso": "FRA",
+          "date": "2014",
+          "value": 13.3470246384899
+        },
+        {
+          "iso": "FRA",
+          "date": "2013",
+          "value": 13.4773744348411
+        },
+        {
+          "iso": "FRA",
+          "date": "2012",
+          "value": 12.372958762063
+        },
+        {
+          "iso": "FRA",
+          "date": "2011",
+          "value": 10.9136904355435
+        },
+        {
+          "iso": "FRA",
+          "date": "2010",
+          "value": 11.8458733047694
+        },
+        {
+          "iso": "FRA",
+          "date": "2009",
+          "value": 11.2220062136121
+        },
+        {
+          "iso": "FRA",
+          "date": "2008",
+          "value": 10.4732303588833
+        },
+        {
+          "iso": "FRA",
+          "date": "2007",
+          "value": 9.32132831522475
+        },
+        {
+          "iso": "FRA",
+          "date": "2006",
+          "value": 8.46011282921616
+        },
+        {
+          "iso": "FRA",
+          "date": "2005",
+          "value": 8.59691215698915
+        },
+        {
+          "iso": "FRA",
+          "date": "2004",
+          "value": 8.88771189269145
+        },
+        {
+          "iso": "FRA",
+          "date": "2003",
+          "value": 8.84755441914201
+        },
+        {
+          "iso": "FRA",
+          "date": "2002",
+          "value": 8.66875552749496
+        },
+        {
+          "iso": "FRA",
+          "date": "2001",
+          "value": 9.39522090942021
+        },
+        {
+          "iso": "FRA",
+          "date": "2000",
+          "value": 9.25600013717668
+        },
+        {
+          "iso": "FRA",
+          "date": "1999",
+          "value": 9.77901435150414
+        },
+        {
+          "iso": "FRA",
+          "date": "1998",
+          "value": 9.70928588525048
+        },
+        {
+          "iso": "FRA",
+          "date": "1997",
+          "value": 9.98545318666425
+        },
+        {
+          "iso": "FRA",
+          "date": "1996",
+          "value": 10.4949535665609
+        },
+        {
+          "iso": "FRA",
+          "date": "1995",
+          "value": 10.701408694358
+        },
+        {
+          "iso": "FRA",
+          "date": "1994",
+          "value": 10.9344888752186
+        },
+        {
+          "iso": "FRA",
+          "date": "1993",
+          "value": 10.8601325704973
+        },
+        {
+          "iso": "FRA",
+          "date": "1992",
+          "value": 11.2582017613576
+        },
+        {
+          "iso": "FRA",
+          "date": "1991",
+          "value": 11.0122219269501
+        },
+        {
+          "iso": "FRA",
+          "date": "1990",
+          "value": 10.4080191320525
+        },
+        {
+          "iso": "GBR",
+          "date": "2015",
+          "value": 8.71168557437913
+        },
+        {
+          "iso": "GBR",
+          "date": "2014",
+          "value": 7.3952204555385
+        },
+        {
+          "iso": "GBR",
+          "date": "2013",
+          "value": 6.01578094932047
+        },
+        {
+          "iso": "GBR",
+          "date": "2012",
+          "value": 4.75125761850907
+        },
+        {
+          "iso": "GBR",
+          "date": "2011",
+          "value": 4.40111862136268
+        },
+        {
+          "iso": "GBR",
+          "date": "2010",
+          "value": 3.63891826187997
+        },
+        {
+          "iso": "GBR",
+          "date": "2009",
+          "value": 3.38303166308866
+        },
+        {
+          "iso": "GBR",
+          "date": "2008",
+          "value": 2.78279191396424
+        },
+        {
+          "iso": "GBR",
+          "date": "2007",
+          "value": 1.83965077165068
+        },
+        {
+          "iso": "GBR",
+          "date": "2006",
+          "value": 1.55391999101972
+        },
+        {
+          "iso": "GBR",
+          "date": "2005",
+          "value": 1.35227973814449
+        },
+        {
+          "iso": "GBR",
+          "date": "2004",
+          "value": 1.13725832965866
+        },
+        {
+          "iso": "GBR",
+          "date": "2003",
+          "value": 0.934980336780085
+        },
+        {
+          "iso": "GBR",
+          "date": "2002",
+          "value": 0.970071248009773
+        },
+        {
+          "iso": "GBR",
+          "date": "2001",
+          "value": 0.852867466028621
+        },
+        {
+          "iso": "GBR",
+          "date": "2000",
+          "value": 0.961901516319544
+        },
+        {
+          "iso": "GBR",
+          "date": "1999",
+          "value": 0.948917657048062
+        },
+        {
+          "iso": "GBR",
+          "date": "1998",
+          "value": 1.02970432391514
+        },
+        {
+          "iso": "GBR",
+          "date": "1997",
+          "value": 1.02847968902927
+        },
+        {
+          "iso": "GBR",
+          "date": "1996",
+          "value": 0.943586897127666
+        },
+        {
+          "iso": "GBR",
+          "date": "1995",
+          "value": 1.06022909884603
+        },
+        {
+          "iso": "GBR",
+          "date": "1994",
+          "value": 1.02142848392085
+        },
+        {
+          "iso": "GBR",
+          "date": "1993",
+          "value": 0.775204971316571
+        },
+        {
+          "iso": "GBR",
+          "date": "1992",
+          "value": 0.840737795568959
+        },
+        {
+          "iso": "GBR",
+          "date": "1991",
+          "value": 0.608264131136578
+        },
+        {
+          "iso": "GBR",
+          "date": "1990",
+          "value": 0.651133978423517
+        },
+        {
+          "iso": "IDN",
+          "date": "2015",
+          "value": 36.8793481032359
+        },
+        {
+          "iso": "IDN",
+          "date": "2014",
+          "value": 37.4542683456069
+        },
+        {
+          "iso": "IDN",
+          "date": "2013",
+          "value": 38.1064535938405
+        },
+        {
+          "iso": "IDN",
+          "date": "2012",
+          "value": 38.2336573420011
+        },
+        {
+          "iso": "IDN",
+          "date": "2011",
+          "value": 38.2254721452003
+        },
+        {
+          "iso": "IDN",
+          "date": "2010",
+          "value": 37.7534203392792
+        },
+        {
+          "iso": "IDN",
+          "date": "2009",
+          "value": 38.9704786215423
+        },
+        {
+          "iso": "IDN",
+          "date": "2008",
+          "value": 40.1587534765203
+        },
+        {
+          "iso": "IDN",
+          "date": "2007",
+          "value": 39.9693565383304
+        },
+        {
+          "iso": "IDN",
+          "date": "2006",
+          "value": 39.9370482113573
+        },
+        {
+          "iso": "IDN",
+          "date": "2005",
+          "value": 41.4456858117256
+        },
+        {
+          "iso": "IDN",
+          "date": "2004",
+          "value": 41.4241530253279
+        },
+        {
+          "iso": "IDN",
+          "date": "2003",
+          "value": 42.9778358846825
+        },
+        {
+          "iso": "IDN",
+          "date": "2002",
+          "value": 44.6358108600534
+        },
+        {
+          "iso": "IDN",
+          "date": "2001",
+          "value": 44.308333334425
+        },
+        {
+          "iso": "IDN",
+          "date": "2000",
+          "value": 45.5815009874561
+        },
+        {
+          "iso": "IDN",
+          "date": "1999",
+          "value": 45.0786776143905
+        },
+        {
+          "iso": "IDN",
+          "date": "1998",
+          "value": 48.2996168755658
+        },
+        {
+          "iso": "IDN",
+          "date": "1997",
+          "value": 47.0873749358569
+        },
+        {
+          "iso": "IDN",
+          "date": "1996",
+          "value": 48.750379973486
+        },
+        {
+          "iso": "IDN",
+          "date": "1995",
+          "value": 50.0981578077494
+        },
+        {
+          "iso": "IDN",
+          "date": "1994",
+          "value": 52.8137884773647
+        },
+        {
+          "iso": "IDN",
+          "date": "1993",
+          "value": 55.4330117013678
+        },
+        {
+          "iso": "IDN",
+          "date": "1992",
+          "value": 56.820768942766
+        },
+        {
+          "iso": "IDN",
+          "date": "1991",
+          "value": 57.8287417363079
+        },
+        {
+          "iso": "IDN",
+          "date": "1990",
+          "value": 58.5975311362571
+        },
+        {
+          "iso": "IND",
+          "date": "2015",
+          "value": 36.0212225652817
+        },
+        {
+          "iso": "IND",
+          "date": "2014",
+          "value": 36.651837856374
+        },
+        {
+          "iso": "IND",
+          "date": "2013",
+          "value": 37.8498411784972
+        },
+        {
+          "iso": "IND",
+          "date": "2012",
+          "value": 38.3908901522843
+        },
+        {
+          "iso": "IND",
+          "date": "2011",
+          "value": 38.9317402139462
+        },
+        {
+          "iso": "IND",
+          "date": "2010",
+          "value": 39.4815087312075
+        },
+        {
+          "iso": "IND",
+          "date": "2009",
+          "value": 40.7708275885812
+        },
+        {
+          "iso": "IND",
+          "date": "2008",
+          "value": 43.6328830116274
+        },
+        {
+          "iso": "IND",
+          "date": "2007",
+          "value": 45.8678035195348
+        },
+        {
+          "iso": "IND",
+          "date": "2006",
+          "value": 47.4437217093748
+        },
+        {
+          "iso": "IND",
+          "date": "2005",
+          "value": 48.5753087512264
+        },
+        {
+          "iso": "IND",
+          "date": "2004",
+          "value": 49.7240246052468
+        },
+        {
+          "iso": "IND",
+          "date": "2003",
+          "value": 50.8427990577573
+        },
+        {
+          "iso": "IND",
+          "date": "2002",
+          "value": 50.5694426557262
+        },
+        {
+          "iso": "IND",
+          "date": "2001",
+          "value": 51.7872192257844
+        },
+        {
+          "iso": "IND",
+          "date": "2000",
+          "value": 51.5793476223734
+        },
+        {
+          "iso": "IND",
+          "date": "1999",
+          "value": 51.7172937036599
+        },
+        {
+          "iso": "IND",
+          "date": "1998",
+          "value": 52.7122557076625
+        },
+        {
+          "iso": "IND",
+          "date": "1997",
+          "value": 52.4880731033173
+        },
+        {
+          "iso": "IND",
+          "date": "1996",
+          "value": 53.767409699754
+        },
+        {
+          "iso": "IND",
+          "date": "1995",
+          "value": 54.4841170038941
+        },
+        {
+          "iso": "IND",
+          "date": "1994",
+          "value": 55.5571874605853
+        },
+        {
+          "iso": "IND",
+          "date": "1993",
+          "value": 56.9833633428903
+        },
+        {
+          "iso": "IND",
+          "date": "1992",
+          "value": 57.2305674845727
+        },
+        {
+          "iso": "IND",
+          "date": "1991",
+          "value": 57.6047933357271
+        },
+        {
+          "iso": "IND",
+          "date": "1990",
+          "value": 58.652858348278
+        },
+        {
+          "iso": "ITA",
+          "date": "2015",
+          "value": 16.5168505774397
+        },
+        {
+          "iso": "ITA",
+          "date": "2014",
+          "value": 17.0903588438944
+        },
+        {
+          "iso": "ITA",
+          "date": "2013",
+          "value": 16.3208850422585
+        },
+        {
+          "iso": "ITA",
+          "date": "2012",
+          "value": 14.3916489650323
+        },
+        {
+          "iso": "ITA",
+          "date": "2011",
+          "value": 11.9049402680297
+        },
+        {
+          "iso": "ITA",
+          "date": "2010",
+          "value": 12.7940929982975
+        },
+        {
+          "iso": "ITA",
+          "date": "2009",
+          "value": 12.5397527301242
+        },
+        {
+          "iso": "ITA",
+          "date": "2008",
+          "value": 10.8233492990728
+        },
+        {
+          "iso": "ITA",
+          "date": "2007",
+          "value": 8.73172974748555
+        },
+        {
+          "iso": "ITA",
+          "date": "2006",
+          "value": 7.51256404147516
+        },
+        {
+          "iso": "ITA",
+          "date": "2005",
+          "value": 6.70263907861876
+        },
+        {
+          "iso": "ITA",
+          "date": "2004",
+          "value": 5.93594854215673
+        },
+        {
+          "iso": "ITA",
+          "date": "2003",
+          "value": 6.24058670916462
+        },
+        {
+          "iso": "ITA",
+          "date": "2002",
+          "value": 5.59666992531442
+        },
+        {
+          "iso": "ITA",
+          "date": "2001",
+          "value": 5.38256684916779
+        },
+        {
+          "iso": "ITA",
+          "date": "2000",
+          "value": 5.11951479788946
+        },
+        {
+          "iso": "ITA",
+          "date": "1999",
+          "value": 5.02245978426758
+        },
+        {
+          "iso": "ITA",
+          "date": "1998",
+          "value": 4.75762543217441
+        },
+        {
+          "iso": "ITA",
+          "date": "1997",
+          "value": 4.83141976728715
+        },
+        {
+          "iso": "ITA",
+          "date": "1996",
+          "value": 4.74891389547652
+        },
+        {
+          "iso": "ITA",
+          "date": "1995",
+          "value": 4.46227833744118
+        },
+        {
+          "iso": "ITA",
+          "date": "1994",
+          "value": 5.2480221051995
+        },
+        {
+          "iso": "ITA",
+          "date": "1993",
+          "value": 4.77149529502877
+        },
+        {
+          "iso": "ITA",
+          "date": "1992",
+          "value": 4.83946324160706
+        },
+        {
+          "iso": "ITA",
+          "date": "1991",
+          "value": 4.66941317046864
+        },
+        {
+          "iso": "ITA",
+          "date": "1990",
+          "value": 3.78146348144952
+        },
+        {
+          "iso": "JPN",
+          "date": "2015",
+          "value": 6.29735708059289
+        },
+        {
+          "iso": "JPN",
+          "date": "2014",
+          "value": 5.62502588654266
+        },
+        {
+          "iso": "JPN",
+          "date": "2013",
+          "value": 4.91215213004179
+        },
+        {
+          "iso": "JPN",
+          "date": "2012",
+          "value": 4.53308543403043
+        },
+        {
+          "iso": "JPN",
+          "date": "2011",
+          "value": 4.69360225893564
+        },
+        {
+          "iso": "JPN",
+          "date": "2010",
+          "value": 4.58552956180109
+        },
+        {
+          "iso": "JPN",
+          "date": "2009",
+          "value": 4.03561366246857
+        },
+        {
+          "iso": "JPN",
+          "date": "2008",
+          "value": 3.983866936164
+        },
+        {
+          "iso": "JPN",
+          "date": "2007",
+          "value": 3.7527317989319
+        },
+        {
+          "iso": "JPN",
+          "date": "2006",
+          "value": 4.02936380851185
+        },
+        {
+          "iso": "JPN",
+          "date": "2005",
+          "value": 3.65447331002498
+        },
+        {
+          "iso": "JPN",
+          "date": "2004",
+          "value": 4.0137574915504
+        },
+        {
+          "iso": "JPN",
+          "date": "2003",
+          "value": 4.07902501125446
+        },
+        {
+          "iso": "JPN",
+          "date": "2002",
+          "value": 3.69537437293977
+        },
+        {
+          "iso": "JPN",
+          "date": "2001",
+          "value": 3.73677736030424
+        },
+        {
+          "iso": "JPN",
+          "date": "2000",
+          "value": 3.91610801853032
+        },
+        {
+          "iso": "JPN",
+          "date": "1999",
+          "value": 3.82878657575963
+        },
+        {
+          "iso": "JPN",
+          "date": "1998",
+          "value": 4.04535605146046
+        },
+        {
+          "iso": "JPN",
+          "date": "1997",
+          "value": 4.07212749288482
+        },
+        {
+          "iso": "JPN",
+          "date": "1996",
+          "value": 3.8393584372338
+        },
+        {
+          "iso": "JPN",
+          "date": "1995",
+          "value": 3.91718852109581
+        },
+        {
+          "iso": "JPN",
+          "date": "1994",
+          "value": 3.56764577817821
+        },
+        {
+          "iso": "JPN",
+          "date": "1993",
+          "value": 4.43560671218463
+        },
+        {
+          "iso": "JPN",
+          "date": "1992",
+          "value": 4.19771490131849
+        },
+        {
+          "iso": "JPN",
+          "date": "1991",
+          "value": 4.73056921825984
+        },
+        {
+          "iso": "JPN",
+          "date": "1990",
+          "value": 4.55066402367469
+        },
+        {
+          "iso": "KOR",
+          "date": "2015",
+          "value": 2.70770280422964
+        },
+        {
+          "iso": "KOR",
+          "date": "2014",
+          "value": 2.83819150814731
+        },
+        {
+          "iso": "KOR",
+          "date": "2013",
+          "value": 1.92227365396064
+        },
+        {
+          "iso": "KOR",
+          "date": "2012",
+          "value": 1.61425751323342
+        },
+        {
+          "iso": "KOR",
+          "date": "2011",
+          "value": 1.34761205511562
+        },
+        {
+          "iso": "KOR",
+          "date": "2010",
+          "value": 1.31495350279791
+        },
+        {
+          "iso": "KOR",
+          "date": "2009",
+          "value": 1.20679603607017
+        },
+        {
+          "iso": "KOR",
+          "date": "2008",
+          "value": 1.06072926398317
+        },
+        {
+          "iso": "KOR",
+          "date": "2007",
+          "value": 1.02492174042688
+        },
+        {
+          "iso": "KOR",
+          "date": "2006",
+          "value": 0.948657762329389
+        },
+        {
+          "iso": "KOR",
+          "date": "2005",
+          "value": 0.872923379895184
+        },
+        {
+          "iso": "KOR",
+          "date": "2004",
+          "value": 0.770203659304137
+        },
+        {
+          "iso": "KOR",
+          "date": "2003",
+          "value": 0.845581664584428
+        },
+        {
+          "iso": "KOR",
+          "date": "2002",
+          "value": 0.696662625721157
+        },
+        {
+          "iso": "KOR",
+          "date": "2001",
+          "value": 0.692197634126287
+        },
+        {
+          "iso": "KOR",
+          "date": "2000",
+          "value": 0.700450813764183
+        },
+        {
+          "iso": "KOR",
+          "date": "1999",
+          "value": 0.78712686156931
+        },
+        {
+          "iso": "KOR",
+          "date": "1998",
+          "value": 0.948920714404801
+        },
+        {
+          "iso": "KOR",
+          "date": "1997",
+          "value": 0.676453174140543
+        },
+        {
+          "iso": "KOR",
+          "date": "1996",
+          "value": 0.608638119605653
+        },
+        {
+          "iso": "KOR",
+          "date": "1995",
+          "value": 0.443590287348248
+        },
+        {
+          "iso": "KOR",
+          "date": "1994",
+          "value": 0.441574756938943
+        },
+        {
+          "iso": "KOR",
+          "date": "1993",
+          "value": 0.725978660342439
+        },
+        {
+          "iso": "KOR",
+          "date": "1992",
+          "value": 0.752919687541883
+        },
+        {
+          "iso": "KOR",
+          "date": "1991",
+          "value": 0.955805367024804
+        },
+        {
+          "iso": "KOR",
+          "date": "1990",
+          "value": 1.63194686718062
+        },
+        {
+          "iso": "MEX",
+          "date": "2015",
+          "value": 9.2152134550018
+        },
+        {
+          "iso": "MEX",
+          "date": "2014",
+          "value": 9.7584624231682
+        },
+        {
+          "iso": "MEX",
+          "date": "2013",
+          "value": 9.23136345664358
+        },
+        {
+          "iso": "MEX",
+          "date": "2012",
+          "value": 8.96482420763479
+        },
+        {
+          "iso": "MEX",
+          "date": "2011",
+          "value": 9.06647223491036
+        },
+        {
+          "iso": "MEX",
+          "date": "2010",
+          "value": 9.35997754330969
+        },
+        {
+          "iso": "MEX",
+          "date": "2009",
+          "value": 9.16840548130559
+        },
+        {
+          "iso": "MEX",
+          "date": "2008",
+          "value": 9.76961777722943
+        },
+        {
+          "iso": "MEX",
+          "date": "2007",
+          "value": 9.45657974068416
+        },
+        {
+          "iso": "MEX",
+          "date": "2006",
+          "value": 9.82410741213981
+        },
+        {
+          "iso": "MEX",
+          "date": "2005",
+          "value": 10.3057556226863
+        },
+        {
+          "iso": "MEX",
+          "date": "2004",
+          "value": 10.2132927480421
+        },
+        {
+          "iso": "MEX",
+          "date": "2003",
+          "value": 10.1690386164319
+        },
+        {
+          "iso": "MEX",
+          "date": "2002",
+          "value": 10.6827805508327
+        },
+        {
+          "iso": "MEX",
+          "date": "2001",
+          "value": 11.3438848753678
+        },
+        {
+          "iso": "MEX",
+          "date": "2000",
+          "value": 12.1673599409573
+        },
+        {
+          "iso": "MEX",
+          "date": "1999",
+          "value": 12.748461320411
+        },
+        {
+          "iso": "MEX",
+          "date": "1998",
+          "value": 12.2384533673184
+        },
+        {
+          "iso": "MEX",
+          "date": "1997",
+          "value": 12.6997773864092
+        },
+        {
+          "iso": "MEX",
+          "date": "1996",
+          "value": 13.0647238378458
+        },
+        {
+          "iso": "MEX",
+          "date": "1995",
+          "value": 13.2618332258809
+        },
+        {
+          "iso": "MEX",
+          "date": "1994",
+          "value": 11.8631029257549
+        },
+        {
+          "iso": "MEX",
+          "date": "1993",
+          "value": 13.3039693414023
+        },
+        {
+          "iso": "MEX",
+          "date": "1992",
+          "value": 13.4270915549992
+        },
+        {
+          "iso": "MEX",
+          "date": "1991",
+          "value": 13.1955118498823
+        },
+        {
+          "iso": "MEX",
+          "date": "1990",
+          "value": 14.4133016877432
+        },
+        {
+          "iso": "NLD",
+          "date": "2015",
+          "value": 5.88946307882733
+        },
+        {
+          "iso": "NLD",
+          "date": "2014",
+          "value": 5.6596277365589
+        },
+        {
+          "iso": "NLD",
+          "date": "2013",
+          "value": 5.02497632448663
+        },
+        {
+          "iso": "NLD",
+          "date": "2012",
+          "value": 4.96229874253427
+        },
+        {
+          "iso": "NLD",
+          "date": "2011",
+          "value": 4.69671405687638
+        },
+        {
+          "iso": "NLD",
+          "date": "2010",
+          "value": 3.87316274177259
+        },
+        {
+          "iso": "NLD",
+          "date": "2009",
+          "value": 4.41013166760311
+        },
+        {
+          "iso": "NLD",
+          "date": "2008",
+          "value": 3.97398479546157
+        },
+        {
+          "iso": "NLD",
+          "date": "2007",
+          "value": 3.72163378096634
+        },
+        {
+          "iso": "NLD",
+          "date": "2006",
+          "value": 3.15183828132172
+        },
+        {
+          "iso": "NLD",
+          "date": "2005",
+          "value": 2.77163052273277
+        },
+        {
+          "iso": "NLD",
+          "date": "2004",
+          "value": 2.23947943192285
+        },
+        {
+          "iso": "NLD",
+          "date": "2003",
+          "value": 1.92441891218114
+        },
+        {
+          "iso": "NLD",
+          "date": "2002",
+          "value": 1.93369382695157
+        },
+        {
+          "iso": "NLD",
+          "date": "2001",
+          "value": 1.78258159066457
+        },
+        {
+          "iso": "NLD",
+          "date": "2000",
+          "value": 1.75196326220702
+        },
+        {
+          "iso": "NLD",
+          "date": "1999",
+          "value": 1.65409444972742
+        },
+        {
+          "iso": "NLD",
+          "date": "1998",
+          "value": 1.57051754693741
+        },
+        {
+          "iso": "NLD",
+          "date": "1997",
+          "value": 1.50753330104254
+        },
+        {
+          "iso": "NLD",
+          "date": "1996",
+          "value": 1.28731662013256
+        },
+        {
+          "iso": "NLD",
+          "date": "1995",
+          "value": 1.27706785072043
+        },
+        {
+          "iso": "NLD",
+          "date": "1994",
+          "value": 1.26459149047699
+        },
+        {
+          "iso": "NLD",
+          "date": "1993",
+          "value": 1.21213326291107
+        },
+        {
+          "iso": "NLD",
+          "date": "1992",
+          "value": 1.21375281688493
+        },
+        {
+          "iso": "NLD",
+          "date": "1991",
+          "value": 1.16957160080894
+        },
+        {
+          "iso": "NLD",
+          "date": "1990",
+          "value": 1.20161113572719
+        },
+        {
+          "iso": "USA",
+          "date": "2015",
+          "value": 8.71693586705814
+        },
+        {
+          "iso": "USA",
+          "date": "2014",
+          "value": 8.75430895443964
+        },
+        {
+          "iso": "USA",
+          "date": "2013",
+          "value": 8.71326157278159
+        },
+        {
+          "iso": "USA",
+          "date": "2012",
+          "value": 8.48145040759456
+        },
+        {
+          "iso": "USA",
+          "date": "2011",
+          "value": 8.16445164623265
+        },
+        {
+          "iso": "USA",
+          "date": "2010",
+          "value": 7.5051720554451
+        },
+        {
+          "iso": "USA",
+          "date": "2009",
+          "value": 7.35440475450257
+        },
+        {
+          "iso": "USA",
+          "date": "2008",
+          "value": 6.84554083511255
+        },
+        {
+          "iso": "USA",
+          "date": "2007",
+          "value": 6.30412819821935
+        },
+        {
+          "iso": "USA",
+          "date": "2006",
+          "value": 6.39651397057971
+        },
+        {
+          "iso": "USA",
+          "date": "2005",
+          "value": 5.84109087259038
+        },
+        {
+          "iso": "USA",
+          "date": "2004",
+          "value": 5.47765651831783
+        },
+        {
+          "iso": "USA",
+          "date": "2003",
+          "value": 5.32628227356981
+        },
+        {
+          "iso": "USA",
+          "date": "2002",
+          "value": 4.84077918448262
+        },
+        {
+          "iso": "USA",
+          "date": "2001",
+          "value": 4.67857120998539
+        },
+        {
+          "iso": "USA",
+          "date": "2000",
+          "value": 5.42962368850183
+        },
+        {
+          "iso": "USA",
+          "date": "1999",
+          "value": 5.70972659311957
+        },
+        {
+          "iso": "USA",
+          "date": "1998",
+          "value": 4.5342968895809
+        },
+        {
+          "iso": "USA",
+          "date": "1997",
+          "value": 4.51426029882715
+        },
+        {
+          "iso": "USA",
+          "date": "1996",
+          "value": 4.76393045060593
+        },
+        {
+          "iso": "USA",
+          "date": "1995",
+          "value": 4.72655433519206
+        },
+        {
+          "iso": "USA",
+          "date": "1994",
+          "value": 4.08864139839829
+        },
+        {
+          "iso": "USA",
+          "date": "1993",
+          "value": 4.28152840674077
+        },
+        {
+          "iso": "USA",
+          "date": "1992",
+          "value": 4.76308310810846
+        },
+        {
+          "iso": "USA",
+          "date": "1991",
+          "value": 4.50791959377071
+        },
+        {
+          "iso": "USA",
+          "date": "1990",
+          "value": 4.17546218583434
+        }
+      ]
+    },
+    "4.1_SHARE.RE.IN.ELECTRICITY": {
+      "totalPagesMeta": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 500,
+        "total": 432,
+        "sourceid": "35",
+        "lastupdated": "2018-06-30"
+      },
+      "rows": [
+        {
+          "iso": "AUS",
+          "date": "2015",
+          "value": 13.6378410946741
+        },
+        {
+          "iso": "AUS",
+          "date": "2014",
+          "value": 14.9067122095833
+        },
+        {
+          "iso": "AUS",
+          "date": "2013",
+          "value": 13.2641083883167
+        },
+        {
+          "iso": "AUS",
+          "date": "2012",
+          "value": 10.5926533603071
+        },
+        {
+          "iso": "AUS",
+          "date": "2011",
+          "value": 10.4266522781963
+        },
+        {
+          "iso": "AUS",
+          "date": "2010",
+          "value": 8.61187962842023
+        },
+        {
+          "iso": "AUS",
+          "date": "2009",
+          "value": 7.49793425905399
+        },
+        {
+          "iso": "AUS",
+          "date": "2008",
+          "value": 8.11525755637195
+        },
+        {
+          "iso": "AUS",
+          "date": "2007",
+          "value": 8.64807246716794
+        },
+        {
+          "iso": "AUS",
+          "date": "2006",
+          "value": 9.2993077726263
+        },
+        {
+          "iso": "AUS",
+          "date": "2005",
+          "value": 8.80370663945662
+        },
+        {
+          "iso": "AUS",
+          "date": "2004",
+          "value": 8.1866501908305
+        },
+        {
+          "iso": "AUS",
+          "date": "2003",
+          "value": 8.44069886574851
+        },
+        {
+          "iso": "AUS",
+          "date": "2002",
+          "value": 7.86091882240146
+        },
+        {
+          "iso": "AUS",
+          "date": "2001",
+          "value": 8.09845495284596
+        },
+        {
+          "iso": "AUS",
+          "date": "2000",
+          "value": 8.3816185720276
+        },
+        {
+          "iso": "AUS",
+          "date": "1999",
+          "value": 8.54405358817839
+        },
+        {
+          "iso": "AUS",
+          "date": "1998",
+          "value": 8.4340500156395
+        },
+        {
+          "iso": "AUS",
+          "date": "1997",
+          "value": 9.58767572659215
+        },
+        {
+          "iso": "AUS",
+          "date": "1996",
+          "value": 9.22972782400226
+        },
+        {
+          "iso": "AUS",
+          "date": "1995",
+          "value": 9.62414281994155
+        },
+        {
+          "iso": "AUS",
+          "date": "1994",
+          "value": 10.1944738557986
+        },
+        {
+          "iso": "AUS",
+          "date": "1993",
+          "value": 10.549143571271
+        },
+        {
+          "iso": "AUS",
+          "date": "1992",
+          "value": 10.066865251436
+        },
+        {
+          "iso": "AUS",
+          "date": "1991",
+          "value": 10.598201052793
+        },
+        {
+          "iso": "AUS",
+          "date": "1990",
+          "value": 9.65603064418908
+        },
+        {
+          "iso": "BRA",
+          "date": "2015",
+          "value": 73.9669080481113
+        },
+        {
+          "iso": "BRA",
+          "date": "2014",
+          "value": 73.0820738473312
+        },
+        {
+          "iso": "BRA",
+          "date": "2013",
+          "value": 76.6892081191253
+        },
+        {
+          "iso": "BRA",
+          "date": "2012",
+          "value": 82.4482831002635
+        },
+        {
+          "iso": "BRA",
+          "date": "2011",
+          "value": 87.1209969967485
+        },
+        {
+          "iso": "BRA",
+          "date": "2010",
+          "value": 84.7242338752678
+        },
+        {
+          "iso": "BRA",
+          "date": "2009",
+          "value": 88.9957757749597
+        },
+        {
+          "iso": "BRA",
+          "date": "2008",
+          "value": 84.2664236492775
+        },
+        {
+          "iso": "BRA",
+          "date": "2007",
+          "value": 88.2146796451509
+        },
+        {
+          "iso": "BRA",
+          "date": "2006",
+          "value": 86.7476516501048
+        },
+        {
+          "iso": "BRA",
+          "date": "2005",
+          "value": 87.1246275118911
+        },
+        {
+          "iso": "BRA",
+          "date": "2004",
+          "value": 86.0321122820058
+        },
+        {
+          "iso": "BRA",
+          "date": "2003",
+          "value": 87.1636031278562
+        },
+        {
+          "iso": "BRA",
+          "date": "2002",
+          "value": 85.7381730026528
+        },
+        {
+          "iso": "BRA",
+          "date": "2001",
+          "value": 84.2874450546105
+        },
+        {
+          "iso": "BRA",
+          "date": "2000",
+          "value": 89.4927058553782
+        },
+        {
+          "iso": "BRA",
+          "date": "1999",
+          "value": 90.0369268275195
+        },
+        {
+          "iso": "BRA",
+          "date": "1998",
+          "value": 92.9233437348484
+        },
+        {
+          "iso": "BRA",
+          "date": "1997",
+          "value": 92.9778363670604
+        },
+        {
+          "iso": "BRA",
+          "date": "1996",
+          "value": 93.5611340368994
+        },
+        {
+          "iso": "BRA",
+          "date": "1995",
+          "value": 94.1574958000878
+        },
+        {
+          "iso": "BRA",
+          "date": "1994",
+          "value": 95.4053399271653
+        },
+        {
+          "iso": "BRA",
+          "date": "1993",
+          "value": 95.2547067974728
+        },
+        {
+          "iso": "BRA",
+          "date": "1992",
+          "value": 94.4194397100922
+        },
+        {
+          "iso": "BRA",
+          "date": "1991",
+          "value": 94.6257525269118
+        },
+        {
+          "iso": "BRA",
+          "date": "1990",
+          "value": 94.500518353297
+        },
+        {
+          "iso": "CAN",
+          "date": "2015",
+          "value": 63.011450040254
+        },
+        {
+          "iso": "CAN",
+          "date": "2014",
+          "value": 62.8249922157553
+        },
+        {
+          "iso": "CAN",
+          "date": "2013",
+          "value": 63.2980330554908
+        },
+        {
+          "iso": "CAN",
+          "date": "2012",
+          "value": 63.230561170877
+        },
+        {
+          "iso": "CAN",
+          "date": "2011",
+          "value": 62.3382501312229
+        },
+        {
+          "iso": "CAN",
+          "date": "2010",
+          "value": 61.396756842691
+        },
+        {
+          "iso": "CAN",
+          "date": "2009",
+          "value": 62.8503473332841
+        },
+        {
+          "iso": "CAN",
+          "date": "2008",
+          "value": 61.472527402962
+        },
+        {
+          "iso": "CAN",
+          "date": "2007",
+          "value": 60.2962722574056
+        },
+        {
+          "iso": "CAN",
+          "date": "2006",
+          "value": 59.5442882203545
+        },
+        {
+          "iso": "CAN",
+          "date": "2005",
+          "value": 60.0294267425595
+        },
+        {
+          "iso": "CAN",
+          "date": "2004",
+          "value": 58.4463170880115
+        },
+        {
+          "iso": "CAN",
+          "date": "2003",
+          "value": 58.915564963989
+        },
+        {
+          "iso": "CAN",
+          "date": "2002",
+          "value": 59.8864192109229
+        },
+        {
+          "iso": "CAN",
+          "date": "2001",
+          "value": 58.0326562447014
+        },
+        {
+          "iso": "CAN",
+          "date": "2000",
+          "value": 60.6003011908929
+        },
+        {
+          "iso": "CAN",
+          "date": "1999",
+          "value": 61.1837048424289
+        },
+        {
+          "iso": "CAN",
+          "date": "1998",
+          "value": 60.4060543150615
+        },
+        {
+          "iso": "CAN",
+          "date": "1997",
+          "value": 62.3509414225941
+        },
+        {
+          "iso": "CAN",
+          "date": "1996",
+          "value": 63.1060742256021
+        },
+        {
+          "iso": "CAN",
+          "date": "1995",
+          "value": 61.0040981776948
+        },
+        {
+          "iso": "CAN",
+          "date": "1994",
+          "value": 60.4004513445858
+        },
+        {
+          "iso": "CAN",
+          "date": "1993",
+          "value": 61.7223279842591
+        },
+        {
+          "iso": "CAN",
+          "date": "1992",
+          "value": 61.6792144214931
+        },
+        {
+          "iso": "CAN",
+          "date": "1991",
+          "value": 61.4104129913602
+        },
+        {
+          "iso": "CAN",
+          "date": "1990",
+          "value": 62.3787188226728
+        },
+        {
+          "iso": "CHN",
+          "date": "2015",
+          "value": 23.926817173663
+        },
+        {
+          "iso": "CHN",
+          "date": "2014",
+          "value": 22.6091537829535
+        },
+        {
+          "iso": "CHN",
+          "date": "2013",
+          "value": 20.2962273802567
+        },
+        {
+          "iso": "CHN",
+          "date": "2012",
+          "value": 19.9662489377563
+        },
+        {
+          "iso": "CHN",
+          "date": "2011",
+          "value": 16.7617704327503
+        },
+        {
+          "iso": "CHN",
+          "date": "2010",
+          "value": 18.6228260527723
+        },
+        {
+          "iso": "CHN",
+          "date": "2009",
+          "value": 17.8637981987375
+        },
+        {
+          "iso": "CHN",
+          "date": "2008",
+          "value": 17.7374440648538
+        },
+        {
+          "iso": "CHN",
+          "date": "2007",
+          "value": 15.263347136776
+        },
+        {
+          "iso": "CHN",
+          "date": "2006",
+          "value": 15.5927834152258
+        },
+        {
+          "iso": "CHN",
+          "date": "2005",
+          "value": 16.1750249753446
+        },
+        {
+          "iso": "CHN",
+          "date": "2004",
+          "value": 16.2232664186372
+        },
+        {
+          "iso": "CHN",
+          "date": "2003",
+          "value": 15.0370403322247
+        },
+        {
+          "iso": "CHN",
+          "date": "2002",
+          "value": 17.6186278990475
+        },
+        {
+          "iso": "CHN",
+          "date": "2001",
+          "value": 18.9585191657511
+        },
+        {
+          "iso": "CHN",
+          "date": "2000",
+          "value": 16.6394981921286
+        },
+        {
+          "iso": "CHN",
+          "date": "1999",
+          "value": 16.6814659250101
+        },
+        {
+          "iso": "CHN",
+          "date": "1998",
+          "value": 18.0611563169165
+        },
+        {
+          "iso": "CHN",
+          "date": "1997",
+          "value": 17.5124660177764
+        },
+        {
+          "iso": "CHN",
+          "date": "1996",
+          "value": 17.5522106198623
+        },
+        {
+          "iso": "CHN",
+          "date": "1995",
+          "value": 19.2141393015674
+        },
+        {
+          "iso": "CHN",
+          "date": "1994",
+          "value": 18.0884357039359
+        },
+        {
+          "iso": "CHN",
+          "date": "1993",
+          "value": 18.1252601684878
+        },
+        {
+          "iso": "CHN",
+          "date": "1992",
+          "value": 17.5846836703706
+        },
+        {
+          "iso": "CHN",
+          "date": "1991",
+          "value": 18.4711307876776
+        },
+        {
+          "iso": "CHN",
+          "date": "1990",
+          "value": 20.4079398906752
+        },
+        {
+          "iso": "DEU",
+          "date": "2015",
+          "value": 29.2317701223308
+        },
+        {
+          "iso": "DEU",
+          "date": "2014",
+          "value": 26.1300965691114
+        },
+        {
+          "iso": "DEU",
+          "date": "2013",
+          "value": 24.0725497476084
+        },
+        {
+          "iso": "DEU",
+          "date": "2012",
+          "value": 23.0004585405584
+        },
+        {
+          "iso": "DEU",
+          "date": "2011",
+          "value": 20.3832827208232
+        },
+        {
+          "iso": "DEU",
+          "date": "2010",
+          "value": 16.7270736678142
+        },
+        {
+          "iso": "DEU",
+          "date": "2009",
+          "value": 16.0785536793646
+        },
+        {
+          "iso": "DEU",
+          "date": "2008",
+          "value": 14.6992338976639
+        },
+        {
+          "iso": "DEU",
+          "date": "2007",
+          "value": 13.9380080579109
+        },
+        {
+          "iso": "DEU",
+          "date": "2006",
+          "value": 11.3220131113963
+        },
+        {
+          "iso": "DEU",
+          "date": "2005",
+          "value": 10.1502111075024
+        },
+        {
+          "iso": "DEU",
+          "date": "2004",
+          "value": 9.26747449292675
+        },
+        {
+          "iso": "DEU",
+          "date": "2003",
+          "value": 7.55297770223143
+        },
+        {
+          "iso": "DEU",
+          "date": "2002",
+          "value": 7.64270028215289
+        },
+        {
+          "iso": "DEU",
+          "date": "2001",
+          "value": 6.51244401824412
+        },
+        {
+          "iso": "DEU",
+          "date": "2000",
+          "value": 6.19853122329914
+        },
+        {
+          "iso": "DEU",
+          "date": "1999",
+          "value": 5.19722375553122
+        },
+        {
+          "iso": "DEU",
+          "date": "1998",
+          "value": 4.5081692690654
+        },
+        {
+          "iso": "DEU",
+          "date": "1997",
+          "value": 4.20830968721431
+        },
+        {
+          "iso": "DEU",
+          "date": "1996",
+          "value": 4.82139711743973
+        },
+        {
+          "iso": "DEU",
+          "date": "1995",
+          "value": 4.86698923076346
+        },
+        {
+          "iso": "DEU",
+          "date": "1994",
+          "value": 4.46168638912425
+        },
+        {
+          "iso": "DEU",
+          "date": "1993",
+          "value": 3.92737044175262
+        },
+        {
+          "iso": "DEU",
+          "date": "1992",
+          "value": 3.69796429267415
+        },
+        {
+          "iso": "DEU",
+          "date": "1991",
+          "value": 3.16875254280307
+        },
+        {
+          "iso": "DEU",
+          "date": "1990",
+          "value": 3.48635077147813
+        },
+        {
+          "iso": "ESP",
+          "date": "2015",
+          "value": 34.949890565603
+        },
+        {
+          "iso": "ESP",
+          "date": "2014",
+          "value": 40.1052558838185
+        },
+        {
+          "iso": "ESP",
+          "date": "2013",
+          "value": 39.5835776084137
+        },
+        {
+          "iso": "ESP",
+          "date": "2012",
+          "value": 29.5847480115125
+        },
+        {
+          "iso": "ESP",
+          "date": "2011",
+          "value": 30.0216442049442
+        },
+        {
+          "iso": "ESP",
+          "date": "2010",
+          "value": 32.7755430410298
+        },
+        {
+          "iso": "ESP",
+          "date": "2009",
+          "value": 25.3812498072766
+        },
+        {
+          "iso": "ESP",
+          "date": "2008",
+          "value": 19.9830856202046
+        },
+        {
+          "iso": "ESP",
+          "date": "2007",
+          "value": 19.3093006536597
+        },
+        {
+          "iso": "ESP",
+          "date": "2006",
+          "value": 17.6428199281418
+        },
+        {
+          "iso": "ESP",
+          "date": "2005",
+          "value": 14.6013923197844
+        },
+        {
+          "iso": "ESP",
+          "date": "2004",
+          "value": 18.1346962971531
+        },
+        {
+          "iso": "ESP",
+          "date": "2003",
+          "value": 21.67904458772
+        },
+        {
+          "iso": "ESP",
+          "date": "2002",
+          "value": 13.8306164215124
+        },
+        {
+          "iso": "ESP",
+          "date": "2001",
+          "value": 21.1535738650259
+        },
+        {
+          "iso": "ESP",
+          "date": "2000",
+          "value": 15.6137261736096
+        },
+        {
+          "iso": "ESP",
+          "date": "1999",
+          "value": 13.2668082026069
+        },
+        {
+          "iso": "ESP",
+          "date": "1998",
+          "value": 19.0736948787954
+        },
+        {
+          "iso": "ESP",
+          "date": "1997",
+          "value": 19.5461730823116
+        },
+        {
+          "iso": "ESP",
+          "date": "1996",
+          "value": 23.7908459031523
+        },
+        {
+          "iso": "ESP",
+          "date": "1995",
+          "value": 14.7201623227614
+        },
+        {
+          "iso": "ESP",
+          "date": "1994",
+          "value": 18.0606829001504
+        },
+        {
+          "iso": "ESP",
+          "date": "1993",
+          "value": 16.1632537522758
+        },
+        {
+          "iso": "ESP",
+          "date": "1992",
+          "value": 12.509253350351
+        },
+        {
+          "iso": "ESP",
+          "date": "1991",
+          "value": 17.9703907618143
+        },
+        {
+          "iso": "ESP",
+          "date": "1990",
+          "value": 17.2162480324855
+        },
+        {
+          "iso": "FRA",
+          "date": "2015",
+          "value": 15.8576666299907
+        },
+        {
+          "iso": "FRA",
+          "date": "2014",
+          "value": 16.4559049430271
+        },
+        {
+          "iso": "FRA",
+          "date": "2013",
+          "value": 17.045286239218
+        },
+        {
+          "iso": "FRA",
+          "date": "2012",
+          "value": 14.8273540719154
+        },
+        {
+          "iso": "FRA",
+          "date": "2011",
+          "value": 11.5747472478095
+        },
+        {
+          "iso": "FRA",
+          "date": "2010",
+          "value": 13.8573593131131
+        },
+        {
+          "iso": "FRA",
+          "date": "2009",
+          "value": 13.1271635670849
+        },
+        {
+          "iso": "FRA",
+          "date": "2008",
+          "value": 12.9792089338645
+        },
+        {
+          "iso": "FRA",
+          "date": "2007",
+          "value": 11.6909263128767
+        },
+        {
+          "iso": "FRA",
+          "date": "2006",
+          "value": 10.9475758299498
+        },
+        {
+          "iso": "FRA",
+          "date": "2005",
+          "value": 9.86064669736174
+        },
+        {
+          "iso": "FRA",
+          "date": "2004",
+          "value": 11.2429885178738
+        },
+        {
+          "iso": "FRA",
+          "date": "2003",
+          "value": 11.2300179517866
+        },
+        {
+          "iso": "FRA",
+          "date": "2002",
+          "value": 11.5972761591677
+        },
+        {
+          "iso": "FRA",
+          "date": "2001",
+          "value": 14.2563718855793
+        },
+        {
+          "iso": "FRA",
+          "date": "2000",
+          "value": 12.9678764686538
+        },
+        {
+          "iso": "FRA",
+          "date": "1999",
+          "value": 14.4667396980644
+        },
+        {
+          "iso": "FRA",
+          "date": "1998",
+          "value": 12.7678574948843
+        },
+        {
+          "iso": "FRA",
+          "date": "1997",
+          "value": 13.2645341583911
+        },
+        {
+          "iso": "FRA",
+          "date": "1996",
+          "value": 13.4486212585435
+        },
+        {
+          "iso": "FRA",
+          "date": "1995",
+          "value": 15.3611250791428
+        },
+        {
+          "iso": "FRA",
+          "date": "1994",
+          "value": 17.0581951271932
+        },
+        {
+          "iso": "FRA",
+          "date": "1993",
+          "value": 14.238354192661
+        },
+        {
+          "iso": "FRA",
+          "date": "1992",
+          "value": 15.4539782744326
+        },
+        {
+          "iso": "FRA",
+          "date": "1991",
+          "value": 13.2201978689672
+        },
+        {
+          "iso": "FRA",
+          "date": "1990",
+          "value": 13.3698786430456
+        },
+        {
+          "iso": "GBR",
+          "date": "2015",
+          "value": 24.8400504227664
+        },
+        {
+          "iso": "GBR",
+          "date": "2014",
+          "value": 19.2628536831965
+        },
+        {
+          "iso": "GBR",
+          "date": "2013",
+          "value": 14.988480137732
+        },
+        {
+          "iso": "GBR",
+          "date": "2012",
+          "value": 11.423960176561
+        },
+        {
+          "iso": "GBR",
+          "date": "2011",
+          "value": 9.48905310077413
+        },
+        {
+          "iso": "GBR",
+          "date": "2010",
+          "value": 6.81281342640788
+        },
+        {
+          "iso": "GBR",
+          "date": "2009",
+          "value": 6.76680846273229
+        },
+        {
+          "iso": "GBR",
+          "date": "2008",
+          "value": 5.67705220486968
+        },
+        {
+          "iso": "GBR",
+          "date": "2007",
+          "value": 5.01029338042756
+        },
+        {
+          "iso": "GBR",
+          "date": "2006",
+          "value": 4.60208931703226
+        },
+        {
+          "iso": "GBR",
+          "date": "2005",
+          "value": 4.28348161223592
+        },
+        {
+          "iso": "GBR",
+          "date": "2004",
+          "value": 3.61303216638809
+        },
+        {
+          "iso": "GBR",
+          "date": "2003",
+          "value": 2.68494730240932
+        },
+        {
+          "iso": "GBR",
+          "date": "2002",
+          "value": 2.89317333818692
+        },
+        {
+          "iso": "GBR",
+          "date": "2001",
+          "value": 2.49733241275421
+        },
+        {
+          "iso": "GBR",
+          "date": "2000",
+          "value": 2.66310517529215
+        },
+        {
+          "iso": "GBR",
+          "date": "1999",
+          "value": 2.63271731690623
+        },
+        {
+          "iso": "GBR",
+          "date": "1998",
+          "value": 2.39532069159381
+        },
+        {
+          "iso": "GBR",
+          "date": "1997",
+          "value": 1.98923191477175
+        },
+        {
+          "iso": "GBR",
+          "date": "1996",
+          "value": 1.62748022547114
+        },
+        {
+          "iso": "GBR",
+          "date": "1995",
+          "value": 2.06653453196948
+        },
+        {
+          "iso": "GBR",
+          "date": "1994",
+          "value": 2.13984198089987
+        },
+        {
+          "iso": "GBR",
+          "date": "1993",
+          "value": 1.77762579080721
+        },
+        {
+          "iso": "GBR",
+          "date": "1992",
+          "value": 2.00566157083539
+        },
+        {
+          "iso": "GBR",
+          "date": "1991",
+          "value": 1.65643904503473
+        },
+        {
+          "iso": "GBR",
+          "date": "1990",
+          "value": 1.82876744661768
+        },
+        {
+          "iso": "IDN",
+          "date": "2015",
+          "value": 10.6511556345733
+        },
+        {
+          "iso": "IDN",
+          "date": "2014",
+          "value": 11.4751004932507
+        },
+        {
+          "iso": "IDN",
+          "date": "2013",
+          "value": 12.2701601703546
+        },
+        {
+          "iso": "IDN",
+          "date": "2012",
+          "value": 11.2368144778283
+        },
+        {
+          "iso": "IDN",
+          "date": "2011",
+          "value": 11.9928905172367
+        },
+        {
+          "iso": "IDN",
+          "date": "2010",
+          "value": 15.8540249182646
+        },
+        {
+          "iso": "IDN",
+          "date": "2009",
+          "value": 13.2330616046028
+        },
+        {
+          "iso": "IDN",
+          "date": "2008",
+          "value": 13.3158324739161
+        },
+        {
+          "iso": "IDN",
+          "date": "2007",
+          "value": 12.9038838981084
+        },
+        {
+          "iso": "IDN",
+          "date": "2006",
+          "value": 12.2587772033185
+        },
+        {
+          "iso": "IDN",
+          "date": "2005",
+          "value": 13.6055328591928
+        },
+        {
+          "iso": "IDN",
+          "date": "2004",
+          "value": 13.6065178133036
+        },
+        {
+          "iso": "IDN",
+          "date": "2003",
+          "value": 13.6385363003877
+        },
+        {
+          "iso": "IDN",
+          "date": "2002",
+          "value": 14.9532883003595
+        },
+        {
+          "iso": "IDN",
+          "date": "2001",
+          "value": 17.474865190511
+        },
+        {
+          "iso": "IDN",
+          "date": "2000",
+          "value": 15.9560675060273
+        },
+        {
+          "iso": "IDN",
+          "date": "1999",
+          "value": 14.123261362975
+        },
+        {
+          "iso": "IDN",
+          "date": "1998",
+          "value": 15.7653963453702
+        },
+        {
+          "iso": "IDN",
+          "date": "1997",
+          "value": 10.3394213890415
+        },
+        {
+          "iso": "IDN",
+          "date": "1996",
+          "value": 15.5306833618806
+        },
+        {
+          "iso": "IDN",
+          "date": "1995",
+          "value": 16.4630952984306
+        },
+        {
+          "iso": "IDN",
+          "date": "1994",
+          "value": 15.6567623349819
+        },
+        {
+          "iso": "IDN",
+          "date": "1993",
+          "value": 19.7753303964758
+        },
+        {
+          "iso": "IDN",
+          "date": "1992",
+          "value": 23.8383157083323
+        },
+        {
+          "iso": "IDN",
+          "date": "1991",
+          "value": 20.5570433851098
+        },
+        {
+          "iso": "IDN",
+          "date": "1990",
+          "value": 20.9171334986378
+        },
+        {
+          "iso": "IND",
+          "date": "2015",
+          "value": 15.3430503454798
+        },
+        {
+          "iso": "IND",
+          "date": "2014",
+          "value": 16.2538398153488
+        },
+        {
+          "iso": "IND",
+          "date": "2013",
+          "value": 17.3493138262499
+        },
+        {
+          "iso": "IND",
+          "date": "2012",
+          "value": 15.732973360913
+        },
+        {
+          "iso": "IND",
+          "date": "2011",
+          "value": 17.316962856526
+        },
+        {
+          "iso": "IND",
+          "date": "2010",
+          "value": 16.0437444354595
+        },
+        {
+          "iso": "IND",
+          "date": "2009",
+          "value": 15.6600552489802
+        },
+        {
+          "iso": "IND",
+          "date": "2008",
+          "value": 16.5098337370558
+        },
+        {
+          "iso": "IND",
+          "date": "2007",
+          "value": 17.8640856862195
+        },
+        {
+          "iso": "IND",
+          "date": "2006",
+          "value": 17.5404247180092
+        },
+        {
+          "iso": "IND",
+          "date": "2005",
+          "value": 16.6190180757235
+        },
+        {
+          "iso": "IND",
+          "date": "2004",
+          "value": 14.4825005007376
+        },
+        {
+          "iso": "IND",
+          "date": "2003",
+          "value": 13.4694247561217
+        },
+        {
+          "iso": "IND",
+          "date": "2002",
+          "value": 12.0551611624532
+        },
+        {
+          "iso": "IND",
+          "date": "2001",
+          "value": 13.2070435298578
+        },
+        {
+          "iso": "IND",
+          "date": "2000",
+          "value": 13.5909480276924
+        },
+        {
+          "iso": "IND",
+          "date": "1999",
+          "value": 15.2580757461935
+        },
+        {
+          "iso": "IND",
+          "date": "1998",
+          "value": 16.7011082856411
+        },
+        {
+          "iso": "IND",
+          "date": "1997",
+          "value": 16.015130807865
+        },
+        {
+          "iso": "IND",
+          "date": "1996",
+          "value": 15.7672939365417
+        },
+        {
+          "iso": "IND",
+          "date": "1995",
+          "value": 17.2605391115517
+        },
+        {
+          "iso": "IND",
+          "date": "1994",
+          "value": 21.21909967171
+        },
+        {
+          "iso": "IND",
+          "date": "1993",
+          "value": 19.5588133409081
+        },
+        {
+          "iso": "IND",
+          "date": "1992",
+          "value": 20.7526521363897
+        },
+        {
+          "iso": "IND",
+          "date": "1991",
+          "value": 22.8074022101386
+        },
+        {
+          "iso": "IND",
+          "date": "1990",
+          "value": 24.4892939617124
+        },
+        {
+          "iso": "ITA",
+          "date": "2015",
+          "value": 38.6792251795342
+        },
+        {
+          "iso": "ITA",
+          "date": "2014",
+          "value": 43.3916063800716
+        },
+        {
+          "iso": "ITA",
+          "date": "2013",
+          "value": 38.905348564998
+        },
+        {
+          "iso": "ITA",
+          "date": "2012",
+          "value": 31.0203903154411
+        },
+        {
+          "iso": "ITA",
+          "date": "2011",
+          "value": 27.5947287192996
+        },
+        {
+          "iso": "ITA",
+          "date": "2010",
+          "value": 25.760359871876
+        },
+        {
+          "iso": "ITA",
+          "date": "2009",
+          "value": 24.0189363067266
+        },
+        {
+          "iso": "ITA",
+          "date": "2008",
+          "value": 18.5511933581478
+        },
+        {
+          "iso": "ITA",
+          "date": "2007",
+          "value": 15.4807249320295
+        },
+        {
+          "iso": "ITA",
+          "date": "2006",
+          "value": 16.456444939891
+        },
+        {
+          "iso": "ITA",
+          "date": "2005",
+          "value": 16.318218568926
+        },
+        {
+          "iso": "ITA",
+          "date": "2004",
+          "value": 18.2133837316627
+        },
+        {
+          "iso": "ITA",
+          "date": "2003",
+          "value": 16.3708004107895
+        },
+        {
+          "iso": "ITA",
+          "date": "2002",
+          "value": 17.408803309168
+        },
+        {
+          "iso": "ITA",
+          "date": "2001",
+          "value": 19.9886720560218
+        },
+        {
+          "iso": "ITA",
+          "date": "2000",
+          "value": 18.8481927532313
+        },
+        {
+          "iso": "ITA",
+          "date": "1999",
+          "value": 19.7932537463115
+        },
+        {
+          "iso": "ITA",
+          "date": "1998",
+          "value": 18.3225246890461
+        },
+        {
+          "iso": "ITA",
+          "date": "1997",
+          "value": 18.7430027096753
+        },
+        {
+          "iso": "ITA",
+          "date": "1996",
+          "value": 19.3080142691251
+        },
+        {
+          "iso": "ITA",
+          "date": "1995",
+          "value": 17.466001584065
+        },
+        {
+          "iso": "ITA",
+          "date": "1994",
+          "value": 21.0894465331818
+        },
+        {
+          "iso": "ITA",
+          "date": "1993",
+          "value": 20.5797629070058
+        },
+        {
+          "iso": "ITA",
+          "date": "1992",
+          "value": 20.5539188388093
+        },
+        {
+          "iso": "ITA",
+          "date": "1991",
+          "value": 20.846513373831
+        },
+        {
+          "iso": "ITA",
+          "date": "1990",
+          "value": 16.3760221818745
+        },
+        {
+          "iso": "JPN",
+          "date": "2015",
+          "value": 15.9847807230219
+        },
+        {
+          "iso": "JPN",
+          "date": "2014",
+          "value": 14.0593593575553
+        },
+        {
+          "iso": "JPN",
+          "date": "2013",
+          "value": 12.2052917942741
+        },
+        {
+          "iso": "JPN",
+          "date": "2012",
+          "value": 11.1942473822485
+        },
+        {
+          "iso": "JPN",
+          "date": "2011",
+          "value": 11.4628446015564
+        },
+        {
+          "iso": "JPN",
+          "date": "2010",
+          "value": 10.5317771633873
+        },
+        {
+          "iso": "JPN",
+          "date": "2009",
+          "value": 9.14571650806042
+        },
+        {
+          "iso": "JPN",
+          "date": "2008",
+          "value": 8.78932661054861
+        },
+        {
+          "iso": "JPN",
+          "date": "2007",
+          "value": 8.20178689867738
+        },
+        {
+          "iso": "JPN",
+          "date": "2006",
+          "value": 9.44909822599951
+        },
+        {
+          "iso": "JPN",
+          "date": "2005",
+          "value": 8.40711373205297
+        },
+        {
+          "iso": "JPN",
+          "date": "2004",
+          "value": 9.79582716934759
+        },
+        {
+          "iso": "JPN",
+          "date": "2003",
+          "value": 10.0221095672445
+        },
+        {
+          "iso": "JPN",
+          "date": "2002",
+          "value": 8.70870568322637
+        },
+        {
+          "iso": "JPN",
+          "date": "2001",
+          "value": 8.96543807616427
+        },
+        {
+          "iso": "JPN",
+          "date": "2000",
+          "value": 9.11604901056161
+        },
+        {
+          "iso": "JPN",
+          "date": "1999",
+          "value": 9.22474326813322
+        },
+        {
+          "iso": "JPN",
+          "date": "1998",
+          "value": 9.92994480181263
+        },
+        {
+          "iso": "JPN",
+          "date": "1997",
+          "value": 9.85379465999294
+        },
+        {
+          "iso": "JPN",
+          "date": "1996",
+          "value": 9.14620922863757
+        },
+        {
+          "iso": "JPN",
+          "date": "1995",
+          "value": 9.41632318714325
+        },
+        {
+          "iso": "JPN",
+          "date": "1994",
+          "value": 7.99302625314003
+        },
+        {
+          "iso": "JPN",
+          "date": "1993",
+          "value": 11.4545277492387
+        },
+        {
+          "iso": "JPN",
+          "date": "1992",
+          "value": 10.162887763094
+        },
+        {
+          "iso": "JPN",
+          "date": "1991",
+          "value": 11.8567348664881
+        },
+        {
+          "iso": "JPN",
+          "date": "1990",
+          "value": 11.2547375128502
+        },
+        {
+          "iso": "KOR",
+          "date": "2015",
+          "value": 1.89466631222848
+        },
+        {
+          "iso": "KOR",
+          "date": "2014",
+          "value": 1.56686805919401
+        },
+        {
+          "iso": "KOR",
+          "date": "2013",
+          "value": 1.63285870185595
+        },
+        {
+          "iso": "KOR",
+          "date": "2012",
+          "value": 1.33594507802273
+        },
+        {
+          "iso": "KOR",
+          "date": "2011",
+          "value": 1.43812265288346
+        },
+        {
+          "iso": "KOR",
+          "date": "2010",
+          "value": 1.24537463913126
+        },
+        {
+          "iso": "KOR",
+          "date": "2009",
+          "value": 1.03769073406601
+        },
+        {
+          "iso": "KOR",
+          "date": "2008",
+          "value": 0.985727672457291
+        },
+        {
+          "iso": "KOR",
+          "date": "2007",
+          "value": 1.06995691527453
+        },
+        {
+          "iso": "KOR",
+          "date": "2006",
+          "value": 0.99883163049693
+        },
+        {
+          "iso": "KOR",
+          "date": "2005",
+          "value": 1.04466914513476
+        },
+        {
+          "iso": "KOR",
+          "date": "2004",
+          "value": 1.26318832989646
+        },
+        {
+          "iso": "KOR",
+          "date": "2003",
+          "value": 1.49275476338249
+        },
+        {
+          "iso": "KOR",
+          "date": "2002",
+          "value": 1.04122448484554
+        },
+        {
+          "iso": "KOR",
+          "date": "2001",
+          "value": 1.37738284320544
+        },
+        {
+          "iso": "KOR",
+          "date": "2000",
+          "value": 1.4248282650437
+        },
+        {
+          "iso": "KOR",
+          "date": "1999",
+          "value": 1.80690673865431
+        },
+        {
+          "iso": "KOR",
+          "date": "1998",
+          "value": 2.01000606287806
+        },
+        {
+          "iso": "KOR",
+          "date": "1997",
+          "value": 1.30338474837246
+        },
+        {
+          "iso": "KOR",
+          "date": "1996",
+          "value": 1.3968065941117
+        },
+        {
+          "iso": "KOR",
+          "date": "1995",
+          "value": 1.66281143210463
+        },
+        {
+          "iso": "KOR",
+          "date": "1994",
+          "value": 1.45211542741277
+        },
+        {
+          "iso": "KOR",
+          "date": "1993",
+          "value": 2.95731813891705
+        },
+        {
+          "iso": "KOR",
+          "date": "1992",
+          "value": 2.49107745731648
+        },
+        {
+          "iso": "KOR",
+          "date": "1991",
+          "value": 3.07889276411637
+        },
+        {
+          "iso": "KOR",
+          "date": "1990",
+          "value": 6.0377143616365
+        },
+        {
+          "iso": "MEX",
+          "date": "2015",
+          "value": 15.3941337927222
+        },
+        {
+          "iso": "MEX",
+          "date": "2014",
+          "value": 17.5435163318916
+        },
+        {
+          "iso": "MEX",
+          "date": "2013",
+          "value": 13.2995432622778
+        },
+        {
+          "iso": "MEX",
+          "date": "2012",
+          "value": 13.7881312901168
+        },
+        {
+          "iso": "MEX",
+          "date": "2011",
+          "value": 14.8888030097341
+        },
+        {
+          "iso": "MEX",
+          "date": "2010",
+          "value": 16.6028518855907
+        },
+        {
+          "iso": "MEX",
+          "date": "2009",
+          "value": 12.9473322527395
+        },
+        {
+          "iso": "MEX",
+          "date": "2008",
+          "value": 17.5430258247777
+        },
+        {
+          "iso": "MEX",
+          "date": "2007",
+          "value": 14.0904430169788
+        },
+        {
+          "iso": "MEX",
+          "date": "2006",
+          "value": 15.3342487645557
+        },
+        {
+          "iso": "MEX",
+          "date": "2005",
+          "value": 15.1973138518471
+        },
+        {
+          "iso": "MEX",
+          "date": "2004",
+          "value": 14.4484243401253
+        },
+        {
+          "iso": "MEX",
+          "date": "2003",
+          "value": 12.1257149146759
+        },
+        {
+          "iso": "MEX",
+          "date": "2002",
+          "value": 15.0558378891124
+        },
+        {
+          "iso": "MEX",
+          "date": "2001",
+          "value": 17.1056320915192
+        },
+        {
+          "iso": "MEX",
+          "date": "2000",
+          "value": 19.8040598030874
+        },
+        {
+          "iso": "MEX",
+          "date": "1999",
+          "value": 20.9075244112579
+        },
+        {
+          "iso": "MEX",
+          "date": "1998",
+          "value": 17.5865587151132
+        },
+        {
+          "iso": "MEX",
+          "date": "1997",
+          "value": 19.9572519448574
+        },
+        {
+          "iso": "MEX",
+          "date": "1996",
+          "value": 24.6646923413511
+        },
+        {
+          "iso": "MEX",
+          "date": "1995",
+          "value": 23.6502285744312
+        },
+        {
+          "iso": "MEX",
+          "date": "1994",
+          "value": 19.0218240887372
+        },
+        {
+          "iso": "MEX",
+          "date": "1993",
+          "value": 25.3963574182041
+        },
+        {
+          "iso": "MEX",
+          "date": "1992",
+          "value": 25.6555575626204
+        },
+        {
+          "iso": "MEX",
+          "date": "1991",
+          "value": 22.3885820953566
+        },
+        {
+          "iso": "MEX",
+          "date": "1990",
+          "value": 24.6933190604038
+        },
+        {
+          "iso": "NLD",
+          "date": "2015",
+          "value": 12.4420823112565
+        },
+        {
+          "iso": "NLD",
+          "date": "2014",
+          "value": 11.3210466263126
+        },
+        {
+          "iso": "NLD",
+          "date": "2013",
+          "value": 11.9751120547299
+        },
+        {
+          "iso": "NLD",
+          "date": "2012",
+          "value": 12.1144649460783
+        },
+        {
+          "iso": "NLD",
+          "date": "2011",
+          "value": 10.8122811789791
+        },
+        {
+          "iso": "NLD",
+          "date": "2010",
+          "value": 9.38794332187474
+        },
+        {
+          "iso": "NLD",
+          "date": "2009",
+          "value": 9.53109744834684
+        },
+        {
+          "iso": "NLD",
+          "date": "2008",
+          "value": 8.86175989288902
+        },
+        {
+          "iso": "NLD",
+          "date": "2007",
+          "value": 7.21057386012457
+        },
+        {
+          "iso": "NLD",
+          "date": "2006",
+          "value": 8.1460645735736
+        },
+        {
+          "iso": "NLD",
+          "date": "2005",
+          "value": 7.45088620009808
+        },
+        {
+          "iso": "NLD",
+          "date": "2004",
+          "value": 5.24334578220404
+        },
+        {
+          "iso": "NLD",
+          "date": "2003",
+          "value": 4.09221425767936
+        },
+        {
+          "iso": "NLD",
+          "date": "2002",
+          "value": 4.1404027880518
+        },
+        {
+          "iso": "NLD",
+          "date": "2001",
+          "value": 3.52540490908897
+        },
+        {
+          "iso": "NLD",
+          "date": "2000",
+          "value": 3.31581707221832
+        },
+        {
+          "iso": "NLD",
+          "date": "1999",
+          "value": 2.89091328413284
+        },
+        {
+          "iso": "NLD",
+          "date": "1998",
+          "value": 2.55501289579103
+        },
+        {
+          "iso": "NLD",
+          "date": "1997",
+          "value": 2.33117205829664
+        },
+        {
+          "iso": "NLD",
+          "date": "1996",
+          "value": 2.12589115343643
+        },
+        {
+          "iso": "NLD",
+          "date": "1995",
+          "value": 1.7309990513386
+        },
+        {
+          "iso": "NLD",
+          "date": "1994",
+          "value": 1.57511863473024
+        },
+        {
+          "iso": "NLD",
+          "date": "1993",
+          "value": 1.43469977578766
+        },
+        {
+          "iso": "NLD",
+          "date": "1992",
+          "value": 1.28790918622261
+        },
+        {
+          "iso": "NLD",
+          "date": "1991",
+          "value": 1.25699075069908
+        },
+        {
+          "iso": "NLD",
+          "date": "1990",
+          "value": 1.11994219653179
+        },
+        {
+          "iso": "USA",
+          "date": "2015",
+          "value": 13.2285932109672
+        },
+        {
+          "iso": "USA",
+          "date": "2014",
+          "value": 12.9538270902926
+        },
+        {
+          "iso": "USA",
+          "date": "2013",
+          "value": 12.6379191222813
+        },
+        {
+          "iso": "USA",
+          "date": "2012",
+          "value": 12.0073970634651
+        },
+        {
+          "iso": "USA",
+          "date": "2011",
+          "value": 12.2257135163932
+        },
+        {
+          "iso": "USA",
+          "date": "2010",
+          "value": 10.1203551472397
+        },
+        {
+          "iso": "USA",
+          "date": "2009",
+          "value": 10.2918450711157
+        },
+        {
+          "iso": "USA",
+          "date": "2008",
+          "value": 9.00354134718557
+        },
+        {
+          "iso": "USA",
+          "date": "2007",
+          "value": 8.36776393615508
+        },
+        {
+          "iso": "USA",
+          "date": "2006",
+          "value": 9.24463118340514
+        },
+        {
+          "iso": "USA",
+          "date": "2005",
+          "value": 8.57846553445898
+        },
+        {
+          "iso": "USA",
+          "date": "2004",
+          "value": 8.63018553161945
+        },
+        {
+          "iso": "USA",
+          "date": "2003",
+          "value": 8.88937612108964
+        },
+        {
+          "iso": "USA",
+          "date": "2002",
+          "value": 8.6463611778167
+        },
+        {
+          "iso": "USA",
+          "date": "2001",
+          "value": 6.78399231432694
+        },
+        {
+          "iso": "USA",
+          "date": "2000",
+          "value": 8.20599694228722
+        },
+        {
+          "iso": "USA",
+          "date": "1999",
+          "value": 9.06920058095258
+        },
+        {
+          "iso": "USA",
+          "date": "1998",
+          "value": 9.60858498243135
+        },
+        {
+          "iso": "USA",
+          "date": "1997",
+          "value": 10.9778281257659
+        },
+        {
+          "iso": "USA",
+          "date": "1996",
+          "value": 11.5814500482575
+        },
+        {
+          "iso": "USA",
+          "date": "1995",
+          "value": 10.801084989942
+        },
+        {
+          "iso": "USA",
+          "date": "1994",
+          "value": 9.74723552434506
+        },
+        {
+          "iso": "USA",
+          "date": "1993",
+          "value": 10.4843256121149
+        },
+        {
+          "iso": "USA",
+          "date": "1992",
+          "value": 9.91611011689915
+        },
+        {
+          "iso": "USA",
+          "date": "1991",
+          "value": 10.7574142290523
+        },
+        {
+          "iso": "USA",
+          "date": "1990",
+          "value": 11.5286468488794
+        }
+      ]
+    }
+  }
+}

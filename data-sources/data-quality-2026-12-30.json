@@ -1,11 +1,11 @@
 {
   "summary": {
-    "checkedAt": "2027-01-01T11:11:42.122Z",
+    "checkedAt": "2027-01-01T12:08:56.219Z",
     "snapshotDate": "2026-12-30",
-    "indicators": 1603,
-    "sources": 101,
-    "series": 6296,
-    "points": 481100,
+    "indicators": 1626,
+    "sources": 111,
+    "series": 6599,
+    "points": 490342,
     "emptySeries": 0,
     "nullValues": 38,
     "nonFiniteValues": 0,
@@ -13,14 +13,14 @@
     "duplicateDates": 0,
     "legacySnapshotOnly": 0,
     "legacyDateSeries": 0,
-    "staleVintageIndicators": 574,
+    "staleVintageIndicators": 588,
     "errors": 0,
     "warnings": 0,
     "byFrequency": {
       "daily": 26,
       "weekly": 9,
       "monthly": 153,
-      "annual": 1405,
+      "annual": 1428,
       "quarterly": 10
     },
     "bySnapshot": {
@@ -28,7 +28,7 @@
       "data/snapshots/2026-12-31/indicators.json": 79,
       "data/snapshots/2026-12-29/indicators.json": 1425,
       "data/snapshots/2026-12-30/indicators.json": 66,
-      "data/snapshots/2027-01-01/indicators.json": 25
+      "data/snapshots/2027-01-01/indicators.json": 48
     },
     "topSources": {
       "worldbank-wdi": 1113,
@@ -45,8 +45,8 @@
       "worldbank-job": 8
     },
     "candidatePool": {
-      "total": 61,
-      "cleared": 29,
+      "total": 71,
+      "cleared": 39,
       "review-needed": 2,
       "link-only": 15,
       "rejected": 15
@@ -62,36 +62,36 @@
       }
     ],
     "licenseReview": {
-      "sources": 101,
-      "indicators": 1603,
+      "sources": 111,
+      "indicators": 1626,
       "reviewStatus": {
-        "verified-standard": 73,
-        "watch": 21,
+        "verified-standard": 82,
+        "watch": 22,
         "restricted-display": 7
       },
       "statusStatistics": [
         {
           "status": "verified-standard",
-          "count": 73,
-          "sharePct": 72.3
+          "count": 82,
+          "sharePct": 73.9
         },
         {
           "status": "watch",
-          "count": 21,
-          "sharePct": 20.8
+          "count": 22,
+          "sharePct": 19.8
         },
         {
           "status": "restricted-display",
           "count": 7,
-          "sharePct": 6.9
+          "sharePct": 6.3
         }
       ]
     },
     "ledgerCrossCheck": {
-      "indicators": 1603,
-      "sources": 101,
-      "series": 6296,
-      "points": 481100
+      "indicators": 1626,
+      "sources": 111,
+      "series": 6599,
+      "points": 490342
     }
   },
   "errors": [],
@@ -2966,6 +2966,76 @@
       "id": "unctad-container-throughput",
       "latest": "2019",
       "sourceId": "unctadstat"
+    },
+    {
+      "id": "wb-se4-clean-cooking",
+      "latest": "2016",
+      "sourceId": "worldbank-se4"
+    },
+    {
+      "id": "wb-se4-renewable-energy-share",
+      "latest": "2015",
+      "sourceId": "worldbank-se4"
+    },
+    {
+      "id": "wb-se4-renewable-electricity-share",
+      "latest": "2015",
+      "sourceId": "worldbank-se4"
+    },
+    {
+      "id": "wb-spi-overall",
+      "latest": "2023",
+      "sourceId": "worldbank-spi"
+    },
+    {
+      "id": "wb-spi-data-sources",
+      "latest": "2023",
+      "sourceId": "worldbank-spi"
+    },
+    {
+      "id": "wb-join-employment-rate",
+      "latest": "2015",
+      "sourceId": "worldbank-join"
+    },
+    {
+      "id": "wb-join-youth-employment-rate",
+      "latest": "2015",
+      "sourceId": "worldbank-join"
+    },
+    {
+      "id": "wb-hed-learning-poverty",
+      "latest": "2021",
+      "sourceId": "worldbank-hed"
+    },
+    {
+      "id": "wb-gsp-social-protection-coverage",
+      "latest": "2022",
+      "sourceId": "worldbank-gsp"
+    },
+    {
+      "id": "wb-gsp-social-protection-adequacy",
+      "latest": "2022",
+      "sourceId": "worldbank-gsp"
+    },
+    {
+      "id": "sdg-homicide-rate",
+      "latest": "2020",
+      "sourceId": "un-sdg"
+    },
+    {
+      "id": "sdg-water-stress",
+      "latest": "2023",
+      "sourceId": "un-sdg"
+    },
+    {
+      "id": "sdg-food-waste-per-capita",
+      "latest": "2022",
+      "sourceId": "un-sdg"
+    },
+    {
+      "id": "sdg-tourism-gdp",
+      "latest": "2023",
+      "sourceId": "un-sdg"
     }
   ],
   "indicators": {
@@ -12586,6 +12656,144 @@
       "series": 6,
       "points": 828,
       "latest": "2026-12"
+    },
+    "wb-gem-reer": {
+      "ok": true,
+      "series": 16,
+      "points": 436,
+      "latest": "2024"
+    },
+    "wb-gem-unemployment-rate": {
+      "ok": true,
+      "series": 15,
+      "points": 433,
+      "latest": "2026"
+    },
+    "wb-se4-clean-cooking": {
+      "ok": true,
+      "series": 16,
+      "points": 272,
+      "latest": "2016"
+    },
+    "wb-se4-renewable-energy-share": {
+      "ok": true,
+      "series": 16,
+      "points": 416,
+      "latest": "2015"
+    },
+    "wb-se4-renewable-electricity-share": {
+      "ok": true,
+      "series": 16,
+      "points": 416,
+      "latest": "2015"
+    },
+    "wb-spi-overall": {
+      "ok": true,
+      "series": 16,
+      "points": 128,
+      "latest": "2023"
+    },
+    "wb-spi-data-sources": {
+      "ok": true,
+      "series": 16,
+      "points": 133,
+      "latest": "2023"
+    },
+    "wb-join-employment-rate": {
+      "ok": true,
+      "series": 15,
+      "points": 261,
+      "latest": "2015"
+    },
+    "wb-join-youth-employment-rate": {
+      "ok": true,
+      "series": 15,
+      "points": 261,
+      "latest": "2015"
+    },
+    "wb-hed-learning-poverty": {
+      "ok": true,
+      "series": 13,
+      "points": 53,
+      "latest": "2021"
+    },
+    "wb-gsp-social-protection-coverage": {
+      "ok": true,
+      "series": 4,
+      "points": 35,
+      "latest": "2022"
+    },
+    "wb-gsp-social-protection-adequacy": {
+      "ok": true,
+      "series": 3,
+      "points": 28,
+      "latest": "2022"
+    },
+    "atlas-economic-complexity": {
+      "ok": true,
+      "series": 16,
+      "points": 480,
+      "latest": "2024"
+    },
+    "atlas-exports": {
+      "ok": true,
+      "series": 16,
+      "points": 720,
+      "latest": "2024"
+    },
+    "atlas-imports": {
+      "ok": true,
+      "series": 16,
+      "points": 720,
+      "latest": "2024"
+    },
+    "gcp-global-carbon-budget": {
+      "ok": true,
+      "series": 6,
+      "points": 396,
+      "latest": "2024"
+    },
+    "gcp-national-fossil-co2": {
+      "ok": true,
+      "series": 16,
+      "points": 2800,
+      "latest": "2024"
+    },
+    "sdg-homicide-rate": {
+      "ok": true,
+      "series": 16,
+      "points": 365,
+      "latest": "2020"
+    },
+    "sdg-women-managers": {
+      "ok": true,
+      "series": 12,
+      "points": 132,
+      "latest": "2025"
+    },
+    "sdg-water-stress": {
+      "ok": true,
+      "series": 16,
+      "points": 384,
+      "latest": "2023"
+    },
+    "sdg-food-waste-per-capita": {
+      "ok": true,
+      "series": 13,
+      "points": 36,
+      "latest": "2022"
+    },
+    "sdg-tourism-gdp": {
+      "ok": true,
+      "series": 13,
+      "points": 162,
+      "latest": "2023"
+    },
+    "fdic-bank-failures": {
+      "ok": true,
+      "series": 2,
+      "points": 175,
+      "latest": "2026"
     }
   }
 }

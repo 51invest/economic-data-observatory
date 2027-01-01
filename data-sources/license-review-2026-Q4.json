@@ -12,9 +12,9 @@
     "messageEn": "Next quarterly licence review is due 2027-03-31 (89 days away)",
     "termsReviewOlderThan365Days": [],
     "termsCheckedAtDistribution": {
-      "2026-12-29": 89,
+      "2026-12-29": 95,
       "2026-12-30": 7,
-      "2027-01-01": 5
+      "2027-01-01": 9
     }
   },
   "scope": "全部进入 registry.json 的 cleared 数据源；逐源核对许可名称、许可链接、署名要求、商用/再分发/修改边界与 termCheckedAt。",
@@ -24,28 +24,28 @@
     "noDerivedRule": "注册表只收录原始公开指标，不做派生或合成序列；所有展示换算在方法字段中说明。"
   },
   "counts": {
-    "sources": 101,
-    "indicators": 1603,
+    "sources": 111,
+    "indicators": 1626,
     "reviewStatus": {
-      "verified-standard": 73,
-      "watch": 21,
+      "verified-standard": 82,
+      "watch": 22,
       "restricted-display": 7
     },
     "statusStatistics": [
       {
         "status": "verified-standard",
-        "count": 73,
-        "sharePct": 72.3
+        "count": 82,
+        "sharePct": 73.9
       },
       {
         "status": "watch",
-        "count": 21,
-        "sharePct": 20.8
+        "count": 22,
+        "sharePct": 19.8
       },
       {
         "status": "restricted-display",
         "count": 7,
-        "sharePct": 6.9
+        "sharePct": 6.3
       }
     ]
   },
@@ -469,6 +469,21 @@
       "termsCheckedAt": "2027-01-01",
       "indicatorCount": 1,
       "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "harvard-atlas",
+      "publisher": "Harvard Growth Lab, Harvard Kennedy School",
+      "datasetName": "The Atlas of Economic Complexity — Economic Complexity Index and merchandise trade values (GraphQL API)",
+      "licenseName": "Harvard Growth Lab Atlas reuse & citation terms (official FAQ: reuse and adaptation encouraged with citation; no explicit CC licence found)",
+      "licenseUrl": "https://atlas.hks.harvard.edu/faq",
+      "attribution": "Growth Lab at Harvard University, \"The Atlas of Economic Complexity,\" Harvard Kennedy School, https://atlas.hks.harvard.edu",
+      "commercialUse": "verify (public reuse encouraged with citation; commercial terms not explicit)",
+      "redistribution": "verify (cite Atlas and underlying sources; check official guidelines before bulk redistribution)",
+      "modification": "yes (cite Atlas and underlying data sources; indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 3,
+      "reviewStatus": "watch"
     }
   ],
   "sources": [
@@ -1148,6 +1163,21 @@
       "reviewStatus": "verified-standard"
     },
     {
+      "sourceId": "worldbank-gem",
+      "publisher": "World Bank",
+      "datasetName": "Global Economic Monitor",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Global Economic Monitor (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 2,
+      "reviewStatus": "verified-standard"
+    },
+    {
       "sourceId": "worldbank-hnp",
       "publisher": "World Bank",
       "datasetName": "Health Nutrition and Population Statistics",
@@ -1220,6 +1250,21 @@
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 8,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-se4",
+      "publisher": "World Bank",
+      "datasetName": "Sustainable Energy for All",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Sustainable Energy for All (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 3,
       "reviewStatus": "verified-standard"
     },
     {
@@ -1298,6 +1343,36 @@
       "reviewStatus": "verified-standard"
     },
     {
+      "sourceId": "worldbank-spi",
+      "publisher": "World Bank",
+      "datasetName": "Statistical Performance Indicators",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Statistical Performance Indicators (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 2,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-join",
+      "publisher": "World Bank",
+      "datasetName": "Global Jobs Indicators Database",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Global Jobs Indicators Database (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 2,
+      "reviewStatus": "verified-standard"
+    },
+    {
       "sourceId": "worldbank-fpn",
       "publisher": "World Bank",
       "datasetName": "Food Prices for Nutrition",
@@ -1325,6 +1400,21 @@
       "shareAlike": "no",
       "termsCheckedAt": "2026-12-29",
       "indicatorCount": 8,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-gsp",
+      "publisher": "World Bank",
+      "datasetName": "Social Protection and Labor",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Social Protection and Labor (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 2,
       "reviewStatus": "verified-standard"
     },
     {
@@ -1529,6 +1619,21 @@
       "licenseName": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "World Bank, Remittance Prices Worldwide (Sending Countries) (CC BY 4.0)",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2026-12-29",
+      "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "worldbank-hed",
+      "publisher": "World Bank",
+      "datasetName": "Education Policy",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Education Policy (CC BY 4.0)",
       "commercialUse": "yes",
       "redistribution": "yes",
       "modification": "yes (indicate changes)",
@@ -1986,6 +2091,66 @@
       "termsCheckedAt": "2027-01-01",
       "indicatorCount": 1,
       "reviewStatus": "restricted-display"
+    },
+    {
+      "sourceId": "harvard-atlas",
+      "publisher": "Harvard Growth Lab, Harvard Kennedy School",
+      "datasetName": "The Atlas of Economic Complexity — Economic Complexity Index and merchandise trade values (GraphQL API)",
+      "licenseName": "Harvard Growth Lab Atlas reuse & citation terms (official FAQ: reuse and adaptation encouraged with citation; no explicit CC licence found)",
+      "licenseUrl": "https://atlas.hks.harvard.edu/faq",
+      "attribution": "Growth Lab at Harvard University, \"The Atlas of Economic Complexity,\" Harvard Kennedy School, https://atlas.hks.harvard.edu",
+      "commercialUse": "verify (public reuse encouraged with citation; commercial terms not explicit)",
+      "redistribution": "verify (cite Atlas and underlying sources; check official guidelines before bulk redistribution)",
+      "modification": "yes (cite Atlas and underlying data sources; indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 3,
+      "reviewStatus": "watch"
+    },
+    {
+      "sourceId": "gcp-carbon-budget",
+      "publisher": "Global Carbon Project (Friedlingstein et al.)",
+      "datasetName": "Global Carbon Budget 2025 — global carbon budget and national fossil territorial CO₂ emissions (CSV data package via ICOS / openclimatedata)",
+      "licenseName": "Creative Commons Attribution (CC BY; ICOS Carbon Portal releases Global Carbon Budget files under a CC-BY licence; version not stated)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Global Carbon Project, Global Carbon Budget 2025 (Friedlingstein et al. 2026, ESSD; data via ICOS Carbon Portal / openclimatedata); cite original data sources",
+      "commercialUse": "yes (CC-BY permits reuse with attribution; version not specified on repository)",
+      "redistribution": "yes (copy and redistribute with attribution and citation)",
+      "modification": "yes (adapt with attribution; indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 2,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "un-sdg",
+      "publisher": "United Nations Statistics Division (UNSD)",
+      "datasetName": "SDG Indicators Database — SDG API (selected indicators: 16.1.1, 5.5.2, 6.4.2, 12.3.1, 8.9.1)",
+      "licenseName": "UNdata Terms of Use (free copy, duplication and further distribution with citation to UNdata)",
+      "licenseUrl": "https://data.un.org/Host.aspx?Content=UNdataUse",
+      "attribution": "United Nations Statistics Division, Sustainable Development Goal Indicators Database (UNdata cited as the reference)",
+      "commercialUse": "yes (free of charge; may be copied, duplicated and further distributed with UNdata citation; no commercial restriction stated)",
+      "redistribution": "yes (with UNdata citation as the reference)",
+      "modification": "yes (indicate changes; do not imply UN endorsement)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 5,
+      "reviewStatus": "verified-standard"
+    },
+    {
+      "sourceId": "fdic",
+      "publisher": "Federal Deposit Insurance Corporation (FDIC)",
+      "datasetName": "BankFind Suite API — Bank Failures and Assistance Data (annual counts and asset sums derived from all 4,120 records)",
+      "licenseName": "U.S. Government Work / Public Domain (USA.gov Public Domain 1.0)",
+      "licenseUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+      "attribution": "Federal Deposit Insurance Corporation (FDIC), BankFind Suite — Bank Failures and Assistance Data",
+      "commercialUse": "yes",
+      "redistribution": "yes",
+      "modification": "yes (indicate changes)",
+      "shareAlike": "no",
+      "termsCheckedAt": "2027-01-01",
+      "indicatorCount": 1,
+      "reviewStatus": "verified-standard"
     }
   ]
 }

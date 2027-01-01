@@ -1,6 +1,6 @@
 {
   "schema": "51invest-source-candidates@1",
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-01T19:50:00+08:00",
   "note": "候选数据源池（2026-12-30 R78 全网来源审计更新）：先登记、预检、判定许可，再进入抓取与快照。cleared 且 integrated=true 的条目必须存在于 data-sources/registry.json。",
   "statuses": {
     "cleared": 29,
@@ -1059,7 +1059,217 @@
       "termsCheckedAt": "2027-01-01",
       "status": "review-needed",
       "priority": "P1",
-      "notes": "2027-01-01 尝试：WID.world 提供全球收入与财富分布长序列，但未找到明确开放再分发许可条款；不接入、不绕过，保留待许可核验。 | R108 代理复测（2027-01-01）：wid.world/data/、/graphs-faq/、/methodology/ 可读但源码未检出 Creative Commons / licence / terms of use 文本，/terms-of-use/ 与 /legal-notice/ 为 404；不凭空推定许可，维持 review-needed。"
+      "notes": "2027-01-01 尝试：WID.world 提供全球收入与财富分布长序列，但未找到明确开放再分发许可条款；不接入、不绕过，保留待许可核验。 | R108 代理复测（2027-01-01）：wid.world/data/、/graphs-faq/、/methodology/ 可读但源码未检出 Creative Commons / licence / terms of use 文本，/terms-of-use/ 与 /legal-notice/ 为 404；不凭空推定许可，维持 review-needed。 | R109 进一步证据：World Inequality Report 2018 PDF 标注 CC BY-NC-SA 4.0（报告文本，非数据集条款）；官方数据页仍无明确许可文本，未接入、不沿用报告许可推定数据许可。"
+    },
+    {
+      "id": "worldbank-gem",
+      "name": "World Bank Global Economic Monitor (GEM) — REER and unemployment rate",
+      "url": "https://data.worldbank.org/",
+      "category": "macroeconomic",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "World Bank API source 15"
+      ],
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 15; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Global Economic Monitor (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-gem",
+      "notes": "2027-01-01 接入：2 指标 / 31 系列 / 869 点（REER 16 国 1994–2024；UNEMPSA_ 15 国 1990–2026），经 World Bank API source=15 抓取。"
+    },
+    {
+      "id": "worldbank-se4",
+      "name": "World Bank Sustainable Energy for All (SE4ALL) — clean cooking and renewable shares",
+      "url": "https://data.worldbank.org/",
+      "category": "energy",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "World Bank API source 35"
+      ],
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 35; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Sustainable Energy for All (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-se4",
+      "notes": "2027-01-01 接入：3 指标 / 48 系列 / 1,104 点（清洁烹饪 2000–2016；可再生能源占比/发电占比 1990–2015；历史 SE4ALL 库，已停更）。"
+    },
+    {
+      "id": "worldbank-spi",
+      "name": "World Bank Statistical Performance Indicators (SPI) — overall and data sources scores",
+      "url": "https://data.worldbank.org/",
+      "category": "governance",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "World Bank API source 83"
+      ],
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 83; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Statistical Performance Indicators (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-spi",
+      "notes": "2027-01-01 接入：2 指标 / 32 系列 / 261 点（SPI 总分 2016–2023；数据来源支柱 2015–2023；16 国）。"
+    },
+    {
+      "id": "worldbank-join",
+      "name": "World Bank Global Jobs Indicators Database (JOIN) — employment rates",
+      "url": "https://data.worldbank.org/",
+      "category": "labor-and-wages",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "World Bank API source 86"
+      ],
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 86; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Global Jobs Indicators Database (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-join",
+      "notes": "2027-01-01 接入：2 指标 / 30 系列 / 522 点（15–64 岁与 15–24 岁就业率，15 国，1970–2021，年份不连续）。"
+    },
+    {
+      "id": "worldbank-hed",
+      "name": "World Bank Education Policy — Learning Poverty",
+      "url": "https://data.worldbank.org/",
+      "category": "education",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "World Bank indicator SE.LPV.PRIM"
+      ],
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank indicator SE.LPV.PRIM; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Education Policy / Learning Poverty (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-hed",
+      "notes": "2027-01-01 接入：1 指标 / 13 系列 / 53 点（学习贫困率，2001–2021；注：World Bank API 默认返回 ISO2 国别码，已映射）。"
+    },
+    {
+      "id": "worldbank-gsp",
+      "name": "World Bank Atlas of Social Protection (ASPIRE) — coverage and adequacy",
+      "url": "https://data.worldbank.org/",
+      "category": "social-protection",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "World Bank API source 29"
+      ],
+      "licenseVerdict": "World Bank Open Data CC BY 4.0 (World Bank API source 29; verified 2027-01-01)",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "World Bank, Atlas of Social Protection (CC BY 4.0)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "worldbank-gsp",
+      "notes": "2027-01-01 接入：2 指标 / 7 系列 / 63 点（覆盖率 4 国 2004–2022；充足率 3 国 2006–2022；覆盖稀疏已在指标 limits 披露）。"
+    },
+    {
+      "id": "harvard-atlas",
+      "name": "Harvard Growth Lab — The Atlas of Economic Complexity",
+      "url": "https://atlas.hks.harvard.edu/data-downloads",
+      "category": "trade",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "Harvard Growth Lab GraphQL API docs"
+      ],
+      "licenseVerdict": "Official FAQ encourages reuse and adaptation with citation to Atlas and underlying sources; no explicit CC licence found (verified 2027-01-01); treated as attribution reuse with redistribution under review",
+      "licenseName": "Harvard Growth Lab Atlas reuse & citation terms",
+      "licenseUrl": "https://atlas.hks.harvard.edu/faq",
+      "attribution": "Growth Lab at Harvard University, \"The Atlas of Economic Complexity,\" Harvard Kennedy School, https://atlas.hks.harvard.edu",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "harvard-atlas",
+      "notes": "2027-01-01 接入：3 指标 / 48 系列 / 1,920 点（ECI 1980–2024；出口值/进口值 1980–2024；16 国）；GraphQL 公共接口无需认证，180 请求/分钟以内；非商业免费站署名展示，再分发/商用前核对官方指南。"
+    },
+    {
+      "id": "gcp-carbon-budget",
+      "name": "Global Carbon Project — Global Carbon Budget 2025 (CSV data package)",
+      "url": "https://globalcarbonbudget.org/",
+      "category": "environment",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "Global Carbon Project / ICOS data supplement"
+      ],
+      "licenseVerdict": "CC-BY (ICOS Carbon Portal releases Global Carbon Budget files under a CC-BY licence; version not stated; verified 2027-01-01)",
+      "licenseName": "Creative Commons Attribution (CC BY; ICOS Carbon Portal)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Global Carbon Project, Global Carbon Budget 2025 (Friedlingstein et al. 2026, ESSD; data via ICOS Carbon Portal / openclimatedata)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "gcp-carbon-budget",
+      "notes": "2027-01-01 接入：2 指标 / 22 系列 / 3,396 点（全球碳预算 6 系列 1959–2024；16 国领土化石 CO₂ 1850–2024）；CSV 经 openclimatedata 官方数据包获取并归档。"
+    },
+    {
+      "id": "un-sdg",
+      "name": "United Nations Statistics Division — SDG Indicators Database (SDG API)",
+      "url": "https://unstats.un.org/sdgs/dataportal",
+      "category": "society",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "UNSD SDG API"
+      ],
+      "licenseVerdict": "UNdata Terms of Use: free of charge, may be copied, duplicated and further distributed provided UNdata is cited as the reference (verified 2027-01-01)",
+      "licenseName": "UNdata Terms of Use",
+      "licenseUrl": "https://data.un.org/Host.aspx?Content=UNdataUse",
+      "attribution": "United Nations Statistics Division, Sustainable Development Goal Indicators Database (UNdata cited as the reference)",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "un-sdg",
+      "notes": "2027-01-01 接入：5 指标 / 70 系列 / 1,079 点（16.1.1 故意杀人率 16 国 365 点；5.5.2 女性管理者 12 国 132 点；6.4.2 淡水压力 16 国 384 点；12.3.1 人均食物浪费 13 国 36 点；8.9.1 旅游业直接 GDP 13 国 162 点）。"
+    },
+    {
+      "id": "fdic-bank-failures",
+      "name": "Federal Deposit Insurance Corporation (FDIC) — BankFind Suite Bank Failures and Assistance Data",
+      "url": "https://catalog.data.gov/dataset/bank-failures-and-assistance-data",
+      "category": "banking",
+      "discoveredFrom": [
+        "R109 open-data sweep (2027-01-01)",
+        "official public API / data files",
+        "FDIC BankFind API"
+      ],
+      "licenseVerdict": "U.S. Government Work / Public Domain (data.gov: USA.gov Public Domain 1.0; verified 2027-01-01)",
+      "licenseName": "U.S. Government Work / Public Domain",
+      "licenseUrl": "https://www.usa.gov/publicdomain/label/1.0/",
+      "attribution": "Federal Deposit Insurance Corporation (FDIC), BankFind Suite — Bank Failures and Assistance Data",
+      "termsCheckedAt": "2027-01-01",
+      "status": "cleared",
+      "priority": "P1",
+      "integrated": true,
+      "sourceId": "fdic",
+      "notes": "2027-01-01 接入：1 指标 / 2 系列 / 175 点（4,120 条官方记录按 FAILDATE 年度汇总：记录数 88 年 1934–2026；QBFASSET 资产合计 87 年；2026 部分年至 11-27）；派生方法已写入 method；公开领域。"
     }
   ]
 }

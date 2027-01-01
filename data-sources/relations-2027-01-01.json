@@ -1,34 +1,34 @@
 {
   "schema": "data-relations/v1",
-  "generatedAt": "2027-01-01T10:44:33.789Z",
+  "generatedAt": "2027-01-01T12:01:16.428Z",
   "asOf": "2027-01-01",
   "policy": "Static relations derived from registry only; sameSource = same sourceId; sameTopic = different source sharing a rule-based topic keyword; compare = sameTopic peers with identical frequency; no derived indicators, no causal claims.",
   "counts": {
-    "indicators": 1603,
-    "sources": 101,
-    "sameSourceLinks": 8958,
-    "sameTopicLinks": 9610,
-    "compareLinks": 9434,
+    "indicators": 1626,
+    "sources": 111,
+    "sameSourceLinks": 9000,
+    "sameTopicLinks": 9750,
+    "compareLinks": 9574,
     "indicatorsWithNoPeer": 0,
     "byTopic": {
-      "tech": 178,
-      "other": 363,
-      "labor": 155,
+      "tech": 183,
+      "other": 366,
+      "labor": 159,
       "rates": 37,
       "housing": 284,
-      "energy": 64,
-      "debt": 46,
-      "money": 70,
+      "energy": 69,
+      "debt": 48,
+      "money": 71,
       "inflation": 102,
-      "trade": 171,
-      "growth": 150,
-      "population": 306,
+      "trade": 175,
+      "growth": 154,
+      "population": 308,
       "attention": 14,
-      "agri": 49,
+      "agri": 50,
       "governance": 49,
-      "poverty": 16,
-      "travel": 20,
-      "climate": 18
+      "poverty": 17,
+      "travel": 21,
+      "climate": 20
     }
   },
   "topics": {
@@ -115,12 +115,12 @@
         "hang-seng"
       ],
       "sameTopic": [
+        "fdic-bank-failures",
         "air-pollution-pm25",
         "air-transport",
         "bundesbank-policy-rates",
         "bundesbank-real-gdp",
-        "census-retail-sales",
-        "eurostat-pop-spain"
+        "census-retail-sales"
       ],
       "compare": [
         "portwatch-chokepoint-trade-volume",
@@ -348,7 +348,7 @@
         "bundesbank-real-gdp",
         "price-gasoline",
         "wb-cpi-iq-cpa-envr-xq",
-        "wdi-iq-cpa-envr-xq"
+        "wb-se4-clean-cooking"
       ],
       "compare": [
         "initial-claims"
@@ -393,12 +393,12 @@
         "sse-composite"
       ],
       "sameTopic": [
+        "fdic-bank-failures",
         "air-pollution-pm25",
         "air-transport",
         "bundesbank-policy-rates",
         "bundesbank-real-gdp",
-        "census-retail-sales",
-        "eurostat-pop-spain"
+        "census-retail-sales"
       ],
       "compare": [
         "portwatch-chokepoint-trade-volume",
@@ -1063,20 +1063,20 @@
         "renewable-energy"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "forest-area": {
@@ -1123,20 +1123,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "electricity-access": {
@@ -1166,7 +1166,7 @@
         "ember-emissions-intensity",
         "ember-power-capacity",
         "ember-power-emissions",
-        "owid-carbon-intensity-electricity"
+        "gcp-global-carbon-budget"
       ]
     },
     "internet-users": {
@@ -1193,10 +1193,10 @@
       "compare": [
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
         "openalex-ai-papers",
-        "openmeteo-city-hot-days",
-        "openmeteo-city-precipitation"
+        "openmeteo-city-hot-days"
       ]
     },
     "clean-water": {
@@ -1681,7 +1681,7 @@
         "faostat-wheat-production",
         "owid-agricultural-land",
         "owid-cereal-yield",
-        "unctad-commodity-price-indices"
+        "sdg-food-waste-per-capita"
       ]
     },
     "undernourishment": {
@@ -1765,15 +1765,15 @@
         "openmeteo-city-hot-days",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wb-wac-nw-dow-pc"
+        "sdg-water-stress"
       ],
       "compare": [
         "openmeteo-city-hot-days",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wb-wac-nw-dow-pc",
-        "wb-wac-nw-dow-to",
-        "wb-wac-nw-hca-fema-pc"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking",
+        "wb-se4-renewable-electricity-share"
       ]
     },
     "energy-use-per-capita": {
@@ -1790,20 +1790,20 @@
         "renewable-energy"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "mobile-subscriptions": {
@@ -2308,17 +2308,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "trade-openness": {
@@ -2336,20 +2336,20 @@
         "wdi-ne-imp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "manufacturing-value-added": {
@@ -2519,20 +2519,20 @@
         "wdi-ne-imp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "imports-gdp": {
@@ -2550,20 +2550,20 @@
         "wdi-ne-imp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "fdi-inflows-gdp": {
@@ -2641,19 +2641,19 @@
       ],
       "sameTopic": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ],
       "compare": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ]
     },
     "secondary-enrollment": {
@@ -2852,20 +2852,20 @@
         "renewable-energy"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "freshwater-withdrawals": {
@@ -3007,17 +3007,17 @@
         "tsa-checkpoint-travelers",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "unctad-container-throughput",
-        "wb-sdg-bn-klt-ptxl-cd",
-        "bundesbank-policy-rates"
+        "wb-sdg-bn-klt-ptxl-cd"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "unctad-container-throughput",
         "wb-sdg-bn-klt-ptxl-cd",
         "faostat-maize-production",
         "uncomtrade-china-exports",
-        "uncomtrade-china-imports",
-        "unctad-commodity-price-indices"
+        "uncomtrade-china-imports"
       ]
     },
     "tourism-arrivals": {
@@ -3034,10 +3034,12 @@
         "wdi-is-air-dprt"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
         "owid-international-tourist-arrivals",
         "tsa-checkpoint-travelers"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "owid-international-tourist-arrivals"
       ]
     },
@@ -3327,17 +3329,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "natural-resources-rents": {
@@ -3385,20 +3387,20 @@
         "renewable-energy"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "energy-imports": {
@@ -3416,20 +3418,20 @@
         "renewable-energy"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "co2-emissions-total": {
@@ -3446,20 +3448,20 @@
         "renewable-energy"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "irrigated-land": {
@@ -3509,17 +3511,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "youth-unemployment": {
@@ -3539,17 +3541,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "vulnerable-employment": {
@@ -3569,17 +3571,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "urban-population-growth": {
@@ -4017,20 +4019,20 @@
         "cereal-yield"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
         "nasa-power-beijing-t2m",
         "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation"
+        "nasa-power-shanghai-t2m"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "fema-disasters",
-        "openalex-climate-papers",
-        "wb-ccd-ag-lnd-agri-zs"
+        "fema-disasters"
       ]
     },
     "wdi-ag-lnd-totl-k2": {
@@ -4258,20 +4260,20 @@
         "wdi-ne-imp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "wdi-bm-gsr-cmcp-zs": {
@@ -4291,17 +4293,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bm-gsr-fcty-cd": {
@@ -4382,17 +4384,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bm-gsr-mrch-cd": {
@@ -4535,17 +4537,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bm-gsr-trvl-zs": {
@@ -4563,20 +4565,20 @@
         "wdi-is-air-good-mt-k1"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
         "tsa-checkpoint-travelers",
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
-        "statcan-services-trade",
-        "uncomtrade-china-exports"
+        "statcan-services-trade"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bm-klt-dinv-cd-wd": {
@@ -5111,17 +5113,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bx-gsr-fcty-cd": {
@@ -5325,17 +5327,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bx-gsr-trvl-zs": {
@@ -5353,20 +5355,20 @@
         "wdi-is-air-good-mt-k1"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
         "tsa-checkpoint-travelers",
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
-        "statcan-services-trade",
-        "uncomtrade-china-exports"
+        "statcan-services-trade"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bx-klt-dinv-cd-wd": {
@@ -5656,20 +5658,20 @@
         "wdi-ne-imp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "wdi-dc-dac-ausl-cd": {
@@ -6878,8 +6880,8 @@
         "wb-ids-bx-gsr-totl-cd",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "sdg-tourism-gdp",
+        "uncomtrade-china-exports"
       ]
     },
     "wdi-dt-dod-dstc-zs": {
@@ -7061,8 +7063,8 @@
         "wb-ids-bx-gsr-totl-cd",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "sdg-tourism-gdp",
+        "uncomtrade-china-exports"
       ]
     },
     "wdi-dt-dod-pvlx-gn-zs": {
@@ -7512,9 +7514,9 @@
         "wb-fdx-borrow-any-t-d",
         "wb-fdx-borrow-any-t-d-1",
         "wb-fdx-borrow-any-t-d-2",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
-        "ons-uk-cpi",
-        "wb-gds-borrow-any-t-d"
+        "ons-uk-cpi"
       ]
     },
     "wdi-dt-nfl-pbnd-cd": {
@@ -7724,9 +7726,9 @@
         "wb-fdx-borrow-any-t-d",
         "wb-fdx-borrow-any-t-d-1",
         "wb-fdx-borrow-any-t-d-2",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
-        "ons-uk-cpi",
-        "wb-gds-borrow-any-t-d"
+        "ons-uk-cpi"
       ]
     },
     "wdi-dt-nfl-rdbn-cd": {
@@ -8259,17 +8261,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-dt-oda-odat-pc-zs": {
@@ -8360,8 +8362,8 @@
         "wb-ids-bx-gsr-totl-cd",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "sdg-tourism-gdp",
+        "uncomtrade-china-exports"
       ]
     },
     "wdi-dt-tds-dect-gn-zs": {
@@ -8452,8 +8454,8 @@
         "wb-ids-bx-gsr-totl-cd",
         "imf-ggxwdg-ngdp",
         "imf-weo-government-debt",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "sdg-tourism-gdp",
+        "uncomtrade-china-exports"
       ]
     },
     "wdi-dt-tds-dppg-cd": {
@@ -8854,20 +8856,20 @@
       ],
       "sameSource": [],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
         "nasa-power-beijing-t2m",
         "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m",
-        "openmeteo-city-precipitation",
-        "openmeteo-city-temperature"
+        "nasa-power-shanghai-t2m"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
         "wdi-ag-lnd-prcp-mm",
-        "wdi-en-clc-drsk-xq",
-        "wdi-en-clc-mdat-zs",
-        "fema-disasters"
+        "wdi-en-clc-drsk-xq"
       ]
     },
     "ecb-eurusd": {
@@ -8954,17 +8956,17 @@
         "nasa-power-shanghai-prectotcorr",
         "nasa-power-shanghai-t2m",
         "air-pollution-pm25",
-        "nasa-power-beijing-prectotcorr",
-        "nasa-power-beijing-t2m",
-        "nasa-temperature-anomaly"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "nasa-power-beijing-prectotcorr"
       ],
       "compare": [
         "air-pollution-pm25",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
-        "wb-wac-nw-dow-pc",
-        "wb-wac-nw-dow-to",
-        "wb-wac-nw-hca-fema-pc",
-        "wb-wac-nw-hca-fema-to"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking"
       ]
     },
     "bea-gdp": {
@@ -9461,18 +9463,18 @@
       "sameTopic": [
         "openalex-climate-papers",
         "cbs-consumer-confidence",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
-        "nasa-power-beijing-t2m",
-        "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m"
+        "nasa-power-beijing-t2m"
       ],
       "compare": [
         "openalex-climate-papers",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
         "openmeteo-city-precipitation",
-        "openmeteo-city-temperature",
-        "wb-ccd-ag-lnd-agri-zs",
-        "wb-ccd-ag-lnd-arbl-zs"
+        "openmeteo-city-temperature"
       ]
     },
     "openalex-ai-papers": {
@@ -9622,8 +9624,8 @@
         "exports-gdp",
         "high-tech-exports",
         "imports-gdp",
-        "stocks-turnover",
-        "trade-openness"
+        "sdg-tourism-gdp",
+        "stocks-turnover"
       ]
     },
     "uncomtrade-china-exports": {
@@ -9647,8 +9649,8 @@
         "exports-gdp",
         "high-tech-exports",
         "imports-gdp",
-        "stocks-turnover",
-        "trade-openness"
+        "sdg-tourism-gdp",
+        "stocks-turnover"
       ]
     },
     "fred-ted-spread": {
@@ -9749,17 +9751,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-bx-gsr-insf-zs": {
@@ -9779,17 +9781,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-dt-tds-dppg-gn-zs": {
@@ -9931,18 +9933,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-eg-egy-prim-pp-kd": {
@@ -9961,19 +9963,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "bea-gdp"
+        "owid-per-capita-energy-use"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "owid-per-capita-energy-use"
       ]
     },
     "wdi-eg-elc-accs-ru-zs": {
@@ -9992,19 +9994,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "wb-job-eg-elc-accs-zs",
-        "owid-carbon-intensity-electricity",
-        "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-cft-accs-zs"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "owid-carbon-intensity-electricity"
       ],
       "compare": [
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "wb-job-eg-elc-accs-zs",
-        "owid-carbon-intensity-electricity",
-        "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-cft-accs-zs"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "owid-carbon-intensity-electricity"
       ]
     },
     "wdi-eg-elc-accs-ur-zs": {
@@ -10023,19 +10025,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "wb-job-eg-elc-accs-zs",
-        "owid-carbon-intensity-electricity",
-        "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-cft-accs-zs"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "owid-carbon-intensity-electricity"
       ],
       "compare": [
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "wb-job-eg-elc-accs-zs",
-        "owid-carbon-intensity-electricity",
-        "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-cft-accs-zs"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "owid-carbon-intensity-electricity"
       ]
     },
     "wdi-eg-elc-coal-zs": {
@@ -10052,20 +10054,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-fosl-zs": {
@@ -10082,20 +10084,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-hyro-zs": {
@@ -10112,20 +10114,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-loss-zs": {
@@ -10172,20 +10174,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-nucl-zs": {
@@ -10202,20 +10204,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-petr-zs": {
@@ -10232,20 +10234,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-rnwx-kh": {
@@ -10262,20 +10264,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-elc-rnwx-zs": {
@@ -10292,20 +10294,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-gdp-puse-ko-pp": {
@@ -10324,19 +10326,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "bea-gdp"
+        "owid-per-capita-energy-use"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "owid-per-capita-energy-use"
       ]
     },
     "wdi-eg-gdp-puse-ko-pp-kd": {
@@ -10355,19 +10357,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "bea-gdp"
+        "owid-per-capita-energy-use"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "owid-per-capita-energy-use"
       ]
     },
     "wdi-eg-use-comm-cl-zs": {
@@ -10384,20 +10386,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-use-comm-fo-zs": {
@@ -10414,20 +10416,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-eg-use-comm-gd-pp-kd": {
@@ -10446,19 +10448,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "bea-gdp"
+        "owid-per-capita-energy-use"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
-        "owid-per-capita-energy-use",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "owid-per-capita-energy-use"
       ]
     },
     "wdi-eg-use-crnw-zs": {
@@ -10475,20 +10477,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-en-atm-pm25-mc-zs": {
@@ -10507,20 +10509,20 @@
         "wdi-se-prm-cuat-ma-zs"
       ],
       "sameTopic": [
+        "wb-se4-clean-cooking",
         "eurostat-pop-spain",
         "unwpp-fertility-rate",
         "unwpp-infant-mortality",
         "unwpp-life-expectancy",
-        "unwpp-median-age",
-        "unwpp-net-migration"
+        "unwpp-median-age"
       ],
       "compare": [
+        "wb-se4-clean-cooking",
         "eurostat-pop-spain",
         "unwpp-fertility-rate",
         "unwpp-infant-mortality",
         "unwpp-life-expectancy",
-        "unwpp-median-age",
-        "unwpp-net-migration"
+        "unwpp-median-age"
       ]
     },
     "wdi-en-bir-thrd-no": {
@@ -10567,20 +10569,20 @@
         "cereal-yield"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
         "nasa-power-beijing-t2m",
         "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation"
+        "nasa-power-shanghai-t2m"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "fema-disasters",
-        "openalex-climate-papers",
-        "wb-ccd-ag-lnd-agri-zs"
+        "fema-disasters"
       ]
     },
     "wdi-en-clc-mdat-zs": {
@@ -10598,20 +10600,20 @@
         "wdi-en-clc-drsk-xq"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
         "nasa-power-beijing-t2m",
         "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation"
+        "nasa-power-shanghai-t2m"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wb-esg-eg-cft-accs-zs",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "eurostat-eu-population"
+        "wb-esg-eg-cft-accs-zs"
       ]
     },
     "wdi-en-fsh-thrd-no": {
@@ -10658,20 +10660,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-en-hpt-thrd-no": {
@@ -10750,18 +10752,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-pop-el5m-ur-zs": {
@@ -10780,18 +10782,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-pop-el5m-zs": {
@@ -10810,18 +10812,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-pop-slum-ur-zs": {
@@ -10840,18 +10842,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-urb-lcty": {
@@ -10870,18 +10872,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-urb-lcty-ur-zs": {
@@ -10900,18 +10902,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-urb-mcty": {
@@ -10930,18 +10932,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-en-urb-mcty-tl-zs": {
@@ -10960,18 +10962,18 @@
       "sameTopic": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ],
       "compare": [
         "wb-esg-eg-cft-accs-zs",
         "wb-esg-eg-elc-accs-ru-zs",
+        "wb-se4-clean-cooking",
         "eurostat-eu-population",
         "eurostat-pop-austria",
-        "eurostat-pop-belgium",
-        "eurostat-pop-bulgaria"
+        "eurostat-pop-belgium"
       ]
     },
     "wdi-er-fsh-aqua-mt": {
@@ -11079,19 +11081,19 @@
       ],
       "sameTopic": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "atlas-economic-complexity",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
-        "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro"
+        "bundesbank-real-gdp"
       ],
       "compare": [
         "wb-esg-eg-egy-prim-pp-kd",
+        "atlas-economic-complexity",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
-        "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch"
+        "imf-gdp-growth"
       ]
     },
     "wdi-er-h2o-fwag-zs": {
@@ -11228,20 +11230,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-er-h2o-intr-pc": {
@@ -11258,20 +11260,20 @@
         "renewable-electricity"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "copper-oil"
+        "wb-esg-eg-egy-prim-pp-kd"
       ],
       "compare": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "owid-carbon-intensity-electricity",
         "owid-co2-emissions-per-capita",
         "owid-per-capita-energy-use",
-        "wb-esg-eg-egy-prim-pp-kd",
-        "wb-esg-eg-elc-accs-ru-zs",
-        "ember-electricity-generation"
+        "wb-esg-eg-egy-prim-pp-kd"
       ]
     },
     "wdi-er-lnd-ptld-zs": {
@@ -11570,9 +11572,9 @@
         "wb-fdx-borrow-any-t-d",
         "wb-fdx-borrow-any-t-d-1",
         "wb-fdx-borrow-any-t-d-2",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
-        "ons-uk-cpi",
-        "wb-gds-borrow-any-t-d"
+        "ons-uk-cpi"
       ]
     },
     "wdi-fi-res-totl-cd": {
@@ -11660,12 +11662,12 @@
         "phillyfed-leading-index"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-fi-res-xgld-cd": {
@@ -11944,9 +11946,9 @@
         "wb-fdx-borrow-any-t-d",
         "wb-fdx-borrow-any-t-d-1",
         "wb-fdx-borrow-any-t-d-2",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
-        "ons-uk-cpi",
-        "wb-gds-borrow-any-t-d"
+        "ons-uk-cpi"
       ]
     },
     "wdi-fm-lbl-bmny-zg": {
@@ -12625,17 +12627,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-gc-tax-gsrv-cn": {
@@ -13316,17 +13318,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ic-elc-durs": {
@@ -14008,17 +14010,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ip-tmk-rsct": {
@@ -14038,17 +14040,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-iq-cpa-breg-xq": {
@@ -14564,8 +14566,8 @@
         "imf-inflation",
         "imf-pcpipch",
         "imf-weo-inflation",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "sdg-tourism-gdp",
+        "uncomtrade-china-exports"
       ]
     },
     "wdi-is-air-dprt": {
@@ -14587,17 +14589,17 @@
         "tsa-checkpoint-travelers",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "unctad-container-throughput",
-        "wb-sdg-bn-klt-ptxl-cd",
-        "fredx-gasregw"
+        "wb-sdg-bn-klt-ptxl-cd"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "unctad-container-throughput",
         "wb-sdg-bn-klt-ptxl-cd",
         "owid-international-tourist-arrivals",
         "wb-lpi-lp-lpi-infr-rk",
-        "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal"
+        "wb-lpi-lp-lpi-infr-xq"
       ]
     },
     "wdi-is-air-good-mt-k1": {
@@ -14619,17 +14621,17 @@
         "tsa-checkpoint-travelers",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "unctad-container-throughput",
-        "wb-sdg-bn-klt-ptxl-cd",
-        "fredx-gasregw"
+        "wb-sdg-bn-klt-ptxl-cd"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "unctad-container-throughput",
         "wb-sdg-bn-klt-ptxl-cd",
         "owid-international-tourist-arrivals",
         "wb-lpi-lp-lpi-infr-rk",
-        "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal"
+        "wb-lpi-lp-lpi-infr-xq"
       ]
     },
     "wdi-is-rrs-good-mt-k6": {
@@ -14659,8 +14661,8 @@
         "wb-sdg-bn-klt-ptxl-cd",
         "wb-lpi-lp-lpi-infr-rk",
         "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal",
-        "eurostat-pop-spain"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "wdi-is-rrs-pasg-km": {
@@ -14689,9 +14691,9 @@
         "owid-international-tourist-arrivals",
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
-        "openalex-ai-papers",
-        "openmeteo-city-hot-days"
+        "openalex-ai-papers"
       ]
     },
     "wdi-is-rrs-totl-km": {
@@ -14718,10 +14720,10 @@
       "compare": [
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
         "openalex-ai-papers",
-        "openmeteo-city-hot-days",
-        "openmeteo-city-precipitation"
+        "openmeteo-city-hot-days"
       ]
     },
     "wdi-is-shp-gcnw-xq": {
@@ -14742,16 +14744,16 @@
         "tsa-checkpoint-travelers",
         "wb-lpi-lp-lpi-infr-rk",
         "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal",
-        "fredx-dtwexbgs"
+        "atlas-exports",
+        "atlas-imports"
       ],
       "compare": [
         "wb-lpi-lp-lpi-infr-rk",
         "wb-lpi-lp-lpi-infr-xq",
+        "atlas-exports",
+        "atlas-imports",
         "eurostat-pop-portugal",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports",
-        "unctad-commodity-price-indices"
+        "sdg-tourism-gdp"
       ]
     },
     "wdi-it-cel-sets": {
@@ -14861,17 +14863,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ms-mil-totl-p1": {
@@ -15011,17 +15013,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ne-con-govt-cd": {
@@ -15857,17 +15859,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ne-exp-gnfs-kd-zg": {
@@ -15885,20 +15887,20 @@
         "wdi-ne-imp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "wdi-ne-exp-gnfs-kn": {
@@ -15918,17 +15920,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ne-gdi-fprv-cn": {
@@ -16490,17 +16492,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ne-imp-gnfs-kd-zg": {
@@ -16518,20 +16520,20 @@
         "wdi-ne-exp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "wdi-ne-imp-gnfs-kn": {
@@ -16551,17 +16553,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ne-rsb-gnfs-cd": {
@@ -16643,17 +16645,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ne-rsb-gnfs-zs": {
@@ -16671,20 +16673,20 @@
         "wdi-ne-exp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "wdi-nv-agr-empl-kd": {
@@ -17008,17 +17010,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-gc-tax-intt-cn": {
@@ -17069,17 +17071,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-gc-tax-othr-cn": {
@@ -17289,8 +17291,8 @@
         "wb-sdg-bn-klt-ptxl-cd",
         "wb-lpi-lp-lpi-infr-rk",
         "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal",
-        "eurostat-pop-spain"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "wdi-it-mlt-main": {
@@ -17317,10 +17319,10 @@
       "compare": [
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
         "openalex-ai-papers",
-        "openmeteo-city-hot-days",
-        "openmeteo-city-precipitation"
+        "openmeteo-city-hot-days"
       ]
     },
     "wdi-it-mlt-main-p2": {
@@ -17347,10 +17349,10 @@
       "compare": [
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
         "openalex-ai-papers",
-        "openmeteo-city-hot-days",
-        "openmeteo-city-precipitation"
+        "openmeteo-city-hot-days"
       ]
     },
     "wdi-it-net-bbnd": {
@@ -17407,10 +17409,10 @@
       "compare": [
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
         "openalex-ai-papers",
-        "openmeteo-city-hot-days",
-        "openmeteo-city-precipitation"
+        "openmeteo-city-hot-days"
       ]
     },
     "wdi-it-net-secr-p6": {
@@ -17437,10 +17439,10 @@
       "compare": [
         "eurostat-pop-spain",
         "faostat-maize-production",
+        "fdic-bank-failures",
         "github-ai-repos",
         "openalex-ai-papers",
-        "openmeteo-city-hot-days",
-        "openmeteo-city-precipitation"
+        "openmeteo-city-hot-days"
       ]
     },
     "wdi-lp-exp-durs-md": {
@@ -17460,17 +17462,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-lp-imp-durs-md": {
@@ -17490,17 +17492,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-lp-lpi-cust-xq": {
@@ -17550,17 +17552,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-lp-lpi-itrn-xq": {
@@ -18874,17 +18876,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-ny-gdp-coal-rt-zs": {
@@ -20607,17 +20609,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-pa-nus-atls": {
@@ -20675,9 +20677,9 @@
         "wb-fdx-borrow-any-t-d",
         "wb-fdx-borrow-any-t-d-1",
         "wb-fdx-borrow-any-t-d-2",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
-        "ons-uk-cpi",
-        "wb-gds-borrow-any-t-d"
+        "ons-uk-cpi"
       ]
     },
     "wdi-pa-nus-ppp": {
@@ -21336,9 +21338,9 @@
         "wb-fdx-borrow-any-t-d",
         "wb-fdx-borrow-any-t-d-1",
         "wb-fdx-borrow-any-t-d-2",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
-        "ons-uk-cpi",
-        "wb-gds-borrow-any-t-d"
+        "ons-uk-cpi"
       ]
     },
     "wdi-se-adt-1524-lt-fe-zs": {
@@ -24192,7 +24194,7 @@
         "electricity-consumption-per-capita",
         "energy-imports",
         "energy-use-per-capita",
-        "renewable-electricity"
+        "gcp-global-carbon-budget"
       ],
       "compare": [
         "co2-emissions-total",
@@ -24200,7 +24202,7 @@
         "electricity-consumption-per-capita",
         "energy-imports",
         "energy-use-per-capita",
-        "renewable-electricity"
+        "gcp-global-carbon-budget"
       ]
     },
     "owid-per-capita-energy-use": {
@@ -24222,7 +24224,7 @@
         "electricity-consumption-per-capita",
         "energy-imports",
         "energy-use-per-capita",
-        "renewable-electricity"
+        "gcp-global-carbon-budget"
       ],
       "compare": [
         "co2-emissions-total",
@@ -24230,7 +24232,7 @@
         "electricity-consumption-per-capita",
         "energy-imports",
         "energy-use-per-capita",
-        "renewable-electricity"
+        "gcp-global-carbon-budget"
       ]
     },
     "owid-literacy-rate": {
@@ -24493,7 +24495,7 @@
         "electricity-consumption-per-capita",
         "energy-imports",
         "energy-use-per-capita",
-        "renewable-electricity"
+        "gcp-global-carbon-budget"
       ],
       "compare": [
         "co2-emissions-total",
@@ -24501,7 +24503,7 @@
         "electricity-consumption-per-capita",
         "energy-imports",
         "energy-use-per-capita",
-        "renewable-electricity"
+        "gcp-global-carbon-budget"
       ]
     },
     "boe-bank-rate": {
@@ -24785,17 +24787,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-nv-mnf-othr-zs-un": {
@@ -26640,8 +26642,8 @@
         "imf-ggxwdg-ngdp",
         "imf-weo-government-balance",
         "imf-weo-government-debt",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "sdg-tourism-gdp",
+        "uncomtrade-china-exports"
       ]
     },
     "wdi-sh-alc-pcap-li": {
@@ -28886,19 +28888,19 @@
       ],
       "sameTopic": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ],
       "compare": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ]
     },
     "wdi-si-pov-gini": {
@@ -28916,19 +28918,19 @@
       ],
       "sameTopic": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ],
       "compare": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ]
     },
     "wdi-si-pov-lmic": {
@@ -28977,19 +28979,19 @@
       ],
       "sameTopic": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ],
       "compare": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ]
     },
     "wdi-si-pov-nahc": {
@@ -29069,19 +29071,19 @@
       ],
       "sameTopic": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ],
       "compare": [
         "openalex-inequality-papers",
+        "wb-hed-learning-poverty",
         "wb-uhc-sh-uhc-nop1-cg",
         "wb-uhc-sh-uhc-nop1-to",
         "wb-uhc-sh-uhc-nop1-zg",
-        "wb-uhc-sh-uhc-nop2-cg",
-        "wb-uhc-sh-uhc-nop2-to"
+        "wb-uhc-sh-uhc-nop2-cg"
       ]
     },
     "wdi-si-spr-pc40": {
@@ -29254,17 +29256,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
-        "wb-adi-ag-lnd-agri-zs",
-        "wb-fpn-ny-gdp-pcap-pp-cd"
+        "wb-adi-ag-lnd-agri-zs"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
-        "wb-fpn-ny-gdp-pcap-pp-cd",
-        "wb-fpn-ny-gnp-pcap-pp-cd"
+        "wb-fpn-ny-gdp-pcap-pp-cd"
       ]
     },
     "wdi-sl-agr-empl-ma-zs": {
@@ -29285,17 +29287,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
-        "wb-adi-ag-lnd-agri-zs",
-        "wb-fpn-ny-gdp-pcap-pp-cd"
+        "wb-adi-ag-lnd-agri-zs"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
-        "wb-fpn-ny-gdp-pcap-pp-cd",
-        "wb-fpn-ny-gnp-pcap-pp-cd"
+        "wb-fpn-ny-gdp-pcap-pp-cd"
       ]
     },
     "wdi-sl-agr-empl-zs": {
@@ -29316,17 +29318,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
-        "wb-adi-ag-lnd-agri-zs",
-        "wb-fpn-ny-gdp-pcap-pp-cd"
+        "wb-adi-ag-lnd-agri-zs"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
-        "wb-fpn-ny-gdp-pcap-pp-cd",
-        "wb-fpn-ny-gnp-pcap-pp-cd"
+        "wb-fpn-ny-gdp-pcap-pp-cd"
       ]
     },
     "wdi-sl-emp-1524-sp-fe-ne-zs": {
@@ -29470,17 +29472,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-self-fe-zs": {
@@ -29500,17 +29502,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-self-ma-zs": {
@@ -29530,17 +29532,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-self-zs": {
@@ -29560,17 +29562,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-smgt-fe-zs": {
@@ -29590,17 +29592,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-totl-sp-fe-ne-zs": {
@@ -29806,17 +29808,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-vuln-ma-zs": {
@@ -29836,17 +29838,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-work-fe-zs": {
@@ -29866,17 +29868,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-work-ma-zs": {
@@ -29896,17 +29898,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-work-zs": {
@@ -29926,17 +29928,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-fam-work-fe-zs": {
@@ -29956,17 +29958,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-fam-work-ma-zs": {
@@ -29986,17 +29988,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-fam-work-zs": {
@@ -30016,17 +30018,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-gdp-pcap-em-kd": {
@@ -30078,17 +30080,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-ind-empl-ma-zs": {
@@ -30108,17 +30110,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-ind-empl-zs": {
@@ -30138,17 +30140,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-srv-empl-fe-zs": {
@@ -30168,17 +30170,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-srv-empl-ma-zs": {
@@ -30198,17 +30200,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-srv-empl-zs": {
@@ -30228,17 +30230,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-acti-1524-fe-ne-zs": {
@@ -30258,17 +30260,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-acti-1524-fe-zs": {
@@ -30319,17 +30321,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-acti-1524-ma-zs": {
@@ -30380,17 +30382,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-acti-1524-zs": {
@@ -30751,17 +30753,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-cact-fm-zs": {
@@ -30781,17 +30783,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-cact-ma-ne-zs": {
@@ -30997,17 +30999,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-part-ma-zs": {
@@ -31027,17 +31029,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-part-zs": {
@@ -31057,17 +31059,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-totl-fe-zs": {
@@ -31087,17 +31089,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-tlf-totl-in": {
@@ -31117,17 +31119,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-1524-fe-ne-zs": {
@@ -31147,17 +31149,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-1524-fe-zs": {
@@ -31177,17 +31179,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-1524-ma-ne-zs": {
@@ -31207,17 +31209,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-1524-ma-zs": {
@@ -31237,17 +31239,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-1524-ne-zs": {
@@ -31267,17 +31269,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-advn-fe-zs": {
@@ -31297,17 +31299,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-advn-ma-zs": {
@@ -31327,17 +31329,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-advn-zs": {
@@ -31357,17 +31359,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-basc-fe-zs": {
@@ -31387,17 +31389,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-basc-ma-zs": {
@@ -31417,17 +31419,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-basc-zs": {
@@ -31447,17 +31449,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-intm-fe-zs": {
@@ -31477,17 +31479,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-intm-ma-zs": {
@@ -31507,17 +31509,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-intm-zs": {
@@ -31537,17 +31539,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-neet-fe-zs": {
@@ -31663,17 +31665,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-totl-fe-zs": {
@@ -31693,17 +31695,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-totl-ma-ne-zs": {
@@ -31723,17 +31725,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-totl-ma-zs": {
@@ -31753,17 +31755,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-uem-totl-ne-zs": {
@@ -31783,17 +31785,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sm-pop-netm": {
@@ -33642,10 +33644,12 @@
       ],
       "sameTopic": [
         "owid-international-tourist-arrivals",
-        "tsa-checkpoint-travelers"
+        "tsa-checkpoint-travelers",
+        "sdg-tourism-gdp"
       ],
       "compare": [
-        "owid-international-tourist-arrivals"
+        "owid-international-tourist-arrivals",
+        "sdg-tourism-gdp"
       ]
     },
     "wdi-st-int-rcpt-cd": {
@@ -33695,19 +33699,19 @@
       ],
       "sameTopic": [
         "tsa-checkpoint-travelers",
+        "sdg-tourism-gdp",
         "oppins-consumer-spending-us",
         "owid-international-tourist-arrivals",
         "wb-lpi-lp-lpi-infr-rk",
-        "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal"
+        "wb-lpi-lp-lpi-infr-xq"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "owid-international-tourist-arrivals",
         "wb-lpi-lp-lpi-infr-rk",
         "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "wdi-st-int-trnr-cd": {
@@ -33727,19 +33731,19 @@
       ],
       "sameTopic": [
         "tsa-checkpoint-travelers",
+        "sdg-tourism-gdp",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-sdg-bn-klt-ptxl-cd",
-        "fredx-dcoilbrenteu",
-        "oppins-consumer-spending-us"
+        "fredx-dcoilbrenteu"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-sdg-bn-klt-ptxl-cd",
         "owid-international-tourist-arrivals",
-        "wb-lpi-lp-lpi-infr-rk",
-        "wb-lpi-lp-lpi-infr-xq"
+        "wb-lpi-lp-lpi-infr-rk"
       ]
     },
     "wdi-st-int-trnx-cd": {
@@ -33759,19 +33763,19 @@
       ],
       "sameTopic": [
         "tsa-checkpoint-travelers",
+        "sdg-tourism-gdp",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-sdg-bn-klt-ptxl-cd",
-        "fredx-dcoilbrenteu",
-        "oppins-consumer-spending-us"
+        "fredx-dcoilbrenteu"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "wb-ids-bm-gsr-totl-cd",
         "wb-ids-bx-gsr-totl-cd",
         "wb-sdg-bn-klt-ptxl-cd",
         "owid-international-tourist-arrivals",
-        "wb-lpi-lp-lpi-infr-rk",
-        "wb-lpi-lp-lpi-infr-xq"
+        "wb-lpi-lp-lpi-infr-rk"
       ]
     },
     "wdi-st-int-tvlr-cd": {
@@ -33883,19 +33887,19 @@
       ],
       "sameTopic": [
         "tsa-checkpoint-travelers",
+        "sdg-tourism-gdp",
         "oppins-consumer-spending-us",
         "owid-international-tourist-arrivals",
         "wb-lpi-lp-lpi-infr-rk",
-        "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal"
+        "wb-lpi-lp-lpi-infr-xq"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "owid-international-tourist-arrivals",
         "wb-lpi-lp-lpi-infr-rk",
         "wb-lpi-lp-lpi-infr-xq",
-        "eurostat-pop-portugal",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "wdi-tg-val-totl-gd-zs": {
@@ -33913,20 +33917,20 @@
         "wdi-ne-exp-gnfs-kd-zg"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "bea-gdp",
         "bundesbank-real-gdp",
-        "fred-gdpnow",
-        "fredx-gdpc1",
-        "fredx-indpro",
-        "fredy-a191rl1q225sbea"
+        "fred-gdpnow"
       ],
       "compare": [
+        "sdg-tourism-gdp",
+        "atlas-exports",
+        "atlas-imports",
         "imf-bca-ngdpd",
         "imf-gdp-growth",
-        "imf-ggxcnl-ngdp",
-        "imf-ggxwdg-ngdp",
-        "imf-ngdp-rpch",
-        "imf-ngdpd"
+        "imf-ggxcnl-ngdp"
       ]
     },
     "wdi-tm-qty-mrch-xd-wd": {
@@ -33946,17 +33950,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-tax-manf-bc-zs": {
@@ -34516,17 +34520,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-agri-zs-un": {
@@ -34557,7 +34561,7 @@
         "faostat-maize-production",
         "faostat-rice-production",
         "faostat-wheat-production",
-        "uncomtrade-china-exports"
+        "sdg-tourism-gdp"
       ]
     },
     "wdi-tm-val-food-zs-un": {
@@ -34588,7 +34592,7 @@
         "faostat-maize-production",
         "faostat-rice-production",
         "faostat-wheat-production",
-        "uncomtrade-china-exports"
+        "sdg-tourism-gdp"
       ]
     },
     "wdi-tm-val-fuel-zs-un": {
@@ -34608,17 +34612,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-ictg-zs-un": {
@@ -34638,17 +34642,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-insf-zs-wt": {
@@ -34668,17 +34672,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-manf-zs-un": {
@@ -34698,17 +34702,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mmtl-zs-un": {
@@ -34728,17 +34732,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-al-zs": {
@@ -34758,17 +34762,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-cd-wt": {
@@ -34819,17 +34823,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-or-zs": {
@@ -34849,17 +34853,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-r1-zs": {
@@ -34879,17 +34883,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-r2-zs": {
@@ -34909,17 +34913,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-r3-zs": {
@@ -34939,17 +34943,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-r4-zs": {
@@ -34969,17 +34973,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-r5-zs": {
@@ -34999,17 +35003,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-r6-zs": {
@@ -35029,17 +35033,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-rs-zs": {
@@ -35059,17 +35063,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-wl-cd": {
@@ -35120,17 +35124,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-mrch-xd-wd": {
@@ -35150,17 +35154,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-qty-mrch-xd-wd": {
@@ -35180,17 +35184,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-uvi-mrch-xd-wd": {
@@ -35210,17 +35214,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-agri-zs-un": {
@@ -35251,7 +35255,7 @@
         "faostat-maize-production",
         "faostat-rice-production",
         "faostat-wheat-production",
-        "uncomtrade-china-exports"
+        "sdg-tourism-gdp"
       ]
     },
     "wdi-tx-val-food-zs-un": {
@@ -35282,7 +35286,7 @@
         "faostat-maize-production",
         "faostat-rice-production",
         "faostat-wheat-production",
-        "uncomtrade-china-exports"
+        "sdg-tourism-gdp"
       ]
     },
     "wdi-tx-val-fuel-zs-un": {
@@ -35302,17 +35306,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-ictg-zs-un": {
@@ -35332,17 +35336,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-insf-zs-wt": {
@@ -35362,17 +35366,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-manf-zs-un": {
@@ -35392,17 +35396,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mmtl-zs-un": {
@@ -35422,17 +35426,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-al-zs": {
@@ -35452,17 +35456,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-cd-wt": {
@@ -35513,17 +35517,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-or-zs": {
@@ -35543,17 +35547,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-r1-zs": {
@@ -35573,17 +35577,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-r2-zs": {
@@ -35603,17 +35607,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-r3-zs": {
@@ -35633,17 +35637,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-r4-zs": {
@@ -35663,17 +35667,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-r5-zs": {
@@ -35693,17 +35697,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-rs-zs": {
@@ -35723,17 +35727,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-wl-cd": {
@@ -35784,17 +35788,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-xd-wd": {
@@ -35814,17 +35818,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-othr-zs-wt": {
@@ -35844,17 +35848,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-serv-cd-wt": {
@@ -35937,17 +35941,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-trvl-zs-wt": {
@@ -35965,20 +35969,20 @@
         "wdi-is-air-good-mt-k1"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
         "tsa-checkpoint-travelers",
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
-        "statcan-services-trade",
-        "uncomtrade-china-exports"
+        "statcan-services-trade"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-vc-btl-deth": {
@@ -36270,17 +36274,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sl-emp-mpyr-ma-zs": {
@@ -36300,17 +36304,17 @@
         "ilo-informal-employment-rate",
         "oppins-employment-us",
         "pwt-annual-hours-worked",
-        "bundesbank-unemployment-rate",
-        "co2-mauna-loa-monthly",
-        "eurostat-unemployment-rate-monthly"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ],
       "compare": [
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
-        "ilo-unemployment-rate",
-        "imf-lp",
-        "imf-lur",
-        "imf-weo-unemployment-rate"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate",
+        "ilo-unemployment-rate"
       ]
     },
     "wdi-sp-pop-4044-fe-5y": {
@@ -36480,17 +36484,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-serv-cd-wt": {
@@ -36541,17 +36545,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tm-val-trvl-zs-wt": {
@@ -36569,20 +36573,20 @@
         "wdi-is-air-good-mt-k1"
       ],
       "sameTopic": [
+        "sdg-tourism-gdp",
         "tsa-checkpoint-travelers",
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
-        "statcan-services-trade",
-        "uncomtrade-china-exports"
+        "statcan-services-trade"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tt-pri-mrch-xd-wd": {
@@ -36602,17 +36606,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wdi-tx-val-mrch-r6-zs": {
@@ -36632,17 +36636,17 @@
         "oppins-job-postings-us",
         "portwatch-chokepoint-trade-volume",
         "portwatch-chokepoint-vessels",
+        "sdg-tourism-gdp",
         "statcan-services-trade",
-        "uncomtrade-china-exports",
-        "uncomtrade-china-imports"
+        "uncomtrade-china-exports"
       ],
       "compare": [
+        "sdg-tourism-gdp",
         "uncomtrade-china-exports",
         "uncomtrade-china-imports",
         "unctad-commodity-price-indices",
         "unctad-container-throughput",
-        "unctad-liner-shipping-index",
-        "wb-ccd-ag-lnd-agri-zs"
+        "unctad-liner-shipping-index"
       ]
     },
     "wb-wgi-gov-wgi-cc-est": {
@@ -37741,8 +37745,8 @@
         "labor-force-participation",
         "wdi-per-allsp-cov-pop-tot",
         "wb-esg-eg-elc-accs-ru-zs",
-        "wdi-eg-elc-accs-ru-zs",
-        "wdi-eg-elc-accs-ur-zs"
+        "wb-se4-clean-cooking",
+        "wdi-eg-elc-accs-ru-zs"
       ]
     },
     "wb-job-eg-use-elec-kh-pc": {
@@ -37850,11 +37854,11 @@
       ],
       "compare": [
         "domestic-credit-private",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
         "wdi-bn-res-incl-cd",
         "wdi-dt-dod-dimf-cd",
-        "wdi-dt-dod-dstc-ir-zs",
-        "wdi-dt-dod-mwbg-cd"
+        "wdi-dt-dod-dstc-ir-zs"
       ]
     },
     "wb-fdx-borrow-any-t-d-1": {
@@ -37876,11 +37880,11 @@
       ],
       "compare": [
         "domestic-credit-private",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
         "wdi-bn-res-incl-cd",
         "wdi-dt-dod-dimf-cd",
-        "wdi-dt-dod-dstc-ir-zs",
-        "wdi-dt-dod-mwbg-cd"
+        "wdi-dt-dod-dstc-ir-zs"
       ]
     },
     "wb-fdx-borrow-any-t-d-2": {
@@ -37902,11 +37906,11 @@
       ],
       "compare": [
         "domestic-credit-private",
+        "wb-gem-reer",
         "wb-gep-nygdpmktpkdz",
         "wdi-bn-res-incl-cd",
         "wdi-dt-dod-dimf-cd",
-        "wdi-dt-dod-dstc-ir-zs",
-        "wdi-dt-dod-mwbg-cd"
+        "wdi-dt-dod-dstc-ir-zs"
       ]
     },
     "wb-gfd-gfdd-ai-02": {
@@ -38423,8 +38427,8 @@
         "openmeteo-city-hot-days",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wdi-en-atm-pm25-mc-zs",
-        "air-transport"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking"
       ]
     },
     "wb-wac-nw-dow-pc-cd": {
@@ -38483,8 +38487,8 @@
         "openmeteo-city-hot-days",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wdi-en-atm-pm25-mc-zs",
-        "air-transport"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking"
       ]
     },
     "wb-wac-nw-dow-to-cd": {
@@ -38543,8 +38547,8 @@
         "openmeteo-city-hot-days",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wdi-en-atm-pm25-mc-zs",
-        "air-transport"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking"
       ]
     },
     "wb-wac-nw-hca-fema-pc-cd": {
@@ -38603,8 +38607,8 @@
         "openmeteo-city-hot-days",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "wdi-en-atm-pm25-mc-zs",
-        "air-transport"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking"
       ]
     },
     "wb-wac-nw-hca-fema-to-cd": {
@@ -39285,19 +39289,19 @@
       ],
       "sameTopic": [
         "wdi-sh-xpd-ghed-pp-cd",
+        "wb-se4-clean-cooking",
         "wdi-eg-cft-accs-zs",
         "wdi-eg-elc-accs-ru-zs",
         "wdi-eg-elc-accs-ur-zs",
-        "wdi-en-atm-pm25-mc-zs",
-        "wdi-en-clc-mdat-zs"
+        "wdi-en-atm-pm25-mc-zs"
       ],
       "compare": [
         "wdi-sh-xpd-ghed-pp-cd",
+        "wb-se4-clean-cooking",
         "wdi-eg-cft-accs-zs",
         "wdi-eg-elc-accs-ru-zs",
         "wdi-eg-elc-accs-ur-zs",
-        "wdi-en-atm-pm25-mc-zs",
-        "wdi-en-clc-mdat-zs"
+        "wdi-en-atm-pm25-mc-zs"
       ]
     },
     "wb-esg-eg-egy-prim-pp-kd": {
@@ -39348,20 +39352,20 @@
         "wb-esg-ag-lnd-pfls-ha"
       ],
       "sameTopic": [
+        "wb-se4-clean-cooking",
         "wdi-eg-elc-accs-ru-zs",
         "wdi-eg-elc-accs-ur-zs",
         "wb-job-eg-elc-accs-zs",
         "wdi-sh-xpd-ghed-pp-cd",
-        "co2-emissions-total",
-        "co2-per-capita"
+        "co2-emissions-total"
       ],
       "compare": [
+        "wb-se4-clean-cooking",
         "wdi-eg-elc-accs-ru-zs",
         "wdi-eg-elc-accs-ur-zs",
         "wb-job-eg-elc-accs-zs",
         "wdi-sh-xpd-ghed-pp-cd",
-        "co2-emissions-total",
-        "co2-per-capita"
+        "co2-emissions-total"
       ]
     },
     "wb-fpn-ny-gdp-pcap-pp-cd": {
@@ -41251,8 +41255,8 @@
         "exports-gdp",
         "high-tech-exports",
         "imports-gdp",
-        "stocks-turnover",
-        "trade-openness"
+        "sdg-tourism-gdp",
+        "stocks-turnover"
       ]
     },
     "wb-ccd-ag-lnd-frst-zs": {
@@ -41278,8 +41282,8 @@
         "exports-gdp",
         "high-tech-exports",
         "imports-gdp",
-        "stocks-turnover",
-        "trade-openness"
+        "sdg-tourism-gdp",
+        "stocks-turnover"
       ]
     },
     "imf-ngdp-rpch": {
@@ -41787,9 +41791,9 @@
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
         "air-pollution-pm25",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-hot-days",
-        "prism-monthly-precip"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "nasa-temperature-anomaly"
       ],
       "compare": [
         "prism-monthly-precip",
@@ -41815,9 +41819,9 @@
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
         "air-pollution-pm25",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-hot-days",
-        "prism-monthly-precip"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "nasa-temperature-anomaly"
       ],
       "compare": [
         "prism-monthly-precip",
@@ -41839,12 +41843,12 @@
         "nasa-power-shanghai-t2m"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "prism-monthly-precip",
-        "prism-monthly-tmean",
-        "wdi-ag-lnd-prcp-mm"
+        "prism-monthly-precip"
       ],
       "compare": [
         "prism-monthly-precip",
@@ -41863,12 +41867,12 @@
         "nasa-power-shanghai-t2m"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
         "openmeteo-city-precipitation",
         "openmeteo-city-temperature",
-        "prism-monthly-precip",
-        "prism-monthly-tmean",
-        "wdi-ag-lnd-prcp-mm"
+        "prism-monthly-precip"
       ],
       "compare": [
         "prism-monthly-precip",
@@ -42786,7 +42790,7 @@
         "fredx-cpilfesl",
         "fredy-cusr0000setb01",
         "wb-cpi-iq-cpa-envr-xq",
-        "wdi-iq-cpa-envr-xq"
+        "wb-se4-clean-cooking"
       ],
       "compare": [
         "price-gasoline",
@@ -42811,12 +42815,12 @@
         "fredx-walcl"
       ],
       "sameTopic": [
+        "atlas-exports",
+        "atlas-imports",
         "air-transport",
         "energy-imports",
         "eurostat-pop-portugal",
-        "exports-gdp",
-        "fredx-pallfnfindexq",
-        "gold-silver"
+        "exports-gdp"
       ],
       "compare": [
         "gold-silver",
@@ -45113,20 +45117,20 @@
         "wb-adi-ag-lnd-arbl-ha"
       ],
       "sameTopic": [
+        "sdg-food-waste-per-capita",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
         "wb-sdg-ag-yld-crel-kg",
         "wb-wda-ag-lnd-agri-k2",
-        "wb-wda-ag-lnd-agri-zs",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-wda-ag-lnd-agri-zs"
       ],
       "compare": [
+        "sdg-food-waste-per-capita",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
         "wb-sdg-ag-yld-crel-kg",
         "wb-wda-ag-lnd-agri-k2",
-        "wb-wda-ag-lnd-agri-zs",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-wda-ag-lnd-agri-zs"
       ]
     },
     "wb-adi-ag-lnd-agri-zs": {
@@ -45140,20 +45144,20 @@
         "wb-adi-ag-lnd-arbl-ha"
       ],
       "sameTopic": [
+        "sdg-food-waste-per-capita",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
         "wb-sdg-ag-yld-crel-kg",
         "wb-wda-ag-lnd-agri-k2",
-        "wb-wda-ag-lnd-agri-zs",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-wda-ag-lnd-agri-zs"
       ],
       "compare": [
+        "sdg-food-waste-per-capita",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
         "wb-sdg-ag-yld-crel-kg",
         "wb-wda-ag-lnd-agri-k2",
-        "wb-wda-ag-lnd-agri-zs",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-wda-ag-lnd-agri-zs"
       ]
     },
     "wb-adi-ag-lnd-arbl-ha": {
@@ -45251,20 +45255,20 @@
         "wb-wda-ag-lnd-arbl-ha"
       ],
       "sameTopic": [
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
-        "wb-sdg-ag-yld-crel-kg",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-sdg-ag-yld-crel-kg"
       ],
       "compare": [
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
-        "wb-sdg-ag-yld-crel-kg",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-sdg-ag-yld-crel-kg"
       ]
     },
     "wb-wda-ag-lnd-agri-zs": {
@@ -45279,20 +45283,20 @@
         "wb-wda-ag-lnd-arbl-ha"
       ],
       "sameTopic": [
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
-        "wb-sdg-ag-yld-crel-kg",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-sdg-ag-yld-crel-kg"
       ],
       "compare": [
+        "sdg-food-waste-per-capita",
         "wb-adi-ag-lnd-agri-k2",
         "wb-adi-ag-lnd-agri-zs",
         "wb-fpn-ny-gdp-pcap-pp-cd",
         "wb-fpn-ny-gnp-pcap-pp-cd",
-        "wb-sdg-ag-yld-crel-kg",
-        "wdi-sl-agr-empl-fe-zs"
+        "wb-sdg-ag-yld-crel-kg"
       ]
     },
     "wb-wda-ag-lnd-arbl-ha": {
@@ -45436,9 +45440,9 @@
         "eurostat-pop-portugal",
         "ilo-informal-employment-rate",
         "pwt-annual-hours-worked",
+        "sdg-women-managers",
         "undp-expected-schooling",
-        "undp-gni-per-capita",
-        "undp-hdi"
+        "undp-gni-per-capita"
       ],
       "compare": [
         "initial-claims"
@@ -45535,17 +45539,17 @@
         "nasa-power-shanghai-prectotcorr",
         "nasa-power-shanghai-t2m",
         "air-pollution-pm25",
-        "nasa-power-beijing-prectotcorr",
-        "nasa-power-beijing-t2m",
-        "nasa-temperature-anomaly"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
+        "nasa-power-beijing-prectotcorr"
       ],
       "compare": [
         "air-pollution-pm25",
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-temperature-anomaly",
-        "wb-wac-nw-dow-pc",
-        "wb-wac-nw-dow-to",
-        "wb-wac-nw-hca-fema-pc",
-        "wb-wac-nw-hca-fema-to"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking"
       ]
     },
     "openmeteo-city-hot-days": {
@@ -45561,17 +45565,17 @@
         "air-pollution-pm25",
         "nasa-power-shanghai-prectotcorr",
         "nasa-power-shanghai-t2m",
-        "wb-wac-nw-dow-pc",
-        "wb-wac-nw-dow-to",
-        "wb-wac-nw-hca-fema-pc"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking",
+        "wb-se4-renewable-electricity-share"
       ],
       "compare": [
         "air-pollution-pm25",
-        "wb-wac-nw-dow-pc",
-        "wb-wac-nw-dow-to",
-        "wb-wac-nw-hca-fema-pc",
-        "wb-wac-nw-hca-fema-to",
-        "wdi-en-atm-pm25-mc-zs"
+        "sdg-water-stress",
+        "wb-se4-clean-cooking",
+        "wb-se4-renewable-electricity-share",
+        "wb-se4-renewable-energy-share",
+        "wb-wac-nw-dow-pc"
       ]
     },
     "ilo-unemployment-rate": {
@@ -45612,16 +45616,16 @@
         "pwt-annual-hours-worked",
         "unemployment-rate",
         "vulnerable-employment",
-        "wdi-sl-agr-empl-fe-zs",
-        "wdi-sl-agr-empl-ma-zs"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate"
       ],
       "compare": [
         "pwt-annual-hours-worked",
         "unemployment-rate",
         "vulnerable-employment",
-        "wdi-sl-agr-empl-fe-zs",
-        "wdi-sl-agr-empl-ma-zs",
-        "wdi-sl-agr-empl-zs"
+        "wb-gsp-social-protection-coverage",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
       ]
     },
     "ameco-household-saving-rate": {
@@ -45828,20 +45832,20 @@
       ],
       "sameSource": [],
       "sameTopic": [
+        "atlas-economic-complexity",
+        "atlas-exports",
+        "atlas-imports",
         "agriculture-value-added",
         "bea-gdp",
-        "bundesbank-real-gdp",
-        "current-account-gdp",
-        "domestic-credit-private",
-        "education-spending-gdp"
+        "bundesbank-real-gdp"
       ],
       "compare": [
+        "atlas-economic-complexity",
+        "atlas-exports",
+        "atlas-imports",
         "agriculture-value-added",
         "current-account-gdp",
-        "domestic-credit-private",
-        "education-spending-gdp",
-        "exports-gdp",
-        "fdi-inflows-gdp"
+        "domestic-credit-private"
       ]
     },
     "portwatch-chokepoint-vessels": {
@@ -46001,12 +46005,12 @@
         "prism-monthly-tmean"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
         "nasa-power-beijing-t2m",
         "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation"
+        "nasa-power-shanghai-t2m"
       ],
       "compare": [
         "nasa-power-beijing-prectotcorr",
@@ -46025,12 +46029,12 @@
         "prism-monthly-precip"
       ],
       "sameTopic": [
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2",
         "nasa-power-beijing-prectotcorr",
         "nasa-power-beijing-t2m",
         "nasa-power-shanghai-prectotcorr",
-        "nasa-power-shanghai-t2m",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation"
+        "nasa-power-shanghai-t2m"
       ],
       "compare": [
         "nasa-power-beijing-prectotcorr",
@@ -47023,8 +47027,8 @@
         "exports-gdp",
         "high-tech-exports",
         "imports-gdp",
-        "stocks-turnover",
-        "trade-openness"
+        "sdg-tourism-gdp",
+        "stocks-turnover"
       ]
     },
     "unctad-commodity-price-indices": {
@@ -47356,18 +47360,18 @@
       "sameTopic": [
         "eurostat-pop-portugal",
         "oppins-employment-us",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp"
+        "atlas-exports"
       ],
       "compare": [
         "eurostat-pop-portugal",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp",
-        "high-tech-exports"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "undp-life-expectancy": {
@@ -47413,18 +47417,18 @@
       "sameTopic": [
         "eurostat-pop-portugal",
         "oppins-employment-us",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp"
+        "atlas-exports"
       ],
       "compare": [
         "eurostat-pop-portugal",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp",
-        "high-tech-exports"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "undp-mean-schooling": {
@@ -47441,18 +47445,18 @@
       "sameTopic": [
         "eurostat-pop-portugal",
         "oppins-employment-us",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp"
+        "atlas-exports"
       ],
       "compare": [
         "eurostat-pop-portugal",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp",
-        "high-tech-exports"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "undp-gni-per-capita": {
@@ -47469,18 +47473,18 @@
       "sameTopic": [
         "eurostat-pop-portugal",
         "oppins-employment-us",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp"
+        "atlas-exports"
       ],
       "compare": [
         "eurostat-pop-portugal",
+        "sdg-women-managers",
         "wb-sdg-bn-klt-ptxl-cd",
         "air-transport",
-        "energy-imports",
-        "exports-gdp",
-        "high-tech-exports"
+        "atlas-exports",
+        "atlas-imports"
       ]
     },
     "fao-food-price-index": {
@@ -47633,8 +47637,8 @@
         "github-ai-repos",
         "rd-expenditure-gdp",
         "researchers-per-million",
-        "nasa-temperature-anomaly",
-        "openmeteo-city-precipitation"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2"
       ]
     },
     "openalex-inequality-papers": {
@@ -47653,16 +47657,16 @@
         "poverty-rate",
         "rd-expenditure-gdp",
         "researchers-per-million",
-        "wb-uhc-sh-uhc-nop1-cg",
-        "wb-uhc-sh-uhc-nop1-to"
+        "wb-hed-learning-poverty",
+        "wb-uhc-sh-uhc-nop1-cg"
       ],
       "compare": [
         "github-ai-repos",
         "poverty-rate",
         "rd-expenditure-gdp",
         "researchers-per-million",
-        "wb-uhc-sh-uhc-nop1-cg",
-        "wb-uhc-sh-uhc-nop1-to"
+        "wb-hed-learning-poverty",
+        "wb-uhc-sh-uhc-nop1-cg"
       ]
     },
     "cbs-consumer-confidence": {
@@ -47676,8 +47680,8 @@
         "wb-ccd-ag-lnd-arbl-zs",
         "wb-ccd-ag-lnd-frst-zs",
         "fema-disasters",
-        "nasa-power-beijing-prectotcorr",
-        "nasa-power-beijing-t2m"
+        "gcp-global-carbon-budget",
+        "gcp-national-fossil-co2"
       ],
       "compare": [
         "nasa-power-beijing-prectotcorr",
@@ -47699,9 +47703,9 @@
         "hy-spread",
         "us-30y",
         "air-transport",
-        "boc-overnight-rate",
-        "boe-bank-rate",
-        "bundesbank-policy-rates"
+        "atlas-exports",
+        "atlas-imports",
+        "boc-overnight-rate"
       ],
       "compare": [
         "boe-bank-rate",
@@ -47799,6 +47803,610 @@
         "boj-sppi",
         "bundesbank-policy-rates",
         "fredx-dff"
+      ]
+    },
+    "wb-gem-reer": {
+      "sourceId": "worldbank-gem",
+      "topics": [
+        "money"
+      ],
+      "sameSource": [
+        "wb-gem-unemployment-rate"
+      ],
+      "sameTopic": [
+        "chicagofed-nfci",
+        "clevelandfed-expinf",
+        "domestic-credit-private",
+        "fred-gdpnow",
+        "fred-wei",
+        "phillyfed-leading-index"
+      ],
+      "compare": [
+        "domestic-credit-private",
+        "wb-fdx-borrow-any-t-d",
+        "wb-fdx-borrow-any-t-d-1",
+        "wb-fdx-borrow-any-t-d-2",
+        "wb-gep-nygdpmktpkdz",
+        "wdi-bn-res-incl-cd"
+      ]
+    },
+    "wb-gem-unemployment-rate": {
+      "sourceId": "worldbank-gem",
+      "topics": [
+        "labor"
+      ],
+      "sameSource": [
+        "wb-gem-reer"
+      ],
+      "sameTopic": [
+        "bundesbank-unemployment-rate",
+        "eurostat-unemployment-rate-monthly",
+        "female-labor-participation",
+        "fredx-icsa",
+        "fredx-jtsjol",
+        "fredx-payems"
+      ],
+      "compare": [
+        "female-labor-participation",
+        "ilo-unemployment-rate",
+        "imf-lp",
+        "imf-lur",
+        "imf-weo-unemployment-rate",
+        "labor-force-participation"
+      ]
+    },
+    "wb-se4-clean-cooking": {
+      "sourceId": "worldbank-se4",
+      "topics": [
+        "energy",
+        "population",
+        "tech"
+      ],
+      "sameSource": [
+        "wb-se4-renewable-electricity-share",
+        "wb-se4-renewable-energy-share"
+      ],
+      "sameTopic": [
+        "wb-esg-eg-elc-accs-ru-zs",
+        "wdi-eg-elc-accs-ru-zs",
+        "wdi-eg-elc-accs-ur-zs",
+        "wdi-en-atm-pm25-mc-zs",
+        "eurostat-pop-spain",
+        "fredx-gasregw"
+      ],
+      "compare": [
+        "wb-esg-eg-elc-accs-ru-zs",
+        "wdi-eg-elc-accs-ru-zs",
+        "wdi-eg-elc-accs-ur-zs",
+        "wdi-en-atm-pm25-mc-zs",
+        "eurostat-pop-spain",
+        "unwpp-fertility-rate"
+      ]
+    },
+    "wb-se4-renewable-energy-share": {
+      "sourceId": "worldbank-se4",
+      "topics": [
+        "energy",
+        "tech"
+      ],
+      "sameSource": [
+        "wb-se4-clean-cooking",
+        "wb-se4-renewable-electricity-share"
+      ],
+      "sameTopic": [
+        "fredx-gasregw",
+        "us-gasoline",
+        "air-pollution-pm25",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita"
+      ],
+      "compare": [
+        "air-pollution-pm25",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports",
+        "energy-use-per-capita"
+      ]
+    },
+    "wb-se4-renewable-electricity-share": {
+      "sourceId": "worldbank-se4",
+      "topics": [
+        "energy",
+        "tech"
+      ],
+      "sameSource": [
+        "wb-se4-clean-cooking",
+        "wb-se4-renewable-energy-share"
+      ],
+      "sameTopic": [
+        "fredx-gasregw",
+        "us-gasoline",
+        "air-pollution-pm25",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita"
+      ],
+      "compare": [
+        "air-pollution-pm25",
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports",
+        "energy-use-per-capita"
+      ]
+    },
+    "wb-spi-overall": {
+      "sourceId": "worldbank-spi",
+      "topics": [
+        "other"
+      ],
+      "sameSource": [
+        "wb-spi-data-sources"
+      ],
+      "sameTopic": [
+        "fred-ted-spread",
+        "fredx-anfci",
+        "fredx-bamlc0a0cm",
+        "fredx-djia",
+        "fredx-nasdaqcom",
+        "fredx-sp500"
+      ],
+      "compare": [
+        "adult-literacy",
+        "ameco-household-saving-rate",
+        "arxiv-econ-papers",
+        "birth-rate",
+        "child-stunting",
+        "clean-water"
+      ]
+    },
+    "wb-spi-data-sources": {
+      "sourceId": "worldbank-spi",
+      "topics": [
+        "other"
+      ],
+      "sameSource": [
+        "wb-spi-overall"
+      ],
+      "sameTopic": [
+        "fred-ted-spread",
+        "fredx-anfci",
+        "fredx-bamlc0a0cm",
+        "fredx-djia",
+        "fredx-nasdaqcom",
+        "fredx-sp500"
+      ],
+      "compare": [
+        "adult-literacy",
+        "ameco-household-saving-rate",
+        "arxiv-econ-papers",
+        "birth-rate",
+        "child-stunting",
+        "clean-water"
+      ]
+    },
+    "wb-join-employment-rate": {
+      "sourceId": "worldbank-join",
+      "topics": [
+        "labor"
+      ],
+      "sameSource": [
+        "wb-join-youth-employment-rate"
+      ],
+      "sameTopic": [
+        "ilo-informal-employment-rate",
+        "oppins-employment-us",
+        "pwt-annual-hours-worked",
+        "unemployment-rate",
+        "vulnerable-employment",
+        "wb-gsp-social-protection-coverage"
+      ],
+      "compare": [
+        "ilo-informal-employment-rate",
+        "pwt-annual-hours-worked",
+        "unemployment-rate",
+        "vulnerable-employment",
+        "wb-gsp-social-protection-coverage",
+        "wdi-sl-agr-empl-fe-zs"
+      ]
+    },
+    "wb-join-youth-employment-rate": {
+      "sourceId": "worldbank-join",
+      "topics": [
+        "labor"
+      ],
+      "sameSource": [
+        "wb-join-employment-rate"
+      ],
+      "sameTopic": [
+        "ilo-informal-employment-rate",
+        "oppins-employment-us",
+        "pwt-annual-hours-worked",
+        "unemployment-rate",
+        "vulnerable-employment",
+        "wb-gsp-social-protection-coverage"
+      ],
+      "compare": [
+        "ilo-informal-employment-rate",
+        "pwt-annual-hours-worked",
+        "unemployment-rate",
+        "vulnerable-employment",
+        "wb-gsp-social-protection-coverage",
+        "wdi-sl-agr-empl-fe-zs"
+      ]
+    },
+    "wb-hed-learning-poverty": {
+      "sourceId": "worldbank-hed",
+      "topics": [
+        "poverty"
+      ],
+      "sameSource": [],
+      "sameTopic": [
+        "openalex-inequality-papers",
+        "poverty-rate",
+        "wb-uhc-sh-uhc-nop1-cg",
+        "wb-uhc-sh-uhc-nop1-to",
+        "wb-uhc-sh-uhc-nop1-zg",
+        "wb-uhc-sh-uhc-nop2-cg"
+      ],
+      "compare": [
+        "openalex-inequality-papers",
+        "poverty-rate",
+        "wb-uhc-sh-uhc-nop1-cg",
+        "wb-uhc-sh-uhc-nop1-to",
+        "wb-uhc-sh-uhc-nop1-zg",
+        "wb-uhc-sh-uhc-nop2-cg"
+      ]
+    },
+    "wb-gsp-social-protection-coverage": {
+      "sourceId": "worldbank-gsp",
+      "topics": [
+        "labor"
+      ],
+      "sameSource": [
+        "wb-gsp-social-protection-adequacy"
+      ],
+      "sameTopic": [
+        "ilo-informal-employment-rate",
+        "oppins-employment-us",
+        "pwt-annual-hours-worked",
+        "unemployment-rate",
+        "vulnerable-employment",
+        "wb-join-employment-rate"
+      ],
+      "compare": [
+        "ilo-informal-employment-rate",
+        "pwt-annual-hours-worked",
+        "unemployment-rate",
+        "vulnerable-employment",
+        "wb-join-employment-rate",
+        "wb-join-youth-employment-rate"
+      ]
+    },
+    "wb-gsp-social-protection-adequacy": {
+      "sourceId": "worldbank-gsp",
+      "topics": [
+        "other"
+      ],
+      "sameSource": [
+        "wb-gsp-social-protection-coverage"
+      ],
+      "sameTopic": [
+        "adult-literacy",
+        "arxiv-econ-papers",
+        "birth-rate",
+        "child-stunting",
+        "fertility-rate",
+        "immunization-dpt"
+      ],
+      "compare": [
+        "adult-literacy",
+        "arxiv-econ-papers",
+        "birth-rate",
+        "child-stunting",
+        "fertility-rate",
+        "immunization-dpt"
+      ]
+    },
+    "atlas-economic-complexity": {
+      "sourceId": "harvard-atlas",
+      "topics": [
+        "growth"
+      ],
+      "sameSource": [
+        "atlas-exports",
+        "atlas-imports"
+      ],
+      "sameTopic": [
+        "maddison-gdp-per-capita",
+        "agriculture-value-added",
+        "bea-gdp",
+        "bundesbank-real-gdp",
+        "current-account-gdp",
+        "domestic-credit-private"
+      ],
+      "compare": [
+        "maddison-gdp-per-capita",
+        "agriculture-value-added",
+        "current-account-gdp",
+        "domestic-credit-private",
+        "education-spending-gdp",
+        "exports-gdp"
+      ]
+    },
+    "atlas-exports": {
+      "sourceId": "harvard-atlas",
+      "topics": [
+        "growth",
+        "trade"
+      ],
+      "sameSource": [
+        "atlas-imports",
+        "atlas-economic-complexity"
+      ],
+      "sameTopic": [
+        "exports-gdp",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "trade-openness",
+        "wdi-bg-gsr-nfsv-gd-zs",
+        "wdi-cm-mkt-trad-gd-zs"
+      ],
+      "compare": [
+        "exports-gdp",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "trade-openness",
+        "wdi-bg-gsr-nfsv-gd-zs",
+        "wdi-cm-mkt-trad-gd-zs"
+      ]
+    },
+    "atlas-imports": {
+      "sourceId": "harvard-atlas",
+      "topics": [
+        "growth",
+        "trade"
+      ],
+      "sameSource": [
+        "atlas-exports",
+        "atlas-economic-complexity"
+      ],
+      "sameTopic": [
+        "exports-gdp",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "trade-openness",
+        "wdi-bg-gsr-nfsv-gd-zs",
+        "wdi-cm-mkt-trad-gd-zs"
+      ],
+      "compare": [
+        "exports-gdp",
+        "imports-gdp",
+        "sdg-tourism-gdp",
+        "trade-openness",
+        "wdi-bg-gsr-nfsv-gd-zs",
+        "wdi-cm-mkt-trad-gd-zs"
+      ]
+    },
+    "gcp-global-carbon-budget": {
+      "sourceId": "gcp-carbon-budget",
+      "topics": [
+        "debt",
+        "energy",
+        "climate"
+      ],
+      "sameSource": [
+        "gcp-national-fossil-co2"
+      ],
+      "sameTopic": [
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports",
+        "energy-use-per-capita",
+        "nasa-power-beijing-prectotcorr"
+      ],
+      "compare": [
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports",
+        "energy-use-per-capita",
+        "nasa-temperature-anomaly"
+      ]
+    },
+    "gcp-national-fossil-co2": {
+      "sourceId": "gcp-carbon-budget",
+      "topics": [
+        "debt",
+        "energy",
+        "climate"
+      ],
+      "sameSource": [
+        "gcp-global-carbon-budget"
+      ],
+      "sameTopic": [
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports",
+        "energy-use-per-capita",
+        "nasa-power-beijing-prectotcorr"
+      ],
+      "compare": [
+        "co2-emissions-total",
+        "co2-per-capita",
+        "electricity-consumption-per-capita",
+        "energy-imports",
+        "energy-use-per-capita",
+        "nasa-temperature-anomaly"
+      ]
+    },
+    "sdg-homicide-rate": {
+      "sourceId": "un-sdg",
+      "topics": [
+        "population"
+      ],
+      "sameSource": [
+        "sdg-food-waste-per-capita",
+        "sdg-women-managers",
+        "sdg-tourism-gdp",
+        "sdg-water-stress"
+      ],
+      "sameTopic": [
+        "death-rate",
+        "eurostat-eu-population",
+        "eurostat-pop-austria",
+        "eurostat-pop-belgium",
+        "eurostat-pop-bulgaria",
+        "eurostat-pop-croatia"
+      ],
+      "compare": [
+        "death-rate",
+        "eurostat-eu-population",
+        "eurostat-pop-austria",
+        "eurostat-pop-belgium",
+        "eurostat-pop-bulgaria",
+        "eurostat-pop-croatia"
+      ]
+    },
+    "sdg-women-managers": {
+      "sourceId": "un-sdg",
+      "topics": [
+        "trade"
+      ],
+      "sameSource": [
+        "sdg-tourism-gdp",
+        "sdg-food-waste-per-capita",
+        "sdg-homicide-rate",
+        "sdg-water-stress"
+      ],
+      "sameTopic": [
+        "eurostat-pop-portugal",
+        "oppins-employment-us",
+        "undp-expected-schooling",
+        "undp-gni-per-capita",
+        "undp-hdi",
+        "undp-life-expectancy"
+      ],
+      "compare": [
+        "eurostat-pop-portugal",
+        "undp-expected-schooling",
+        "undp-gni-per-capita",
+        "undp-hdi",
+        "undp-life-expectancy",
+        "undp-mean-schooling"
+      ]
+    },
+    "sdg-water-stress": {
+      "sourceId": "un-sdg",
+      "topics": [
+        "tech"
+      ],
+      "sameSource": [
+        "sdg-food-waste-per-capita",
+        "sdg-homicide-rate",
+        "sdg-tourism-gdp",
+        "sdg-women-managers"
+      ],
+      "sameTopic": [
+        "air-pollution-pm25",
+        "nasa-power-shanghai-prectotcorr",
+        "nasa-power-shanghai-t2m",
+        "openmeteo-city-hot-days",
+        "openmeteo-city-precipitation",
+        "openmeteo-city-temperature"
+      ],
+      "compare": [
+        "air-pollution-pm25",
+        "openmeteo-city-hot-days",
+        "openmeteo-city-precipitation",
+        "openmeteo-city-temperature",
+        "wb-se4-clean-cooking",
+        "wb-se4-renewable-electricity-share"
+      ]
+    },
+    "sdg-food-waste-per-capita": {
+      "sourceId": "un-sdg",
+      "topics": [
+        "agri"
+      ],
+      "sameSource": [
+        "sdg-homicide-rate",
+        "sdg-women-managers",
+        "sdg-tourism-gdp",
+        "sdg-water-stress"
+      ],
+      "sameTopic": [
+        "wb-adi-ag-lnd-agri-k2",
+        "wb-adi-ag-lnd-agri-zs",
+        "wb-fpn-ny-gdp-pcap-pp-cd",
+        "wb-fpn-ny-gnp-pcap-pp-cd",
+        "wb-sdg-ag-yld-crel-kg",
+        "wb-wda-ag-lnd-agri-k2"
+      ],
+      "compare": [
+        "wb-adi-ag-lnd-agri-k2",
+        "wb-adi-ag-lnd-agri-zs",
+        "wb-fpn-ny-gdp-pcap-pp-cd",
+        "wb-fpn-ny-gnp-pcap-pp-cd",
+        "wb-sdg-ag-yld-crel-kg",
+        "wb-wda-ag-lnd-agri-k2"
+      ]
+    },
+    "sdg-tourism-gdp": {
+      "sourceId": "un-sdg",
+      "topics": [
+        "growth",
+        "trade",
+        "travel"
+      ],
+      "sameSource": [
+        "sdg-women-managers",
+        "sdg-food-waste-per-capita",
+        "sdg-homicide-rate",
+        "sdg-water-stress"
+      ],
+      "sameTopic": [
+        "air-transport",
+        "exports-gdp",
+        "imports-gdp",
+        "trade-openness",
+        "wdi-bg-gsr-nfsv-gd-zs",
+        "wdi-bm-gsr-trvl-zs"
+      ],
+      "compare": [
+        "air-transport",
+        "exports-gdp",
+        "imports-gdp",
+        "trade-openness",
+        "wdi-bg-gsr-nfsv-gd-zs",
+        "wdi-bm-gsr-trvl-zs"
+      ]
+    },
+    "fdic-bank-failures": {
+      "sourceId": "fdic",
+      "topics": [
+        "tech"
+      ],
+      "sameSource": [],
+      "sameTopic": [
+        "hang-seng",
+        "sse-composite",
+        "air-pollution-pm25",
+        "air-transport",
+        "bundesbank-policy-rates",
+        "bundesbank-real-gdp"
+      ],
+      "compare": [
+        "air-pollution-pm25",
+        "air-transport",
+        "eurostat-pop-spain",
+        "faostat-maize-production",
+        "github-ai-repos",
+        "internet-users"
       ]
     }
   }

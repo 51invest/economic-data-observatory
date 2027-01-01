@@ -232,6 +232,26 @@ const r108Pairs = [
   ['unwpp-life-expectancy','undp-life-expectancy','联合国 vs UNDP：中国预期寿命','UN WPP vs UNDP: China life expectancy','chn','chn']
 ];
 for (const p of r108Pairs) pairs.push(p);
+// R109: keyed pairs for the 10 sources added in R109 (Atlas, GCP, UN SDG, FDIC, WB GEM/SE4/SPI/JOIN/HED)
+const r109Pairs = [
+  ['atlas-economic-complexity','undp-hdi','中国：经济复杂度 ECI vs 人类发展指数 HDI','China: economic complexity vs HDI','chn','chn'],
+  ['atlas-economic-complexity','gcp-national-fossil-co2','德国：经济复杂度 ECI vs 领土化石排放','Germany: economic complexity vs territorial fossil CO₂','deu','deu'],
+  ['atlas-economic-complexity','wb-gem-reer','美国：经济复杂度 ECI vs 实际有效汇率','US: economic complexity vs real effective exchange rate','usa','usa'],
+  ['atlas-exports','wb-gem-reer','中国：商品出口额 vs 实际有效汇率','China: merchandise exports vs real effective exchange rate','chn','chn'],
+  ['gcp-national-fossil-co2','gcp-global-carbon-budget','中国领土化石排放 vs 全球化石排放','China territorial fossil CO₂ vs global fossil emissions','chn','fossil'],
+  ['gcp-global-carbon-budget','co2-mauna-loa-monthly','全球化石排放 vs Mauna Loa CO₂（年度均值）','Global fossil emissions vs Mauna Loa CO₂ (annual avg)','fossil','world'],
+  ['sdg-homicide-rate','us-unemployment','美国：故意杀人率 vs 失业率','US: intentional homicide rate vs unemployment','usa','unrate'],
+  ['sdg-women-managers','female-labor-participation','美国：女性管理者比例 vs 女性劳动参与率','US: women in management vs female labour participation','usa','usa'],
+  ['sdg-water-stress','renewable-energy','中国：淡水压力 vs 可再生能源消费占比','China: water stress vs renewable energy share','chn','china'],
+  ['sdg-tourism-gdp','tourism-arrivals','美国：旅游直接 GDP 占比 vs 国际旅游到达（年度均值）','US: tourism direct GDP share vs international arrivals (annual avg)','usa','usa'],
+  ['fdic-bank-failures','fed-funds','美国银行倒闭记录数 vs 联邦基金利率（年度均值）','US bank failure records vs federal funds rate (annual avg)','failures-count','dff'],
+  ['fdic-bank-failures','us-10y','倒闭银行资产总额 vs 10 年期国债收益率（年度均值）','Failed-bank assets vs 10-year Treasury yield (annual avg)','failed-assets-thousands-usd','dgs10'],
+  ['wb-spi-overall','wb-hed-learning-poverty','中国：统计绩效 SPI vs 学习贫困率','China: statistical performance SPI vs learning poverty','chn','chn'],
+  ['wb-join-employment-rate','wb-gem-unemployment-rate','美国：就业率 vs 失业率（GEM）','US: employment rate vs unemployment rate (GEM)','usa','usa'],
+  ['wb-se4-renewable-electricity-share','gcp-national-fossil-co2','中国：可再生能源发电占比 vs 领土化石排放（1990–2015）','China: renewable electricity share vs territorial fossil CO₂ (1990–2015)','chn','chn'],
+  ['wb-se4-clean-cooking','undp-life-expectancy','中国：清洁烹饪普及率 vs 预期寿命','China: clean cooking access vs life expectancy','chn','chn']
+];
+for (const p of r109Pairs) pairs.push(p);
 // R69: deterministic auto-mined cross-domain pairs to reach 320+ curated pairings
 const existingPairKeys = new Set(pairs.map(([a, b]) => [a, b].sort().join('|')));
 const smap = (s) => { const m = new Map(); for (const [d, v] of s.points || []) { const y = String(d).slice(0, 4); if (/^\d{4}$/.test(y) && Number.isFinite(Number(v))) m.set(y, Number(v)); } return m; };
